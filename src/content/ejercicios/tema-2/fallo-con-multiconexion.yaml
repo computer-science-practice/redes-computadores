@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- jerarquia-de-proveedores
+enunciado:
+  es: Un proveedor regional es cliente de dos proveedores de primer nivel. Uno de ellos sufre una avería
+    grave. ¿Qué le pasa a los clientes del regional?
+  en: A regional provider is a customer of two tier-1 providers. One of them suffers a serious failure.
+    What happens to the regional provider's customers?
+opciones:
+- texto:
+    es: Solo pueden llegar a redes con las que el regional tiene peering
+    en: They can only reach networks the regional provider peers with
+  porque:
+    es: El otro proveedor de primer nivel lleva el resto.
+    en: The other tier-1 provider carries the rest.
+- texto:
+    es: Tienen que cambiar de proveedor de acceso
+    en: They have to change access provider
+  porque:
+    es: 'No hace falta: el regional sigue conectado.'
+    en: 'There is no need: the regional provider stays connected.'
+- texto:
+    es: 'Siguen con conexión: el tráfico pasa por el otro proveedor'
+    en: 'They stay connected: traffic goes through the other provider'
+  correcta: true
+  porque:
+    es: Es para lo que sirve la multiconexión.
+    en: That is what multi-homing is for.
+- texto:
+    es: Se quedan sin Internet hasta que se arregle
+    en: They lose the Internet until it is fixed
+  porque:
+    es: Pasaría si tuviera un solo proveedor.
+    en: It would happen if it had only one provider.
+pistas:
+- es: ¿Para qué se conecta a dos?
+  en: Why does it connect to two?
+explicacion:
+  es: La multiconexión de la [[jerarquia-de-proveedores|jerarquía de proveedores]] permite que, si un
+    proveedor falla, el tráfico siga por el otro.
+  en: Multi-homing in the [[jerarquia-de-proveedores|provider hierarchy]] lets traffic go on through the
+    other provider if one fails.

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- conmutacion-de-paquetes
+enunciado:
+  es: Un paquete llega a un router, el enlace de salida está ocupado y la cola está llena. ¿Qué pasa con
+    el paquete?
+  en: A packet reaches a router, the outgoing link is busy and the queue is full. What happens to the
+    packet?
+opciones:
+- texto:
+    es: Espera fuera de la cola hasta que haya sitio
+    en: It waits outside the queue until there is room
+  porque:
+    es: No hay ningún sitio fuera de la cola.
+    en: There is no place outside the queue.
+- texto:
+    es: Se reserva un circuito para él
+    en: A circuit is reserved for it
+  porque:
+    es: En la conmutación de paquetes no hay circuitos.
+    en: There are no circuits in packet switching.
+- texto:
+    es: Lo envía por otro enlace cualquiera
+    en: It sends it on any other link
+  porque:
+    es: El router no lo manda a un sitio que no le corresponde.
+    en: The router does not send it somewhere it does not belong.
+- texto:
+    es: El router lo descarta y se pierde
+    en: The router drops it and it is lost
+  correcta: true
+  porque:
+    es: No hay sitio para guardarlo.
+    en: There is no room to keep it.
+pistas:
+- es: ¿Dónde espera un paquete cuando el enlace está ocupado? ¿Y si ese sitio no tiene hueco?
+  en: Where does a packet wait when the link is busy? And if that place has no room?
+explicacion:
+  es: En la [[conmutacion-de-paquetes|conmutación de paquetes]], si la cola está llena, el router descarta
+    el paquete.
+  en: In [[conmutacion-de-paquetes|packet switching]], if the queue is full, the router drops the packet.

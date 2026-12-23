@@ -1,0 +1,25 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- almacenamiento-y-reenvio
+enunciado:
+  es: Un paquete de 1250 bytes cruza 4 enlaces de 20 Mbit/s. Contando solo el tiempo de enviarlo en cada
+    enlace, ¿cuántos milisegundos tarda en llegar?
+  en: A 1250-byte packet crosses 4 links of 20 Mbit/s. Counting only the time to send it on each link,
+    how many milliseconds does it take to arrive?
+respuestas:
+  es:
+  - '2'
+  - 2 ms
+  - 2 milisegundos
+  en:
+  - '2'
+  - 2 ms
+  - 2 milliseconds
+pistas:
+- es: Calcula lo que cuesta un enlace y multiplica por el número de enlaces.
+  en: Work out what one link takes and multiply by the number of links.
+explicacion:
+  es: '1250 bytes = 10000 bits; un enlace: 10000 / 20000000 s = 0,5 ms; con 4 enlaces, 2 ms. Es el [[almacenamiento-y-reenvio|almacenamiento
+    y reenvío]].'
+  en: '1250 bytes = 10000 bits; one link: 10000 / 20000000 s = 0,5 ms; with 4 links, 2 ms. It is [[almacenamiento-y-reenvio|store-and-forward]].'

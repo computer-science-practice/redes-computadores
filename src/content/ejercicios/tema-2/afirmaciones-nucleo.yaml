@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- conmutacion-de-paquetes
+- conmutacion-de-circuitos
+- multiplexacion-estadistica
+enunciado:
+  es: ¿Cuáles de estas afirmaciones son correctas?
+  en: Which of these statements are correct?
+opciones:
+- texto:
+    es: La multiplexación estadística reserva para cada usuario la velocidad que necesita
+    en: Statistical multiplexing reserves the rate each user needs
+  porque:
+    es: 'No reserva nada: reparte bajo demanda.'
+    en: 'It reserves nothing: it shares on demand.'
+- texto:
+    es: En la conmutación de circuitos, los silencios de una llamada los usan otras
+    en: In circuit switching, other calls use a call's silences
+  porque:
+    es: La reserva no se presta.
+    en: The reservation is not lent.
+- texto:
+    es: En la conmutación de circuitos hay que esperar a establecer el circuito antes de enviar
+    en: In circuit switching you have to wait for the circuit to be established before sending
+  correcta: true
+  porque:
+    es: Es parte de su coste.
+    en: It is part of its cost.
+- texto:
+    es: En la conmutación de paquetes un paquete puede perderse si la cola del router está llena
+    en: In packet switching a packet can be lost if the router's queue is full
+  correcta: true
+  porque:
+    es: No hay reserva de sitio.
+    en: There is no reserved room.
+pistas:
+- es: Repasa qué se reserva y qué no en cada forma.
+  en: Go over what is reserved and what is not in each way.
+explicacion:
+  es: La [[conmutacion-de-circuitos|conmutación de circuitos]] reserva y hay que establecer; la [[conmutacion-de-paquetes|de
+    paquetes]] no reserva, y por eso puede perder paquetes; la [[multiplexacion-estadistica|multiplexación
+    estadística]] reparte bajo demanda.
+  en: '[[conmutacion-de-circuitos|Circuit switching]] reserves and has to be established; [[conmutacion-de-paquetes|packet
+    switching]] does not reserve, and so can lose packets; [[multiplexacion-estadistica|statistical multiplexing]]
+    shares on demand.'

@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- almacenamiento-y-reenvio
+- conmutacion-de-paquetes
+enunciado:
+  es: Un fabricante propone routers que reenvían cada bit en cuanto les llega, sin esperar al paquete
+    entero. ¿Qué se gana y qué se pierde?
+  en: A manufacturer proposes routers that forward each bit as soon as it arrives, without waiting for
+    the whole packet. What is gained and what is lost?
+opciones:
+- texto:
+    es: Llegaría antes, pero sin comprobarlo entero antes de reenviarlo
+    en: It would arrive sooner, but without checking it whole before forwarding it
+  correcta: true
+  porque:
+    es: El almacenamiento y reenvío cuesta tiempo a cambio de poder leer y comprobar.
+    en: Store-and-forward costs time in exchange for being able to read and check.
+- texto:
+    es: 'Nada cambiaría: el tiempo de envío seguiría siendo el mismo'
+    en: 'Nothing would change: the sending time would stay the same'
+  porque:
+    es: Sin esperar, no se suma el envío completo en cada enlace.
+    en: Without waiting, the whole sending is not added on each link.
+- texto:
+    es: La red pasaría a usar conmutación de circuitos
+    en: The network would switch to circuit switching
+  porque:
+    es: Seguiría sin reservarse nada.
+    en: Nothing would still be reserved.
+- texto:
+    es: Desaparecerían las colas de todos los routers
+    en: The queues of all routers would disappear
+  porque:
+    es: Si el enlace de salida está ocupado, hay que esperar igual.
+    en: If the outgoing link is busy, there is still a wait.
+pistas:
+- es: ¿Para qué espera el router a tener el paquete entero?
+  en: Why does the router wait to have the whole packet?
+explicacion:
+  es: 'Con [[almacenamiento-y-reenvio|almacenamiento y reenvío]] el paquete se envía entero en cada enlace:
+    tarda más, pero el router puede leer la cabecera completa y comprobarlo. Las colas de la [[conmutacion-de-paquetes|conmutación
+    de paquetes]] seguirían.'
+  en: 'With [[almacenamiento-y-reenvio|store-and-forward]] the packet is sent whole on each link: it takes
+    longer, but the router can read the whole header and check it. The queues of [[conmutacion-de-paquetes|packet
+    switching]] would remain.'

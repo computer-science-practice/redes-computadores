@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- conmutacion-de-circuitos
+enunciado:
+  es: ¿Qué forma de cruzar el núcleo usaba la red telefónica clásica?
+  en: Which way of crossing the core did the classic telephone network use?
+opciones:
+- texto:
+    es: Almacenamiento y reenvío
+    en: Store-and-forward
+  porque:
+    es: Es cómo trabajan los routers con paquetes.
+    en: It is how routers work with packets.
+- texto:
+    es: Peering
+    en: Peering
+  porque:
+    es: Es un acuerdo entre proveedores, no una forma de conmutar.
+    en: It is an agreement between providers, not a way of switching.
+- texto:
+    es: Conmutación de paquetes
+    en: Packet switching
+  porque:
+    es: Esa es la de Internet.
+    en: That is the Internet's.
+- texto:
+    es: Conmutación de circuitos
+    en: Circuit switching
+  correcta: true
+  porque:
+    es: Al marcar, se reservaba una línea hasta el otro teléfono.
+    en: When dialling, a line to the other phone was reserved.
+pistas:
+- es: ¿Qué pasaba al marcar?
+  en: What happened when you dialled?
+explicacion:
+  es: 'La red telefónica clásica usaba [[conmutacion-de-circuitos|conmutación de circuitos]]: reservaba
+    un camino para cada llamada.'
+  en: 'The classic telephone network used [[conmutacion-de-circuitos|circuit switching]]: it reserved
+    a path for each call.'

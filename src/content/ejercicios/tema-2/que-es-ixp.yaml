@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- punto-de-intercambio
+enunciado:
+  es: ¿Qué es un punto de intercambio de Internet (IXP)?
+  en: What is an Internet exchange point (IXP)?
+opciones:
+- texto:
+    es: Una oficina donde los clientes cambian de operador de fibra
+    en: An office where customers change fibre operator
+  porque:
+    es: No tiene que ver con los clientes finales.
+    en: It has nothing to do with end customers.
+- texto:
+    es: El proveedor de primer nivel más grande de cada país
+    en: The largest tier-1 provider in each country
+  porque:
+    es: No es un proveedor, sino un lugar donde se encuentran muchos.
+    en: It is not a provider, but a place where many meet.
+- texto:
+    es: Un edificio con switches donde muchas redes se conectan para pasarse tráfico
+    en: A building with switches where many networks connect to pass traffic to one another
+  correcta: true
+  porque:
+    es: Evita tender un enlace con cada una.
+    en: It avoids laying a link to each one.
+- texto:
+    es: El router de acceso que da servicio a cada barrio
+    en: The edge router that serves each neighbourhood
+  porque:
+    es: Ese es el borde de la red.
+    en: That is the network edge.
+pistas:
+- es: 'Exchange: intercambio. ¿Entre quiénes?'
+  en: 'Exchange: between whom?'
+explicacion:
+  es: Un [[punto-de-intercambio|punto de intercambio]] es un lugar con switches donde muchas redes se
+    conectan y se pasan tráfico, a menudo con peering.
+  en: An [[punto-de-intercambio|exchange point]] is a place with switches where many networks connect
+    and pass traffic, often by peering.

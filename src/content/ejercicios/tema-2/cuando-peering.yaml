@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- punto-de-intercambio
+enunciado:
+  es: Dos proveedores regionales de la misma ciudad se envían mucho tráfico a través de su proveedor de
+    primer nivel. ¿Qué les conviene?
+  en: Two regional providers in the same city send each other a lot of traffic through their tier-1 provider.
+    What suits them?
+opciones:
+- texto:
+    es: Hacerse cliente uno del otro
+    en: One becoming the other's customer
+  porque:
+    es: Uno pagaría al otro; entre iguales no hace falta.
+    en: One would pay the other; between equals there is no need.
+- texto:
+    es: Contratar un segundo proveedor de primer nivel
+    en: Contracting a second tier-1 provider
+  porque:
+    es: Seguirían pagando por ese tráfico.
+    en: They would still pay for that traffic.
+- texto:
+    es: Usar conmutación de circuitos entre ellos
+    en: Using circuit switching between them
+  porque:
+    es: No resuelve lo que pagan al de arriba.
+    en: It does not solve what they pay the one above.
+- texto:
+    es: Hacer peering, por ejemplo en un punto de intercambio
+    en: Peering, for example at an exchange point
+  correcta: true
+  porque:
+    es: Ese tráfico deja de subir al de arriba, que cobra por él.
+    en: That traffic stops going up to the one above, which charges for it.
+pistas:
+- es: ¿Por qué pagan ahora?
+  en: Why do they pay now?
+explicacion:
+  es: Con peering en un [[punto-de-intercambio|punto de intercambio]], dos redes se pasan su tráfico sin
+    pagarse ni pagar al de arriba.
+  en: With peering at an [[punto-de-intercambio|exchange point]], two networks pass each other traffic
+    without paying each other or the one above.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- jerarquia-de-proveedores
+enunciado:
+  es: Un proveedor de acceso es cliente de un proveedor regional. ¿Quién paga a quién?
+  en: An access provider is a customer of a regional provider. Who pays whom?
+opciones:
+- texto:
+    es: El de acceso paga al regional por llevar su tráfico al resto de Internet
+    en: The access provider pays the regional one to carry its traffic to the rest of the Internet
+  correcta: true
+  porque:
+    es: El cliente paga al proveedor.
+    en: The customer pays the provider.
+- texto:
+    es: 'Ninguno paga: se intercambian el tráfico gratis'
+    en: 'Neither pays: they exchange the traffic for free'
+  porque:
+    es: Eso es el peering, entre iguales.
+    en: That is peering, between equals.
+- texto:
+    es: El regional paga al de acceso por darle tráfico
+    en: The regional one pays the access provider for giving it traffic
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Pagan los dos a un proveedor de primer nivel por partes iguales
+    en: Both pay a tier-1 provider equally
+  porque:
+    es: Entre ellos hay una relación de cliente y proveedor.
+    en: Between them there is a customer–provider relationship.
+pistas:
+- es: ¿Quién da el servicio?
+  en: Who provides the service?
+explicacion:
+  es: En la [[jerarquia-de-proveedores|jerarquía de proveedores]], el cliente paga al proveedor de arriba
+    por llevar su tráfico.
+  en: In the [[jerarquia-de-proveedores|provider hierarchy]], the customer pays the provider above to
+    carry its traffic.

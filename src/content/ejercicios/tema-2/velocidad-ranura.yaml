@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- multiplexacion-por-tiempo
+enunciado:
+  es: Un enlace de 3 Mbit/s se reparte con multiplexación por división de tiempo en tramas de 12 ranuras.
+    ¿Cuántos kbit/s tiene cada circuito?
+  en: A 3 Mbit/s link is shared with time-division multiplexing in frames of 12 slots. How many kbit/s
+    does each circuit have?
+respuestas:
+  es:
+  - '250'
+  - 250 kbit/s
+  en:
+  - '250'
+  - 250 kbit/s
+pistas:
+- es: Cada circuito tiene una ranura de cada 12.
+  en: Each circuit has one slot out of every 12.
+explicacion:
+  es: 3 Mbit/s = 3000 kbit/s; entre 12 ranuras, 250 kbit/s. Es la [[multiplexacion-por-tiempo|multiplexación
+    por división de tiempo]].
+  en: 3 Mbit/s = 3000 kbit/s; divided among 12 slots, 250 kbit/s. It is [[multiplexacion-por-tiempo|time-division
+    multiplexing]].

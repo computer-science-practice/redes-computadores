@@ -1,0 +1,39 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- multiplexacion-por-tiempo
+- multiplexacion-estadistica
+enunciado:
+  es: Un enlace de 8 Mbit/s solo lo usa ahora una persona, que envía un archivo de 2 MB. ¿Cuántos segundos
+    ahorra si el enlace usa conmutación de paquetes en lugar de un circuito con multiplexación por división
+    de tiempo de 10 ranuras que tarda 0,5 s en establecerse?
+  en: A 8 Mbit/s link is now used by only one person, who sends a 2 MB file. How many seconds does she
+    save if the link uses packet switching instead of a circuit with 10-slot time-division multiplexing
+    that takes 0,5 s to establish?
+respuestas:
+  es:
+  - 18,5
+  - '18.5'
+  - 18,5 s
+  - 18,5 segundos
+  - 18.5 s
+  - 18.5 segundos
+  en:
+  - 18,5
+  - '18.5'
+  - 18,5 s
+  - 18,5 seconds
+  - 18.5 s
+  - 18.5 seconds
+pistas:
+- es: Con paquetes, ¿qué parte del enlace usa si nadie más envía?
+  en: With packets, what share of the link does she use if nobody else sends?
+- es: Con el circuito, solo su ranura, más el establecimiento.
+  en: With the circuit, only her slot, plus the setup.
+explicacion:
+  es: 'Archivo: 16 Mbit. Con paquetes usa el enlace entero: 16 / 8 = 2 s. Con el circuito: 0,5 + 16 /
+    0,8 = 20,5 s. Ahorra 18,5 s: la [[multiplexacion-estadistica|multiplexación estadística]] deja usar
+    todo lo que nadie usa.'
+  en: 'File: 16 Mbit. With packets she uses the whole link: 16 / 8 = 2 s. With the circuit: 0,5 + 16 /
+    0,8 = 20,5 s. She saves 18,5 s: [[multiplexacion-estadistica|statistical multiplexing]] lets her use
+    everything nobody is using.'

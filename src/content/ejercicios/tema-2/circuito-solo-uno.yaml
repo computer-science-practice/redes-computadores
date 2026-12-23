@@ -1,0 +1,31 @@
+tipo: test
+dificultad: alta
+conceptos:
+- multiplexacion-por-tiempo
+enunciado:
+  es: ¿Verdadero o falso? Con multiplexación por división de tiempo, si todos los circuitos menos uno
+    están callados, ese circuito puede usar las ranuras de los demás.
+  en: True or false? With time-division multiplexing, if all circuits but one are silent, that circuit
+    can use the others' slots.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿De quién son las ranuras?
+  en: Whom do the slots belong to?
+explicacion:
+  es: En la [[multiplexacion-por-tiempo|multiplexación por división de tiempo]], cada circuito tiene su
+    ranura y no toca las demás, aunque estén vacías.
+  en: In [[multiplexacion-por-tiempo|time-division multiplexing]], each circuit has its slot and does
+    not touch the others, even if they are empty.

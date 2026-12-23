@@ -1,0 +1,33 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- multiplexacion-por-tiempo
+- conmutacion-de-circuitos
+enunciado:
+  es: Un enlace de 1,6 Mbit/s usa multiplexación por división de tiempo con 4 ranuras. Establecer un circuito
+    cuesta 0,25 s. ¿Cuántos segundos tarda en total enviar un archivo de 100 kB por un circuito?
+  en: A 1,6 Mbit/s link uses time-division multiplexing with 4 slots. Establishing a circuit takes 0,25
+    s. How many seconds does it take in total to send a 100 kB file over a circuit?
+respuestas:
+  es:
+  - 2,25
+  - '2.25'
+  - 2,25 s
+  - 2,25 segundos
+  - 2.25 s
+  - 2.25 segundos
+  en:
+  - 2,25
+  - '2.25'
+  - 2,25 s
+  - 2,25 seconds
+  - 2.25 s
+  - 2.25 seconds
+pistas:
+- es: Primero la velocidad del circuito, después el envío, y suma el establecimiento.
+  en: First the circuit rate, then the sending, and add the setup.
+explicacion:
+  es: 'Circuito: 1600 / 4 = 400 kbit/s. Archivo: 100 × 8 = 800 kbit, que tardan 2 s. Total: 0,25 + 2 =
+    2,25 s. En la [[conmutacion-de-circuitos|conmutación de circuitos]] hay que contar el establecimiento.'
+  en: 'Circuit: 1600 / 4 = 400 kbit/s. File: 100 × 8 = 800 kbit, which take 2 s. Total: 0,25 + 2 = 2,25
+    s. In [[conmutacion-de-circuitos|circuit switching]] the setup has to be counted.'

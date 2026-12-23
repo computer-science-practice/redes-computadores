@@ -34,7 +34,7 @@ order.
 ### Networks and the Internet
 
 1. [What the Internet is](temario/tema-1/) · [summary](resumen/tema-1/) · [exercises](ejercicios/tema-1/) · [exam](ejercicios/tema-1/examen/)
-2. [The network core](temario/tema-2/) · [summary](resumen/tema-2/)
+2. [The network core](temario/tema-2/) · [summary](resumen/tema-2/) · [exercises](ejercicios/tema-2/) · [exam](ejercicios/tema-2/examen/)
 3. Delay and loss
 4. Layers and encapsulation
 

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- conmutacion-de-paquetes
+enunciado:
+  es: Se avería un router del núcleo. ¿Por qué Internet lo lleva mejor que la red telefónica clásica?
+  en: A core router breaks down. Why does the Internet cope with it better than the classic telephone
+    network?
+opciones:
+- texto:
+    es: Los routers de Internet no se averían nunca
+    en: Internet routers never break down
+  porque:
+    es: Se averían, pero hay otros caminos.
+    en: They do, but there are other paths.
+- texto:
+    es: Los paquetes pueden seguir por otro camino, sin circuitos que rehacer
+    en: Packets can go another way, with no circuits to rebuild
+  correcta: true
+  porque:
+    es: Cada paquete se reenvía por su cuenta.
+    en: Each packet is forwarded on its own.
+- texto:
+    es: Las llamadas telefónicas no pasan nunca por un solo nodo
+    en: Phone calls never go through a single node
+  porque:
+    es: Su circuito pasa por centrales concretas, y si una cae, se corta.
+    en: Their circuit goes through specific exchanges, and if one goes down, it is cut.
+- texto:
+    es: Los paquetes esperan en la cola del router averiado hasta que lo arreglen
+    en: Packets wait in the broken router's queue until it is fixed
+  porque:
+    es: Un router averiado no guarda nada.
+    en: A broken router keeps nothing.
+pistas:
+- es: En los circuitos, el camino se fija al principio. ¿Y con paquetes?
+  en: With circuits, the path is fixed at the start. And with packets?
+explicacion:
+  es: 'En la [[conmutacion-de-paquetes|conmutación de paquetes]] no hay un camino fijo: si un router falla,
+    los paquetes siguientes pueden ir por otro.'
+  en: 'In [[conmutacion-de-paquetes|packet switching]] there is no fixed path: if a router fails, the
+    following packets can go another way.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- conmutacion-de-circuitos
+- conmutacion-de-paquetes
+enunciado:
+  es: ¿En cuál de las dos formas de cruzar el núcleo está garantizada la velocidad de cada comunicación?
+  en: In which of the two ways of crossing the core is each communication's rate guaranteed?
+opciones:
+- texto:
+    es: En las dos
+    en: In both
+  porque:
+    es: En la de paquetes no hay reservas.
+    en: There are no reservations in packet switching.
+- texto:
+    es: En la conmutación de paquetes
+    en: In packet switching
+  porque:
+    es: Si muchos envían a la vez, las colas crecen.
+    en: If many send at once, queues grow.
+- texto:
+    es: En ninguna
+    en: In neither
+  porque:
+    es: En la de circuitos, sí.
+    en: In circuit switching, yes.
+- texto:
+    es: En la conmutación de circuitos
+    en: In circuit switching
+  correcta: true
+  porque:
+    es: Cada circuito tiene su parte reservada.
+    en: Each circuit has its reserved share.
+pistas:
+- es: ¿En cuál se reserva algo?
+  en: In which is something reserved?
+explicacion:
+  es: En la [[conmutacion-de-circuitos|conmutación de circuitos]] la velocidad está garantizada; en la
+    [[conmutacion-de-paquetes|de paquetes]], no.
+  en: In [[conmutacion-de-circuitos|circuit switching]] the rate is guaranteed; in [[conmutacion-de-paquetes|packet
+    switching]], it is not.

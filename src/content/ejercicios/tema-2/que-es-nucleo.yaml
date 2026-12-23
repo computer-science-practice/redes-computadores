@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- nucleo-de-la-red
+enunciado:
+  es: ¿Qué es el núcleo de la red?
+  en: What is the network core?
+opciones:
+- texto:
+    es: El servidor central por el que pasa todo Internet
+    en: The central server the whole Internet goes through
+  porque:
+    es: El núcleo no es un servidor, ni hay uno central.
+    en: The core is not a server, and there is no central one.
+- texto:
+    es: El router que el operador de fibra deja en cada casa
+    en: The router the fibre operator leaves in each home
+  porque:
+    es: Está en el borde, no en el núcleo.
+    en: It is at the edge, not in the core.
+- texto:
+    es: Los equipos finales y las redes de acceso que los conectan
+    en: The hosts and the access networks that connect them
+  porque:
+    es: Eso es el borde de la red.
+    en: That is the network edge.
+- texto:
+    es: La malla de routers y enlaces que une las redes de acceso entre sí
+    en: The mesh of routers and links that joins access networks together
+  correcta: true
+  porque:
+    es: Está dentro de cada proveedor y entre proveedores.
+    en: It is within each provider and between providers.
+pistas:
+- es: ¿Qué hay entre el router de acceso del origen y el del destino?
+  en: What lies between the source's edge router and the destination's?
+explicacion:
+  es: El [[nucleo-de-la-red|núcleo de la red]] es la malla de routers y enlaces entre las redes de acceso.
+  en: The [[nucleo-de-la-red|network core]] is the mesh of routers and links between access networks.

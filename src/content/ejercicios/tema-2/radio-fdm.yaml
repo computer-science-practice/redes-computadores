@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- multiplexacion-por-frecuencia
+enunciado:
+  es: Varias emisoras de radio emiten a la vez, cada una en su frecuencia. ¿Qué forma de repartir el medio
+    es?
+  en: Several radio stations broadcast at once, each on its frequency. What way of sharing the medium
+    is this?
+opciones:
+- texto:
+    es: Conmutación de paquetes
+    en: Packet switching
+  porque:
+    es: No hay paquetes que esperen en colas.
+    en: There are no packets waiting in queues.
+- texto:
+    es: Multiplexación por división de tiempo
+    en: Time-division multiplexing
+  porque:
+    es: 'No se turnan: emiten todas a la vez.'
+    en: 'They do not take turns: they all broadcast at once.'
+- texto:
+    es: Multiplexación por división de frecuencia
+    en: Frequency-division multiplexing
+  correcta: true
+  porque:
+    es: Cada una tiene su banda todo el tiempo.
+    en: Each has its band all the time.
+- texto:
+    es: Multiplexación estadística
+    en: Statistical multiplexing
+  porque:
+    es: Cada emisora tiene una frecuencia fija, no se reparte bajo demanda.
+    en: Each station has a fixed frequency, it is not shared on demand.
+pistas:
+- es: ¿Se turnan o emiten a la vez?
+  en: Do they take turns or broadcast at once?
+explicacion:
+  es: En la [[multiplexacion-por-frecuencia|multiplexación por división de frecuencia]], cada circuito
+    tiene su banda de frecuencias todo el tiempo.
+  en: In [[multiplexacion-por-frecuencia|frequency-division multiplexing]], each circuit has its frequency
+    band all the time.

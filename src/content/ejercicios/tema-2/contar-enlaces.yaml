@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- almacenamiento-y-reenvio
+enunciado:
+  es: Entre un portátil y un servidor hay tres routers. ¿Cuántas veces se envía cada paquete por un enlace,
+    con almacenamiento y reenvío?
+  en: Between a laptop and a server there are three routers. How many times is each packet sent over a
+    link, with store-and-forward?
+opciones:
+- texto:
+    es: Dos
+    en: Two
+  porque:
+    es: Cada router lo vuelve a enviar.
+    en: Each router sends it again.
+- texto:
+    es: Cuatro
+    en: Four
+  correcta: true
+  porque:
+    es: Tres routers en medio separan cuatro enlaces.
+    en: Three routers in between separate four links.
+- texto:
+    es: Tres
+    en: Three
+  porque:
+    es: Se cuentan enlaces, no routers.
+    en: Links are counted, not routers.
+- texto:
+    es: Una
+    en: One
+  porque:
+    es: Se envía de nuevo en cada enlace.
+    en: It is sent again on each link.
+pistas:
+- es: 'Dibuja: portátil, router, router, router, servidor. ¿Cuántas líneas hay?'
+  en: 'Draw it: laptop, router, router, router, server. How many lines are there?'
+explicacion:
+  es: Con [[almacenamiento-y-reenvio|almacenamiento y reenvío]] el paquete se envía una vez por enlace,
+    y tres routers en medio son cuatro enlaces.
+  en: With [[almacenamiento-y-reenvio|store-and-forward]] the packet is sent once per link, and three
+    routers in between make four links.

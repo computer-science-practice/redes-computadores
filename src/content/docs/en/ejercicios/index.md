@@ -12,3 +12,4 @@ checked instantly. Many are about a short case, a calculation or a message.
 ## Networks and the Internet
 
 1. [What the Internet is](tema-1/) · [exam](tema-1/examen/)
+2. [The network core](tema-2/) · [exam](tema-2/examen/)

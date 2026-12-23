@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- jerarquia-de-proveedores
+enunciado:
+  es: En la jerarquía de proveedores, ¿quién no paga a nadie por llevar su tráfico al resto de Internet?
+  en: In the provider hierarchy, who pays nobody to carry their traffic to the rest of the Internet?
+opciones:
+- texto:
+    es: Los proveedores regionales
+    en: Regional providers
+  porque:
+    es: Pagan a los de primer nivel.
+    en: They pay tier-1 ones.
+- texto:
+    es: Los proveedores de acceso
+    en: Access providers
+  porque:
+    es: Pagan a uno regional o de primer nivel.
+    en: They pay a regional or tier-1 one.
+- texto:
+    es: Los hogares
+    en: Homes
+  porque:
+    es: Pagan a su proveedor de acceso.
+    en: They pay their access provider.
+- texto:
+    es: Los proveedores de primer nivel
+    en: Tier-1 providers
+  correcta: true
+  porque:
+    es: Se conectan entre sí.
+    en: They connect to one another.
+pistas:
+- es: ¿Quién está arriba del todo?
+  en: Who is at the very top?
+explicacion:
+  es: En la [[jerarquia-de-proveedores|jerarquía de proveedores]], el cliente paga al de arriba; los de
+    primer nivel no tienen a nadie arriba.
+  en: In the [[jerarquia-de-proveedores|provider hierarchy]], the customer pays the one above; tier-1
+    providers have nobody above.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- multiplexacion-por-tiempo
+enunciado:
+  es: En la multiplexación por división de tiempo, ¿cómo usa cada circuito el enlace?
+  en: In time-division multiplexing, how does each circuit use the link?
+opciones:
+- texto:
+    es: Usa su propia banda de frecuencias todo el tiempo
+    en: It uses its own frequency band all the time
+  porque:
+    es: Eso es la división de frecuencia.
+    en: That is frequency division.
+- texto:
+    es: Usa el enlace entero, pero solo durante su ranura de cada trama
+    en: It uses the whole link, but only during its slot in each frame
+  correcta: true
+  porque:
+    es: Las ranuras se turnan.
+    en: The slots take turns.
+- texto:
+    es: Usa todas las ranuras que dejan libres los demás
+    en: It uses all the slots the others leave free
+  porque:
+    es: Cada uno tiene la suya y no toca las demás.
+    en: Each has its own and does not touch the others.
+- texto:
+    es: Usa el enlace cuando quiere, siempre que esté libre
+    en: It uses the link whenever it wants, as long as it is free
+  porque:
+    es: Eso se parece a la conmutación de paquetes.
+    en: That resembles packet switching.
+pistas:
+- es: Piensa en tramas divididas en ranuras.
+  en: Think of frames divided into slots.
+explicacion:
+  es: En la [[multiplexacion-por-tiempo|multiplexación por división de tiempo]], cada circuito tiene una
+    ranura en cada trama y en ella usa el enlace entero.
+  en: In [[multiplexacion-por-tiempo|time-division multiplexing]], each circuit has one slot in each frame
+    and uses the whole link in it.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- almacenamiento-y-reenvio
+enunciado:
+  es: ¿Por qué un router espera a tener el paquete entero antes de reenviarlo?
+  en: Why does a router wait until it has the whole packet before forwarding it?
+opciones:
+- texto:
+    es: Para reservar un circuito hasta el destino
+    en: To reserve a circuit to the destination
+  porque:
+    es: No hay circuitos en la conmutación de paquetes.
+    en: There are no circuits in packet switching.
+- texto:
+    es: Para juntarlo con los demás paquetes del archivo
+    en: To put it together with the file's other packets
+  porque:
+    es: Eso lo hace el destino, no el router.
+    en: The destination does that, not the router.
+- texto:
+    es: Para leer la cabecera completa y comprobar que ha llegado bien
+    en: To read the whole header and check it arrived intact
+  correcta: true
+  porque:
+    es: Es el almacenamiento y reenvío.
+    en: It is store-and-forward.
+- texto:
+    es: Porque el enlace de salida siempre es más lento que el de entrada
+    en: Because the outgoing link is always slower than the incoming one
+  porque:
+    es: No tiene por qué ser más lento.
+    en: It need not be slower.
+pistas:
+- es: ¿Qué necesita leer para decidir adónde va?
+  en: What does it need to read to decide where it goes?
+explicacion:
+  es: Con [[almacenamiento-y-reenvio|almacenamiento y reenvío]], el router recibe el paquete entero para
+    leer su cabecera y comprobarlo antes de enviarlo.
+  en: With [[almacenamiento-y-reenvio|store-and-forward]], the router receives the whole packet to read
+    its header and check it before sending it.

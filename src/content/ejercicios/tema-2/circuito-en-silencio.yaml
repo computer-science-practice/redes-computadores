@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- conmutacion-de-circuitos
+enunciado:
+  es: Durante una llamada por la red telefónica clásica, nadie habla durante un minuto. ¿Qué pasa con
+    la parte del enlace reservada?
+  en: During a call over the classic telephone network, nobody speaks for a minute. What happens to the
+    reserved share of the link?
+opciones:
+- texto:
+    es: Se cierra el circuito y hay que volver a llamar
+    en: The circuit is closed and you have to call again
+  porque:
+    es: El circuito sigue hasta que se cuelga.
+    en: The circuit lasts until someone hangs up.
+- texto:
+    es: Se dedica a enviar paquetes de Internet
+    en: It is used to send Internet packets
+  porque:
+    es: La reserva no se presta a nadie.
+    en: The reservation is not lent to anyone.
+- texto:
+    es: Sigue reservada y sin usar
+    en: It stays reserved and unused
+  correcta: true
+  porque:
+    es: La reserva dura toda la llamada.
+    en: The reservation lasts the whole call.
+- texto:
+    es: La usan otras llamadas hasta que se vuelve a hablar
+    en: Other calls use it until someone speaks again
+  porque:
+    es: 'Es una reserva: nadie más puede usarla.'
+    en: 'It is a reservation: nobody else can use it.'
+pistas:
+- es: ¿Hasta cuándo dura la reserva?
+  en: How long does the reservation last?
+explicacion:
+  es: En la [[conmutacion-de-circuitos|conmutación de circuitos]], la reserva se mantiene aunque no se
+    envíe nada.
+  en: In [[conmutacion-de-circuitos|circuit switching]], the reservation is kept even when nothing is
+    sent.

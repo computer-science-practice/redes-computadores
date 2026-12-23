@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- jerarquia-de-proveedores
+- nucleo-de-la-red
+enunciado:
+  es: ¿Qué camino es posible para un paquete que va de un piso de Madrid a un móvil de Lima?
+  en: Which path is possible for a packet going from a flat in Madrid to a phone in Lima?
+opciones:
+- texto:
+    es: Del router de casa al móvil por un único enlace submarino
+    en: From the home router to the phone over a single undersea link
+  porque:
+    es: Hay que cruzar las redes de varios proveedores.
+    en: The networks of several providers have to be crossed.
+- texto:
+    es: Proveedor de acceso del piso, proveedor de primer nivel, proveedor de la familia, móvil
+    en: The flat's access provider, a tier-1 provider, the family's provider, the phone
+  correcta: true
+  porque:
+    es: Sube por la jerarquía, cruza y baja.
+    en: It goes up the hierarchy, crosses and comes down.
+- texto:
+    es: Proveedor de acceso del piso, móvil de Lima, proveedor de la familia
+    en: The flat's access provider, the phone in Lima, the family's provider
+  porque:
+    es: 'El móvil es el destino: no puede estar en medio.'
+    en: 'The phone is the destination: it cannot be in the middle.'
+- texto:
+    es: Un circuito reservado desde el router de casa hasta el móvil de Lima
+    en: A circuit reserved from the home router to the phone in Lima
+  porque:
+    es: Internet no reserva circuitos.
+    en: The Internet does not reserve circuits.
+pistas:
+- es: Empieza en el borde, cruza el núcleo y termina en el borde.
+  en: It starts at the edge, crosses the core and ends at the edge.
+explicacion:
+  es: El paquete sale del borde, cruza el [[nucleo-de-la-red|núcleo]] por la [[jerarquia-de-proveedores|jerarquía
+    de proveedores]] y llega al borde del destino.
+  en: The packet leaves the edge, crosses the [[nucleo-de-la-red|core]] through the [[jerarquia-de-proveedores|provider
+    hierarchy]] and reaches the destination's edge.

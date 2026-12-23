@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- jerarquia-de-proveedores
+enunciado:
+  es: Un proveedor regional se conecta a la vez a dos proveedores de primer nivel. ¿Cómo se llama esto?
+  en: A regional provider connects to two tier-1 providers at once. What is this called?
+opciones:
+- texto:
+    es: Punto de presencia
+    en: Point of presence
+  porque:
+    es: Es el lugar donde se conecta un cliente, no estar conectado a varios.
+    en: It is the place where a customer connects, not being connected to several.
+- texto:
+    es: Multiconexión (multi-homing)
+    en: Multi-homing
+  correcta: true
+  porque:
+    es: Si uno falla, el tráfico sigue por el otro.
+    en: If one fails, the traffic goes on through the other.
+- texto:
+    es: Peering
+    en: Peering
+  porque:
+    es: El peering es entre iguales, sin pagarse; aquí es cliente de los dos.
+    en: Peering is between equals, without payment; here it is a customer of both.
+- texto:
+    es: Multiplexación estadística
+    en: Statistical multiplexing
+  porque:
+    es: Es el reparto de un enlace entre paquetes.
+    en: It is how a link is shared among packets.
+pistas:
+- es: 'Multi: varios.'
+  en: 'Multi: several.'
+explicacion:
+  es: Conectarse a varios proveedores de arriba es la multiconexión, parte de la [[jerarquia-de-proveedores|jerarquía
+    de proveedores]].
+  en: Connecting to several providers above is multi-homing, part of the [[jerarquia-de-proveedores|provider
+    hierarchy]].

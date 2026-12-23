@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- conmutacion-de-circuitos
+enunciado:
+  es: Un enlace de 20 Mbit/s usa conmutación de circuitos, y cada comunicación necesita 500 kbit/s. Llega
+    una más cuando ya hay 40 establecidas. ¿Qué pasa?
+  en: A 20 Mbit/s link uses circuit switching, and each communication needs 500 kbit/s. One more arrives
+    when 40 are already established. What happens?
+opciones:
+- texto:
+    es: Espera en una cola del router hasta que haya sitio
+    en: It waits in a router queue until there is room
+  porque:
+    es: En los circuitos no hay colas de paquetes.
+    en: There are no packet queues with circuits.
+- texto:
+    es: Se establece, y todas van un poco más lentas
+    en: It is established, and they all go a little slower
+  porque:
+    es: Eso pasaría con paquetes; los circuitos tienen su parte garantizada.
+    en: That would happen with packets; circuits have their share guaranteed.
+- texto:
+    es: 'No se puede establecer: el enlace ya está todo reservado'
+    en: 'It cannot be established: the whole link is already reserved'
+  correcta: true
+  porque:
+    es: 20000 / 500 = 40 circuitos llenan el enlace.
+    en: 20000 / 500 = 40 circuits fill the link.
+- texto:
+    es: Se establece usando los silencios de las demás
+    en: It is established using the others' silences
+  porque:
+    es: Los silencios de un circuito no se prestan.
+    en: A circuit's silences are not lent.
+pistas:
+- es: ¿Cuántos circuitos caben en el enlace?
+  en: How many circuits fit on the link?
+explicacion:
+  es: 'Caben 20000 / 500 = 40. En la [[conmutacion-de-circuitos|conmutación de circuitos]], si todo está
+    reservado, la nueva comunicación se rechaza: da señal de ocupado.'
+  en: '20000 / 500 = 40 fit. In [[conmutacion-de-circuitos|circuit switching]], if everything is reserved,
+    the new communication is refused: it gets a busy signal.'

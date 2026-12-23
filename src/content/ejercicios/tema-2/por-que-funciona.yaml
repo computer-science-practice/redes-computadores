@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- multiplexacion-estadistica
+enunciado:
+  es: ¿Por qué con paquetes un enlace da servicio a muchos más usuarios que con circuitos?
+  en: Why does a link serve many more users with packets than with circuits?
+opciones:
+- texto:
+    es: Porque casi nadie envía todo el tiempo, y el enlace se reparte bajo demanda
+    en: Because hardly anyone sends all the time, and the link is shared on demand
+  correcta: true
+  porque:
+    es: Es la multiplexación estadística.
+    en: It is statistical multiplexing.
+- texto:
+    es: Porque los paquetes viajan más rápido que la señal de un circuito
+    en: Because packets travel faster than a circuit's signal
+  porque:
+    es: La velocidad del medio es la misma.
+    en: The speed of the medium is the same.
+- texto:
+    es: Porque los paquetes se comprimen en cada router
+    en: Because packets are compressed at each router
+  porque:
+    es: Los routers no comprimen.
+    en: Routers do not compress.
+- texto:
+    es: Porque los usuarios de paquetes envían menos datos
+    en: Because packet users send less data
+  porque:
+    es: El ejemplo supone los mismos usuarios.
+    en: The example assumes the same users.
+pistas:
+- es: ¿Qué hace un usuario mientras lee una página?
+  en: What does a user do while reading a page?
+explicacion:
+  es: 'La [[multiplexacion-estadistica|multiplexación estadística]] aprovecha que los usuarios están callados
+    casi siempre: no hace falta guardarles una parte fija.'
+  en: '[[multiplexacion-estadistica|Statistical multiplexing]] takes advantage of users being silent most
+    of the time: there is no need to keep a fixed share for them.'

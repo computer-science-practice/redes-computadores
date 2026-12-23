@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- conmutacion-de-paquetes
+- multiplexacion-estadistica
+enunciado:
+  es: Una videollamada va bien casi siempre, pero a la hora en que más gente ve series se corta a ratos.
+    ¿Qué lo explica mejor?
+  en: A video call goes well almost always, but at the time when most people watch series it cuts out
+    now and then. What explains it best?
+opciones:
+- texto:
+    es: 'Con paquetes nada está garantizado: con mucho tráfico, crecen las colas'
+    en: 'With packets nothing is guaranteed: with heavy traffic, queues grow'
+  correcta: true
+  porque:
+    es: La videollamada necesita un ritmo constante.
+    en: The video call needs a steady pace.
+- texto:
+    es: La multiplexación estadística divide el enlace en ranuras fijas
+    en: Statistical multiplexing divides the link into fixed slots
+  porque:
+    es: Eso es TDM; la estadística reparte bajo demanda.
+    en: That is TDM; statistical multiplexing shares on demand.
+- texto:
+    es: El proveedor de primer nivel apaga enlaces por la noche
+    en: The tier-1 provider switches links off at night
+  porque:
+    es: No es así; es el tráfico.
+    en: That is not so; it is the traffic.
+- texto:
+    es: Las series reservan un circuito y dejan sin sitio a la llamada
+    en: The series reserve a circuit and leave no room for the call
+  porque:
+    es: En Internet no se reservan circuitos.
+    en: Circuits are not reserved on the Internet.
+pistas:
+- es: ¿Qué no promete la conmutación de paquetes?
+  en: What does packet switching not promise?
+explicacion:
+  es: 'La [[multiplexacion-estadistica|multiplexación estadística]] funciona casi siempre, pero cuando
+    muchos envían a la vez, la [[conmutacion-de-paquetes|conmutación de paquetes]] no garantiza nada:
+    colas, retrasos y pérdidas.'
+  en: '[[multiplexacion-estadistica|Statistical multiplexing]] works almost always, but when many send
+    at once, [[conmutacion-de-paquetes|packet switching]] guarantees nothing: queues, delays and losses.'

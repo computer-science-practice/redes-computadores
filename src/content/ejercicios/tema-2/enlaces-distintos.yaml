@@ -1,0 +1,36 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- almacenamiento-y-reenvio
+enunciado:
+  es: 'Un paquete de 1250 bytes cruza tres enlaces seguidos: el Wi-Fi de casa a 100 Mbit/s, un enlace
+    de acceso a 10 Mbit/s y un enlace del núcleo a 1000 Mbit/s. Contando solo los envíos, ¿cuántos milisegundos
+    tarda?'
+  en: 'A 1250-byte packet crosses three links in a row: the home Wi-Fi at 100 Mbit/s, an access link at
+    10 Mbit/s and a core link at 1000 Mbit/s. Counting only the sending, how many milliseconds does it
+    take?'
+respuestas:
+  es:
+  - 1,11
+  - '1.11'
+  - 1,11 ms
+  - 1,11 milisegundos
+  - 1.11 ms
+  - 1.11 milisegundos
+  en:
+  - 1,11
+  - '1.11'
+  - 1,11 ms
+  - 1,11 milliseconds
+  - 1.11 ms
+  - 1.11 milliseconds
+pistas:
+- es: Con almacenamiento y reenvío, se envía entero en cada enlace, a la velocidad de ese enlace.
+  en: With store-and-forward, it is sent whole on each link, at that link's rate.
+- es: Suma los tres tiempos.
+  en: Add up the three times.
+explicacion:
+  es: '10000 bits en cada enlace: 0,1 + 1 + 0,01 = 1,11 ms. Con [[almacenamiento-y-reenvio|almacenamiento
+    y reenvío]], cada enlace cuenta con su propia velocidad, y el más lento pesa más.'
+  en: '10000 bits on each link: 0,1 + 1 + 0,01 = 1,11 ms. With [[almacenamiento-y-reenvio|store-and-forward]],
+    each link counts at its own rate, and the slowest weighs most.'

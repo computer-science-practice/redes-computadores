@@ -1,0 +1,30 @@
+tipo: test
+dificultad: baja
+conceptos:
+- conmutacion-de-paquetes
+enunciado:
+  es: ¿Verdadero o falso? En la conmutación de paquetes, antes de enviar se reserva una parte de cada
+    enlace del camino.
+  en: True or false? In packet switching, a share of each link on the path is reserved before sending.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué forma de cruzar el núcleo reserva antes de empezar?
+  en: Which way of crossing the core reserves before starting?
+explicacion:
+  es: 'En la [[conmutacion-de-paquetes|conmutación de paquetes]] no se reserva nada: cada paquete usa
+    el enlace cuando llega. Reservar es lo propio de la conmutación de circuitos.'
+  en: 'In [[conmutacion-de-paquetes|packet switching]] nothing is reserved: each packet uses the link
+    when it arrives. Reserving is what circuit switching does.'

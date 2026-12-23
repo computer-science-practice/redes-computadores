@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- jerarquia-de-proveedores
+- punto-de-intercambio
+enunciado:
+  es: Una gran empresa de vídeo tiende su propia red hasta los proveedores de acceso de muchos países.
+    ¿Qué gana?
+  en: A large video company lays its own network to the access providers of many countries. What does
+    it gain?
+opciones:
+- texto:
+    es: Que los proveedores de acceso le paguen por cada vídeo
+    en: Having access providers pay it for each video
+  porque:
+    es: No es eso lo que se busca.
+    en: That is not what it is after.
+- texto:
+    es: Que sus vídeos usen conmutación de circuitos
+    en: Having its videos use circuit switching
+  porque:
+    es: Su red también es de paquetes.
+    en: Its network is packet-switched too.
+- texto:
+    es: Convertirse en proveedor de acceso de los hogares
+    en: Becoming the homes' access provider
+  porque:
+    es: Llega a los proveedores de acceso, no a las casas.
+    en: It reaches the access providers, not the homes.
+- texto:
+    es: No pagar a los proveedores de arriba y que sus datos lleguen antes
+    en: Not paying the providers above and having its data arrive sooner
+  correcta: true
+  porque:
+    es: Se salta parte de la jerarquía.
+    en: It skips part of the hierarchy.
+pistas:
+- es: ¿Por dónde tendrían que pasar sus datos si no tuviera red propia?
+  en: Which way would its data have to go if it had no network of its own?
+explicacion:
+  es: 'Las grandes empresas de contenidos se saltan parte de la [[jerarquia-de-proveedores|jerarquía de
+    proveedores]]: llegan directamente, a menudo en [[punto-de-intercambio|puntos de intercambio]], y
+    ahorran pagos y tiempo.'
+  en: 'Large content companies skip part of the [[jerarquia-de-proveedores|provider hierarchy]]: they
+    arrive directly, often at [[punto-de-intercambio|exchange points]], and save payments and time.'

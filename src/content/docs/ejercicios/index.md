@@ -12,3 +12,4 @@ corta, con corrección al momento. Muchas tratan de un caso corto, de un cálcul
 ## Redes e Internet
 
 1. [Qué es Internet](tema-1/) · [examen](tema-1/examen/)
+2. [El núcleo de la red](tema-2/) · [examen](tema-2/examen/)

@@ -1,0 +1,24 @@
+nombre:
+  es: Marcos REST
+  en: REST frameworks
+tipo: definicion
+definicion:
+  es: 'Lo que se usa en la práctica: Jakarta REST (antes JAX-RS) o Spring. Con anotaciones, cada método de una clase queda unido a una URL y un método de HTTP, y el marco separa la URL, convierte el JSON y elige el código. No vienen con el JDK.'
+  en: 'What is used in practice: Jakarta REST (formerly JAX-RS) or Spring. With annotations, each method of a class is tied to a URL and an HTTP method, and the framework splits the URL, converts the JSON and chooses the code. They do not come with the JDK.'
+ejemplo:
+  es: '@GET @Path("/{id}") sobre un método leer(@PathParam("id") String id).'
+  en: '@GET @Path("/{id}") on a method read(@PathParam("id") String id).'
+alias:
+  es:
+  - Jakarta REST
+  - JAX-RS
+  - Spring
+  - anotaciones
+  en:
+  - Jakarta REST
+  - JAX-RS
+  - Spring
+  - annotations
+relacionados:
+- httpserver-java
+- rest

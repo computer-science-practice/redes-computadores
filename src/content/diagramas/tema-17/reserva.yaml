@@ -1,0 +1,15 @@
+tipo: mensajes
+descripcion: "Una reserva con un servicio REST. El cliente envía POST a /aulas/A12/reservas con la hora en JSON, y el servidor contesta 201 Created con la URL de la reserva nueva, /reservas/57, en la cabecera Location. El cliente lee la reserva con GET /reservas/57 y recibe 200 OK con su representación en JSON. Por último la borra con DELETE /reservas/57, y el servidor contesta 204 No Content.|A booking with a REST service. The client sends POST to /aulas/A12/reservas with the hour in JSON, and the server answers 201 Created with the URL of the new booking, /reservas/57, in the Location header. The client reads the booking with GET /reservas/57 and receives 200 OK with its representation in JSON. Finally it deletes it with DELETE /reservas/57, and the server answers 204 No Content."
+separacion: 340
+escala: 34
+equipos: { c: Cliente|Client, s: Servidor|Server }
+mensajes:
+  - { de: c, a: s, sale: 0, llega: 1, texto: 'POST /aulas/A12/reservas · {"hora": 10}' }
+  - { de: s, a: c, sale: 1.4, llega: 2.4, texto: '201 Created · Location: /reservas/57' }
+  - { de: c, a: s, sale: 3.2, llega: 4.2, texto: 'GET /reservas/57' }
+  - { de: s, a: c, sale: 4.6, llega: 5.6, texto: '200 OK · {"aula": "A12", "hora": 10}' }
+  - { de: c, a: s, sale: 6.4, llega: 7.4, texto: 'DELETE /reservas/57' }
+  - { de: s, a: c, sale: 7.8, llega: 8.8, texto: '204 No Content' }
+marcas:
+  - { equipo: s, en: 1.2, texto: Crea la 57|Creates 57, lado: derecha }
+  - { equipo: s, en: 7.6, texto: Borra la 57|Deletes 57, lado: derecha }

@@ -1,0 +1,17 @@
+nombre:
+  es: REST frente a SOAP
+  en: REST versus SOAP
+tipo: definicion
+definicion:
+  es: 'REST: recursos con URL, el método de HTTP dice qué se hace, cualquier formato (casi siempre JSON), códigos de estado, GET en caché. SOAP: operaciones en una sola URL, solo XML en un sobre, WSDL, Fault, casi todo por POST. REST, más ligero; SOAP, más formal.'
+  en: 'REST: resources with URLs, the HTTP method says what is done, any format (almost always JSON), status codes, GETs cached. SOAP: operations at a single URL, only XML in an envelope, WSDL, Fault, almost everything by POST. REST, lighter; SOAP, more formal.'
+ejemplo:
+  es: 'Leer un aula: GET /aulas/A12 en REST; un POST con <plazasLibres> en el cuerpo en SOAP.'
+  en: 'Reading a classroom: GET /aulas/A12 in REST; a POST with <plazasLibres> in the body in SOAP.'
+relacionados:
+- rest
+- soap
+- wsdl
+errores:
+- es: 'Pensar que SOAP no usa HTTP: suele ir sobre HTTP, pero solo como transporte de sus sobres.'
+  en: 'Thinking SOAP does not use HTTP: it usually goes over HTTP, but only as transport for its envelopes.'

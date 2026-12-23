@@ -1,0 +1,19 @@
+nombre:
+  es: WSDL
+  en: WSDL
+tipo: definicion
+definicion:
+  es: 'Web Services Description Language: documento XML que describe un servicio SOAP (operaciones, mensajes, tipos y dirección). Es su interfaz: de él se generan los representantes del cliente. En REST, lo parecido es OpenAPI, y es opcional.'
+  en: 'Web Services Description Language: an XML document that describes a SOAP service (operations, messages, types and address). It is its interface: the client''s stubs are generated from it. In REST, the similar thing is OpenAPI, and it is optional.'
+ejemplo:
+  es: Con el WSDL del servicio de aulas, una herramienta genera una clase con el método plazasLibres.
+  en: With the classroom service's WSDL, a tool generates a class with the plazasLibres method.
+alias:
+  es:
+  - OpenAPI
+  en:
+  - OpenAPI
+relacionados:
+- soap
+- interfaz-remota
+- representantes

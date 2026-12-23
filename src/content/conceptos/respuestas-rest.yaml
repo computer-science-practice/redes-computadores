@@ -1,0 +1,29 @@
+nombre:
+  es: Códigos de un servicio REST
+  en: REST service status codes
+tipo: definicion
+definicion:
+  es: 'Cada respuesta lleva el código que cuenta lo que ha pasado: 200 con el recurso, 201 si se crea (URL en Location), 204 sin cuerpo, 400 petición mal formada, 404 no existe, 405 método no admitido, 409 choca con el estado, 500 fallo del servidor.'
+  en: 'Each reply carries the code that tells what happened: 200 with the resource, 201 if created (URL in Location), 204 with no body, 400 malformed request, 404 does not exist, 405 method not allowed, 409 clashes with the state, 500 server failure.'
+ejemplo:
+  es: Reservar en un aula llena da 409 Conflict.
+  en: Booking a full classroom gives 409 Conflict.
+alias:
+  es:
+  - 201 Created
+  - 204 No Content
+  - '405'
+  - 409 Conflict
+  - Location
+  en:
+  - 201 Created
+  - 204 No Content
+  - '405'
+  - 409 Conflict
+  - Location
+relacionados:
+- codigos-de-estado
+- diseno-de-recursos
+errores:
+- es: 'Contestar 200 con {"error": ...} en el cuerpo: el código tiene que decir que ha fallado.'
+  en: 'Answering 200 with {"error": ...} in the body: the code must say it failed.'

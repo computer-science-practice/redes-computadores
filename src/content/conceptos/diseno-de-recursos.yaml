@@ -1,0 +1,26 @@
+nombre:
+  es: Diseño de recursos
+  en: Resource design
+tipo: definicion
+definicion:
+  es: 'Los recursos se nombran con sustantivos y se organizan en colecciones (/aulas) y elementos (/aulas/A12); los filtros van en la consulta (?planta=2). Lo que se hace lo dice el método: POST a la colección para crear, GET, PUT y DELETE al elemento.'
+  en: 'Resources are named with nouns and organised into collections (/aulas) and elements (/aulas/A12); filters go in the query (?planta=2). What is done is said by the method: POST to the collection to create, GET, PUT and DELETE to the element.'
+ejemplo:
+  es: POST /aulas/A12/reservas crea una reserva; DELETE /reservas/57 la borra.
+  en: POST /aulas/A12/reservas creates a booking; DELETE /reservas/57 deletes it.
+alias:
+  es:
+  - colección
+  - elemento
+  - recurso
+  en:
+  - collection
+  - element
+  - resource
+relacionados:
+- rest
+- metodos-http
+- respuestas-rest
+errores:
+- es: 'Poner el verbo en la URL (/aulas/A12/borrar): lo que se hace va en el método.'
+  en: 'Putting the verb in the URL (/aulas/A12/delete): what is done goes in the method.'

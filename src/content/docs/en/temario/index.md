@@ -35,7 +35,7 @@ A full explanation of each topic in the subject. Topics are published one at a t
 14. [Communication paradigms and data encoding](tema-14/)
 15. [Sockets in Java](tema-15/)
 16. [Remote invocation: RPC and REST](tema-16/)
-17. REST services in Java
+17. [REST services in Java](tema-17/)
 18. Cloud computing
 
 ## Security

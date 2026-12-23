@@ -1,0 +1,24 @@
+nombre:
+  es: SOAP
+  en: SOAP
+tipo: definicion
+definicion:
+  es: 'Protocolo de invocación remota con mensajes XML: un sobre (Envelope) con cabecera opcional (Header) y cuerpo (Body) con la operación y sus parámetros. Suele ir por HTTP con POST, siempre a la misma URL; los errores vuelven como un Fault en el cuerpo.'
+  en: 'Remote invocation protocol with XML messages: an envelope (Envelope) with an optional header (Header) and a body (Body) with the operation and its parameters. It usually goes over HTTP with POST, always to the same URL; errors come back as a Fault in the body.'
+ejemplo:
+  es: <soap:Body><plazasLibres><aula>A12</aula></plazasLibres></soap:Body>
+  en: <soap:Body><plazasLibres><aula>A12</aula></plazasLibres></soap:Body>
+alias:
+  es:
+  - Envelope
+  - Fault
+  - sobre SOAP
+  en:
+  - Envelope
+  - Fault
+  - SOAP envelope
+relacionados:
+- wsdl
+- rest-frente-a-soap
+- xml
+- invocacion-remota

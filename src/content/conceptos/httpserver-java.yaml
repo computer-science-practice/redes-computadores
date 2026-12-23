@@ -1,0 +1,26 @@
+nombre:
+  es: HttpServer de Java
+  en: Java HttpServer
+tipo: definicion
+definicion:
+  es: 'El servidor HTTP del JDK (com.sun.net.httpserver). createContext une una ruta a un manejador, que recibe un HttpExchange: lee método, URI y cuerpo, y contesta con sendResponseHeaders(código, longitud) y getResponseBody(). Sin más, atiende de una en una.'
+  en: 'The JDK''s HTTP server (com.sun.net.httpserver). createContext ties a path to a handler, which receives an HttpExchange: it reads method, URI and body, and answers with sendResponseHeaders(code, length) and getResponseBody(). By default, it serves one at a time.'
+ejemplo:
+  es: servidor.createContext("/aulas/", ServidorAulas::atiende) atiende /aulas/A12 y /aulas/A12/reservas.
+  en: server.createContext("/aulas/", ClassroomServer::handle) handles /aulas/A12 and /aulas/A12/reservas.
+alias:
+  es:
+  - HttpExchange
+  - createContext
+  - sendResponseHeaders
+  en:
+  - HttpExchange
+  - createContext
+  - sendResponseHeaders
+relacionados:
+- serversocket
+- respuestas-rest
+- marcos-rest
+errores:
+- es: 'Escribir el cuerpo antes de sendResponseHeaders: primero van el código y las cabeceras.'
+  en: 'Writing the body before sendResponseHeaders: the code and headers go first.'

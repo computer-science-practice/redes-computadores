@@ -1,0 +1,27 @@
+nombre:
+  es: HttpClient de Java
+  en: Java HttpClient
+tipo: definicion
+definicion:
+  es: El cliente HTTP del JDK (java.net.http, desde Java 11). HttpRequest.newBuilder arma la petición (URL, cabeceras, método, cuerpo); send la envía y espera; la respuesta da statusCode(), body() y headers(). Un 404 no es una excepción.
+  en: The JDK's HTTP client (java.net.http, since Java 11). HttpRequest.newBuilder builds the request (URL, headers, method, body); send sends it and waits; the reply gives statusCode(), body() and headers(). A 404 is not an exception.
+ejemplo:
+  es: respuesta.headers().firstValue("Location") da la URL de la reserva creada.
+  en: response.headers().firstValue("Location") gives the created booking's URL.
+alias:
+  es:
+  - HttpRequest
+  - HttpResponse
+  - BodyPublishers
+  - BodyHandlers
+  en:
+  - HttpRequest
+  - HttpResponse
+  - BodyPublishers
+  - BodyHandlers
+relacionados:
+- respuestas-rest
+- llamada-bloqueante
+errores:
+- es: 'Esperar una excepción con un 404 o un 500: llegan como respuestas normales y hay que mirar statusCode().'
+  en: 'Expecting an exception with a 404 or a 500: they arrive as normal replies and statusCode() must be checked.'

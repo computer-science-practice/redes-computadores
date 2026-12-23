@@ -1,0 +1,314 @@
+---
+title: 'Topic 17. REST services in Java'
+description: How a REST service is designed and programmed. Resources and their URLs, the methods and status codes of each operation, JSON representations, a server and a client in Java with what the language itself provides, the frameworks used in practice, and the comparison with SOAP and WSDL.
+sidebar:
+  label: '17. REST services in Java'
+  order: 17
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Topic 16 introduced [[rest|REST]]: resources with URLs, the HTTP methods and JSON representations. This
+topic puts it into practice with the classroom service: first it decides which resources there are and how
+it answers each request, and then it programs the server and a client in Java.
+
+## Designing the service
+
+<Explica concepto="diseno-de-recursos">
+
+Resources are named with **nouns**, and organised into **collections** and **elements**:
+
+- `/aulas` is the collection of classrooms; `/aulas/A12`, a specific classroom.
+- `/aulas/A12/reservas` is that classroom's collection of bookings; `/reservas/57`, one booking.
+- Filters go in the URL's query: `/aulas?planta=2`.
+
+What is done is said by the **method**, not the URL. Two kinds of URL and four methods cover almost
+everything:
+
+| Request | What it does |
+|---|---|
+| `GET /aulas` | Lists the classrooms |
+| `GET /aulas/A12` | Reads a classroom |
+| `POST /aulas/A12/reservas` | Creates a new booking in that collection |
+| `PUT /aulas/A12` | Replaces the classroom with the representation sent |
+| `DELETE /reservas/57` | Deletes the booking |
+
+`POST` goes to the **collection**, because the booking has no URL yet: the server chooses it. `PUT` and
+`DELETE` go to the **element**.
+
+</Explica>
+
+<Explica concepto="respuestas-rest">
+
+Each reply uses the HTTP **status code** (topic 10) that best tells what has happened:
+
+| Code | When |
+|---|---|
+| `200 OK` | It went well, and the reply carries the resource |
+| `201 Created` | A resource has been created; its URL goes in the `Location` header |
+| `204 No Content` | It went well, with nothing to return (a `DELETE`) |
+| `400 Bad Request` | The request is malformed (broken JSON, a missing field) |
+| `404 Not Found` | The resource does not exist |
+| `405 Method Not Allowed` | The resource exists, but does not accept that method; the `Allow` header says which it accepts |
+| `409 Conflict` | The request clashes with the resource's state (booking a full classroom) |
+| `500 Internal Server Error` | The server has failed |
+
+4xx codes are the client's fault: repeating the same request unchanged does not usually help. 5xx codes are the
+server's, and retrying later may work.
+
+</Explica>
+
+<Diagrama nombre="tema-17/reserva" />
+
+<Explica concepto="representacion-json">
+
+What travels in the body is a **representation** of the resource, almost always in [[json|JSON]]:
+
+```json
+{"id": "A12", "planta": 2, "plazas": 40, "libres": 12}
+```
+
+Two headers say which format it is:
+
+- `Content-Type: application/json`, in the message that carries a body (the request of a `POST` or `PUT`,
+  the reply to a `GET`), says the format of that body.
+- `Accept: application/json`, in the request, says which format the client prefers to receive. The same
+  resource could be served in JSON or in XML depending on what it asks for.
+
+Java has no JSON in its standard library. With two or three fields the text can be put together by hand, as
+in the examples below; in a real program, a library (Jackson, Gson) turns objects into JSON and back.
+
+</Explica>
+
+## A server in Java
+
+<Explica concepto="httpserver-java">
+
+The JDK includes a simple HTTP server, `com.sun.net.httpserver.HttpServer`, enough for a small service:
+
+- `HttpServer.create(new InetSocketAddress(8080), 0)` creates it on port 8080.
+- `createContext("/aulas/", handler)` says which method handles the requests whose path starts with
+  `/aulas/`.
+- The handler receives an `HttpExchange`, with the request and the reply: `getRequestMethod()`,
+  `getRequestURI()`, `getRequestBody()` to read, and `getResponseHeaders()`, `sendResponseHeaders(code,
+  length)` and `getResponseBody()` to answer, in that order.
+
+Underneath, it is a `ServerSocket` (topic 15) that reads the HTTP requests and writes the replies, without
+the program having to deal with the lines and headers.
+
+</Explica>
+
+This server offers `GET /aulas/{id}` and `POST /aulas/{id}/reservas`, with the free places in a map:
+
+```java
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
+
+public class ClassroomServer {
+    static Map<String, Integer> free = new HashMap<>(Map.of("A12", 40, "B3", 0));
+    static int lastBooking = 0;
+
+    public static void main(String[] args) throws IOException {
+        HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
+        server.createContext("/aulas/", ClassroomServer::handle);
+        server.start();
+    }
+
+    static void handle(HttpExchange exchange) throws IOException {
+        String method = exchange.getRequestMethod();
+        String[] parts = exchange.getRequestURI().getPath().split("/");  // "", "aulas", "A12"...
+        String room = parts.length > 2 ? parts[2] : "";
+        if (!free.containsKey(room)) {
+            reply(exchange, 404, null);
+        } else if (parts.length == 3 && method.equals("GET")) {
+            reply(exchange, 200, "{\"id\": \"" + room + "\", \"libres\": " + free.get(room) + "}");
+        } else if (parts.length == 4 && parts[3].equals("reservas") && method.equals("POST")) {
+            // {"hora": 10}; this example does not store it
+            String json = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+            if (free.get(room) == 0) {
+                reply(exchange, 409, null);
+            } else {
+                free.put(room, free.get(room) - 1);
+                lastBooking++;
+                exchange.getResponseHeaders().set("Location", "/reservas/" + lastBooking);
+                reply(exchange, 201, null);
+            }
+        } else {
+            reply(exchange, 405, null);
+        }
+    }
+
+    static void reply(HttpExchange exchange, int code, String json) throws IOException {
+        if (json == null) {
+            exchange.sendResponseHeaders(code, -1);         // -1: no body
+        } else {
+            byte[] body = json.getBytes(StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().set("Content-Type", "application/json");
+            exchange.sendResponseHeaders(code, body.length);
+            try (OutputStream out = exchange.getResponseBody()) {
+                out.write(body);
+            }
+        }
+        exchange.close();
+    }
+}
+```
+
+- `GET /aulas/A12` returns `200` with `{"id": "A12", "libres": 40}`.
+- `POST /aulas/A12/reservas` takes one place away and returns `201` with `Location: /reservas/1`.
+- `B3` has no places left: a `POST` to its bookings gives `409`.
+- `GET /aulas/Z9` gives `404`, and `DELETE /aulas/A12`, `405` (a complete server would add the `Allow`
+  header; this example leaves it out to be shorter).
+
+With no further setup, `HttpServer` handles requests **one at a time**, like the first socket server in
+topic 15. With `server.setExecutor(...)` it is given a pool of threads to serve several clients at once
+(and then the map must be usable from several threads).
+
+<Explica concepto="marcos-rest">
+
+In practice, a Java REST service is not written with `HttpServer`, but with a **framework**: **Jakarta REST**
+(formerly JAX-RS) or **Spring**. With **annotations**, each method of a class is tied to a URL and an HTTP
+method, and the framework does the rest: it splits the URL, turns JSON into objects and back, and chooses
+the status code.
+
+```java
+@Path("/aulas")
+public class ClassroomResource {
+    @GET
+    @Path("/{id}")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Classroom read(@PathParam("id") String id) {
+        return classrooms.find(id);    // the framework turns it into JSON
+    }
+}
+```
+
+The framework has to be added to the project: it does not come with the JDK.
+
+</Explica>
+
+## A client in Java
+
+<Explica concepto="httpclient-java">
+
+Since Java 11, the JDK includes an HTTP client, `java.net.http.HttpClient`:
+
+- `HttpRequest.newBuilder(URI.create(url))` starts a request; `.header(...)` adds headers, and `.GET()`,
+  `.POST(body)`, `.PUT(body)` or `.DELETE()` choose the method. `.build()` finishes it.
+- `HttpRequest.BodyPublishers.ofString(json)` gives the body of a `POST` or a `PUT`.
+- `client.send(request, HttpResponse.BodyHandlers.ofString())` sends it and **waits** for the reply (it is
+  a [[llamada-bloqueante|blocking call]]); `sendAsync` does not wait.
+- The reply gives `statusCode()`, `body()` and `headers()`.
+
+A 404 or 500 code does **not** throw an exception: it is a normal reply, and the program has to look at
+`statusCode()`. Exceptions are for when there is no reply (the server does not answer, the name does not
+exist…).
+
+</Explica>
+
+```java
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class ClassroomClient {
+    public static void main(String[] args) throws IOException, InterruptedException {
+        HttpClient client = HttpClient.newHttpClient();
+
+        HttpRequest query = HttpRequest.newBuilder(URI.create("http://localhost:8080/aulas/A12"))
+                .header("Accept", "application/json")
+                .GET()
+                .build();
+        HttpResponse<String> response = client.send(query, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.statusCode() + " " + response.body());
+
+        HttpRequest booking = HttpRequest.newBuilder(URI.create("http://localhost:8080/aulas/A12/reservas"))
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString("{\"hora\": 10}"))
+                .build();
+        response = client.send(booking, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.statusCode() + " " + response.headers().firstValue("Location").orElse("-"));
+    }
+}
+```
+
+With the server above just started, it prints:
+
+```text
+200 {"id": "A12", "libres": 40}
+201 /reservas/1
+```
+
+and, if run again, `200 {"id": "A12", "libres": 39}` and `201 /reservas/2`: each `POST` creates a new
+booking.
+
+## REST versus SOAP
+
+<Explica concepto="soap">
+
+Before REST spread, web services were mostly built with **SOAP**, a remote invocation protocol with
+[[xml|XML]] messages. Each message is an **envelope** (`Envelope`) with an optional **header** (`Header`,
+for security, identifiers…) and a **body** (`Body`), which carries the operation's name and its
+parameters:
+
+```xml
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+  <soap:Body>
+    <plazasLibres xmlns="http://aulas.universidad.example/">
+      <aula>A12</aula>
+    </plazasLibres>
+  </soap:Body>
+</soap:Envelope>
+```
+
+It usually travels over HTTP with `POST`, always to the **same URL** of the service: the operation goes
+inside the body, not in the URL or the method. Errors come back as a `Fault` element inside the body.
+
+</Explica>
+
+<Explica concepto="wsdl">
+
+A SOAP service is described with a **WSDL** document (*Web Services Description Language*), also in XML:
+which operations it offers, which messages each one receives and returns, with which types, and at which
+address it is. It is the service's [[interfaz-remota|interface]] (topic 16): from it, a tool generates the
+client's [[representantes|stubs]] in Java (with **Jakarta XML Web Services**, formerly JAX-WS) or in
+another language.
+
+REST does not require describing the interface, although many services publish an **OpenAPI** description
+(in JSON or YAML) to document it and generate clients.
+
+</Explica>
+
+<Explica concepto="rest-frente-a-soap">
+
+| | REST | SOAP |
+|---|---|---|
+| What it offers | Resources, each with its URL | Operations, at a single URL |
+| What is done | Said by the HTTP method | Said by the message body |
+| Format | Whatever is asked for; almost always JSON | Only XML, inside an envelope |
+| Interface | Optional (OpenAPI) | WSDL |
+| Errors | HTTP status codes | A `Fault` in the body |
+| Caching | `GET`s can be stored | Almost everything goes by `POST`: not stored |
+
+REST is lighter and uses HTTP as it is, which is why it dominates on the web and in mobile apps. SOAP
+remains in older systems and in settings that need its added standards (security, transactions); its formal
+contract makes it more rigid, but also easier to check.
+
+</Explica>
+
+## Practice
+
+1. Which method and which URL would you use to change classroom B3's capacity, sending the whole classroom?
+2. A client does `POST /aulas/A12/reservas` and receives `201`. Where is the new booking's URL?
+3. With this topic's server, which code does `GET /aulas/A12/reservas` give?
+4. An `HttpClient` client receives a `404`. Does `send` throw an exception?
+5. Why can a caching proxy not store the replies of a SOAP service?

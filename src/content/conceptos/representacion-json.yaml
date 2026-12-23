@@ -1,0 +1,25 @@
+nombre:
+  es: Representación en JSON
+  en: JSON representation
+tipo: definicion
+definicion:
+  es: 'Lo que viaja en el cuerpo: el recurso en JSON. Content-Type dice el formato del cuerpo enviado; Accept, el que prefiere recibir el cliente. Java no trae JSON en su biblioteca estándar: se compone a mano o con una biblioteca (Jackson, Gson).'
+  en: 'What travels in the body: the resource in JSON. Content-Type says the format of the body sent; Accept, the one the client prefers to receive. Java has no JSON in its standard library: it is put together by hand or with a library (Jackson, Gson).'
+ejemplo:
+  es: 'GET /aulas/A12 con Accept: application/json devuelve {"id": "A12", "libres": 12}.'
+  en: 'GET /aulas/A12 with Accept: application/json returns {"id": "A12", "libres": 12}.'
+alias:
+  es:
+  - Content-Type
+  - Accept
+  - application/json
+  en:
+  - Content-Type
+  - Accept
+  - application/json
+relacionados:
+- json
+- rest
+errores:
+- es: 'Confundir Accept con Content-Type: Accept pide un formato; Content-Type dice el del cuerpo que va.'
+  en: 'Confusing Accept with Content-Type: Accept asks for a format; Content-Type says that of the body being sent.'

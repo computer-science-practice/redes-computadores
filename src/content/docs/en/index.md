@@ -22,6 +22,8 @@ de Redes" in Spanish. The content may also vary: compare it with the syllabus of
 - **Concepts**: one card per definition, protocol or technique. Linked terms in the text open a small
   window with the definition, without leaving the page.
 - **Summary**: each topic on one page, for revision.
+- **Exercises**: easy, medium and hard, with hints and instant checking: almost all multiple-choice,
+  many about a short case or a calculation. Each topic also has an exam, drawn from the exercise bank.
 - **[References](referencias/)**: where the material comes from, with the subject's bibliography.
 
 Topics are published one at a time. Each one builds on the previous ones, so it is best to follow the
@@ -31,7 +33,7 @@ order.
 
 ### Networks and the Internet
 
-1. [What the Internet is](temario/tema-1/) · [summary](resumen/tema-1/)
+1. [What the Internet is](temario/tema-1/) · [summary](resumen/tema-1/) · [exercises](ejercicios/tema-1/) · [exam](ejercicios/tema-1/examen/)
 2. The network core
 3. Delay and loss
 4. Layers and encapsulation

@@ -22,6 +22,9 @@ Redes". El contenido también puede variar: compáralo con la guía docente de t
 - **Conceptos**: una ficha por definición, protocolo o técnica. Los términos enlazados del texto abren
   una ventanita con la definición, sin salir de la página.
 - **Resumen**: cada tema en una página, para repasar.
+- **Ejercicios**: de nivel fácil, medio y difícil, con pistas y corrección al momento: casi todos de
+  tipo test, muchos sobre un caso corto o un cálculo. Cada tema tiene además un examen, sorteado del
+  banco de ejercicios.
 - **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
 
 Los temas se publican uno a uno. Cada uno se apoya en los anteriores, así que lo mejor es seguir el
@@ -31,7 +34,7 @@ orden.
 
 ### Redes e Internet
 
-1. [Qué es Internet](temario/tema-1/) · [resumen](resumen/tema-1/)
+1. [Qué es Internet](temario/tema-1/) · [resumen](resumen/tema-1/) · [ejercicios](ejercicios/tema-1/) · [examen](ejercicios/tema-1/examen/)
 2. El núcleo de la red
 3. Retardos y pérdidas
 4. Capas y encapsulado

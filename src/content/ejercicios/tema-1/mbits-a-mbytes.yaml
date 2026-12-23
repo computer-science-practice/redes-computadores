@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- velocidad-de-transmision
+enunciado:
+  es: Una conexión baja a 400 Mbit/s. ¿Cuántos megabytes por segundo baja, como mucho?
+  en: A connection downloads at 400 Mbit/s. How many megabytes per second does it download, at most?
+respuestas:
+  es:
+  - '50'
+  - 50 MB/s
+  - 50 MB
+  en:
+  - '50'
+  - 50 MB/s
+  - 50 MB
+pistas:
+- es: Un byte son 8 bits.
+  en: One byte is 8 bits.
+explicacion:
+  es: 400 Mbit/s / 8 = 50 MB/s. La [[velocidad-de-transmision|velocidad]] se da en bits; los archivos,
+    en bytes.
+  en: 400 Mbit/s / 8 = 50 MB/s. The [[velocidad-de-transmision|rate]] is given in bits; files, in bytes.

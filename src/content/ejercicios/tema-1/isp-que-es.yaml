@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- proveedor-de-internet
+enunciado:
+  es: La empresa con la que un piso tiene contratada la fibra es…
+  en: The company a flat has its fibre contract with is…
+opciones:
+- texto:
+    es: un protocolo
+    en: a protocol
+  porque:
+    es: Un protocolo es un conjunto de reglas, no una empresa.
+    en: A protocol is a set of rules, not a company.
+- texto:
+    es: Internet
+    en: the Internet
+  porque:
+    es: Es una de las miles de redes que forman Internet, no Internet entera.
+    en: It is one of the thousands of networks that make up the Internet, not the whole Internet.
+- texto:
+    es: su proveedor de Internet
+    en: its Internet service provider
+  correcta: true
+  porque:
+    es: Le da acceso a Internet y gestiona su propia red.
+    en: It gives it Internet access and runs its own network.
+- texto:
+    es: un equipo final
+    en: a host
+  porque:
+    es: Una empresa no es un aparato en el extremo de la red.
+    en: A company is not a device at the edge of the network.
+pistas:
+- es: ¿Qué le da al piso?
+  en: What does it give the flat?
+explicacion:
+  es: Un [[proveedor-de-internet|proveedor de Internet]] da acceso a los equipos y gestiona su red de
+    enlaces y routers.
+  en: An [[proveedor-de-internet|Internet service provider]] gives devices access and runs its network
+    of links and routers.

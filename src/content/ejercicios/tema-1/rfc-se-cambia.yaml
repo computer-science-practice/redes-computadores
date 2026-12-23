@@ -1,0 +1,29 @@
+tipo: test
+dificultad: media
+conceptos:
+- rfc
+enunciado:
+  es: ¿Verdadero o falso? Cuando se corrige un protocolo, se edita su RFC para que diga lo nuevo.
+  en: True or false? When a protocol is corrected, its RFC is edited to say the new thing.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué pasó con TCP, que tenía un RFC antiguo?
+  en: What happened with TCP, which had an old RFC?
+explicacion:
+  es: 'Un [[rfc|RFC]] publicado no se cambia: sale otro, con otro número, que lo sustituye. El RFC 9293
+    sustituyó al de TCP de los años ochenta.'
+  en: 'A published [[rfc|RFC]] is never changed: another one comes out, with another number, that replaces
+    it. RFC 9293 replaced the TCP one from the eighties.'

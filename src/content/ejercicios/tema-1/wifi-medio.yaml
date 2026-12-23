@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- medios-fisicos
+- red-de-acceso
+enunciado:
+  es: El Wi-Fi de casa transmite los bits…
+  en: Home Wi-Fi carries the bits…
+opciones:
+- texto:
+    es: por un par trenzado de cobre
+    en: over a copper twisted pair
+  porque:
+    es: Ese es el cable Ethernet.
+    en: That is the Ethernet cable.
+- texto:
+    es: por fibra óptica hasta cada equipo
+    en: over optical fibre to each device
+  porque:
+    es: La fibra llega al router, no a cada móvil.
+    en: The fibre reaches the router, not each phone.
+- texto:
+    es: por el aire, con ondas de radio
+    en: through the air, with radio waves
+  correcta: true
+  porque:
+    es: Es radio terrestre, un medio no guiado.
+    en: It is terrestrial radio, an unguided medium.
+- texto:
+    es: por el cable coaxial de la antena
+    en: over the aerial's coaxial cable
+  porque:
+    es: El coaxial es el de las redes de cable.
+    en: Coaxial is used in cable networks.
+pistas:
+- es: ¿Qué cable sale de un móvil conectado al Wi-Fi?
+  en: What cable comes out of a phone on the Wi-Fi?
+explicacion:
+  es: El Wi-Fi es una [[red-de-acceso|red de acceso]] por radio terrestre, uno de los [[medios-fisicos|medios]]
+    no guiados.
+  en: Wi-Fi is an [[red-de-acceso|access network]] over terrestrial radio, one of the unguided [[medios-fisicos|media]].

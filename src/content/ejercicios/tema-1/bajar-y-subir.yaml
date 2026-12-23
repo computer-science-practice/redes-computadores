@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- velocidad-de-transmision
+enunciado:
+  es: Una conexión de fibra tiene 600 Mbit/s de bajada y 60 Mbit/s de subida. ¿Cuántos segundos más tarda,
+    como mínimo, en subir un archivo de 2,4 GB que en bajarlo?
+  en: A fibre connection has 600 Mbit/s download and 60 Mbit/s upload. How many more seconds does it take,
+    at least, to upload a 2,4 GB file than to download it?
+respuestas:
+  es:
+  - '288'
+  - 288 s
+  - 288 segundos
+  en:
+  - '288'
+  - 288 s
+  - 288 seconds
+pistas:
+- es: 1 GB son 1000 MB, y cada byte son 8 bits.
+  en: 1 GB is 1000 MB, and each byte is 8 bits.
+- es: Calcula los dos tiempos por separado y réstalos.
+  en: Work out the two times separately and subtract them.
+explicacion:
+  es: '2,4 GB × 8 = 19200 Mbit. Bajar: 19200 / 600 = 32 s. Subir: 19200 / 60 = 320 s. Diferencia: 288
+    s. Es una [[velocidad-de-transmision|conexión asimétrica]].'
+  en: '2,4 GB × 8 = 19200 Mbit. Download: 19200 / 600 = 32 s. Upload: 19200 / 60 = 320 s. Difference:
+    288 s. It is an [[velocidad-de-transmision|asymmetric connection]].'

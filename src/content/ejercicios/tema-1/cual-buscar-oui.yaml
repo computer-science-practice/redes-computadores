@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- direccion-mac
+enunciado:
+  es: En la lista de equipos de un router aparecen estas direcciones MAC. ¿De cuál sirve buscar el OUI
+    para saber el fabricante?
+  en: These MAC addresses appear in a router's device list. For which one is it worth looking up the OUI
+    to find the manufacturer?
+opciones:
+- texto:
+    es: '`6a:0f:1d:44:c2:90`'
+    en: '`6a:0f:1d:44:c2:90`'
+  porque:
+    es: 'Su segundo dígito es a: la ha inventado el equipo.'
+    en: 'Its second digit is a: the device made it up.'
+- texto:
+    es: '`be:73:01:5d:aa:08`'
+    en: '`be:73:01:5d:aa:08`'
+  porque:
+    es: 'Su segundo dígito es e: la ha inventado el equipo.'
+    en: 'Its second digit is e: the device made it up.'
+- texto:
+    es: '`4c:32:75:10:9a:e1`'
+    en: '`4c:32:75:10:9a:e1`'
+  correcta: true
+  porque:
+    es: 'Su segundo dígito es c: viene del fabricante.'
+    en: 'Its second digit is c: it comes from the manufacturer.'
+- texto:
+    es: '`12:9c:e4:7b:33:5f`'
+    en: '`12:9c:e4:7b:33:5f`'
+  porque:
+    es: 'Su segundo dígito es 2: la ha inventado el equipo.'
+    en: 'Its second digit is 2: the device made it up.'
+pistas:
+- es: Mira el segundo dígito del primer byte de cada una.
+  en: Look at the second digit of the first byte of each one.
+explicacion:
+  es: Si el segundo dígito de una [[direccion-mac|dirección MAC]] es 2, 6, A o E, el equipo la ha inventado
+    y su OUI no dice nada. Solo `4c:…` viene del fabricante.
+  en: If the second digit of a [[direccion-mac|MAC address]] is 2, 6, A or E, the device made it up and
+    its OUI says nothing. Only `4c:…` comes from the manufacturer.

@@ -1,0 +1,14 @@
+---
+title: Ejercicios
+description: Ejercicios interactivos de Redes de Computadores, de tipo test y de respuesta corta.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Preguntas interactivas, cada una ligada a los conceptos que practica: de tipo test y de respuesta
+corta, con corrección al momento. Muchas tratan de un caso corto, de un cálculo o de un mensaje.
+
+## Redes e Internet
+
+1. [Qué es Internet](tema-1/) · [examen](tema-1/examen/)

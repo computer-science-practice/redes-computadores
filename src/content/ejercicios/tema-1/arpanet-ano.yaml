@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- arpanet
+enunciado:
+  es: ¿En qué año unió ARPANET sus cuatro primeros nodos?
+  en: In what year did ARPANET join its first four nodes?
+opciones:
+- texto:
+    es: '1991'
+    en: '1991'
+  porque:
+    es: Por entonces llegaba la web, mucho después.
+    en: The web was arriving then, much later.
+- texto:
+    es: '1969'
+    en: '1969'
+  correcta: true
+  porque:
+    es: Unió universidades y centros de investigación de Estados Unidos.
+    en: It joined universities and research centres in the United States.
+- texto:
+    es: '1974'
+    en: '1974'
+  porque:
+    es: Ese año Cerf y Kahn propusieron cómo unir redes distintas.
+    en: That year Cerf and Kahn proposed how to join different networks.
+- texto:
+    es: '1983'
+    en: '1983'
+  porque:
+    es: Ese año ARPANET pasó a usar TCP/IP.
+    en: That year ARPANET switched to TCP/IP.
+pistas:
+- es: Fue antes de los años setenta.
+  en: It was before the seventies.
+explicacion:
+  es: '[[arpanet|ARPANET]] unió cuatro nodos en 1969; pasó a TCP/IP el 1 de enero de 1983.'
+  en: '[[arpanet|ARPANET]] joined four nodes in 1969; it switched to TCP/IP on 1 January 1983.'

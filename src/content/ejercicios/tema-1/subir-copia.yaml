@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- velocidad-de-transmision
+- red-de-acceso
+enunciado:
+  es: Un estudio de fotografía sube cada noche una copia de 900 MB a la nube. ¿Con cuál de estas conexiones
+    termina antes?
+  en: A photography studio uploads a 900 MB backup to the cloud every night. With which of these connections
+    does it finish first?
+opciones:
+- texto:
+    es: 5G de 500 Mbit/s de bajada y 100 Mbit/s de subida
+    en: 5G with 500 Mbit/s download and 100 Mbit/s upload
+  porque:
+    es: Subir 900 MB (7200 Mbit) a 100 Mbit/s cuesta 72 s.
+    en: Uploading 900 MB (7200 Mbit) at 100 Mbit/s takes 72 s.
+- texto:
+    es: Fibra de 300 Mbit/s simétrica
+    en: 300 Mbit/s symmetric fibre
+  correcta: true
+  porque:
+    es: Subir 900 MB (7200 Mbit) a 300 Mbit/s cuesta 24 s.
+    en: Uploading 900 MB (7200 Mbit) at 300 Mbit/s takes 24 s.
+- texto:
+    es: Cable de 1000 Mbit/s de bajada y 50 Mbit/s de subida
+    en: Cable with 1000 Mbit/s download and 50 Mbit/s upload
+  porque:
+    es: Subir 900 MB (7200 Mbit) a 50 Mbit/s cuesta 144 s.
+    en: Uploading 900 MB (7200 Mbit) at 50 Mbit/s takes 144 s.
+- texto:
+    es: DSL de 30 Mbit/s de bajada y 3 Mbit/s de subida
+    en: DSL with 30 Mbit/s download and 3 Mbit/s upload
+  porque:
+    es: Subir 900 MB (7200 Mbit) a 3 Mbit/s cuesta 2400 s.
+    en: Uploading 900 MB (7200 Mbit) at 3 Mbit/s takes 2400 s.
+pistas:
+- es: Para subir, solo cuenta la velocidad de subida.
+  en: For uploading, only the upload rate counts.
+explicacion:
+  es: 'Gana la de más subida, aunque no sea la de más bajada: fibra de 300 Mbit/s simétrica, con 24 s.
+    La [[velocidad-de-transmision|velocidad]] de bajada no cuenta al subir.'
+  en: 'The one with the most upload wins, even if it is not the one with the most download: 300 Mbit/s
+    symmetric fibre, with 24 s. The download [[velocidad-de-transmision|rate]] does not count when uploading.'

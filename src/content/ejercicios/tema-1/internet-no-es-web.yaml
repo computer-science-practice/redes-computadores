@@ -1,0 +1,30 @@
+tipo: test
+dificultad: alta
+conceptos:
+- internet
+enunciado:
+  es: '¿Verdadero o falso? Internet y la web son lo mismo: la web nació a la vez que Internet.'
+  en: 'True or false? The Internet and the web are the same thing: the web was born together with the
+    Internet.'
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Cuándo llegó la web? ¿Qué otras cosas funcionan sobre Internet?
+  en: When did the web arrive? What other things run over the Internet?
+explicacion:
+  es: La web es una de las aplicaciones que funcionan sobre [[internet|Internet]], como el correo o los
+    juegos en línea, y llegó en los años noventa, más de veinte años después de ARPANET.
+  en: The web is one of the applications that run over the [[internet|Internet]], like email or online
+    games, and it arrived in the nineties, more than twenty years after ARPANET.

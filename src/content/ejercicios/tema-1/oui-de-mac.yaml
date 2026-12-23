@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- direccion-mac
+enunciado:
+  es: ¿Cuál es el OUI de la dirección MAC `5c:f9:38:a1:07:4e`? Escríbelo con dos puntos.
+  en: What is the OUI of the MAC address `5c:f9:38:a1:07:4e`? Write it with colons.
+respuestas:
+  es:
+  - 5c:f9:38
+  - 5C:F9:38
+  en:
+  - 5c:f9:38
+  - 5C:F9:38
+pistas:
+- es: Son los tres primeros bytes.
+  en: It is the first three bytes.
+explicacion:
+  es: El OUI de una [[direccion-mac|dirección MAC]] son sus tres primeros bytes, `5c:f9:38`; el segundo
+    dígito, `c`, dice que viene del fabricante.
+  en: The OUI of a [[direccion-mac|MAC address]] is its first three bytes, `5c:f9:38`; the second digit,
+    `c`, says it comes from the manufacturer.

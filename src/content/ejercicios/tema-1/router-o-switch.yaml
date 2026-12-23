@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- conmutador-de-paquetes
+enunciado:
+  es: Un aparato une la red de una oficina con la red de su proveedor y decide por dónde sigue cada paquete.
+    ¿Qué es?
+  en: A device joins an office network with its provider's network and decides where each packet goes
+    next. What is it?
+opciones:
+- texto:
+    es: Un switch
+    en: A switch
+  porque:
+    es: Un switch une equipos de una misma red local.
+    en: A switch joins devices of one local network.
+- texto:
+    es: Un equipo final
+    en: A host
+  porque:
+    es: 'No ejecuta los programas que se comunican: reenvía paquetes.'
+    en: 'It does not run the communicating programs: it forwards packets.'
+- texto:
+    es: Un router
+    en: A router
+  correcta: true
+  porque:
+    es: Une redes distintas y elige el camino.
+    en: It joins different networks and chooses the path.
+- texto:
+    es: Un punto de acceso
+    en: An access point
+  porque:
+    es: Un punto de acceso da Wi-Fi a los equipos cercanos, no une redes distintas.
+    en: An access point gives Wi-Fi to nearby devices, it does not join different networks.
+pistas:
+- es: ¿Une equipos de la misma red o redes distintas?
+  en: Does it join devices of the same network or different networks?
+explicacion:
+  es: Los dos son [[conmutador-de-paquetes|conmutadores de paquetes]], pero el router une redes distintas
+    y el switch trabaja dentro de una red local.
+  en: Both are [[conmutador-de-paquetes|packet switches]], but the router joins different networks and
+    the switch works within a local network.

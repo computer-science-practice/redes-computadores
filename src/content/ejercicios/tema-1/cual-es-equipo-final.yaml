@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- equipo-final
+enunciado:
+  es: En un piso con fibra, ¿cuál de estos aparatos es un equipo final?
+  en: In a flat with fibre, which of these devices is a host?
+opciones:
+- texto:
+    es: La consola con la que se juega en línea
+    en: The console used for online gaming
+  correcta: true
+  porque:
+    es: 'En ella se ejecuta el programa que se comunica: el juego.'
+    en: 'The communicating program runs on it: the game.'
+- texto:
+    es: La fibra que llega a la central
+    en: The fibre that reaches the exchange
+  porque:
+    es: Es un enlace, no un equipo.
+    en: It is a link, not a device.
+- texto:
+    es: El router del operador
+    en: The operator's router
+  porque:
+    es: Reenvía paquetes, pero no ejecuta los programas que se comunican.
+    en: It forwards packets, but does not run the communicating programs.
+- texto:
+    es: Un router de la red del proveedor
+    en: A router in the provider's network
+  porque:
+    es: Está en el núcleo y solo reenvía paquetes.
+    en: It is in the core and only forwards packets.
+pistas:
+- es: ¿En qué aparato se ejecuta un programa que habla con otro?
+  en: On which device does a program that talks to another run?
+explicacion:
+  es: Los [[equipo-final|equipos finales]] están en los extremos y ejecutan los programas que se comunican.
+    Los routers solo reenvían paquetes.
+  en: '[[equipo-final|Hosts]] are at the edges and run the communicating programs. Routers only forward
+    packets.'

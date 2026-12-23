@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- velocidad-de-transmision
+enunciado:
+  es: Un móvil con 4G tiene 80 Mbit/s de bajada y 20 Mbit/s de subida. ¿Cuántos segundos tarda, como mínimo,
+    en subir una foto de 5 MB?
+  en: A phone on 4G has 80 Mbit/s download and 20 Mbit/s upload. How many seconds does it take, at least,
+    to upload a 5 MB photo?
+respuestas:
+  es:
+  - '2'
+  - 2 s
+  - 2 segundos
+  en:
+  - '2'
+  - 2 s
+  - 2 seconds
+pistas:
+- es: Pasa el tamaño a bits y usa la velocidad que corresponde a subir.
+  en: Convert the size to bits and use the rate that applies to uploading.
+explicacion:
+  es: '5 MB × 8 = 40 Mbit; para subir cuenta la subida: 40 / 20 = 2 s. Es una [[velocidad-de-transmision|conexión
+    asimétrica]].'
+  en: '5 MB × 8 = 40 Mbit; for uploading the upload rate counts: 40 / 20 = 2 s. It is an [[velocidad-de-transmision|asymmetric
+    connection]].'

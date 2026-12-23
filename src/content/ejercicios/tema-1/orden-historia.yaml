@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- arpanet
+enunciado:
+  es: ¿Cuál es el orden correcto, de más antiguo a más reciente?
+  en: Which is the correct order, from oldest to most recent?
+opciones:
+- texto:
+    es: ARPANET une cuatro nodos, Cerf y Kahn proponen TCP e IP, ARPANET pasa a TCP/IP, llega la web
+    en: ARPANET joins four nodes, Cerf and Kahn propose TCP and IP, ARPANET switches to TCP/IP, the web
+      arrives
+  correcta: true
+  porque:
+    es: 1969, 1974, 1983 y principios de los noventa.
+    en: 1969, 1974, 1983 and the early nineties.
+- texto:
+    es: ARPANET pasa a TCP/IP, ARPANET une cuatro nodos, Cerf y Kahn proponen TCP e IP, llega la web
+    en: ARPANET switches to TCP/IP, ARPANET joins four nodes, Cerf and Kahn propose TCP and IP, the web
+      arrives
+  porque:
+    es: No se puede pasar a TCP/IP antes de que exista.
+    en: It cannot switch to TCP/IP before it exists.
+- texto:
+    es: Cerf y Kahn proponen TCP e IP, ARPANET une cuatro nodos, llega la web, ARPANET pasa a TCP/IP
+    en: Cerf and Kahn propose TCP and IP, ARPANET joins four nodes, the web arrives, ARPANET switches
+      to TCP/IP
+  porque:
+    es: ARPANET empezó en 1969, antes que TCP/IP.
+    en: ARPANET started in 1969, before TCP/IP.
+- texto:
+    es: ARPANET une cuatro nodos, llega la web, Cerf y Kahn proponen TCP e IP, ARPANET pasa a TCP/IP
+    en: ARPANET joins four nodes, the web arrives, Cerf and Kahn propose TCP and IP, ARPANET switches
+      to TCP/IP
+  porque:
+    es: La web es de los noventa, lo último de la lista.
+    en: The web is from the nineties, the last on the list.
+pistas:
+- es: 1969, 1974, 1983, 1991.
+  en: 1969, 1974, 1983, 1991.
+explicacion:
+  es: '[[arpanet|ARPANET]] unió cuatro nodos en 1969; Cerf y Kahn propusieron TCP e IP en 1974; ARPANET
+    pasó a TCP/IP en 1983, y la web llegó a principios de los noventa.'
+  en: '[[arpanet|ARPANET]] joined four nodes in 1969; Cerf and Kahn proposed TCP and IP in 1974; ARPANET
+    switched to TCP/IP in 1983, and the web arrived in the early nineties.'

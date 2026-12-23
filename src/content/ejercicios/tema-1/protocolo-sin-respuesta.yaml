@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- protocolo
+enunciado:
+  es: Un programa envía una petición a un servidor y no recibe respuesta. ¿Qué dice de esto un protocolo
+    bien definido?
+  en: A program sends a request to a server and receives no answer. What does a well-defined protocol
+    say about this?
+opciones:
+- texto:
+    es: 'Nada: un protocolo solo fija el formato de los mensajes'
+    en: 'Nothing: a protocol only sets the message format'
+  porque:
+    es: También fija el orden y las acciones.
+    en: It also sets the order and the actions.
+- texto:
+    es: 'Qué hacer: por ejemplo, esperar un tiempo y volver a enviar'
+    en: 'What to do: for example, wait for a while and send again'
+  correcta: true
+  porque:
+    es: Un protocolo también fija qué se hace cuando pasa algo, como que no llegue la respuesta.
+    en: A protocol also sets what is done when something happens, such as an answer not arriving.
+- texto:
+    es: Que el programa debe cerrarse
+    en: That the program must close
+  porque:
+    es: Puede ser una de las acciones posibles, pero lo que importa es que el protocolo lo prevé.
+    en: It may be one possible action, but what matters is that the protocol foresees it.
+- texto:
+    es: Que el error es del proveedor de Internet
+    en: That the error is the Internet provider's
+  porque:
+    es: 'El protocolo no reparte culpas: dice qué hacer.'
+    en: 'The protocol does not hand out blame: it says what to do.'
+pistas:
+- es: ¿Un protocolo solo habla de los mensajes que llegan?
+  en: Does a protocol only deal with messages that arrive?
+explicacion:
+  es: Un [[protocolo|protocolo]] fija los mensajes, su formato y su orden, y qué se hace al enviarlos,
+    al recibirlos o cuando pasa algo, como que no llegue una respuesta.
+  en: A [[protocolo|protocol]] sets the messages, their format and their order, and what is done on sending
+    them, on receiving them or when something happens, such as an answer not arriving.

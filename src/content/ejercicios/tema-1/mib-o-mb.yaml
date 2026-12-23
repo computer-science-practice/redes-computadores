@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- velocidad-de-transmision
+enunciado:
+  es: Un programa dice que un archivo ocupa 100 MiB. Por un enlace de 100 Mbit/s, ¿cuánto tarda, como
+    mínimo, en salir?
+  en: A program says a file takes up 100 MiB. Over a 100 Mbit/s link, how long does it take, at least,
+    to leave?
+opciones:
+- texto:
+    es: Exactamente 8 segundos
+    en: Exactly 8 seconds
+  porque:
+    es: Serían 8 s si fueran 100 MB; un MiB es algo más que un MB.
+    en: It would be 8 s if it were 100 MB; a MiB is a little more than a MB.
+- texto:
+    es: 1 segundo
+    en: 1 second
+  porque:
+    es: Falta pasar de bytes a bits.
+    en: The conversion from bytes to bits is missing.
+- texto:
+    es: Algo más de 8 segundos
+    en: A little over 8 seconds
+  correcta: true
+  porque:
+    es: '100 MiB son 104 857 600 bytes, unos 838,9 Mbit: 8,39 s.'
+    en: '100 MiB is 104 857 600 bytes, about 838,9 Mbit: 8,39 s.'
+- texto:
+    es: Algo más de 1 segundo
+    en: A little over 1 second
+  porque:
+    es: Se ha tenido en cuenta el MiB, pero no que un byte son 8 bits.
+    en: The MiB has been taken into account, but not that a byte is 8 bits.
+pistas:
+- es: 1 MiB son 1 048 576 bytes.
+  en: 1 MiB is 1 048 576 bytes.
+- es: Pasa a bytes, luego a bits, y divide entre la velocidad.
+  en: Convert to bytes, then to bits, and divide by the rate.
+explicacion:
+  es: 100 MiB = 104 857 600 bytes = 838 860 800 bits; entre 100 000 000 bit/s, 8,39 s. La [[velocidad-de-transmision|velocidad]]
+    usa prefijos decimales; el MiB, binarios.
+  en: 100 MiB = 104 857 600 bytes = 838 860 800 bits; divided by 100 000 000 bit/s, 8,39 s. The [[velocidad-de-transmision|rate]]
+    uses decimal prefixes; the MiB, binary ones.

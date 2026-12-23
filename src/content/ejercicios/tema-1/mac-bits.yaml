@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- direccion-mac
+enunciado:
+  es: ¿Cuántos bits tiene una dirección MAC?
+  en: How many bits does a MAC address have?
+respuestas:
+  es:
+  - '48'
+  - 48 bits
+  en:
+  - '48'
+  - 48 bits
+pistas:
+- es: Se escribe como seis bytes.
+  en: It is written as six bytes.
+explicacion:
+  es: 'Una [[direccion-mac|dirección MAC]] tiene 48 bits: seis bytes de 8 bits, escritos en hexadecimal.'
+  en: 'A [[direccion-mac|MAC address]] has 48 bits: six 8-bit bytes, written in hexadecimal.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- rfc
+enunciado:
+  es: ¿Quién publica los RFC, los documentos que definen los protocolos de Internet?
+  en: Who publishes RFCs, the documents that define Internet protocols?
+opciones:
+- texto:
+    es: El IEEE
+    en: The IEEE
+  porque:
+    es: El IEEE publica las normas de las redes locales, como Ethernet y Wi-Fi.
+    en: The IEEE publishes the standards for local networks, such as Ethernet and Wi-Fi.
+- texto:
+    es: El IETF
+    en: The IETF
+  correcta: true
+  porque:
+    es: Es un grupo abierto que define los protocolos de Internet.
+    en: It is an open group that defines Internet protocols.
+- texto:
+    es: ARPA
+    en: ARPA
+  porque:
+    es: ARPA financió ARPANET, pero no publica los RFC.
+    en: ARPA funded ARPANET, but does not publish RFCs.
+- texto:
+    es: Cada proveedor de Internet
+    en: Each Internet service provider
+  porque:
+    es: Si cada uno pusiera sus reglas, las redes no se entenderían.
+    en: If each set its own rules, networks would not understand each other.
+pistas:
+- es: Las siglas son de un grupo de ingeniería de Internet.
+  en: The initials stand for an Internet engineering group.
+explicacion:
+  es: Los [[rfc|RFC]] los publica el IETF; el IEEE normaliza las redes locales (familia 802).
+  en: '[[rfc|RFCs]] are published by the IETF; the IEEE standardises local networks (the 802 family).'

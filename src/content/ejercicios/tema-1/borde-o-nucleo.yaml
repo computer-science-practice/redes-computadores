@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- borde-de-la-red
+enunciado:
+  es: ¿Qué forma parte del borde de la red, y no del núcleo?
+  en: Which of these belongs to the network edge, not the core?
+opciones:
+- texto:
+    es: Un router en el centro de la red de un proveedor
+    en: A router in the middle of a provider's network
+  porque:
+    es: 'Está en la malla de routers: es núcleo.'
+    en: 'It is in the mesh of routers: it is core.'
+- texto:
+    es: Un cable submarino entre dos continentes
+    en: An undersea cable between two continents
+  porque:
+    es: 'Une redes de proveedores: es núcleo.'
+    en: 'It joins provider networks: it is core.'
+- texto:
+    es: Un enlace entre dos routers de dos proveedores distintos
+    en: A link between two routers of two different providers
+  porque:
+    es: 'Une proveedores: es núcleo.'
+    en: 'It joins providers: it is core.'
+- texto:
+    es: La fibra que une una casa con la central del operador
+    en: The fibre joining a home to the operator's exchange
+  correcta: true
+  porque:
+    es: Es parte de la red de acceso.
+    en: It is part of the access network.
+pistas:
+- es: El borde llega hasta el primer router del proveedor.
+  en: The edge reaches as far as the provider's first router.
+explicacion:
+  es: El [[borde-de-la-red|borde de la red]] son los equipos finales y las redes de acceso; el núcleo,
+    la malla de routers entre proveedores.
+  en: The [[borde-de-la-red|network edge]] is the hosts and the access networks; the core, the mesh of
+    routers between providers.

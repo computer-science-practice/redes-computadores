@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- direccion-mac
+- equipo-final
+enunciado:
+  es: Un portátil aparece dos veces en la lista del router, con dos direcciones MAC distintas de fabricante.
+    ¿Qué es lo más probable?
+  en: A laptop appears twice in the router's list, with two different manufacturer MAC addresses. What
+    is most likely?
+opciones:
+- texto:
+    es: Son dos equipos finales distintos con el mismo nombre
+    en: They are two different hosts with the same name
+  porque:
+    es: Puede pasar, pero es un portátil con dos interfaces.
+    en: It can happen, but this is one laptop with two interfaces.
+- texto:
+    es: El fabricante repite las direcciones MAC
+    en: The manufacturer repeats MAC addresses
+  porque:
+    es: Cada interfaz recibe una distinta.
+    en: Each interface gets a different one.
+- texto:
+    es: 'El router se ha equivocado: un equipo solo tiene una MAC'
+    en: 'The router got it wrong: a device has only one MAC'
+  porque:
+    es: La dirección MAC es de la interfaz, no del equipo.
+    en: The MAC address belongs to the interface, not the device.
+- texto:
+    es: Está conectado a la vez por cable y por Wi-Fi
+    en: It is connected by cable and by Wi-Fi at the same time
+  correcta: true
+  porque:
+    es: Cada interfaz tiene su dirección MAC.
+    en: Each interface has its MAC address.
+pistas:
+- es: '¿De qué es la dirección MAC: del equipo o de la interfaz?'
+  en: 'What does the MAC address belong to: the device or the interface?'
+explicacion:
+  es: 'Una [[direccion-mac|dirección MAC]] identifica una interfaz: un [[equipo-final|equipo]] con cable
+    y Wi-Fi tiene dos.'
+  en: 'A [[direccion-mac|MAC address]] identifies an interface: a [[equipo-final|device]] with cable and
+    Wi-Fi has two.'

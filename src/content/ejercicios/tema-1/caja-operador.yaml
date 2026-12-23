@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- red-de-acceso
+- conmutador-de-paquetes
+enunciado:
+  es: La caja que deja el operador de fibra en casa tiene varias tomas de cable y da Wi-Fi. ¿Qué trabajos
+    hace?
+  en: The box a fibre operator leaves at home has several cable sockets and gives Wi-Fi. What jobs does
+    it do?
+opciones:
+- texto:
+    es: Router, switch, punto de acceso y paso de la luz a señal eléctrica
+    en: Router, switch, access point and turning light into electrical signals
+  correcta: true
+  porque:
+    es: Hace todo a la vez.
+    en: It does it all at once.
+- texto:
+    es: Equipo final y servidor de las páginas web que se visitan
+    en: Host and server of the web pages that are visited
+  porque:
+    es: No ejecuta los programas que se comunican.
+    en: It does not run the communicating programs.
+- texto:
+    es: Solo router entre la red de casa y la del proveedor
+    en: Only router between the home network and the provider's
+  porque:
+    es: Las tomas de cable son de switch, y el Wi-Fi, de punto de acceso.
+    en: The cable sockets are a switch's, and the Wi-Fi an access point's.
+- texto:
+    es: Solo punto de acceso Wi-Fi para los móviles y portátiles
+    en: Only Wi-Fi access point for the phones and laptops
+  porque:
+    es: También une la red de casa con la del proveedor.
+    en: It also joins the home network with the provider's.
+pistas:
+- es: '¿Qué hace cada parte: las tomas, el Wi-Fi, la conexión con el proveedor?'
+  en: 'What does each part do: the sockets, the Wi-Fi, the connection to the provider?'
+explicacion:
+  es: El router de casa hace de [[conmutador-de-paquetes|router]] y de switch, es el punto de acceso de
+    su [[red-de-acceso|red de acceso]] Wi-Fi y pasa la luz de la fibra a señales eléctricas.
+  en: The home router acts as [[conmutador-de-paquetes|router]] and switch, is the access point of its
+    Wi-Fi [[red-de-acceso|access network]] and turns the light in the fibre into electrical signals.

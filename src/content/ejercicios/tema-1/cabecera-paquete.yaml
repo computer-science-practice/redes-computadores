@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- paquete
+enunciado:
+  es: ¿Qué añade un equipo a cada trozo de datos antes de enviarlo como paquete?
+  en: What does a device add to each chunk of data before sending it as a packet?
+opciones:
+- texto:
+    es: Una cabecera con el destino, el origen y el número de trozo, entre otras cosas
+    en: A header with the destination, the source and the chunk number, among other things
+  correcta: true
+  porque:
+    es: Es lo que necesita para llegar y para recomponer los datos.
+    en: It is what it needs to arrive and for the data to be put back together.
+- texto:
+    es: Una copia de los demás trozos del archivo, por si alguno se pierde
+    en: A copy of the file's other chunks, in case one gets lost
+  porque:
+    es: Cada paquete lleva solo su trozo.
+    en: Each packet carries only its chunk.
+- texto:
+    es: El nombre del proveedor de Internet que da acceso al equipo de destino
+    en: The name of the Internet provider serving the destination device
+  porque:
+    es: No hace falta saber el proveedor del otro extremo.
+    en: There is no need to know the provider at the other end.
+- texto:
+    es: 'Nada: los datos viajan tal cual, sin ningún añadido'
+    en: 'Nothing: the data travels as it is, with nothing added'
+  porque:
+    es: Sin cabecera, ningún conmutador sabría adónde va.
+    en: Without a header, no switch would know where it goes.
+pistas:
+- es: ¿Qué necesita saber un router para reenviar un trozo?
+  en: What does a router need to know to forward a chunk?
+explicacion:
+  es: Un [[paquete|paquete]] es un trozo de los datos más una cabecera con lo necesario para que llegue
+    y se pueda recomponer.
+  en: A [[paquete|packet]] is a chunk of the data plus a header with what is needed for it to arrive and
+    be put back together.

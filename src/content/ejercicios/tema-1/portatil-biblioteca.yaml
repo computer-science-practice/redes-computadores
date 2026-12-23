@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- direccion-mac
+enunciado:
+  es: Una estudiante se lleva el portátil del piso a la biblioteca y se conecta al Wi-Fi de allí con la
+    dirección del fabricante. ¿Qué cambia?
+  en: A student takes her laptop from the flat to the library and connects to the Wi-Fi there with the
+    manufacturer's address. What changes?
+opciones:
+- texto:
+    es: 'Ninguna: sigue siendo el mismo portátil'
+    en: 'Neither: it is still the same laptop'
+  porque:
+    es: La IP depende de la red en la que está el equipo.
+    en: The IP depends on the network the device is on.
+- texto:
+    es: La dirección MAC de la tarjeta Wi-Fi, pero no la IP
+    en: The Wi-Fi card's MAC address, but not the IP
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: La dirección IP, pero no la MAC de la tarjeta Wi-Fi
+    en: The IP address, but not the Wi-Fi card's MAC
+  correcta: true
+  porque:
+    es: La IP depende de la red; la MAC va con la interfaz.
+    en: The IP depends on the network; the MAC goes with the interface.
+- texto:
+    es: 'Las dos: la dirección MAC y la dirección IP'
+    en: 'Both: the MAC address and the IP address'
+  porque:
+    es: Con la dirección del fabricante, la MAC no cambia.
+    en: With the manufacturer's address, the MAC does not change.
+pistas:
+- es: ¿Cuál de las dos direcciones depende de la red?
+  en: Which of the two addresses depends on the network?
+explicacion:
+  es: La [[direccion-mac|dirección MAC]] va con la interfaz y solo vale en la red local; la dirección
+    IP depende de la red, así que cambia al cambiar de red.
+  en: The [[direccion-mac|MAC address]] goes with the interface and only works on the local network; the
+    IP address depends on the network, so it changes when the network changes.

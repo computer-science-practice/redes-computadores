@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- internet
+enunciado:
+  es: ¿Qué describe mejor Internet?
+  en: What best describes the Internet?
+opciones:
+- texto:
+    es: Un cable que une todos los ordenadores del mundo
+    en: A cable that joins all the world's computers
+  porque:
+    es: Hay muchos enlaces y muchos medios, no un cable.
+    en: There are many links and many media, not one cable.
+- texto:
+    es: El conjunto de páginas web que se pueden visitar
+    en: The set of web pages that can be visited
+  porque:
+    es: Eso es la web, una de las aplicaciones que funcionan sobre Internet.
+    en: That is the web, one of the applications that run over the Internet.
+- texto:
+    es: La red de una gran empresa que da servicio a todo el mundo
+    en: One large company's network that serves the whole world
+  porque:
+    es: 'No es de nadie en concreto: son miles de redes de dueños distintos.'
+    en: 'It belongs to nobody in particular: it is thousands of networks with different owners.'
+- texto:
+    es: Una red de redes independientes que se pasan datos unas a otras
+    en: A network of independent networks that pass data to one another
+  correcta: true
+  porque:
+    es: Une redes de empresas, universidades y hogares.
+    en: It joins the networks of companies, universities and homes.
+pistas:
+- es: ¿De quién es Internet?
+  en: Whom does the Internet belong to?
+explicacion:
+  es: '[[internet|Internet]] es una red de redes: muchas redes independientes, cada una con su dueño,
+    que se pasan datos.'
+  en: 'The [[internet|Internet]] is a network of networks: many independent networks, each with its owner,
+    that pass data to one another.'

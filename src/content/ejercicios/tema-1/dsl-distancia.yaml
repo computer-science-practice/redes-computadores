@@ -1,0 +1,37 @@
+tipo: test
+dificultad: media
+conceptos:
+- red-de-acceso
+enunciado:
+  es: Dos casas tienen DSL con el mismo operador. Una está a 300 m de la central y la otra a 4 km. ¿Qué
+    es lo esperable?
+  en: Two homes have DSL with the same operator. One is 300 m from the exchange and the other 4 km away.
+    What is to be expected?
+opciones:
+- texto:
+    es: La más lejana tiene menos velocidad
+    en: The further one has a lower speed
+  correcta: true
+  porque:
+    es: En DSL, la velocidad baja con la distancia a la central.
+    en: In DSL, the speed drops with the distance to the exchange.
+- texto:
+    es: Las dos tienen la misma velocidad
+    en: Both have the same speed
+  porque:
+    es: El par de cobre pierde señal con la distancia.
+    en: The copper pair loses signal with distance.
+- texto:
+    es: La más lejana va más rápida, porque tiene menos vecinos
+    en: The further one is faster, because it has fewer neighbours
+  porque:
+    es: El par de DSL no se comparte con los vecinos.
+    en: The DSL pair is not shared with neighbours.
+pistas:
+- es: ¿Por dónde va la señal en DSL?
+  en: What does the DSL signal travel along?
+explicacion:
+  es: DSL, una de las [[red-de-acceso|redes de acceso]], usa el par de cobre del teléfono, y su velocidad
+    baja con la distancia a la central.
+  en: DSL, one of the [[red-de-acceso|access networks]], uses the telephone copper pair, and its speed
+    drops with the distance to the exchange.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- medios-fisicos
+enunciado:
+  es: ¿Qué transporta una fibra óptica?
+  en: What does an optical fibre carry?
+opciones:
+- texto:
+    es: Ondas de radio
+    en: Radio waves
+  porque:
+    es: 'Las ondas de radio van por el aire: es un medio no guiado.'
+    en: 'Radio waves go through the air: it is an unguided medium.'
+- texto:
+    es: Sonido
+    en: Sound
+  porque:
+    es: Ningún medio de red transmite sonido.
+    en: No network medium transmits sound.
+- texto:
+    es: Pulsos de luz
+    en: Pulses of light
+  correcta: true
+  porque:
+    es: Por eso no le afectan las interferencias eléctricas.
+    en: That is why electrical interference does not affect it.
+- texto:
+    es: Corriente eléctrica
+    en: Electric current
+  porque:
+    es: Eso lo hace el cobre, del par trenzado o del coaxial.
+    en: That is what copper does, in twisted pair or coaxial cable.
+pistas:
+- es: Es un hilo de vidrio.
+  en: It is a glass thread.
+explicacion:
+  es: La fibra óptica, un medio guiado de los [[medios-fisicos|medios físicos]], lleva pulsos de luz por
+    un hilo de vidrio.
+  en: Optical fibre, a guided one of the [[medios-fisicos|physical media]], carries pulses of light along
+    a glass thread.

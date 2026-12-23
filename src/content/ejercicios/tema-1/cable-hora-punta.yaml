@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- red-de-acceso
+enunciado:
+  es: Un vecino con acceso por la red de cable nota que por la noche, cuando todo el edificio ve series,
+    la conexión va más lenta. ¿Por qué?
+  en: A neighbour with access over the cable network notices that at night, when the whole building is
+    watching series, the connection is slower. Why?
+opciones:
+- texto:
+    es: El último tramo se comparte entre los vecinos
+    en: The last stretch is shared among the neighbours
+  correcta: true
+  porque:
+    es: Si todos lo usan a la vez, a cada uno le toca menos.
+    en: If everyone uses it at once, each gets less.
+- texto:
+    es: Por la noche la central apaga parte de los routers
+    en: At night the exchange switches off some routers
+  porque:
+    es: No es así; el problema es el reparto.
+    en: That is not so; the problem is sharing.
+- texto:
+    es: Cuanto más lejos está la casa de la central, menos velocidad
+    en: The further the home is from the exchange, the lower the speed
+  porque:
+    es: Eso pasa con DSL, y no cambia con la hora.
+    en: That happens with DSL, and does not change with the time of day.
+- texto:
+    es: El cable coaxial se calienta y transmite peor
+    en: The coaxial cable heats up and transmits worse
+  porque:
+    es: El cable no cambia con el uso.
+    en: The cable does not change with use.
+pistas:
+- es: ¿El tramo hasta su casa es solo suyo?
+  en: Is the stretch to his home his alone?
+explicacion:
+  es: 'En el acceso por cable, una de las [[red-de-acceso|redes de acceso]], el tramo de coaxial se comparte:
+    en las horas de más uso cada casa va más lenta.'
+  en: 'In cable access, one of the [[red-de-acceso|access networks]], the coaxial stretch is shared: at
+    the busiest hours each home goes slower.'

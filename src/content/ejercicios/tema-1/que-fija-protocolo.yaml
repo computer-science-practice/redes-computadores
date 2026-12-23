@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- protocolo
+enunciado:
+  es: ¿Qué fija un protocolo?
+  en: What does a protocol set?
+opciones:
+- texto:
+    es: La velocidad máxima de cada enlace por el que pasan los datos
+    en: The maximum rate of each link the data goes through
+  porque:
+    es: La velocidad depende del enlace, no del protocolo.
+    en: The rate depends on the link, not the protocol.
+- texto:
+    es: Solo por qué cable o por qué medio viajan los datos de cada enlace
+    en: Only which cable or medium each link's data travels along
+  porque:
+    es: El medio no es el protocolo.
+    en: The medium is not the protocol.
+- texto:
+    es: Los mensajes, su formato y su orden, y qué hace cada parte con ellos
+    en: The messages, their format and order, and what each party does with them
+  correcta: true
+  porque:
+    es: Es la definición completa.
+    en: That is the full definition.
+- texto:
+    es: Qué empresa da el acceso a Internet a cada equipo de la red
+    en: Which company provides Internet access to each device on the network
+  porque:
+    es: Eso es el proveedor.
+    en: That is the provider.
+pistas:
+- es: Piensa en las reglas para pedir la hora por la calle.
+  en: Think of the rules for asking someone the time in the street.
+explicacion:
+  es: Un [[protocolo|protocolo]] fija los mensajes, su formato, su orden y lo que se hace al enviar, al
+    recibir o cuando pasa algo.
+  en: A [[protocolo|protocol]] sets the messages, their format, their order and what is done on sending,
+    on receiving or when something happens.

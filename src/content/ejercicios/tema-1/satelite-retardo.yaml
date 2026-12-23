@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- medios-fisicos
+enunciado:
+  es: Una casa de campo se conecta por un satélite geoestacionario. Aunque la velocidad contratada es
+    buena, los videojuegos en línea responden con retraso. ¿Por qué?
+  en: A country house connects through a geostationary satellite. Although the contracted speed is good,
+    online games respond with a delay. Why?
+opciones:
+- texto:
+    es: Los videojuegos no están pensados para funcionar con medios no guiados
+    en: Video games are not designed to work over unguided media
+  porque:
+    es: Funcionan, pero con el retraso del viaje.
+    en: They work, but with the delay of the trip.
+- texto:
+    es: La señal de radio pierde muchos bits por el camino y hay que repetirlos
+    en: The radio signal loses many bits on the way and they have to be resent
+  porque:
+    es: Aunque pasara, no explica un retraso constante.
+    en: Even if it happened, it does not explain a constant delay.
+- texto:
+    es: El satélite comparte la fibra óptica con todos los vecinos del pueblo
+    en: The satellite shares the optical fibre with all the neighbours in the village
+  porque:
+    es: Un satélite no usa fibra.
+    en: A satellite does not use fibre.
+- texto:
+    es: La señal recorre unos 36 000 km para subir y otros tantos para bajar
+    en: The signal travels about 36 000 km going up and as many coming down
+  correcta: true
+  porque:
+    es: Eso suma casi un cuarto de segundo.
+    en: That adds up to almost a quarter of a second.
+pistas:
+- es: ¿A qué altura está el satélite?
+  en: How high is the satellite?
+explicacion:
+  es: 'Entre los [[medios-fisicos|medios]] no guiados, el satélite geoestacionario está a unos 36 000
+    km: subir y bajar cuesta casi un cuarto de segundo, se tenga la velocidad que se tenga.'
+  en: 'Among the unguided [[medios-fisicos|media]], the geostationary satellite is about 36 000 km up:
+    going up and down takes almost a quarter of a second, whatever the speed.'

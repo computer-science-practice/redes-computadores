@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- equipo-final
+- borde-de-la-red
+- conmutador-de-paquetes
+enunciado:
+  es: ¿Cuáles de estas afirmaciones son correctas?
+  en: Which of these statements are correct?
+opciones:
+- texto:
+    es: Un termostato conectado a la red es un equipo final
+    en: A thermostat connected to the network is a host
+  correcta: true
+  porque:
+    es: Ejecuta un programa que se comunica.
+    en: It runs a program that communicates.
+- texto:
+    es: Un switch une redes de proveedores distintos
+    en: A switch joins networks of different providers
+  porque:
+    es: Eso lo hace un router; el switch trabaja dentro de una red local.
+    en: That is what a router does; the switch works within a local network.
+- texto:
+    es: Las redes de acceso forman parte del borde de la red
+    en: Access networks are part of the network edge
+  correcta: true
+  porque:
+    es: El borde son los equipos finales y sus redes de acceso.
+    en: The edge is the hosts and their access networks.
+- texto:
+    es: Los routers del núcleo son equipos finales, porque están en Internet
+    en: Core routers are hosts, because they are on the Internet
+  porque:
+    es: Solo reenvían paquetes; no ejecutan los programas que se comunican.
+    en: They only forward packets; they do not run the communicating programs.
+pistas:
+- es: Repasa qué hace cada pieza y dónde está.
+  en: Go over what each piece does and where it is.
+explicacion:
+  es: Los [[equipo-final|equipos finales]] ejecutan los programas, aunque sean un termostato; el [[borde-de-la-red|borde]]
+    incluye las redes de acceso; los routers y switches son [[conmutador-de-paquetes|conmutadores de paquetes]].
+  en: '[[equipo-final|Hosts]] run the programs, even if they are a thermostat; the [[borde-de-la-red|edge]]
+    includes the access networks; routers and switches are [[conmutador-de-paquetes|packet switches]].'

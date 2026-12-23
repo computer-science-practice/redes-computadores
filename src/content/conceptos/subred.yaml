@@ -1,0 +1,26 @@
+nombre:
+  es: Subred
+  en: Subnet
+tipo: definicion
+definicion:
+  es: Un grupo de interfaces que se llegan unas a otras sin pasar por un router. Comparten la parte de red de la dirección, los primeros bits, y se distinguen por la parte de equipo, los últimos.
+  en: A group of interfaces that reach one another without going through a router. They share the network part of the address, the first bits, and differ in the host part, the last ones.
+ejemplo:
+  es: Los ordenadores de un laboratorio, unidos a un switch, forman la subred 198.51.100.64/26.
+  en: The computers of a lab, joined by a switch, form the subnet 198.51.100.64/26.
+alias:
+  es:
+  - parte de red
+  - parte de equipo
+  - subnet
+  en:
+  - network part
+  - host part
+  - subnetwork
+relacionados:
+- cidr
+- mascara
+- direccion-de-red
+errores:
+- es: 'Pensar que un router está en una sola subred: tiene una interfaz en cada subred que une.'
+  en: 'Thinking a router is in a single subnet: it has one interface in each subnet it joins.'

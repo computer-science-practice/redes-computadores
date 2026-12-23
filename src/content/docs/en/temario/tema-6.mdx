@@ -1,0 +1,224 @@
+---
+title: 'Topic 6. IPv4 addresses'
+description: How IPv4 addresses are handed out. Interface addresses and binary, subnets, masks and CIDR notation, network and broadcast addresses, how many devices fit, the old classes, how blocks are handed out and routes aggregated, special addresses and how DHCP gives each device an address.
+sidebar:
+  label: '6. IPv4 addresses'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+When the student from the flat opens her laptop at the faculty, the laptop gets, in a couple of seconds,
+an IP address it did not have at home, and with it reaches anywhere. Behind this there is an orderly
+scheme: the faculty has a block of addresses, splits it into pieces for its classrooms and labs, and a
+server gives a free address to each device that arrives.
+
+Topic 5 introduced IPv4 addresses and [[prefijo|prefixes]] that cut between two numbers. This topic
+looks at them in depth: what they are like in binary, how they are split into subnets with any prefix
+length and how a device gets its own.
+
+## Interface addresses
+
+<Explica concepto="interfaz">
+
+An **interface** is a device's connection to a link: a laptop's Wi-Fi card, each cable socket of a
+router. A laptop with Wi-Fi and cable has two interfaces; a router has one for each link it joins.
+
+</Explica>
+
+<Explica concepto="direccion-ip">
+
+An **IP address** (in IPv4) is a 32-bit number that identifies an interface, not a device: a router with
+four links has four IP addresses. It is written in **dotted decimal**: the 32 bits are split into four
+bytes, and each byte is written as a number from 0 to 255.
+
+To turn a byte into binary, subtract, from largest to smallest, each power of 2 that fits: 128, 64, 32,
+16, 8, 4, 2 and 1. Each one subtracted is a 1; each one that does not fit, a 0.
+
+</Explica>
+
+**Example.** `198.51.100.77` in binary:
+
+| Byte | 198 | 51 | 100 | 77 |
+|---|---|---|---|---|
+| Binary | 11000110 | 00110011 | 01100100 | 01001101 |
+
+For 77: 64 fits (13 left), 32 and 16 do not, 8 fits (5 left), 4 fits (1 left), 2 does not, 1 fits.
+So, 01001101.
+
+## Subnets and masks
+
+<Explica concepto="subred">
+
+A **subnet** is a group of interfaces that reach one another without going through a router, like the
+devices on the same switch or the same Wi-Fi access point. All the interfaces of a subnet have
+addresses with the same prefix: the first bits, the **network part**, are equal, and the following ones,
+the **host part**, tell each one apart.
+
+</Explica>
+
+<Explica concepto="cidr">
+
+In **CIDR** notation (*Classless Inter-Domain Routing*), a subnet is written as `a.b.c.d/x`, with x the
+bits of the network part, from 0 to 32. Unlike topic 5, x can be any number, not only 8, 16 or 24: with
+`/26`, the network part is the first 26 bits, and the host part, the last 6.
+
+</Explica>
+
+<Explica concepto="mascara">
+
+The **mask** of a subnet is another way to write its length: 32 bits with ones in the network part and
+zeros in the host part, also written in dotted decimal. `/24` is `255.255.255.0`; `/26` is
+`255.255.255.192`, because the last byte is 11000000, which is 128 + 64.
+
+| Prefix | Last byte of the mask | Mask |
+|---|---|---|
+| `/24` | 00000000 | `255.255.255.0` |
+| `/25` | 10000000 | `255.255.255.128` |
+| `/26` | 11000000 | `255.255.255.192` |
+| `/27` | 11100000 | `255.255.255.224` |
+| `/28` | 11110000 | `255.255.255.240` |
+
+</Explica>
+
+<Diagrama nombre="tema-6/bits" />
+
+<Explica concepto="direccion-de-red">
+
+The **network address** of a subnet is the one with the whole host part set to zero: the first in the
+block. To get it from any address, keep the network bits and set the host bits to zero. It is not
+assigned to any interface: it names the subnet.
+
+</Explica>
+
+<Explica concepto="direccion-de-difusion">
+
+The **broadcast address** of a subnet is the one with the whole host part set to one: the last in the
+block. A datagram sent to it reaches every interface in the subnet. It is not assigned to any interface
+either.
+
+That is why, with h host bits, **2ʰ − 2** interfaces fit: there are 2ʰ addresses, minus the network and
+the broadcast addresses.
+
+</Explica>
+
+**Example.** The faculty has the block `198.51.100.0/24` and splits it into four `/26` subnets, of 64
+addresses each:
+
+| Subnet | Network address | Broadcast | Interfaces |
+|---|---|---|---|
+| Classrooms | `198.51.100.0/26` | `198.51.100.63` | 62 |
+| Labs | `198.51.100.64/26` | `198.51.100.127` | 62 |
+| Offices | `198.51.100.128/26` | `198.51.100.191` | 62 |
+| Wi-Fi | `198.51.100.192/26` | `198.51.100.255` | 62 |
+
+Which subnet is `198.51.100.77` in? With `/26`, the first two bits of the last byte are network bits: 77
+is **01**001101, so its network part ends in 01, and its network address is 01000000, that is, 64: it is
+in the labs one. A shortcut: `/26` subnets start every 64, and 77 is between 64 and 127.
+
+<Diagrama nombre="tema-6/facultad" />
+
+Each subnet has an interface of the faculty's router, with an address from its block. A device in the
+labs that wants to reach another in its subnet sends it the frame directly; if the destination is in
+another subnet, it sends it to the router.
+
+<Explica concepto="puerta-de-enlace">
+
+The **default gateway** (or default router) of a device is the router's interface in its subnet. It is
+where the device sends everything bound outside its subnet: the device checks whether the destination
+has its own prefix and, if not, sends it to the gateway.
+
+</Explica>
+
+## Where blocks come from
+
+<Explica concepto="clases-de-direcciones">
+
+Until CIDR arrived, in 1993, the network part could only be 8, 16 or 24 bits long, depending on the
+address's **class**, which could be seen from the first number:
+
+| Class | First number | Network part |
+|---|---|---|
+| A | 0 to 127 | 8 bits |
+| B | 128 to 191 | 16 bits |
+| C | 192 to 223 | 24 bits |
+
+Addresses from 224 to 239 (class D) were for multicast, and those above (E), reserved. An organisation
+with 2000 devices did not fit in a C, of 254, and got a B, of 65,534: a huge number of addresses were
+wasted. CIDR put an end to that, although people still say "a class C" to mean a `/24`.
+
+</Explica>
+
+<Explica concepto="registro-regional">
+
+Addresses are handed out in a cascade. **IANA**, which is run by ICANN, gives large blocks to the five
+**regional Internet registries** (RIRs): RIPE NCC for Europe, the Middle East and Central Asia, ARIN for
+the United States, Canada and part of the Caribbean, LACNIC for Latin America and the rest of the
+Caribbean, APNIC for Asia and the Pacific, and AFRINIC for Africa. Each registry gives blocks to the
+providers and large organisations in its region, and each provider splits them for its customers. Free
+IPv4 addresses ran out in the 2010s: they are now reused, bought and sold, and saved with NAT (topic 7).
+
+</Explica>
+
+<Explica concepto="agregacion-de-rutas">
+
+**Route aggregation** is announcing with a single prefix many smaller blocks that lie inside it. If a
+provider has `172.20.0.0/16` and hands it out in `/24` blocks to its customers, the rest of the Internet
+only needs one row: "`172.20.0.0/16`, this way". Other routers' forwarding tables do not need a row per
+customer. If a customer moves to another provider with its block, that other provider announces the
+`/24`, and by the [[prefijo-mas-largo|longest prefix]] the traffic for that block goes to the new one.
+
+</Explica>
+
+<Explica concepto="direcciones-especiales">
+
+Some addresses have a fixed use:
+
+- `127.0.0.1` (in general, `127.0.0.0/8`): the **device itself** (*loopback*). What is sent there does
+  not go out to the network.
+- `255.255.255.255`: broadcast in the device's subnet, even if it does not know which one it is.
+- `0.0.0.0`: "this device", when it does not have an address yet.
+- `169.254.0.0/16`: what a device gives itself when it cannot get one; with it, it only reaches its
+  link.
+- `192.0.2.0/24`, `198.51.100.0/24` and `203.0.113.0/24`: reserved for documentation and examples, like
+  the ones in this course.
+
+Private addresses, such as `192.168.0.0/16` or `10.0.0.0/8`, are covered in topic 7.
+
+</Explica>
+
+## DHCP: an address for each device
+
+<Explica concepto="dhcp">
+
+**DHCP** (*Dynamic Host Configuration Protocol*) is the protocol with which a device that joins a network
+receives its configuration without anyone typing it in: its IP address, the mask, the default gateway
+and the name server (DNS, topic 12). It runs over UDP, and takes four messages:
+
+1. **Discover**: the device, which has no address yet, sends from `0.0.0.0` to the broadcast
+   `255.255.255.255`: "is there a DHCP server?".
+2. **Offer**: each server that hears it proposes a free address and its configuration.
+3. **Request**: the device picks an offer and asks for it, again by broadcast, so that the other servers
+   know it has not picked theirs.
+4. **Acknowledgement** (*ACK*): the chosen server confirms, and from then on the device uses the address.
+
+The address is not forever: it is given as a **lease** for a time, for example a few hours, and the
+device renews it before it ends if it is still on the network. If it leaves, the address becomes free
+again for someone else.
+
+</Explica>
+
+<Diagrama nombre="tema-6/dhcp" />
+
+At home, the DHCP server is usually the operator's box; at the faculty, a server on the network. That
+is why the laptop has one address at home and another at the faculty, while its
+[[direccion-mac|MAC address]] stays the same.
+
+## Practice
+
+1. Turn `10.200.33.130` into binary, byte by byte.
+2. Which mask corresponds to `/27`? How many interfaces fit in a `/27` subnet?
+3. Which `/26` subnet of the faculty example is `198.51.100.190` in? What is its broadcast address?
+4. Are `192.0.2.20/28` and `192.0.2.30/28` in the same subnet? And `192.0.2.30/28` and `192.0.2.33/28`?
+5. Why does the first DHCP message come from `0.0.0.0` and go to `255.255.255.255`?

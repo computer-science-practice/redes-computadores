@@ -1,0 +1,11 @@
+tipo: mensajes
+descripcion: "Los cuatro mensajes de DHCP en el tiempo. El portátil envía un descubrimiento, de 0.0.0.0 a 255.255.255.255; el servidor contesta con una oferta; el portátil envía la petición, también por difusión, y el servidor la confirma. Desde la confirmación, el portátil usa la dirección.|The four DHCP messages over time. The laptop sends a discover, from 0.0.0.0 to 255.255.255.255; the server answers with an offer; the laptop sends the request, also by broadcast, and the server confirms it. From the confirmation on, the laptop uses the address."
+equipos: { portatil: Portátil|Laptop, servidor: Servidor DHCP|DHCP server }
+mensajes:
+  - { de: portatil, a: servidor, sale: 0, llega: 1, texto: 1. Descubrimiento|1. Discover }
+  - { de: servidor, a: portatil, sale: 1.3, llega: 2.3, texto: 2. Oferta|2. Offer }
+  - { de: portatil, a: servidor, sale: 2.6, llega: 3.6, texto: 3. Petición|3. Request }
+  - { de: servidor, a: portatil, sale: 3.9, llega: 4.9, texto: 4. Confirmación|4. ACK }
+marcas:
+  - { equipo: portatil, en: 0, texto: "Sin dirección|No address", lado: izquierda }
+  - { equipo: portatil, en: 4.9, texto: "Usa la dirección|Uses the address", lado: izquierda }

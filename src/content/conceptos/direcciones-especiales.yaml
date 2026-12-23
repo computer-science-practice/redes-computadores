@@ -1,0 +1,25 @@
+nombre:
+  es: Direcciones especiales
+  en: Special addresses
+tipo: definicion
+definicion:
+  es: 'Direcciones con un uso fijo: 127.0.0.0/8 es el propio equipo (loopback); 255.255.255.255, difusión en la propia subred; 0.0.0.0, "este equipo" sin dirección; 169.254.0.0/16, la que se pone un equipo que no consigue ninguna; 192.0.2.0/24, 198.51.100.0/24 y 203.0.113.0/24, documentación.'
+  en: 'Addresses with a fixed use: 127.0.0.0/8 is the device itself (loopback); 255.255.255.255, broadcast in the device''s own subnet; 0.0.0.0, "this device" with no address; 169.254.0.0/16, what a device gives itself when it gets none; 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24, documentation.'
+ejemplo:
+  es: Un portátil con 169.254.10.7 no ha conseguido dirección por DHCP y solo llega a su enlace.
+  en: A laptop with 169.254.10.7 did not get an address by DHCP and only reaches its link.
+alias:
+  es:
+  - loopback
+  - 127.0.0.1
+  - localhost
+  en:
+  - loopback
+  - 127.0.0.1
+  - localhost
+relacionados:
+- direccion-de-difusion
+- dhcp
+errores:
+- es: 'Pensar que 127.0.0.1 sale a la red: no sale del equipo.'
+  en: 'Thinking 127.0.0.1 goes out to the network: it never leaves the device.'

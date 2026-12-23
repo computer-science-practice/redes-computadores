@@ -1,0 +1,26 @@
+nombre:
+  es: Agregación de rutas
+  en: Route aggregation
+tipo: definicion
+definicion:
+  es: Anunciar con un solo prefijo muchos bloques más pequeños que están dentro de él, para que las tablas de los demás no necesiten una fila por bloque.
+  en: Announcing with a single prefix many smaller blocks that lie inside it, so that other routers' tables do not need a row per block.
+ejemplo:
+  es: Un proveedor reparte 172.20.0.0/16 en /24 para sus clientes y anuncia solo 172.20.0.0/16.
+  en: A provider splits 172.20.0.0/16 into /24s for its customers and announces only 172.20.0.0/16.
+alias:
+  es:
+  - agregación
+  - resumen de rutas
+  - superred
+  en:
+  - aggregation
+  - route summarisation
+  - supernetting
+relacionados:
+- prefijo-mas-largo
+- tabla-de-reenvio
+- registro-regional
+errores:
+- es: 'Pensar que un cliente que se va con su bloque rompe la agregación: su nuevo proveedor anuncia el bloque más largo, y gana por el prefijo más largo.'
+  en: 'Thinking a customer who leaves with its block breaks aggregation: its new provider announces the longer block, which wins by longest prefix.'

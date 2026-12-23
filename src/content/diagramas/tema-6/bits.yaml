@@ -1,0 +1,21 @@
+tipo: campos
+descripcion: "La dirección 198.51.100.77 en una subred /26, bit a bit, con su máscara debajo. Los 26 primeros bits son la parte de red: 11000110, 00110011, 01100100 y los dos primeros del último byte, 01. Los 6 últimos, 001101, son la parte de equipo. La máscara tiene 26 unos y 6 ceros: 255.255.255.192.|The address 198.51.100.77 in a /26 subnet, bit by bit, with its mask below. The first 26 bits are the network part: 11000110, 00110011, 01100100 and the first two of the last byte, 01. The last 6, 001101, are the host part. The mask has 26 ones and 6 zeros: 255.255.255.192."
+escala: 16
+filas:
+  - titulo: Dirección|Address
+    marcas:
+      - { desde: 0, hasta: 26, texto: Red (26 bits)|Network (26 bits) }
+      - { desde: 26, hasta: 32, texto: Equipo|Host }
+    campos:
+      - { texto: "11000110", ancho: 8, tono: 1, debajo: "198" }
+      - { texto: "00110011", ancho: 8, tono: 1, debajo: "51" }
+      - { texto: "01100100", ancho: 8, tono: 1, debajo: "100" }
+      - { texto: "01", ancho: 2, tono: 1 }
+      - { texto: "001101", ancho: 6, debajo: "77" }
+  - titulo: Máscara|Mask
+    campos:
+      - { texto: "11111111", ancho: 8, tono: 2, debajo: "255" }
+      - { texto: "11111111", ancho: 8, tono: 2, debajo: "255" }
+      - { texto: "11111111", ancho: 8, tono: 2, debajo: "255" }
+      - { texto: "11", ancho: 2, tono: 2 }
+      - { texto: "000000", ancho: 6, debajo: "192" }

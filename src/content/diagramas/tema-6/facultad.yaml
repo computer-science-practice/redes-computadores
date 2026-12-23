@@ -1,0 +1,26 @@
+tipo: red
+descripcion: "La red de la facultad: un router con cuatro subredes /26 del bloque 198.51.100.0/24. Aulas, 198.51.100.0/26, con un ordenador en 198.51.100.20; laboratorios, 198.51.100.64/26, con uno en 198.51.100.77; despachos, 198.51.100.128/26, con uno en 198.51.100.140; y Wi-Fi, 198.51.100.192/26, con un portátil en 198.51.100.200. En la figura, cada dirección se abrevia con su último número. El router tiene una interfaz en cada subred, acabadas en .1, .65, .129 y .193.|The faculty network: a router with four /26 subnets of the block 198.51.100.0/24. Classrooms, 198.51.100.0/26, with a computer at 198.51.100.20; labs, 198.51.100.64/26, with one at 198.51.100.77; offices, 198.51.100.128/26, with one at 198.51.100.140; and Wi-Fi, 198.51.100.192/26, with a laptop at 198.51.100.200. In the figure, each address is shortened to its last number. The router has one interface in each subnet, ending in .1, .65, .129 and .193."
+equipos:
+  router: { tipo: router, nombre: Router, en: [1.35, 0], nota: ".1 · .65 · .129 · .193" }
+  aulas: { tipo: switch, nombre: Aulas|Classrooms, en: [0, 1] }
+  labs: { tipo: switch, nombre: Laboratorios|Labs, en: [0.9, 1] }
+  desp: { tipo: switch, nombre: Despachos|Offices, en: [1.8, 1] }
+  ap: { tipo: punto-de-acceso, nombre: Wi-Fi, en: [2.7, 1] }
+  aulas-pc: { tipo: ordenador, nombre: Aula|Classroom, en: [0, 2], nota: ".20" }
+  labs-pc: { tipo: ordenador, nombre: Laboratorio|Lab, en: [0.9, 2], nota: ".77" }
+  desp-pc: { tipo: ordenador, nombre: Despacho|Office, en: [1.8, 2], nota: ".140" }
+  movil: { tipo: portatil, nombre: Portátil|Laptop, en: [2.7, 2], nota: ".200" }
+enlaces:
+  - { de: router, a: aulas }
+  - { de: router, a: labs }
+  - { de: router, a: desp }
+  - { de: router, a: ap }
+  - { de: aulas, a: aulas-pc }
+  - { de: labs, a: labs-pc }
+  - { de: desp, a: desp-pc }
+  - { de: ap, a: movil, inalambrico: true }
+zonas:
+  - { nombre: ".0/26", equipos: [aulas, aulas-pc] }
+  - { nombre: ".64/26", equipos: [labs, labs-pc] }
+  - { nombre: ".128/26", equipos: [desp, desp-pc] }
+  - { nombre: ".192/26", equipos: [ap, movil] }

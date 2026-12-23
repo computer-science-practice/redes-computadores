@@ -18,7 +18,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican uno a
 ## Red y transporte
 
 5. [La capa de red y el router](tema-5/)
-6. Direcciones IPv4
+6. [Direcciones IPv4](tema-6/)
 7. NAT e IPv6
 8. La capa de transporte: UDP y TCP
 

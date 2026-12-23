@@ -1,0 +1,23 @@
+nombre:
+  es: Dirección de red
+  en: Network address
+tipo: definicion
+definicion:
+  es: 'La dirección de una subred con toda la parte de equipo a cero: la primera del bloque. Nombra la subred y no se asigna a ninguna interfaz.'
+  en: 'A subnet''s address with the whole host part set to zero: the first one in the block. It names the subnet and is not assigned to any interface.'
+ejemplo:
+  es: '198.51.100.77/26: el último byte 01001101 se queda en 01000000 = 64, y la red es 198.51.100.64.'
+  en: '198.51.100.77/26: the last byte 01001101 becomes 01000000 = 64, and the network is 198.51.100.64.'
+alias:
+  es:
+  - dirección de subred
+  en:
+  - subnet address
+  - network ID
+relacionados:
+- direccion-de-difusion
+- subred
+- mascara
+errores:
+- es: 'Poner a cero el byte entero cuando el prefijo corta a mitad de byte: solo se ponen a cero los bits de equipo.'
+  en: 'Setting the whole byte to zero when the prefix cuts mid-byte: only the host bits are set to zero.'

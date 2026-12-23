@@ -1,0 +1,25 @@
+nombre:
+  es: Registro regional de Internet
+  en: Regional Internet registry
+tipo: definicion
+definicion:
+  es: 'Cada una de las cinco organizaciones que reciben bloques de la IANA y los reparten en su zona: RIPE NCC, ARIN, LACNIC, APNIC y AFRINIC.'
+  en: 'Each of the five organisations that receive blocks from IANA and hand them out in their region: RIPE NCC, ARIN, LACNIC, APNIC and AFRINIC.'
+ejemplo:
+  es: Un proveedor español pide sus bloques a RIPE NCC y los parte para sus clientes.
+  en: A Spanish provider gets its blocks from RIPE NCC and splits them for its customers.
+alias:
+  es:
+  - RIR
+  - IANA
+  - ICANN
+  en:
+  - RIR
+  - IANA
+  - ICANN
+relacionados:
+- agregacion-de-rutas
+- proveedor-de-internet
+errores:
+- es: 'Pensar que la IANA da direcciones a cada empresa: da bloques grandes a los registros, que los dan a proveedores y grandes organizaciones.'
+  en: 'Thinking IANA gives addresses to each company: it gives large blocks to the registries, which give them to providers and large organisations.'

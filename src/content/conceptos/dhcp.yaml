@@ -1,0 +1,30 @@
+nombre:
+  es: DHCP
+  en: DHCP
+tipo: definicion
+definicion:
+  es: 'Dynamic Host Configuration Protocol: el protocolo con el que un equipo recibe su dirección IP, máscara, puerta de enlace y servidor DNS. Va sobre UDP en cuatro mensajes: descubrimiento, oferta, petición y confirmación. La dirección se da en concesión por un tiempo.'
+  en: 'Dynamic Host Configuration Protocol: the protocol with which a device receives its IP address, mask, gateway and DNS server. It runs over UDP in four messages: discover, offer, request and acknowledgement. The address is leased for a time.'
+ejemplo:
+  es: El portátil llega a la facultad, envía un descubrimiento de 0.0.0.0 a 255.255.255.255 y, tras cuatro mensajes, usa 198.51.100.200.
+  en: The laptop arrives at the faculty, sends a discover from 0.0.0.0 to 255.255.255.255 and, after four messages, uses 198.51.100.200.
+alias:
+  es:
+  - concesión
+  - descubrimiento
+  - oferta
+  - DORA
+  en:
+  - lease
+  - discover
+  - offer
+  - DORA
+relacionados:
+- puerta-de-enlace
+- direcciones-especiales
+- interfaz
+errores:
+- es: 'Pensar que el equipo usa la dirección tras la oferta: la usa tras la confirmación.'
+  en: 'Thinking the device uses the address after the offer: it uses it after the acknowledgement.'
+- es: 'Pensar que la dirección es para siempre: hay que renovar la concesión.'
+  en: 'Thinking the address is forever: the lease has to be renewed.'

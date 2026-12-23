@@ -1,0 +1,28 @@
+nombre:
+  es: Dirección IP
+  en: IP address
+tipo: definicion
+definicion:
+  es: 'En IPv4, un número de 32 bits que identifica una interfaz. Se escribe en decimal con puntos: cuatro bytes, cada uno de 0 a 255.'
+  en: 'In IPv4, a 32-bit number that identifies an interface. It is written in dotted decimal: four bytes, each from 0 to 255.'
+ejemplo:
+  es: 198.51.100.77 es 11000110 00110011 01100100 01001101 en binario.
+  en: 198.51.100.77 is 11000110 00110011 01100100 01001101 in binary.
+alias:
+  es:
+  - dirección IPv4
+  - decimal con puntos
+  - IP
+  en:
+  - IPv4 address
+  - dotted decimal
+  - IP
+relacionados:
+- interfaz
+- subred
+- direccion-mac
+errores:
+- es: 'Escribir un byte mayor que 255: con 8 bits, el máximo es 255.'
+  en: 'Writing a byte greater than 255: with 8 bits, the maximum is 255.'
+- es: 'Confundirla con la dirección MAC: la IP cambia según la red; la MAC viene con la tarjeta.'
+  en: 'Mixing it up with the MAC address: the IP changes with the network; the MAC comes with the card.'

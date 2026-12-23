@@ -1,0 +1,26 @@
+nombre:
+  es: Clases de direcciones
+  en: Address classes
+tipo: definicion
+definicion:
+  es: 'El reparto anterior a CIDR (1993): la parte de red medía 8, 16 o 24 bits según el primer número. Clase A, de 0 a 127, con 8 bits; B, de 128 a 191, con 16; C, de 192 a 223, con 24. D era multidifusión y E, reservada.'
+  en: 'The scheme before CIDR (1993): the network part was 8, 16 or 24 bits long depending on the first number. Class A, 0 to 127, with 8 bits; B, 128 to 191, with 16; C, 192 to 223, with 24. D was multicast and E, reserved.'
+ejemplo:
+  es: 'Una organización con 2000 equipos no cabía en una C (254) y recibía una B (65 534): sobraban más de 63 000.'
+  en: 'An organisation with 2000 devices did not fit in a C (254) and got a B (65,534): over 63,000 were left over.'
+alias:
+  es:
+  - clase A
+  - clase B
+  - clase C
+  - direccionamiento con clases
+  en:
+  - class A
+  - class B
+  - class C
+  - classful addressing
+relacionados:
+- cidr
+errores:
+- es: 'Pensar que las clases siguen mandando: hoy la longitud la da el prefijo; "una clase C" solo se dice por costumbre.'
+  en: 'Thinking classes still rule: today the length comes from the prefix; "a class C" is only said out of habit.'

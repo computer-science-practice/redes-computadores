@@ -1,0 +1,25 @@
+nombre:
+  es: Puerta de enlace
+  en: Default gateway
+tipo: definicion
+definicion:
+  es: 'La interfaz del router en la subred de un equipo: adonde envía el equipo todo lo que va fuera de su subred.'
+  en: 'The router''s interface in a device''s subnet: where the device sends everything bound outside its subnet.'
+ejemplo:
+  es: Un equipo de 198.51.100.64/26 tiene la puerta de enlace en 198.51.100.65; para llegar a 203.0.113.9 le envía la trama a ella.
+  en: A device in 198.51.100.64/26 has its gateway at 198.51.100.65; to reach 203.0.113.9 it sends the frame to it.
+alias:
+  es:
+  - router por defecto
+  - pasarela
+  - gateway
+  en:
+  - default router
+  - gateway
+relacionados:
+- subred
+- interfaz
+- dhcp
+errores:
+- es: 'Pensar que todo pasa por la puerta de enlace: lo que va a la propia subred se envía directamente.'
+  en: 'Thinking everything goes through the gateway: what goes to the device''s own subnet is sent directly.'

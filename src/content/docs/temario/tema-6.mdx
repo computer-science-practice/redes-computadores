@@ -1,0 +1,227 @@
+---
+title: 'Tema 6. Direcciones IPv4'
+description: Cómo se reparten las direcciones IPv4. Direcciones de interfaz y en binario, subredes, máscaras y notación CIDR, dirección de red y de difusión, cuántos equipos caben, las antiguas clases, cómo se reparten los bloques y se agregan las rutas, las direcciones especiales y cómo DHCP da una dirección a cada equipo.
+sidebar:
+  label: '6. Direcciones IPv4'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Cuando la estudiante del piso abre el portátil en la facultad, el portátil consigue en un par de segundos
+una dirección IP que no tenía en casa, y con ella llega a cualquier sitio. Detrás hay un reparto
+ordenado: la facultad tiene un bloque de direcciones, lo parte en trozos para sus aulas y laboratorios,
+y un servidor le da una dirección libre a cada equipo que llega.
+
+El tema 5 presentó las direcciones IPv4 y los [[prefijo|prefijos]] que cortan entre dos números. Este
+tema los ve a fondo: cómo son en binario, cómo se parten en subredes con cualquier longitud de prefijo y
+cómo recibe un equipo la suya.
+
+## Direcciones de interfaz
+
+<Explica concepto="interfaz">
+
+Una **interfaz** es la conexión de un equipo con un enlace: la tarjeta Wi-Fi de un portátil, cada toma de
+cable de un router. Un portátil con Wi-Fi y cable tiene dos interfaces; un router tiene una por cada
+enlace al que se une.
+
+</Explica>
+
+<Explica concepto="direccion-ip">
+
+Una **dirección IP** (en IPv4) es un número de 32 bits que identifica una interfaz, no un equipo: un
+router con cuatro enlaces tiene cuatro direcciones IP. Se escribe en **decimal con puntos**: los 32 bits se
+parten en cuatro bytes, y cada byte se escribe como un número de 0 a 255.
+
+Para pasar un byte a binario se va restando, de mayor a menor, cada potencia de 2 que quepa: 128, 64, 32,
+16, 8, 4, 2 y 1. Cada una que se resta es un 1; cada una que no cabe, un 0.
+
+</Explica>
+
+**Ejemplo.** `198.51.100.77` en binario:
+
+| Byte | 198 | 51 | 100 | 77 |
+|---|---|---|---|---|
+| Binario | 11000110 | 00110011 | 01100100 | 01001101 |
+
+Para 77: cabe 64 (queda 13), no cabe 32 ni 16, cabe 8 (queda 5), cabe 4 (queda 1), no cabe 2, cabe 1.
+Así, 01001101.
+
+## Subredes y máscaras
+
+<Explica concepto="subred">
+
+Una **subred** es un grupo de interfaces que se llegan unas a otras sin pasar por un router, como los
+equipos de un mismo switch o de un mismo punto de acceso Wi-Fi. Todas las interfaces de una subred
+tienen direcciones del mismo prefijo: los primeros bits, la **parte de red**, son iguales, y los
+siguientes, la **parte de equipo**, distinguen a cada una.
+
+</Explica>
+
+<Explica concepto="cidr">
+
+En la notación **CIDR** (*Classless Inter-Domain Routing*), una subred se escribe como `a.b.c.d/x`, con
+x los bits de la parte de red, de 0 a 32. A diferencia del tema 5, x puede ser cualquier número, no solo 8,
+16 o 24: con `/26`, la parte de red son los 26 primeros bits, y la de equipo, los 6 últimos.
+
+</Explica>
+
+<Explica concepto="mascara">
+
+La **máscara** de una subred es otra forma de escribir su longitud: 32 bits con unos en la parte de red y
+ceros en la de equipo, escrita también en decimal con puntos. `/24` es `255.255.255.0`; `/26` es
+`255.255.255.192`, porque el último byte es 11000000, que vale 128 + 64.
+
+| Prefijo | Último byte de la máscara | Máscara |
+|---|---|---|
+| `/24` | 00000000 | `255.255.255.0` |
+| `/25` | 10000000 | `255.255.255.128` |
+| `/26` | 11000000 | `255.255.255.192` |
+| `/27` | 11100000 | `255.255.255.224` |
+| `/28` | 11110000 | `255.255.255.240` |
+
+</Explica>
+
+<Diagrama nombre="tema-6/bits" />
+
+<Explica concepto="direccion-de-red">
+
+La **dirección de red** de una subred es la que tiene a cero toda la parte de equipo: la primera del
+bloque. Para sacarla a partir de una dirección cualquiera, se dejan los bits de red y se ponen a cero los
+de equipo. No se asigna a ninguna interfaz: nombra la subred.
+
+</Explica>
+
+<Explica concepto="direccion-de-difusion">
+
+La **dirección de difusión** (*broadcast*) de una subred es la que tiene a uno toda la parte de equipo: la
+última del bloque. Un datagrama enviado a ella llega a todas las interfaces de la subred. Tampoco se
+asigna a ninguna interfaz.
+
+Por eso, con h bits de equipo caben **2ʰ − 2** interfaces: hay 2ʰ direcciones, menos la de red y la de
+difusión.
+
+</Explica>
+
+**Ejemplo.** La facultad tiene el bloque `198.51.100.0/24` y lo parte en cuatro subredes `/26`, de 64
+direcciones cada una:
+
+| Subred | Dirección de red | Difusión | Interfaces |
+|---|---|---|---|
+| Aulas | `198.51.100.0/26` | `198.51.100.63` | 62 |
+| Laboratorios | `198.51.100.64/26` | `198.51.100.127` | 62 |
+| Despachos | `198.51.100.128/26` | `198.51.100.191` | 62 |
+| Wi-Fi | `198.51.100.192/26` | `198.51.100.255` | 62 |
+
+¿En qué subred está `198.51.100.77`? Con `/26`, los dos primeros bits del último byte son de red: 77 es
+**01**001101, así que su parte de red acaba en 01, y su dirección de red es 01000000, es decir, 64: está
+en la de laboratorios. Un atajo: las subredes `/26` empiezan cada 64, y 77 está entre 64 y 127.
+
+<Diagrama nombre="tema-6/facultad" />
+
+Cada subred tiene una interfaz del router de la facultad, con una dirección de su bloque. Un equipo de
+los laboratorios que quiere llegar a otro de su subred le envía la trama directamente; si el destino
+está en otra subred, la envía al router.
+
+<Explica concepto="puerta-de-enlace">
+
+La **puerta de enlace** (o router por defecto) de un equipo es la interfaz del router de su subred. Es
+adonde el equipo envía todo lo que va fuera de su subred: el equipo mira si el destino tiene su mismo
+prefijo y, si no, lo manda a la puerta de enlace.
+
+</Explica>
+
+## De dónde salen los bloques
+
+<Explica concepto="clases-de-direcciones">
+
+Hasta que llegó CIDR, en 1993, la parte de red solo podía medir 8, 16 o 24 bits, según la **clase** de la
+dirección, que se veía en el primer número:
+
+| Clase | Primer número | Parte de red |
+|---|---|---|
+| A | 0 a 127 | 8 bits |
+| B | 128 a 191 | 16 bits |
+| C | 192 a 223 | 24 bits |
+
+Las direcciones de 224 a 239 (clase D) eran de multidifusión, y las de más arriba (E), reservadas. Una
+organización con 2000 equipos no cabía en una C, de 254, y recibía una B, de 65 534: se desperdiciaban
+muchísimas direcciones. CIDR acabó con eso, aunque todavía se oye hablar de "una clase C" para decir
+un `/24`.
+
+</Explica>
+
+<Explica concepto="registro-regional">
+
+Las direcciones se reparten en cascada. La **IANA**, que depende de la ICANN, da bloques grandes a los
+cinco **registros regionales de Internet** (RIR): RIPE NCC para Europa, Oriente Medio y Asia Central,
+ARIN para Estados Unidos, Canadá y parte del Caribe, LACNIC para Latinoamérica y el resto del Caribe, APNIC para Asia y el Pacífico, y AFRINIC
+para África. Cada registro da bloques a los proveedores y grandes organizaciones de su zona, y cada
+proveedor los parte para sus clientes. Las direcciones IPv4 libres se agotaron en la década de 2010:
+ahora se reutilizan, se compran y se venden, y se ahorran con NAT (tema 7).
+
+</Explica>
+
+<Explica concepto="agregacion-de-rutas">
+
+La **agregación de rutas** es anunciar con un solo prefijo muchos bloques más pequeños que están dentro.
+Si un proveedor tiene `172.20.0.0/16` y lo reparte en bloques `/24` para sus clientes, al resto de
+Internet le basta con una fila: "`172.20.0.0/16`, por aquí". Las tablas de reenvío de los demás no
+necesitan una fila por cliente. Si un cliente se va a otro proveedor con su bloque, ese otro anuncia el
+`/24`, y por el [[prefijo-mas-largo|prefijo más largo]] el tráfico de ese bloque va al nuevo.
+
+</Explica>
+
+<Explica concepto="direcciones-especiales">
+
+Algunas direcciones tienen un uso fijo:
+
+- `127.0.0.1` (en general, `127.0.0.0/8`): el **propio equipo** (*loopback*). Lo que se envía ahí no sale
+  a la red.
+- `255.255.255.255`: difusión en la subred del equipo, aunque no se sepa cuál es.
+- `0.0.0.0`: "este equipo", cuando aún no tiene dirección.
+- `169.254.0.0/16`: la que se pone un equipo a sí mismo cuando no consigue ninguna; con ella solo llega a
+  su enlace.
+- `192.0.2.0/24`, `198.51.100.0/24` y `203.0.113.0/24`: reservadas para documentación y ejemplos, como
+  los de esta asignatura.
+
+Las direcciones privadas, como `192.168.0.0/16` o `10.0.0.0/8`, se ven en el tema 7.
+
+</Explica>
+
+## DHCP: una dirección para cada equipo
+
+<Explica concepto="dhcp">
+
+**DHCP** (*Dynamic Host Configuration Protocol*) es el protocolo con el que un equipo que se une a una red
+recibe su configuración sin que nadie la escriba a mano: su dirección IP, la máscara, la puerta de enlace
+y el servidor de nombres (DNS, tema 12). Va sobre UDP, y se hace en cuatro mensajes:
+
+1. **Descubrimiento** (*discover*): el equipo, que aún no tiene dirección, envía desde `0.0.0.0` a la
+   difusión `255.255.255.255`: "¿hay algún servidor DHCP?".
+2. **Oferta** (*offer*): cada servidor que lo oye propone una dirección libre y su configuración.
+3. **Petición** (*request*): el equipo elige una oferta y la pide, otra vez por difusión, para que los demás
+   servidores sepan que no ha elegido la suya.
+4. **Confirmación** (*ACK*): el servidor elegido confirma, y desde ese momento el equipo usa la dirección.
+
+La dirección no es para siempre: se da en **concesión** por un tiempo, por ejemplo unas horas, y el
+equipo la renueva antes de que acabe si sigue en la red. Si se va, la dirección vuelve a quedar libre
+para otro.
+
+</Explica>
+
+<Diagrama nombre="tema-6/dhcp" />
+
+En casa, el servidor DHCP suele ser la caja del operador; en la facultad, un servidor de la red. Por eso
+el portátil tiene una dirección en casa y otra en la facultad, mientras su
+[[direccion-mac|dirección MAC]] es la misma.
+
+## Para practicar
+
+1. Pasa `10.200.33.130` a binario, byte a byte.
+2. ¿Qué máscara corresponde a `/27`? ¿Cuántas interfaces caben en una subred `/27`?
+3. ¿En qué subred `/26` del ejemplo de la facultad está `198.51.100.190`? ¿Cuál es su dirección de
+   difusión?
+4. ¿Están `192.0.2.20/28` y `192.0.2.30/28` en la misma subred? ¿Y `192.0.2.30/28` y `192.0.2.33/28`?
+5. ¿Por qué el primer mensaje de DHCP sale de `0.0.0.0` y va a `255.255.255.255`?

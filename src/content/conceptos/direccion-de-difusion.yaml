@@ -1,0 +1,23 @@
+nombre:
+  es: Dirección de difusión
+  en: Broadcast address
+tipo: definicion
+definicion:
+  es: 'La dirección de una subred con toda la parte de equipo a uno: la última del bloque. Lo que se envía a ella llega a todas las interfaces de la subred. Con h bits de equipo caben 2ʰ − 2 interfaces.'
+  en: 'A subnet''s address with the whole host part set to one: the last one in the block. What is sent to it reaches every interface in the subnet. With h host bits, 2ʰ − 2 interfaces fit.'
+formula: $n = 2^h - 2$
+ejemplo:
+  es: En 198.51.100.64/26, la difusión es 198.51.100.127, y caben 2⁶ − 2 = 62 interfaces.
+  en: In 198.51.100.64/26, the broadcast is 198.51.100.127, and 2⁶ − 2 = 62 interfaces fit.
+alias:
+  es:
+  - broadcast
+  - difusión
+  en:
+  - broadcast
+relacionados:
+- direccion-de-red
+- subred
+errores:
+- es: 'Contar 2ʰ interfaces: hay que restar la dirección de red y la de difusión.'
+  en: 'Counting 2ʰ interfaces: the network and broadcast addresses have to be subtracted.'

@@ -1,0 +1,25 @@
+nombre:
+  es: Máscara
+  en: Subnet mask
+tipo: definicion
+definicion:
+  es: 'Otra forma de escribir la longitud de una subred: 32 bits con unos en la parte de red y ceros en la de equipo, en decimal con puntos.'
+  en: 'Another way to write a subnet''s length: 32 bits with ones in the network part and zeros in the host part, in dotted decimal.'
+ejemplo:
+  es: /26 es 255.255.255.192, porque el último byte es 11000000 = 128 + 64.
+  en: /26 is 255.255.255.192, because the last byte is 11000000 = 128 + 64.
+alias:
+  es:
+  - máscara de subred
+  - máscara de red
+  - netmask
+  en:
+  - netmask
+  - mask
+relacionados:
+- cidr
+- subred
+- direccion-de-red
+errores:
+- es: 'Escribir 255.255.255.26 para /26: el último byte no es la longitud, sino los bits a uno, 11000000 = 192.'
+  en: 'Writing 255.255.255.26 for /26: the last byte is not the length but the bits set to one, 11000000 = 192.'

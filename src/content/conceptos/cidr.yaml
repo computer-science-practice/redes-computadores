@@ -1,0 +1,27 @@
+nombre:
+  es: CIDR
+  en: CIDR
+tipo: definicion
+definicion:
+  es: 'Classless Inter-Domain Routing: la forma de escribir una subred como a.b.c.d/x, con x los bits de la parte de red, de 0 a 32. x puede ser cualquier número, no solo 8, 16 o 24.'
+  en: 'Classless Inter-Domain Routing: the way to write a subnet as a.b.c.d/x, with x the bits of the network part, from 0 to 32. x can be any number, not only 8, 16 or 24.'
+ejemplo:
+  es: '198.51.100.64/26: 26 bits de red y 6 de equipo, 64 direcciones.'
+  en: '198.51.100.64/26: 26 network bits and 6 host bits, 64 addresses.'
+alias:
+  es:
+  - notación CIDR
+  - longitud de prefijo
+  - /x
+  en:
+  - CIDR notation
+  - prefix length
+  - /x
+relacionados:
+- mascara
+- subred
+- clases-de-direcciones
+- prefijo
+errores:
+- es: 'Pensar que /26 son 26 direcciones: son 26 bits de red, y quedan 2⁶ = 64 direcciones.'
+  en: 'Thinking /26 means 26 addresses: it means 26 network bits, which leaves 2⁶ = 64 addresses.'

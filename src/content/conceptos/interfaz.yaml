@@ -1,0 +1,21 @@
+nombre:
+  es: Interfaz
+  en: Interface
+tipo: definicion
+definicion:
+  es: La conexión de un equipo con un enlace, como la tarjeta Wi-Fi de un portátil o cada toma de cable de un router. Cada interfaz lleva su propia dirección IP.
+  en: A device's connection to a link, such as a laptop's Wi-Fi card or each cable socket of a router. Each interface has its own IP address.
+ejemplo:
+  es: Un router con cuatro enlaces tiene cuatro interfaces y cuatro direcciones IP.
+  en: A router with four links has four interfaces and four IP addresses.
+alias:
+  es:
+  - interfaz de red
+  en:
+  - network interface
+relacionados:
+- direccion-ip
+- puerta-de-enlace
+errores:
+- es: 'Pensar que la dirección IP es del equipo: es de cada interfaz, y un equipo puede tener varias.'
+  en: 'Thinking the IP address belongs to the device: it belongs to each interface, and a device can have several.'

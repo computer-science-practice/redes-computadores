@@ -1,0 +1,25 @@
+nombre:
+  es: Segmento
+  en: Segment
+tipo: definicion
+definicion:
+  es: 'La unidad de datos de la capa de transporte: el mensaje, o un trozo de él, con la cabecera de TCP o de UDP.'
+  en: 'The data unit of the transport layer: the message, or a piece of it, with the TCP or UDP header.'
+ejemplo:
+  es: Una página de 1 MB sale del servidor en cientos de segmentos TCP.
+  en: A 1 MB page leaves the server in hundreds of TCP segments.
+alias:
+  es:
+  - segmento TCP
+  - segmento UDP
+  en:
+  - TCP segment
+  - UDP segment
+relacionados:
+- capa-de-transporte
+- mensaje
+- datagrama
+- encapsulado
+errores:
+- es: 'Confundirlo con el datagrama: el segmento es de transporte; el datagrama, de red, y lleva el segmento dentro.'
+  en: 'Mixing it up with the datagram: the segment is transport; the datagram is network, and carries the segment inside.'

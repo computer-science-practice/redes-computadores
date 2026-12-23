@@ -1,0 +1,24 @@
+nombre:
+  es: Sobrecarga de las cabeceras
+  en: Header overhead
+tipo: definicion
+definicion:
+  es: 'La parte de lo enviado que son cabeceras y no datos de la aplicación. La eficiencia es la parte que sí son datos: datos / (datos + cabeceras).'
+  en: 'The part of what is sent that is headers and not application data. The efficiency is the part that is data: data / (data + headers).'
+ejemplo:
+  es: '1460 bytes de datos con TCP (20), IPv4 (20) y Ethernet (18) ocupan 1518 bytes: eficiencia 1460 / 1518, un 96,18 %.'
+  en: '1460 bytes of data with TCP (20), IPv4 (20) and Ethernet (18) take 1518 bytes: efficiency 1460 / 1518, 96,18 %.'
+alias:
+  es:
+  - sobrecarga
+  - eficiencia
+  - overhead
+  en:
+  - overhead
+  - efficiency
+relacionados:
+- encapsulado
+- trama
+errores:
+- es: 'Olvidar la cola de Ethernet: la trama añade 18 bytes, 14 de cabecera y 4 de cola, no 14.'
+  en: 'Forgetting the Ethernet trailer: the frame adds 18 bytes, 14 of header and 4 of trailer, not 14.'

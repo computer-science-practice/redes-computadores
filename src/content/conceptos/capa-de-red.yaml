@@ -1,0 +1,31 @@
+nombre:
+  es: Capa de red
+  en: Network layer
+tipo: definicion
+definicion:
+  es: La capa que lleva los datos de un equipo a otro a través de routers, aunque estén en redes distintas. Su protocolo es IP, su cabecera lleva las direcciones IP y su unidad de datos es el datagrama. No garantiza la entrega.
+  en: The layer that carries data from one machine to another through routers, even across different networks. Its protocol is IP, its header carries the IP addresses and its data unit is the datagram. It does not guarantee delivery.
+ejemplo:
+  es: Cada router mira la dirección IP de destino del datagrama y decide por qué enlace sigue.
+  en: Each router looks at the datagram's destination IP address and decides which link it goes on.
+alias:
+  es:
+  - red
+  - capa 3
+  - IP
+  - ICMP
+  - dirección IP
+  en:
+  - network
+  - layer 3
+  - IP
+  - ICMP
+  - IP address
+relacionados:
+- pila-de-internet
+- datagrama
+- capa-de-enlace
+- traceroute
+errores:
+- es: 'Pensar que IP asegura que los paquetes lleguen: pueden perderse, repetirse o llegar desordenados; si hace falta, lo arregla TCP.'
+  en: 'Thinking IP makes sure packets arrive: they can be lost, duplicated or arrive out of order; if needed, TCP fixes it.'

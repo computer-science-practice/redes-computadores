@@ -1,0 +1,32 @@
+nombre:
+  es: Pila de Internet
+  en: Internet protocol stack
+tipo: definicion
+definicion:
+  es: 'Las cinco capas de Internet, de arriba abajo: aplicación, transporte, red, enlace y física. Algunos textos juntan enlace y física y hablan de cuatro.'
+  en: 'The five layers of the Internet, from top to bottom: application, transport, network, link and physical. Some texts merge link and physical and speak of four.'
+ejemplo:
+  es: HTTP es de aplicación; TCP y UDP, de transporte; IP, de red; Ethernet y Wi-Fi, de enlace.
+  en: HTTP is application; TCP and UDP, transport; IP, network; Ethernet and Wi-Fi, link.
+alias:
+  es:
+  - pila TCP/IP
+  - modelo TCP/IP
+  - pila de protocolos
+  - cinco capas
+  en:
+  - TCP/IP stack
+  - TCP/IP model
+  - protocol stack
+  - five layers
+relacionados:
+- arquitectura-en-capas
+- modelo-osi
+- capa-de-aplicacion
+- capa-de-transporte
+- capa-de-red
+- capa-de-enlace
+- capa-fisica
+errores:
+- es: 'Contar siete capas en Internet: esas son las de OSI; la pila de Internet no tiene presentación ni sesión.'
+  en: 'Counting seven layers in the Internet: those are OSI''s; the Internet stack has no presentation or session layer.'

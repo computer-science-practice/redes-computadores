@@ -1,0 +1,25 @@
+nombre:
+  es: Datagrama
+  en: Datagram
+tipo: definicion
+definicion:
+  es: 'La unidad de datos de la capa de red: un segmento con la cabecera de IP, que lleva las direcciones IP de origen y destino. Es lo que en general se llama paquete.'
+  en: 'The data unit of the network layer: a segment with the IP header, which carries the source and destination IP addresses. It is what is generally called a packet.'
+ejemplo:
+  es: El mismo datagrama cruza todos los routers del camino, cada vez dentro de una trama distinta.
+  en: The same datagram crosses every router on the path, each time inside a different frame.
+alias:
+  es:
+  - datagrama IP
+  - paquete IP
+  en:
+  - IP datagram
+  - IP packet
+relacionados:
+- capa-de-red
+- segmento
+- trama
+- paquete
+errores:
+- es: 'Pensar que el router cambia las direcciones IP del datagrama en cada salto: cambia la trama, no el datagrama (salvo lo que se ve en el tema 7).'
+  en: 'Thinking the router changes the datagram''s IP addresses at each hop: it changes the frame, not the datagram (except for what is seen in topic 7).'

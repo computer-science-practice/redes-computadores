@@ -13,7 +13,7 @@ A condensed version of each topic, for revision.
 1. [What the Internet is](tema-1/)
 2. [The network core](tema-2/)
 3. [Delay and loss](tema-3/)
-4. Layers and encapsulation
+4. [Layers and encapsulation](tema-4/)
 
 ## Network and transport
 

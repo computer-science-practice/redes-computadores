@@ -13,7 +13,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican uno a
 1. [Qué es Internet](tema-1/)
 2. [El núcleo de la red](tema-2/)
 3. [Retardos y pérdidas](tema-3/)
-4. Capas y encapsulado
+4. [Capas y encapsulado](tema-4/)
 
 ## Red y transporte
 

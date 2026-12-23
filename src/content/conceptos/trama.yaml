@@ -1,0 +1,27 @@
+nombre:
+  es: Trama
+  en: Frame
+tipo: definicion
+definicion:
+  es: 'La unidad de datos de la capa de enlace: un datagrama con la cabecera del enlace, que lleva las direcciones MAC, y casi siempre una cola con un código para detectar errores.'
+  en: 'The data unit of the link layer: a datagram with the link header, which carries the MAC addresses, and almost always a trailer with a code to detect errors.'
+ejemplo:
+  es: En Ethernet, la trama añade 14 bytes de cabecera y 4 de cola.
+  en: In Ethernet, the frame adds a 14-byte header and a 4-byte trailer.
+alias:
+  es:
+  - trama Ethernet
+  - trama Wi-Fi
+  - cola
+  en:
+  - Ethernet frame
+  - Wi-Fi frame
+  - trailer
+relacionados:
+- capa-de-enlace
+- datagrama
+- direccion-mac
+- encapsulado
+errores:
+- es: 'Pensar que la trama llega intacta al destino: cada router la deshace y hace otra para el enlace siguiente.'
+  en: 'Thinking the frame reaches the destination intact: each router takes it apart and builds another for the next link.'

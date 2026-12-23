@@ -1,0 +1,30 @@
+nombre:
+  es: Capa de transporte
+  en: Transport layer
+tipo: definicion
+definicion:
+  es: La capa que lleva los datos de un programa de un equipo final a un programa del otro. TCP lo entrega todo y en orden; UDP solo envía. Su unidad de datos es el segmento, y su cabecera lleva los puertos.
+  en: The layer that carries data from a program on one end system to a program on the other. TCP delivers everything and in order; UDP just sends. Its data unit is the segment, and its header carries the ports.
+ejemplo:
+  es: Si se pierde un paquete de una descarga por TCP, TCP lo vuelve a enviar sin que el navegador se entere.
+  en: If a packet of a download over TCP is lost, TCP sends it again without the browser noticing.
+alias:
+  es:
+  - transporte
+  - capa 4
+  - TCP
+  - UDP
+  - puerto
+  en:
+  - transport
+  - layer 4
+  - TCP
+  - UDP
+  - port
+relacionados:
+- pila-de-internet
+- segmento
+- capa-de-red
+errores:
+- es: 'Pensar que la capa de transporte trabaja en los routers: solo está en los equipos finales.'
+  en: 'Thinking the transport layer works in routers: it is only in end systems.'

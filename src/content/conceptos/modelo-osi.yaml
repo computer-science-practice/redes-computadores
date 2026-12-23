@@ -1,0 +1,29 @@
+nombre:
+  es: Modelo OSI
+  en: OSI model
+tipo: definicion
+definicion:
+  es: 'Modelo de referencia de siete capas que publicó la ISO en 1984: física, enlace de datos, red, transporte, sesión, presentación y aplicación. Sus protocolos casi no se usan, pero sus números sí.'
+  en: 'A seven-layer reference model published by ISO in 1984: physical, data link, network, transport, session, presentation and application. Its protocols are hardly used, but its numbers are.'
+ejemplo:
+  es: Un "switch de capa 2" trabaja con tramas; un problema "de capa 1" es un cable roto.
+  en: A "layer 2 switch" works with frames; a "layer 1" problem is a broken cable.
+alias:
+  es:
+  - OSI
+  - ISO
+  - siete capas
+  - capa de presentación
+  - capa de sesión
+  en:
+  - OSI
+  - ISO
+  - seven layers
+  - presentation layer
+  - session layer
+relacionados:
+- pila-de-internet
+- arquitectura-en-capas
+errores:
+- es: 'Pensar que Internet tiene capas de presentación y de sesión: sus tareas (formato, cifrado, organizar el diálogo) las hace cada aplicación si las necesita.'
+  en: 'Thinking the Internet has presentation and session layers: their tasks (format, encryption, organising the dialogue) are done by each application if it needs them.'

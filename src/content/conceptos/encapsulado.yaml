@@ -1,0 +1,32 @@
+nombre:
+  es: Encapsulado
+  en: Encapsulation
+tipo: definicion
+definicion:
+  es: Al bajar por la pila, cada capa pone su cabecera delante de lo que le da la capa de arriba, su carga útil; al subir, cada capa quita la suya. Cada paquete de cada capa es una unidad de datos de protocolo (PDU).
+  en: Going down the stack, each layer puts its header in front of what the layer above gives it, its payload; going up, each layer removes its own. Each packet of each layer is a protocol data unit (PDU).
+ejemplo:
+  es: Una petición HTTP va dentro de un segmento TCP, que va dentro de un datagrama IP, que va dentro de una trama Wi-Fi.
+  en: An HTTP request goes inside a TCP segment, which goes inside an IP datagram, which goes inside a Wi-Fi frame.
+alias:
+  es:
+  - cabecera
+  - carga útil
+  - desencapsulado
+  - PDU
+  - unidad de datos de protocolo
+  en:
+  - header
+  - payload
+  - decapsulation
+  - PDU
+  - protocol data unit
+relacionados:
+- mensaje
+- segmento
+- datagrama
+- trama
+- sobrecarga-de-cabeceras
+errores:
+- es: 'Pensar que cada capa lee las cabeceras de las demás: cada una lee solo la suya y pasa el resto sin mirarlo.'
+  en: 'Thinking each layer reads the other layers'' headers: each reads only its own and passes the rest on without looking at it.'

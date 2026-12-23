@@ -1,0 +1,19 @@
+nombre:
+  es: Mensaje
+  en: Message
+tipo: definicion
+definicion:
+  es: La unidad de datos de la capa de aplicación, como una petición del navegador o la página que devuelve el servidor.
+  en: The data unit of the application layer, such as a browser request or the page the server sends back.
+ejemplo:
+  es: Un correo con un adjunto grande es un solo mensaje, aunque viaje en muchos segmentos.
+  en: An email with a large attachment is a single message, even though it travels in many segments.
+alias:
+  es:
+  - mensaje de aplicación
+  en:
+  - application message
+relacionados:
+- capa-de-aplicacion
+- segmento
+- encapsulado

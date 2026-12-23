@@ -1,0 +1,31 @@
+nombre:
+  es: Capa de enlace
+  en: Link layer
+tipo: definicion
+definicion:
+  es: La capa que lleva los datos de un equipo al siguiente por un solo enlace, con un protocolo para cada tipo de enlace, como Ethernet o Wi-Fi. Usa las direcciones MAC y su unidad de datos es la trama.
+  en: The layer that carries data from one machine to the next over a single link, with a protocol for each kind of link, such as Ethernet or Wi-Fi. It uses MAC addresses and its data unit is the frame.
+ejemplo:
+  es: Del portátil al router de casa, la trama es de Wi-Fi; del router al proveedor, de otro protocolo.
+  en: From the laptop to the home router the frame is Wi-Fi; from the router to the provider, another protocol.
+alias:
+  es:
+  - enlace
+  - enlace de datos
+  - capa 2
+  - Ethernet
+  - Wi-Fi
+  en:
+  - link
+  - data link
+  - layer 2
+  - Ethernet
+  - Wi-Fi
+relacionados:
+- pila-de-internet
+- trama
+- direccion-mac
+- capa-fisica
+errores:
+- es: 'Pensar que las direcciones MAC llevan un paquete de un extremo a otro de Internet: solo sirven dentro de un enlace; en cada salto, la trama es nueva.'
+  en: 'Thinking MAC addresses carry a packet across the Internet: they only work within a link; at each hop, the frame is new.'

@@ -1,0 +1,250 @@
+---
+title: 'Topic 4. Layers and encapsulation'
+description: How a network's work is divided into layers. The Internet stack and its five layers, the OSI model, encapsulation (message, segment, datagram and frame), which layers each machine has and how much space headers take.
+sidebar:
+  label: '4. Layers and encapsulation'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+A student in the flat opens the university website on her laptop. For the page to arrive, the browser
+has to ask for it in the format the server understands, something has to make sure no piece gets lost,
+something has to choose the path between routers, and something has to turn the bits into radio waves
+for the Wi-Fi. If a single program did all that, replacing the Wi-Fi with a cable would mean changing
+the browser too.
+
+Networks are not built like that: they divide the work into **layers**, each with its own task and its
+own [[protocolo|protocols]]. This topic presents the layers of the Internet, the OSI model, and what
+happens to data as it goes down and up through them.
+
+## Why layers
+
+<Explica concepto="arquitectura-en-capas">
+
+In a **layered architecture**, each layer does one part of the work and relies only on the layer below:
+
+- Each layer offers a **service** to the layer above. For example, "take this data to the other machine,
+  in order".
+- To provide it, it uses the service of the layer below, without knowing how that is achieved.
+- The protocols of a layer talk to **the same layer on the other machine**: the browser, to the web
+  server; the part that makes sure nothing is lost, to its peer on the server.
+
+The great advantage is that a layer can be changed without touching the others: the browser works the
+same over Wi-Fi, cable or 5G, because that is several layers further down. The price is that each layer
+adds its own control information, and that sometimes two layers do similar jobs, such as checking for
+errors.
+
+</Explica>
+
+## The Internet stack
+
+<Explica concepto="pila-de-internet">
+
+The **Internet stack** (or TCP/IP stack) has five layers. From top to bottom:
+
+| Layer | What it does | Protocols |
+|---|---|---|
+| 5. Application | The programs and what they say to each other | HTTP, SMTP, DNS |
+| 4. Transport | Carries data between programs on two end systems | TCP, UDP |
+| 3. Network | Carries data from one machine to another, through routers | IP |
+| 2. Link | Carries data from one machine to the next, over a link | Ethernet, Wi-Fi |
+| 1. Physical | Carries the bits over the medium | each medium, its own |
+
+The collection of protocols of all the layers is called the **protocol stack**. Some texts merge the
+link and physical layers into one, "network access", and speak of a four-layer TCP/IP model. It is the
+same idea, divided differently.
+
+</Explica>
+
+<Explica concepto="capa-de-aplicacion">
+
+The **application layer** is the layer of the programs that use the network and the protocols they
+talk with: the browser and the web server, with HTTP; mail servers, with SMTP; translating names such as
+`www.example.com`, with DNS. It is the only layer that can be seen: the others work for it. Topics 9 to
+13 cover it in depth.
+
+</Explica>
+
+<Explica concepto="capa-de-transporte">
+
+The **transport layer** carries data from a program on one end system to a program on the other. It has
+two main protocols:
+
+- **TCP** delivers everything, without losses and in order: if a packet is lost, it sends it again.
+- **UDP** just sends: it checks neither that data arrives nor the order. It is simpler and faster.
+
+Since a machine has many programs using the network at once, the transport header carries some numbers,
+the **ports**, that say which program the data comes from and which it goes to. This is covered in
+topic 8.
+
+</Explica>
+
+<Explica concepto="capa-de-red">
+
+The **network layer** carries data from one machine to another, even if they are on different networks
+with many routers in between. Its protocol is **IP**: the header carries the source and destination IP
+addresses (the ones from topic 1, used to reach other networks), and each router looks at the
+destination one to decide where to send it next. The hop counter used by [[traceroute|traceroute]] and
+the **ICMP** warnings also belong to this layer. IP promises nothing: a packet may be lost, arrive twice
+or arrive out of order. Topics 5 to 7 cover it in depth.
+
+</Explica>
+
+<Explica concepto="capa-de-enlace">
+
+The **link layer** carries data from one machine to the next over a single link: from the laptop to the
+home router, from one router to the next. Each kind of link has its own protocol: **Ethernet** on cable,
+**Wi-Fi** over radio. [[direccion-mac|MAC addresses]] belong to this layer: they only work within the
+link.
+
+</Explica>
+
+<Explica concepto="capa-fisica">
+
+The **physical layer** carries each bit from one end of the link to the other: it decides how a 0 and a
+1 are represented on the [[medios-fisicos|medium]], as voltages on copper, light pulses in fibre or radio
+waves. That is why Ethernet has several physical layers, one for each kind of cable.
+
+</Explica>
+
+## The OSI model
+
+<Explica concepto="modelo-osi">
+
+The **OSI model** (*Open Systems Interconnection*) is a seven-layer reference model published by ISO in
+1984. Below the application layer it puts two more that the Internet stack does not have:
+
+| OSI | Internet stack |
+|---|---|
+| 7. Application | Application |
+| 6. Presentation | (inside the application) |
+| 5. Session | (inside the application) |
+| 4. Transport | Transport |
+| 3. Network | Network |
+| 2. Data link | Link |
+| 1. Physical | Physical |
+
+- The **presentation layer** deals with the format of the data, so that both machines understand it the
+  same way: how it is encoded, whether it is compressed or encrypted.
+- The **session layer** organises the dialogue: who speaks, points to resume from if it is cut off.
+
+The Internet leaves those two tasks to each application, which does them if it needs them. OSI's
+protocols are hardly used, but its numbers are: a "layer 2 switch" works with frames, a "layer 3" one can
+route like a router, and a "layer 1" problem is a broken cable.
+
+</Explica>
+
+## Encapsulation
+
+<Explica concepto="encapsulado">
+
+When sending, data goes down the stack and each layer puts its **header** in front of it, with the
+information its peer on the other side needs. What it receives from the layer above, without looking at
+it, is its **payload**. That is **encapsulation**: each layer puts the packet of the layer above inside
+its own.
+
+When receiving, it works the other way round: each layer reads and removes its header, and passes the
+payload up to the layer above. Each packet of each layer is called, in general, a **protocol data unit**
+(PDU), and in each layer it has its own name.
+
+</Explica>
+
+<Explica concepto="mensaje">
+
+A **message** is the data unit of the application layer: for example, the request the browser sends or
+the page the server sends back.
+
+</Explica>
+
+<Explica concepto="segmento">
+
+A **segment** is the data unit of the transport layer: the message, or a piece of it, with the TCP or UDP
+header. A large message is spread over many segments.
+
+</Explica>
+
+<Explica concepto="datagrama">
+
+A **datagram** is the data unit of the network layer: a segment with the IP header. It is what earlier
+topics called, in general, a [[paquete|packet]].
+
+</Explica>
+
+<Explica concepto="trama">
+
+A **frame** is the data unit of the link layer: a datagram with the link header (Ethernet, Wi-Fi), which
+carries the MAC addresses, and almost always a **trailer** at the end, with a code to detect whether any
+bit arrived wrong. The physical layer adds no header: it sends the frame's bits.
+
+</Explica>
+
+Watch out for the names: some texts also call what UDP sends a datagram, and in everyday speech
+everything is a "packet". In this course: message, segment, datagram and frame, from top to bottom.
+
+**Example.** When the student asks for the page:
+
+1. The browser writes the HTTP request: a **message**.
+2. TCP puts its header on it, with the browser's port and the web server's: a **segment**.
+3. IP puts its own, with the laptop's IP address and the server's: a **datagram**.
+4. Wi-Fi puts its own, with the laptop's MAC address and the home router's, and a trailer: a **frame**.
+5. The Wi-Fi card sends it bit by bit over radio.
+
+At the server, which is on a cable, the path is followed upwards: Ethernet removes its header and
+trailer, IP its own, TCP its own, and the web server receives the request just as the browser wrote it.
+The frame that reaches it is not the one that left the laptop, as shown next.
+
+## Which layers each machine has
+
+Not every machine has all five layers:
+
+| Machine | Layers |
+|---|---|
+| [[equipo-final|End system]] (laptop, server) | All five |
+| Router | Physical, link and network |
+| Switch | Physical and link |
+
+A router receives a frame, removes the link header, reads the datagram's IP header to decide where it
+goes next, subtracts one from the hop counter and puts the datagram back into a **new frame** for the next
+link. That is why, at each hop, the frame's MAC addresses change and the datagram's IP addresses do not.
+And if the two links are of different kinds, such as the home Wi-Fi and the provider's fibre, the frame
+that leaves is not even of the same protocol as the one that came in.
+
+A switch only looks at the link header: it forwards the frame as it is, without opening the datagram.
+The home router is really several things in one box: router, switch and Wi-Fi access point, and it does
+something more with the headers, which topic 7 covers.
+
+## How much space headers take
+
+<Explica concepto="sobrecarga-de-cabeceras">
+
+Headers travel over the network just like data, and use up rate. The **header overhead** is the part of
+what is sent that is not application data. The **efficiency** is the other part:
+
+**efficiency = data / (data + headers)**
+
+Without options, the TCP header takes 20 bytes; UDP's, 8; IPv4's, 20, and Ethernet adds 18: 14 of header
+and 4 of trailer. The payload of an Ethernet frame is at most 1500 bytes.
+
+</Explica>
+
+**Example.** The desktop computer in the flat is on an Ethernet cable.
+
+- When downloading a file, each TCP segment carries 1460 bytes of data: with TCP that makes 1480, with IP
+  1500 (exactly what fits in the frame) and with Ethernet 1518. The efficiency is 1460 / 1518, 96,18 %.
+- The game sends 50-byte messages over UDP: with UDP that makes 58, with IP 78 and with Ethernet 96. The
+  efficiency is 50 / 96, 52,08 %: almost half of what is sent is headers.
+
+Headers weigh little with large packets and a lot with small ones.
+
+## Practice
+
+1. Which layer of the Internet stack does each of these work in: HTTP, IP, Ethernet, TCP, the light
+   pulses in the fibre?
+2. Which two layers does the OSI model have that the Internet stack does not? Who does their tasks on the
+   Internet?
+3. A datagram crosses three routers. How many different frames carry it? Does its destination IP address
+   change along the way?
+4. A switch receives a frame. Which headers does it read?
+5. A 200-byte message is sent over TCP, IPv4 and Ethernet, without options. How many bytes does the frame
+   take? What is the efficiency?

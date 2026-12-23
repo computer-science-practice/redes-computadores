@@ -1,0 +1,28 @@
+nombre:
+  es: Capa física
+  en: Physical layer
+tipo: definicion
+definicion:
+  es: 'La capa que lleva cada bit de un extremo del enlace al otro: decide cómo se representan el 0 y el 1 en el medio, como tensiones, pulsos de luz u ondas de radio. No añade cabecera.'
+  en: 'The layer that carries each bit from one end of the link to the other: it decides how 0 and 1 are represented on the medium, as voltages, light pulses or radio waves. It adds no header.'
+ejemplo:
+  es: Ethernet tiene una capa física distinta para el cable de cobre y para la fibra.
+  en: Ethernet has a different physical layer for copper cable and for fibre.
+alias:
+  es:
+  - física
+  - capa 1
+  - bits
+  - señal
+  en:
+  - physical
+  - layer 1
+  - bits
+  - signal
+relacionados:
+- pila-de-internet
+- medios-fisicos
+- capa-de-enlace
+errores:
+- es: 'Pensar que la capa física es el cable: el cable es el medio; la capa física es cómo se envían los bits por él.'
+  en: 'Thinking the physical layer is the cable: the cable is the medium; the physical layer is how the bits are sent over it.'

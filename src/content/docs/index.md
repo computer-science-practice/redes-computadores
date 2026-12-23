@@ -37,7 +37,7 @@ orden.
 1. [Qué es Internet](temario/tema-1/) · [resumen](resumen/tema-1/) · [ejercicios](ejercicios/tema-1/) · [examen](ejercicios/tema-1/examen/)
 2. [El núcleo de la red](temario/tema-2/) · [resumen](resumen/tema-2/) · [ejercicios](ejercicios/tema-2/) · [examen](ejercicios/tema-2/examen/)
 3. [Retardos y pérdidas](temario/tema-3/) · [resumen](resumen/tema-3/) · [ejercicios](ejercicios/tema-3/) · [examen](ejercicios/tema-3/examen/)
-4. Capas y encapsulado
+4. [Capas y encapsulado](temario/tema-4/) · [resumen](resumen/tema-4/)
 
 ### Red y transporte
 

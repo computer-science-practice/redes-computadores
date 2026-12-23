@@ -1,0 +1,26 @@
+nombre:
+  es: Arquitectura en capas
+  en: Layered architecture
+tipo: definicion
+definicion:
+  es: 'Forma de repartir el trabajo de una red: cada capa hace una parte, ofrece un servicio a la de encima y usa el de la de debajo; sus protocolos hablan con la misma capa del otro equipo.'
+  en: 'A way of dividing a network''s work: each layer does one part, offers a service to the layer above and uses the one below; its protocols talk to the same layer on the other machine.'
+ejemplo:
+  es: 'El navegador funciona igual por Wi-Fi o por cable: el enlace está varias capas más abajo y se puede cambiar sin tocarlo.'
+  en: 'The browser works the same over Wi-Fi or cable: the link is several layers below and can be changed without touching it.'
+alias:
+  es:
+  - capas
+  - servicio
+  - modularidad
+  en:
+  - layers
+  - service
+  - modularity
+relacionados:
+- pila-de-internet
+- protocolo
+- encapsulado
+errores:
+- es: 'Pensar que una capa habla con las de su mismo equipo a través de la red: habla con su igual del otro equipo, y para eso usa la capa de debajo.'
+  en: 'Thinking a layer talks over the network with the layers of its own machine: it talks to its peer on the other machine, and uses the layer below to do so.'

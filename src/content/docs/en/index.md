@@ -36,7 +36,7 @@ order.
 1. [What the Internet is](temario/tema-1/) · [summary](resumen/tema-1/) · [exercises](ejercicios/tema-1/) · [exam](ejercicios/tema-1/examen/)
 2. [The network core](temario/tema-2/) · [summary](resumen/tema-2/) · [exercises](ejercicios/tema-2/) · [exam](ejercicios/tema-2/examen/)
 3. [Delay and loss](temario/tema-3/) · [summary](resumen/tema-3/) · [exercises](ejercicios/tema-3/) · [exam](ejercicios/tema-3/examen/)
-4. Layers and encapsulation
+4. [Layers and encapsulation](temario/tema-4/) · [summary](resumen/tema-4/)
 
 ### Network and transport
 

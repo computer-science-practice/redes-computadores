@@ -1,0 +1,30 @@
+nombre:
+  es: Capa de aplicación
+  en: Application layer
+tipo: definicion
+definicion:
+  es: La capa de los programas que usan la red y de los protocolos con que se hablan, como HTTP, SMTP o DNS. Su unidad de datos es el mensaje.
+  en: The layer of the programs that use the network and of the protocols they talk with, such as HTTP, SMTP or DNS. Its data unit is the message.
+ejemplo:
+  es: El navegador y el servidor web se hablan con HTTP.
+  en: The browser and the web server talk with HTTP.
+alias:
+  es:
+  - aplicación
+  - capa 7
+  - HTTP
+  - SMTP
+  - DNS
+  en:
+  - application
+  - layer 7
+  - HTTP
+  - SMTP
+  - DNS
+relacionados:
+- pila-de-internet
+- mensaje
+- capa-de-transporte
+errores:
+- es: 'Pensar que una aplicación es solo el programa: la capa incluye también el protocolo con que habla con el otro extremo.'
+  en: 'Thinking an application is just the program: the layer also includes the protocol it uses to talk to the other end.'

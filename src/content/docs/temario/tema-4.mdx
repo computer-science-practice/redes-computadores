@@ -1,0 +1,248 @@
+---
+title: 'Tema 4. Capas y encapsulado'
+description: Cómo se reparte el trabajo de una red en capas. La pila de Internet y sus cinco capas, el modelo OSI, el encapsulado (mensaje, segmento, datagrama y trama), qué capas tiene cada equipo y cuánto ocupan las cabeceras.
+sidebar:
+  label: '4. Capas y encapsulado'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Una estudiante del piso abre la web de la universidad desde su portátil. Para que la página llegue, el
+navegador tiene que pedirla con el formato que entiende el servidor, alguien tiene que asegurarse de que
+no se pierde ningún trozo, alguien tiene que elegir el camino entre routers, y alguien tiene que convertir
+los bits en ondas de radio para el Wi-Fi. Si un solo programa hiciera todo eso, cambiar el Wi-Fi por un
+cable obligaría a cambiar también el navegador.
+
+Las redes no se hacen así: reparten el trabajo en **capas**, cada una con su tarea y sus
+[[protocolo|protocolos]]. Este tema presenta las capas de Internet, el modelo OSI, y lo que pasa con los
+datos al bajar y subir por ellas.
+
+## Por qué en capas
+
+<Explica concepto="arquitectura-en-capas">
+
+En una **arquitectura en capas**, cada capa hace una parte del trabajo y se apoya solo en la de debajo:
+
+- Cada capa ofrece un **servicio** a la de encima. Por ejemplo, "lleva estos datos al otro equipo y en
+  orden".
+- Para darlo, usa el servicio de la capa de debajo, sin saber cómo lo consigue.
+- Los protocolos de una capa hablan con **la misma capa del otro equipo**: el navegador, con el servidor
+  web; la parte que asegura que no se pierde nada, con su igual en el servidor.
+
+La gran ventaja es que una capa se puede cambiar sin tocar las demás: el navegador funciona igual por
+Wi-Fi, por cable o por 5G, porque eso está varias capas más abajo. El precio es que cada capa añade su
+información de control, y que a veces dos capas hacen trabajos parecidos, como comprobar errores.
+
+</Explica>
+
+## La pila de Internet
+
+<Explica concepto="pila-de-internet">
+
+La **pila de Internet** (o pila TCP/IP) tiene cinco capas. De arriba abajo:
+
+| Capa | Qué hace | Protocolos |
+|---|---|---|
+| 5. Aplicación | Los programas y lo que se dicen | HTTP, SMTP, DNS |
+| 4. Transporte | Lleva datos entre programas de dos equipos finales | TCP, UDP |
+| 3. Red | Lleva datos de un equipo a otro, a través de routers | IP |
+| 2. Enlace | Lleva datos de un equipo al siguiente, por un enlace | Ethernet, Wi-Fi |
+| 1. Física | Lleva los bits por el medio | cada medio, los suyos |
+
+A la colección de protocolos de todas las capas se la llama la **pila de protocolos**. Algunos textos
+juntan las capas de enlace y física en una sola, "de acceso a la red", y hablan de un modelo TCP/IP de
+cuatro capas. Es la misma idea, con otro corte.
+
+</Explica>
+
+<Explica concepto="capa-de-aplicacion">
+
+La **capa de aplicación** es la de los programas que usan la red y los protocolos con que se hablan: el
+navegador y el servidor web, con HTTP; los servidores de correo, con SMTP; la traducción de nombres como
+`www.example.com`, con DNS. Es la única capa que se ve: las demás trabajan para ella. Los temas 9 a 13
+la ven a fondo.
+
+</Explica>
+
+<Explica concepto="capa-de-transporte">
+
+La **capa de transporte** lleva los datos de un programa de un equipo final a un programa del otro.
+Tiene dos protocolos principales:
+
+- **TCP** entrega todo, sin pérdidas y en orden: si se pierde un paquete, lo vuelve a enviar.
+- **UDP** solo envía: no comprueba que llegue ni el orden. Es más sencillo y más rápido.
+
+Como en un equipo hay muchos programas usando la red a la vez, la cabecera de transporte lleva unos
+números, los **puertos**, que dicen de qué programa sale y a cuál va. Se ve en el tema 8.
+
+</Explica>
+
+<Explica concepto="capa-de-red">
+
+La **capa de red** lleva los datos de un equipo a otro, aunque estén en redes distintas y haya muchos
+routers en medio. Su protocolo es **IP**: la cabecera lleva la dirección IP de origen y la de destino
+(la del tema 1, la que sirve para llegar a otras redes), y cada router mira la de destino para decidir
+por dónde sigue. También son de esta capa el contador de saltos que usa [[traceroute|traceroute]] y los
+avisos de **ICMP**. IP no promete nada: un paquete se puede perder, llegar dos veces o llegar
+desordenado. Los temas 5 a 7 la ven a fondo.
+
+</Explica>
+
+<Explica concepto="capa-de-enlace">
+
+La **capa de enlace** lleva los datos de un equipo al siguiente por un solo enlace: del portátil al
+router de casa, de un router al siguiente. Cada tipo de enlace tiene su protocolo: **Ethernet** en el
+cable, **Wi-Fi** por radio. Las [[direccion-mac|direcciones MAC]] son de esta capa: solo sirven dentro
+del enlace.
+
+</Explica>
+
+<Explica concepto="capa-fisica">
+
+La **capa física** lleva cada bit de un extremo del enlace al otro: decide cómo se representa un 0 y un
+1 en el [[medios-fisicos|medio]], como tensiones en el cobre, pulsos de luz en la fibra u ondas de
+radio. Por eso Ethernet tiene varias capas físicas, una para cada tipo de cable.
+
+</Explica>
+
+## El modelo OSI
+
+<Explica concepto="modelo-osi">
+
+El **modelo OSI** (*Open Systems Interconnection*) es un modelo de referencia de siete capas que publicó
+la ISO en 1984. Debajo de la de aplicación pone dos más que la pila de Internet no tiene:
+
+| OSI | Pila de Internet |
+|---|---|
+| 7. Aplicación | Aplicación |
+| 6. Presentación | (dentro de la aplicación) |
+| 5. Sesión | (dentro de la aplicación) |
+| 4. Transporte | Transporte |
+| 3. Red | Red |
+| 2. Enlace de datos | Enlace |
+| 1. Física | Física |
+
+- La **capa de presentación** se ocupa del formato de los datos, para que los dos equipos los entiendan
+  igual: cómo se codifican, si se comprimen o se cifran.
+- La **capa de sesión** organiza el diálogo: quién habla, puntos desde donde retomar si se corta.
+
+Internet deja esas dos tareas a cada aplicación, que las hace si las necesita. Los protocolos de OSI
+casi no se usan, pero sus números sí: un "switch de capa 2" trabaja con tramas, uno "de capa 3" sabe
+encaminar como un router, y un problema "de capa 1" es un cable roto.
+
+</Explica>
+
+## Encapsulado
+
+<Explica concepto="encapsulado">
+
+Al enviar, los datos bajan por la pila y cada capa les pone delante su **cabecera**, con la información
+que necesita su igual del otro lado. Lo que recibe de la capa de arriba, sin mirarlo, es su **carga
+útil**. Eso es el **encapsulado**: cada capa mete el paquete de la de arriba dentro del suyo.
+
+Al recibir, se hace al revés: cada capa lee y quita su cabecera, y pasa la carga útil a la de arriba. A
+cada paquete de cada capa se le llama, en general, **unidad de datos de protocolo** (PDU), y en cada
+capa tiene su nombre.
+
+</Explica>
+
+<Explica concepto="mensaje">
+
+Un **mensaje** es la unidad de datos de la capa de aplicación: por ejemplo, la petición que envía el
+navegador o la página que devuelve el servidor.
+
+</Explica>
+
+<Explica concepto="segmento">
+
+Un **segmento** es la unidad de datos de la capa de transporte: el mensaje, o un trozo de él, con la
+cabecera de TCP o de UDP. Un mensaje grande se reparte en muchos segmentos.
+
+</Explica>
+
+<Explica concepto="datagrama">
+
+Un **datagrama** es la unidad de datos de la capa de red: un segmento con la cabecera de IP. Es lo que
+los temas anteriores llamaban, en general, un [[paquete|paquete]].
+
+</Explica>
+
+<Explica concepto="trama">
+
+Una **trama** es la unidad de datos de la capa de enlace: un datagrama con la cabecera del enlace
+(Ethernet, Wi-Fi), que lleva las direcciones MAC, y casi siempre una **cola** al final, con un código
+para detectar si algún bit llegó mal. La capa física no añade cabecera: envía los bits de la trama.
+
+</Explica>
+
+Ojo con los nombres: algunos textos llaman datagrama también a lo que envía UDP, y en la calle todo es
+"paquete". En esta asignatura: mensaje, segmento, datagrama y trama, de arriba abajo.
+
+**Ejemplo.** Cuando la estudiante pide la página:
+
+1. El navegador escribe la petición HTTP: un **mensaje**.
+2. TCP le pone su cabecera, con el puerto del navegador y el del servidor web: un **segmento**.
+3. IP le pone la suya, con la dirección IP del portátil y la del servidor: un **datagrama**.
+4. Wi-Fi le pone la suya, con la dirección MAC del portátil y la del router de casa, y una cola: una
+   **trama**.
+5. La tarjeta Wi-Fi la envía bit a bit por radio.
+
+En el servidor, que va por cable, el camino se recorre hacia arriba: Ethernet quita su cabecera y su
+cola, IP la suya, TCP la suya, y el servidor web recibe la petición tal como la escribió el navegador.
+La trama que le llega no es la que salió del portátil, como se ve a continuación.
+
+## Qué capas tiene cada equipo
+
+No todos los equipos tienen las cinco capas:
+
+| Equipo | Capas |
+|---|---|
+| [[equipo-final|Equipo final]] (portátil, servidor) | Las cinco |
+| Router | Física, enlace y red |
+| Switch | Física y enlace |
+
+Un router recibe una trama, quita la cabecera de enlace, lee la cabecera IP del datagrama para decidir
+por dónde sigue, resta uno al contador de saltos y vuelve a meter el datagrama en una **trama nueva**
+para el enlace siguiente. Por eso, en cada salto, las direcciones MAC de la trama cambian y las
+direcciones IP del datagrama no. Y si los dos enlaces son de tipos distintos, como el Wi-Fi de casa y la
+fibra del proveedor, la trama que sale ni siquiera es del mismo protocolo que la que entró.
+
+Un switch solo mira la cabecera de enlace: reenvía la trama tal cual, sin abrir el datagrama. El router
+de casa es en realidad varias cosas en una caja: router, switch y punto de acceso Wi-Fi, y hace alguna
+cosa más con las cabeceras, que se verá en el tema 7.
+
+## Cuánto ocupan las cabeceras
+
+<Explica concepto="sobrecarga-de-cabeceras">
+
+Las cabeceras viajan por la red como los datos, y gastan velocidad. La **sobrecarga de las cabeceras**
+es la parte de lo enviado que no son datos de la aplicación. La **eficiencia** es la otra parte:
+
+**eficiencia = datos / (datos + cabeceras)**
+
+Sin opciones, la cabecera de TCP ocupa 20 bytes; la de UDP, 8; la de IPv4, 20, y Ethernet añade 18: 14 de
+cabecera y 4 de cola. La carga útil de una trama Ethernet es, como mucho, de 1500 bytes.
+
+</Explica>
+
+**Ejemplo.** El ordenador de sobremesa del piso va por cable Ethernet.
+
+- Al descargar un archivo, cada segmento de TCP lleva 1460 bytes de datos: con TCP son 1480, con IP 1500
+  (justo lo que cabe en la trama) y con Ethernet 1518. La eficiencia es 1460 / 1518, un 96,18 %.
+- El juego envía mensajes de 50 bytes por UDP: con UDP son 58, con IP 78 y con Ethernet 96. La eficiencia
+  es 50 / 96, un 52,08 %: casi la mitad de lo que se envía son cabeceras.
+
+Las cabeceras pesan poco con paquetes grandes y mucho con paquetes pequeños.
+
+## Para practicar
+
+1. ¿En qué capa de la pila de Internet trabaja cada uno: HTTP, IP, Ethernet, TCP, los pulsos de luz
+   de la fibra?
+2. ¿Qué dos capas tiene el modelo OSI que no tiene la pila de Internet? ¿Quién hace sus tareas en
+   Internet?
+3. Un datagrama cruza tres routers. ¿Cuántas tramas distintas lo llevan? ¿Cambia su dirección IP de
+   destino por el camino?
+4. Un switch recibe una trama. ¿Qué cabeceras lee?
+5. Un mensaje de 200 bytes sale por TCP, IPv4 y Ethernet, sin opciones. ¿Cuántos bytes ocupa la trama?
+   ¿Qué eficiencia tiene?

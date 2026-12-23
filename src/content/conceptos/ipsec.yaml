@@ -1,0 +1,30 @@
+nombre:
+  es: IPsec
+  en: IPsec
+tipo: definicion
+definicion:
+  es: 'Seguridad en la capa de red: protege los datagramas IP. IKE acuerda algoritmos y claves (una asociación de seguridad por sentido), y ESP cifra y protege la integridad. Modo transporte: la carga útil; modo túnel: el datagrama entero dentro de otro.'
+  en: 'Security at the network layer: it protects IP datagrams. IKE agrees on algorithms and keys (one security association per direction), and ESP encrypts and protects integrity. Transport mode: the payload; tunnel mode: the whole datagram inside another.'
+ejemplo:
+  es: En modo túnel, los routers de Internet solo ven las direcciones de las dos pasarelas.
+  en: In tunnel mode, the Internet's routers only see the two gateways' addresses.
+alias:
+  es:
+  - ESP
+  - IKE
+  - asociación de seguridad
+  - modo túnel
+  - modo transporte
+  en:
+  - ESP
+  - IKE
+  - security association
+  - tunnel mode
+  - transport mode
+relacionados:
+- vpn
+- tunel
+- seguridad-en-cada-capa
+errores:
+- es: 'Pensar que IPsec solo protege la web: protege todo lo que vaya sobre IP.'
+  en: 'Thinking IPsec only protects the web: it protects everything over IP.'

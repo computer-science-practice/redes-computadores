@@ -1,0 +1,21 @@
+nombre:
+  es: Red de confianza
+  en: Web of trust
+tipo: definicion
+definicion:
+  es: 'Cómo PGP sabe de quién es una clave sin autoridades: los usuarios firman las claves públicas de otros que han comprobado, y se acepta una clave firmada por alguien de confianza. La alternativa con certificados X.509 es S/MIME.'
+  en: 'How PGP knows whose a key is without authorities: users sign the public keys of others they have checked, and a key signed by someone trusted is accepted. The alternative with X.509 certificates is S/MIME.'
+ejemplo:
+  es: Bruno confía en Carmen, y Carmen ha firmado la clave de Ana.
+  en: Bruno trusts Carmen, and Carmen has signed Ana's key.
+alias:
+  es:
+  - web of trust
+  - S/MIME
+  en:
+  - web of trust
+  - S/MIME
+relacionados:
+- pgp
+- certificado
+- autoridad-de-certificacion

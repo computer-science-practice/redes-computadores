@@ -1,0 +1,170 @@
+---
+title: 'Topic 22. Secure protocols: PGP, TLS and IPsec'
+description: How encryption, signatures and certificates come together in real protocols. Security at each layer, secure email with PGP and its web of trust, TLS inside (the handshake, the records and forward secrecy), IPsec with its transport and tunnel modes, and virtual private networks.
+sidebar:
+  label: '22. Secure protocols'
+  order: 22
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Topics 19 to 21 have gathered the pieces: symmetric encryption for the data, public keys to agree on keys,
+digests, MACs and signatures for integrity, certificates to know whose each key is and nonces against
+replays. This topic, the last, shows how they are combined in the protocols used every day.
+
+## Security at each layer
+
+<Explica concepto="seguridad-en-cada-capa">
+
+Communication can be protected at different layers of the stack (topic 4), and each option covers something
+different:
+
+| Layer | Protocol | What it protects |
+|---|---|---|
+| Application | PGP | An email message, end to end, even if it passes through several servers |
+| Transport (over TCP) | TLS | A connection between two programs, such as a browser and a web server |
+| Network | IPsec | All the datagrams between two machines or two networks, whatever the application |
+
+The lower it is, the more it protects without the applications knowing; the higher, the more the protocol
+knows about what it protects (PGP signs a specific message, even if a mail server stores it afterwards).
+
+</Explica>
+
+## Secure email: PGP
+
+<Explica concepto="pgp">
+
+**PGP** (*Pretty Good Privacy*, 1991; today the **OpenPGP** standard) protects email messages. It does so in
+the application, so it does not depend on how the email travels or how many servers it passes through
+(topic 11). For Ana to send Bruno a signed and encrypted message:
+
+1. Ana computes the message's digest and **signs** it with her private key.
+2. She randomly generates a **session key** and uses it (with AES) to encrypt the message and the signature.
+3. She encrypts the session key with **Bruno's public key**.
+4. She sends both together, as text, in the body of a normal email.
+
+Bruno goes the other way: he decrypts the session key with his private key, uses it to decrypt the message
+and the signature, and checks the signature with Ana's public key. He gets confidentiality (only Bruno reads
+it), integrity, authentication of Ana and non-repudiation.
+
+</Explica>
+
+<Explica concepto="red-de-confianza">
+
+How does Bruno know Ana's public key is hers? PGP does not need certification authorities: it uses a **web of
+trust**. Each user can **sign another's public key** to say "this key really is Ana's; I have checked it". If
+Bruno trusts Carmen, and Carmen has signed Ana's key, Bruno can accept it. Many users publish their keys on
+key servers, with the signatures they have received.
+
+The alternative with X.509 certificates and authorities, as on the web, is **S/MIME**, which many business
+email programs include.
+
+</Explica>
+
+## TLS inside
+
+Topic 9 introduced [[tls|TLS]]: a layer between the application and TCP that provides confidentiality,
+integrity and server authentication, and on which HTTPS runs (port 443). The current version is **TLS 1.3**
+(2018). It works in two phases: a **handshake** at the start and, afterwards, the **records** with the
+data.
+
+<Diagrama nombre="tema-22/tls" />
+
+<Explica concepto="handshake-tls">
+
+In the **handshake**, client and server agree on how to encrypt, the client authenticates the server and
+both compute the keys:
+
+1. **ClientHello**: the client sends the algorithms it supports (for example, AES-GCM), its share of a
+   **Diffie-Hellman** exchange (topic 20) and a random number.
+2. **ServerHello**: the server chooses an algorithm and sends its Diffie-Hellman share. With both shares, it
+   can already compute the common secret, and from here on everything is encrypted. In the same flight go
+   its **certificate**, a **signature** with its private key over everything negotiated so far, and a
+   **Finished**: a MAC of the whole handshake.
+3. The client checks the certificate (the chain up to a root CA, and that the name is that of the server it
+   wanted to connect to), the signature and the Finished, computes the same secret and sends its own
+   Finished.
+
+The signature proves that whoever holds the certificate's private key is at the other end, and not a man in
+the middle. The Finished messages prove nobody has changed anything in the handshake (for example, removing
+the strongest algorithms from the list to force a weak one). The random numbers act as a nonce: a recorded
+handshake is no use again.
+
+All this costs **one RTT**, after the RTT of the TCP setup: with TLS 1.3, the first encrypted request goes
+out after two RTTs.
+
+</Explica>
+
+<Explica concepto="registros-tls">
+
+Afterwards, the data travels in **records**: pieces of up to 16 KB, each one encrypted and protected against
+changes at the same time, with an **authenticated encryption** algorithm such as AES-GCM (which encrypts and
+adds an integrity code, like a MAC). Each direction uses its own key.
+
+Each record also has a **sequence number** that does not travel but goes into the encryption calculation: if
+the intruder removes, repeats or reorders a record, the check of the next one fails. And at the end, TLS
+sends its own closing alert, so the intruder cannot cut the connection halfway and make it seem the message
+was complete.
+
+</Explica>
+
+<Explica concepto="secreto-hacia-adelante">
+
+In old versions of TLS, the client could choose the session key and send it encrypted with the server's RSA
+public key (topic 20). If someone records the connections and years later steals the server's private key,
+they can decrypt **all** of them.
+
+TLS 1.3 removed that option: the key is agreed with Diffie-Hellman, with **fresh numbers for each connection**
+that are deleted at the end. The server's private key is only used to **sign**, not to decrypt. Stealing it later
+does not uncover past connections: this is **forward secrecy**.
+
+</Explica>
+
+## Security at the network layer: IPsec
+
+<Explica concepto="ipsec">
+
+**IPsec** protects **IP datagrams**, so everything above (TCP, UDP, any application) is protected without
+changing anything. Before sending, both ends agree with the **IKE** protocol (*Internet Key Exchange*, with
+Diffie-Hellman and certificates or a shared key) on the algorithms and keys: a **security association**
+(*SA*) for each direction.
+
+The most used part is **ESP** (*Encapsulating Security Payload*), which encrypts and protects the integrity of
+what the datagram carries, with a sequence number against replays. There are two modes:
+
+- **Transport mode**: the datagram's payload is protected; the original IP header stays visible. It is used
+  between two machines.
+- **Tunnel mode**: the **whole** datagram, header included, is encrypted and put inside a new IP datagram,
+  addressed to the gateway at the other end. It is the [[tunel|tunnel]] from topic 7, but encrypted: the
+  routers in between do not even see the real addresses.
+
+</Explica>
+
+<Diagrama nombre="tema-22/vpn" />
+
+<Explica concepto="vpn">
+
+A **virtual private network** (**VPN**) joins machines or networks over the Internet as if they were on the
+same private network, with an encrypted tunnel:
+
+- **Site-to-site**: two sites of an organisation join their networks with a permanent IPsec tunnel between
+  their gateways. The machines at each site do not know there is a tunnel.
+- **Remote access**: a laptop at home opens a tunnel to the university's VPN gateway, and gets an address on
+  the internal network. From then on it reaches internal servers, such as the records server, which cannot be
+  seen from the Internet.
+
+Besides IPsec, many VPNs use tunnels over TLS or more recent protocols, such as WireGuard. In every case,
+what crosses the Internet is encrypted; inside the destination network, it no longer is.
+
+</Explica>
+
+## Practice
+
+1. Why does PGP protect an email even if it passes through a server that does not use TLS?
+2. In PGP, which key is the session key encrypted with?
+3. In the TLS figure, how many RTTs pass from the SYN until the first encrypted request goes out?
+4. If someone steals the private key of a server that only uses TLS 1.3, can they read the connections they
+   recorded last year?
+5. In tunnel mode, which destination address do the Internet's routers see?
+6. In the VPN figure, which part of the path goes unencrypted?

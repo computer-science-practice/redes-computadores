@@ -43,4 +43,4 @@ A condensed version of each topic, for revision.
 19. [Threats and encryption](tema-19/)
 20. [Public-key cryptography](tema-20/)
 21. [Integrity and authentication](tema-21/)
-22. Secure protocols: PGP, TLS and IPsec
+22. [Secure protocols: PGP, TLS and IPsec](tema-22/)

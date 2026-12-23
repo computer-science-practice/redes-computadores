@@ -1,0 +1,29 @@
+nombre:
+  es: Negociación de TLS
+  en: TLS handshake
+tipo: definicion
+definicion:
+  es: 'Al empezar, en TLS 1.3: el cliente envía los algoritmos que admite, su parte de Diffie-Hellman y un número al azar; el servidor elige, envía su parte, su certificado, una firma sobre la negociación y un Finished; el cliente lo comprueba y envía su Finished. Un RTT, tras el de TCP.'
+  en: 'At the start, in TLS 1.3: the client sends the algorithms it supports, its Diffie-Hellman share and a random number; the server chooses, sends its share, its certificate, a signature over the handshake and a Finished; the client checks it and sends its Finished. One RTT, after TCP''s.'
+ejemplo:
+  es: La primera petición HTTPS sale dos RTT después del SYN.
+  en: The first HTTPS request goes out two RTTs after the SYN.
+alias:
+  es:
+  - handshake
+  - ClientHello
+  - ServerHello
+  - Finished
+  en:
+  - handshake
+  - ClientHello
+  - ServerHello
+  - Finished
+relacionados:
+- tls
+- registros-tls
+- diffie-hellman
+- certificado
+errores:
+- es: 'Pensar que el certificado basta: sin la firma del servidor, un intermediario podría reenviar el certificado de otro.'
+  en: 'Thinking the certificate is enough: without the server''s signature, a man in the middle could forward someone else''s certificate.'

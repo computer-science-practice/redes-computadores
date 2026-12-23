@@ -1,0 +1,22 @@
+nombre:
+  es: PGP
+  en: PGP
+tipo: definicion
+definicion:
+  es: 'Pretty Good Privacy (estándar OpenPGP): correo seguro en la aplicación. Firma el resumen con la clave privada del emisor, cifra mensaje y firma con una clave de sesión, y cifra esa clave con la clave pública del receptor.'
+  en: 'Pretty Good Privacy (OpenPGP standard): secure email at the application. It signs the digest with the sender''s private key, encrypts message and signature with a session key, and encrypts that key with the receiver''s public key.'
+ejemplo:
+  es: Bruno descifra la clave de sesión con su privada, luego el mensaje, y comprueba la firma con la pública de Ana.
+  en: Bruno decrypts the session key with his private key, then the message, and checks the signature with Ana's public key.
+alias:
+  es:
+  - OpenPGP
+  - Pretty Good Privacy
+  en:
+  - OpenPGP
+  - Pretty Good Privacy
+relacionados:
+- red-de-confianza
+- clave-de-sesion
+- firma-digital
+- seguridad-en-cada-capa

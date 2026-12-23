@@ -1,0 +1,170 @@
+---
+title: 'Tema 22. Protocolos seguros: PGP, TLS e IPsec'
+description: Cómo se juntan el cifrado, las firmas y los certificados en protocolos reales. La seguridad en cada capa, el correo seguro con PGP y su red de confianza, TLS por dentro (la negociación, los registros y el secreto hacia adelante), IPsec con sus modos de transporte y de túnel, y las redes privadas virtuales.
+sidebar:
+  label: '22. Protocolos seguros'
+  order: 22
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Los temas 19 a 21 han reunido las piezas: cifrado simétrico para los datos, clave pública para acordar
+claves, resúmenes, MAC y firmas para la integridad, certificados para saber de quién es cada clave y nonces
+contra las repeticiones. Este tema, el último, muestra cómo se combinan en los protocolos que se usan a
+diario.
+
+## Seguridad en cada capa
+
+<Explica concepto="seguridad-en-cada-capa">
+
+Se puede proteger la comunicación en distintas capas de la pila (tema 4), y cada opción cubre una cosa
+distinta:
+
+| Capa | Protocolo | Qué protege |
+|---|---|---|
+| Aplicación | PGP | Un mensaje de correo, de punta a punta, aunque pase por varios servidores |
+| Transporte (sobre TCP) | TLS | Una conexión entre dos programas, como un navegador y un servidor web |
+| Red | IPsec | Todos los datagramas entre dos equipos o dos redes, sea cual sea la aplicación |
+
+Cuanto más abajo, más cosas protege sin que las aplicaciones lo sepan; cuanto más arriba, más sabe el
+protocolo de lo que protege (PGP firma un mensaje concreto, aunque luego lo guarde un servidor de correo).
+
+</Explica>
+
+## Correo seguro: PGP
+
+<Explica concepto="pgp">
+
+**PGP** (*Pretty Good Privacy*, 1991; hoy el estándar **OpenPGP**) protege mensajes de correo. Lo hace en
+la aplicación, así que no depende de cómo viaje el correo ni de por cuántos servidores pase (tema 11). Para
+que Ana envíe a Bruno un mensaje firmado y cifrado:
+
+1. Ana calcula el resumen del mensaje y lo **firma** con su clave privada.
+2. Genera al azar una **clave de sesión** y cifra con ella (con AES) el mensaje y la firma.
+3. Cifra la clave de sesión con la **clave pública de Bruno**.
+4. Envía las dos cosas juntas, como texto, en el cuerpo de un correo normal.
+
+Bruno hace el camino contrario: descifra la clave de sesión con su clave privada, con ella descifra el
+mensaje y la firma, y comprueba la firma con la clave pública de Ana. Consigue confidencialidad (solo Bruno
+lo lee), integridad, autenticación de Ana y no repudio.
+
+</Explica>
+
+<Explica concepto="red-de-confianza">
+
+¿Cómo sabe Bruno que la clave pública de Ana es suya? PGP no necesita autoridades de certificación: usa una
+**red de confianza** (*web of trust*). Cada usuario puede **firmar la clave pública** de otro para decir "esta
+clave es de verdad de Ana; lo he comprobado". Si Bruno confía en Carmen, y Carmen ha firmado la clave de
+Ana, Bruno puede aceptarla. Muchos usuarios publican sus claves en servidores de claves, con las firmas que
+han recibido.
+
+La alternativa con certificados X.509 y autoridades, como en la web, es **S/MIME**, que traen muchos
+programas de correo de empresa.
+
+</Explica>
+
+## TLS por dentro
+
+El tema 9 presentó [[tls|TLS]]: una capa entre la aplicación y TCP que da confidencialidad, integridad y
+autenticación del servidor, y sobre la que va HTTPS (puerto 443). La versión actual es **TLS 1.3** (2018).
+Funciona en dos fases: una **negociación** al empezar y, después, los **registros** con los datos.
+
+<Diagrama nombre="tema-22/tls" />
+
+<Explica concepto="handshake-tls">
+
+En la **negociación** (*handshake*), cliente y servidor acuerdan cómo cifrar, el cliente autentica al
+servidor y los dos calculan las claves:
+
+1. **ClientHello**: el cliente envía los algoritmos que admite (por ejemplo, AES-GCM), su parte de un
+   intercambio de **Diffie-Hellman** (tema 20) y un número al azar.
+2. **ServerHello**: el servidor elige un algoritmo y envía su parte de Diffie-Hellman. Con las dos partes,
+   ya puede calcular el secreto común, y desde aquí todo va cifrado. En el mismo envío van su
+   **certificado**, una **firma** con su clave privada sobre todo lo negociado hasta ahí, y un **Finished**:
+   un MAC de toda la negociación.
+3. El cliente comprueba el certificado (la cadena hasta una CA raíz, y que el nombre es el del servidor al
+   que quería conectarse), la firma y el Finished, calcula el mismo secreto y envía su propio Finished.
+
+La firma prueba que al otro lado está quien tiene la clave privada del certificado, y no un intermediario. Los
+Finished prueban que nadie ha cambiado nada de la negociación (por ejemplo, quitar los algoritmos más
+seguros de la lista para forzar uno débil). Los números al azar hacen de nonce: una negociación grabada no
+sirve otra vez.
+
+Todo esto cuesta **un RTT**, después del RTT del establecimiento de TCP: con TLS 1.3, la primera petición
+cifrada sale tras dos RTT.
+
+</Explica>
+
+<Explica concepto="registros-tls">
+
+Después, los datos viajan en **registros**: trozos de hasta 16 KB, cada uno cifrado y protegido contra
+cambios a la vez, con un algoritmo de **cifrado autenticado** como AES-GCM (que cifra y añade un código de
+integridad, como un MAC). Cada sentido usa su propia clave.
+
+Cada registro lleva además un **número de secuencia** que no viaja pero entra en la cuenta del cifrado: si el
+intruso quita, repite o cambia de orden un registro, la comprobación del siguiente falla. Y al terminar,
+TLS envía un aviso de cierre propio, para que el intruso no pueda cortar la conexión a medias haciendo creer
+que el mensaje estaba completo.
+
+</Explica>
+
+<Explica concepto="secreto-hacia-adelante">
+
+En versiones antiguas de TLS, el cliente podía elegir la clave de sesión y enviarla cifrada con la clave
+pública RSA del servidor (tema 20). Si alguien graba las conexiones y años después roba la clave privada del
+servidor, puede descifrarlas **todas**.
+
+TLS 1.3 quitó esa opción: la clave se acuerda con Diffie-Hellman, con números **nuevos en cada conexión** que
+se borran al acabar. La clave privada del servidor solo sirve para **firmar**, no para descifrar. Robarla más
+tarde no descubre las conexiones pasadas: es el **secreto hacia adelante** (*forward secrecy*).
+
+</Explica>
+
+## Seguridad en la capa de red: IPsec
+
+<Explica concepto="ipsec">
+
+**IPsec** protege los **datagramas IP**, así que todo lo que va por encima (TCP, UDP, cualquier aplicación)
+queda protegido sin cambiar nada. Antes de enviar, los dos extremos acuerdan con el protocolo **IKE**
+(*Internet Key Exchange*, con Diffie-Hellman y certificados o una clave compartida) los algoritmos y las
+claves: una **asociación de seguridad** (*SA*) para cada sentido.
+
+Lo más usado es **ESP** (*Encapsulating Security Payload*), que cifra y protege la integridad de lo que
+lleva el datagrama, con un número de secuencia contra las repeticiones. Hay dos modos:
+
+- **Modo transporte**: se protege la carga útil del datagrama; la cabecera IP original queda a la vista.
+  Sirve entre dos equipos.
+- **Modo túnel**: el datagrama **entero**, cabecera incluida, se cifra y se mete dentro de un datagrama
+  IP nuevo, dirigido a la pasarela del otro extremo. Es el [[tunel|túnel]] del tema 7, pero cifrado: los
+  routers de en medio no ven ni las direcciones de verdad.
+
+</Explica>
+
+<Diagrama nombre="tema-22/vpn" />
+
+<Explica concepto="vpn">
+
+Una **red privada virtual** (**VPN**, *Virtual Private Network*) une equipos o redes por Internet como si
+estuvieran en la misma red privada, con un túnel cifrado:
+
+- **De sitio a sitio**: dos sedes de una organización unen sus redes con un túnel IPsec permanente entre
+  sus pasarelas. Los equipos de cada sede no saben que hay un túnel.
+- **De acceso remoto**: un portátil desde casa abre un túnel hasta la pasarela VPN de la universidad, y
+  recibe una dirección de la red interna. Desde ese momento llega a servidores internos, como el de
+  expedientes, que no se ven desde Internet.
+
+Además de IPsec, muchas VPN usan túneles sobre TLS o protocolos más recientes, como WireGuard. En todos los
+casos, lo que pasa por Internet va cifrado; dentro de la red de destino, ya no.
+
+</Explica>
+
+## Para practicar
+
+1. ¿Por qué PGP protege un correo aunque pase por un servidor que no usa TLS?
+2. En PGP, ¿con qué clave se cifra la clave de sesión?
+3. En la figura de TLS, ¿cuántos RTT pasan desde el SYN hasta que sale la primera petición cifrada?
+4. Si alguien roba la clave privada de un servidor que solo usa TLS 1.3, ¿puede leer las conexiones que grabó
+   el año pasado?
+5. En modo túnel, ¿qué dirección de destino ven los routers de Internet?
+6. En la figura de la VPN, ¿qué parte del camino va sin cifrar?

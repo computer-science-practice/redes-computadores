@@ -1,0 +1,15 @@
+nombre:
+  es: Seguridad en cada capa
+  en: Security at each layer
+tipo: definicion
+definicion:
+  es: 'Se puede proteger en la aplicación (PGP: un mensaje de punta a punta), en el transporte (TLS: una conexión entre dos programas) o en la red (IPsec: todos los datagramas entre dos equipos o redes, sea cual sea la aplicación).'
+  en: 'Protection can be at the application (PGP: a message end to end), at transport (TLS: a connection between two programs) or at the network (IPsec: all datagrams between two machines or networks, whatever the application).'
+ejemplo:
+  es: Un correo con PGP sigue protegido aunque un servidor de correo lo guarde; con solo TLS, el servidor lo ve en claro.
+  en: An email with PGP stays protected even if a mail server stores it; with only TLS, the server sees it in the clear.
+relacionados:
+- pgp
+- tls
+- ipsec
+- pila-de-internet

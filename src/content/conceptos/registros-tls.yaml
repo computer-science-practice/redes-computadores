@@ -1,0 +1,23 @@
+nombre:
+  es: Registros de TLS
+  en: TLS records
+tipo: definicion
+definicion:
+  es: Los datos viajan en registros de hasta 16 KB, cifrados y protegidos a la vez con cifrado autenticado (AES-GCM), con una clave por sentido y un número de secuencia que detecta registros quitados, repetidos o cambiados de orden.
+  en: Data travels in records of up to 16 KB, encrypted and protected at once with authenticated encryption (AES-GCM), with one key per direction and a sequence number that detects removed, repeated or reordered records.
+ejemplo:
+  es: Si el intruso repite un registro, falla la comprobación y la conexión se corta.
+  en: If the intruder repeats a record, the check fails and the connection is cut.
+alias:
+  es:
+  - registro
+  - AES-GCM
+  - cifrado autenticado
+  en:
+  - record
+  - AES-GCM
+  - authenticated encryption
+relacionados:
+- handshake-tls
+- tls
+- mac

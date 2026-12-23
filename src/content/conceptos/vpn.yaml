@@ -1,0 +1,25 @@
+nombre:
+  es: Red privada virtual
+  en: Virtual private network
+tipo: definicion
+definicion:
+  es: 'VPN: une equipos o redes por Internet como si estuvieran en la misma red privada, con un túnel cifrado (IPsec, TLS, WireGuard). De sitio a sitio, entre pasarelas; de acceso remoto, de un equipo a la pasarela de la organización.'
+  en: 'VPN: joins machines or networks over the Internet as if they were on the same private network, with an encrypted tunnel (IPsec, TLS, WireGuard). Site-to-site, between gateways; remote access, from one machine to the organisation''s gateway.'
+ejemplo:
+  es: Desde casa, el portátil llega al servidor de expedientes, que no se ve desde Internet.
+  en: From home, the laptop reaches the records server, which cannot be seen from the Internet.
+alias:
+  es:
+  - VPN
+  - pasarela VPN
+  - WireGuard
+  en:
+  - VPN
+  - VPN gateway
+  - WireGuard
+relacionados:
+- ipsec
+- tunel
+errores:
+- es: 'Pensar que la VPN cifra hasta el servidor de destino: cifra hasta la pasarela; dentro de la red, ya no.'
+  en: 'Thinking the VPN encrypts all the way to the destination server: it encrypts up to the gateway; inside the network, no longer.'

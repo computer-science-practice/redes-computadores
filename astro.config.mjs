@@ -10,9 +10,9 @@ export default defineSubject({
 		{ label: { es: 'Programas en red y nube', en: 'Networked programs and the cloud' }, topics: [14, 15, 16, 17, 18] },
 		{ label: { es: 'Seguridad', en: 'Security' }, topics: [19, 20, 21, 22] },
 	],
-	figures: '@computer-science-practice/toolkit/figures',
+	figures: '@computer-science-practice/toolkit/figures/redes/figure.js',
 	name: { es: 'Redes de Computadores', en: 'Computer Networks' },
-	starlight: { customCss: ['./src/styles/redes-computadores.css', '@computer-science-practice/toolkit/styles/figures.css'] },
+	starlight: { customCss: ['./src/styles/redes-computadores.css', '@computer-science-practice/toolkit/styles/uml.css', '@computer-science-practice/toolkit/styles/redes.css', '@computer-science-practice/toolkit/styles/figures.css'] },
 	description: {
 		es: 'Cómo funcionan las redes e Internet: capas, direcciones IP, transporte, la web, el correo y DNS, programas en red con sockets y REST, la nube y la seguridad.',
 		en: 'How networks and the Internet work: layers, IP addresses, transport, the web, email and DNS, networked programs with sockets and REST, the cloud and security.',

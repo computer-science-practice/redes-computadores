@@ -24,7 +24,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 ## Aplicaciones de Internet
 
-9. Aplicaciones en red
+9. [Aplicaciones en red](tema-9/)
 10. La web y HTTP
 11. Correo electrónico
 12. DNS

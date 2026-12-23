@@ -1,0 +1,163 @@
+---
+title: 'Topic 9. Network applications'
+description: How an application that works over the network is organised. Application protocols, client-server and P2P architectures, processes and sockets, what an application needs (losses, throughput, delay and security), how it chooses between TCP and UDP, and what TLS adds.
+sidebar:
+  label: '9. Network applications'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+This topic opens the applications block. So far we have seen how data gets from one device to another;
+now, who sends it and what for. A network application, such as the browser, email or an online game, is
+made of programs that run on end devices and talk to each other over the network. Routers do not run
+applications: that is why a new one can be invented without touching the network core.
+
+## Application protocols
+
+<Explica concepto="protocolo-de-aplicacion">
+
+An **application protocol** sets how the parts of an application talk: which **message types** there are
+(request, response…), which **fields** each one carries and how they are written, what each field
+**means**, and **when** and how to reply. It is a case of topic 1's [[protocolo|protocol]].
+
+Some are **open**: they are published in an RFC and anyone can write a program that speaks them, like
+HTTP (topic 10) or SMTP (topic 11). Others are **proprietary** to a company, which does not publish them,
+like those of many messaging or gaming apps.
+
+An application protocol is only one part of the application: the browser is much more than HTTP.
+
+</Explica>
+
+## Who talks to whom
+
+<Explica concepto="cliente-servidor">
+
+In the **client-server** architecture there is an always-on **server**, with a fixed, known address, that
+serves the requests of many **clients**. Clients do not talk to each other: only to the server. The web,
+email and most phone apps work this way.
+
+A single computer cannot cope with millions of clients, so large services use **data centres** with
+thousands of servers, which share out the requests.
+
+</Explica>
+
+<Explica concepto="p2p">
+
+In the **P2P** (*peer to peer*) architecture there is no server doing everything: the devices, called
+**peers**, talk directly to each other, and each one both asks and offers. Peers are users' devices,
+which switch on, switch off and change address.
+
+Its great advantage is that it **scales by itself**: each peer that arrives asks, but also offers, and
+adds capacity. Its drawbacks are that it is harder to manage, that peers come and go without warning,
+and that peers behind NAT find it hard to talk to each other (topic 7). Topic 13 covers it in detail.
+
+Many applications mix the two: a video call may use a server to find the other end and then send the
+video straight from one device to the other.
+
+</Explica>
+
+## Processes and sockets
+
+<Explica concepto="proceso">
+
+What communicates is not devices but **processes**: running programs. In each conversation, the process
+that starts is the **client**, and the one that waits to be called is the **server**. In P2P, the same
+peer is a client when it asks and a server when it is asked.
+
+Reaching a process takes two things: the device's [[direccion-ip|IP address]] and the [[puerto|port]]
+the process listens on.
+
+</Explica>
+
+<Explica concepto="socket">
+
+A **socket** is the point through which a process sends data to transport and receives it: the boundary
+between the application, which the programmer writes, and transport, which the system provides. The
+program creates a socket, binds it to a port, sends and receives through it and, when done, closes it.
+What happens below the socket (segments, acks, routes) is out of the program's control; at most it
+chooses the transport, TCP or UDP.
+
+Sockets are the way to program network applications: topic 15 uses them in Java.
+
+</Explica>
+
+## What an application needs
+
+<Explica concepto="necesidades-de-una-aplicacion">
+
+Each application asks different things of the network. Four can be looked at:
+
+- **Losses.** A file or an email cannot lose a single byte. A video call can lose a piece of image
+  without it being very noticeable.
+- **Throughput.** A video needs a minimum rate to look right; below it, it stalls. Other applications,
+  the **elastic** ones, such as a download or email, use whatever there is: with more, they finish
+  sooner, but they work with little.
+- **Delay.** A call or a game needs data to arrive within tenths of a second. A download does not mind
+  if the first byte takes a while.
+- **Security.** A purchase or a private email needs nobody to read or change the data on the way.
+
+</Explica>
+
+<Explica concepto="tasa-de-transferencia">
+
+**Throughput** is the rate at which data actually reaches the receiver, in bits per second. If the data
+crosses several links, the throughput is set by the **slowest link** on the path, the **bottleneck**:
+however fast the others are, data cannot get through it any faster.
+
+If several conversations share a link, they split it, and each gets only a share.
+
+</Explica>
+
+**Example.** The student downloads a 500 MB video from a server. The server goes out at 1 Gbit/s, the
+core runs at 10 Gbit/s, the flat's fibre is 300 Mbit/s and the laptop's Wi-Fi gives 120 Mbit/s.
+
+<Diagrama nombre="tema-9/cuello" />
+
+The bottleneck is the Wi-Fi, at 120 Mbit/s. The download takes at least 500 × 8 / 120 = 33.3 s.
+
+If there are 20 downloads from the same server at once, the 1 Gbit/s link is shared: 1000 / 20 = 50
+Mbit/s each. Now the bottleneck is the server, and the download takes 500 × 8 / 50 = 80 s.
+
+## Which transport it chooses
+
+<Explica concepto="eleccion-de-transporte">
+
+No Internet transport guarantees speed or delay, because IP does not guarantee them. What an application
+can choose is:
+
+- **TCP** if it cannot lose anything: the web, email, downloads, logging into another device. It pays
+  with the handshake, the wait for retransmissions and the brake of congestion control.
+- **UDP** if it would rather arrive early even if something is missing, or if its messages are so short
+  that opening a connection is not worth it: DNS, calls, live video, games.
+
+Some applications run over UDP and add the reliability they need themselves, their own way: that is
+what QUIC, the transport of HTTP/3, does (topic 10).
+
+</Explica>
+
+<Explica concepto="tls">
+
+Neither TCP nor UDP encrypts: anyone on the path can read the segments. **TLS** (*Transport Layer
+Security*) adds on top of TCP:
+
+- **Encryption**: only the two ends understand the data.
+- **Integrity**: if someone changes something on the way, it shows.
+- **Authentication**: the client checks that the server is who it claims to be, with a certificate.
+
+TLS is not a new system layer: it is a library the application uses, above the TCP socket. The
+application gives it the data in the clear, and TLS hands it encrypted to TCP. HTTPS is HTTP over TLS,
+on port 443. The security block looks inside it.
+
+</Explica>
+
+## Practice
+
+1. Why does a new network application not need any router to be changed?
+2. In a video call, first a server puts the two devices in touch and then the video goes straight from
+   one to the other. Which architecture does each part use?
+3. Which two pieces of data are needed to send something to a process on another device?
+4. A 2 GB file is downloaded over a path with links of 1 Gbit/s, 400 Mbit/s and 50 Mbit/s. How long does
+   it take, at least?
+5. What does TLS add that TCP does not have?

@@ -1,0 +1,26 @@
+nombre:
+  es: Tasa de transferencia
+  en: Throughput
+tipo: definicion
+definicion:
+  es: La velocidad a la que llegan de verdad los datos al receptor. La marca el enlace más lento del camino, el cuello de botella; si un enlace se comparte, cada conversación recibe una parte.
+  en: The rate at which data actually reaches the receiver. It is set by the slowest link on the path, the bottleneck; if a link is shared, each conversation gets a share.
+ejemplo:
+  es: 'Camino de 1 Gbit/s, 300 Mbit/s y 120 Mbit/s: 120 Mbit/s. 500 MB tardan 500 × 8 / 120 = 33,3 s.'
+  en: 'Path of 1 Gbit/s, 300 Mbit/s and 120 Mbit/s: 120 Mbit/s. 500 MB take 500 × 8 / 120 = 33.3 s.'
+alias:
+  es:
+  - throughput
+  - cuello de botella
+  - enlace más lento
+  en:
+  - bottleneck
+  - slowest link
+relacionados:
+- velocidad-de-transmision
+- necesidades-de-una-aplicacion
+errores:
+- es: 'Sumar las velocidades o hacer la media: manda la menor.'
+  en: 'Adding the rates or averaging them: the smallest rules.'
+- es: Olvidar pasar los bytes a bits.
+  en: Forgetting to convert bytes to bits.

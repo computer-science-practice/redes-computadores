@@ -1,0 +1,26 @@
+nombre:
+  es: Necesidades de una aplicación
+  en: What an application needs
+tipo: definicion
+definicion:
+  es: 'Lo que una aplicación pide a la red: no perder datos, una tasa de transferencia mínima (las elásticas usan la que haya), poco retardo y seguridad.'
+  en: 'What an application asks of the network: not losing data, a minimum throughput (elastic ones use whatever there is), low delay and security.'
+ejemplo:
+  es: Una descarga no puede perder nada pero es elástica; una llamada aguanta pérdidas pero no retardos.
+  en: A download cannot lose anything but is elastic; a call tolerates losses but not delays.
+alias:
+  es:
+  - aplicación elástica
+  - sensible al retardo
+  - tolerante a pérdidas
+  en:
+  - elastic application
+  - delay-sensitive
+  - loss-tolerant
+relacionados:
+- tasa-de-transferencia
+- eleccion-de-transporte
+- tls
+errores:
+- es: 'Pensar que toda aplicación necesita no perder nada: una llamada prefiere perder a retrasarse.'
+  en: 'Thinking every application needs to lose nothing: a call would rather lose than lag.'

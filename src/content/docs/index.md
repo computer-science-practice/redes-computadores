@@ -48,7 +48,7 @@ orden.
 
 ### Aplicaciones de Internet
 
-9. Aplicaciones en red
+9. [Aplicaciones en red](temario/tema-9/) · [resumen](resumen/tema-9/)
 10. La web y HTTP
 11. Correo electrónico
 12. DNS

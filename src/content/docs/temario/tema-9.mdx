@@ -1,0 +1,163 @@
+---
+title: 'Tema 9. Aplicaciones en red'
+description: Cómo se organiza una aplicación que funciona por la red. Protocolos de aplicación, arquitectura cliente-servidor y P2P, procesos y sockets, qué necesita una aplicación (pérdidas, tasa de transferencia, retardo y seguridad), cómo elige entre TCP y UDP, y qué añade TLS.
+sidebar:
+  label: '9. Aplicaciones en red'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Con este tema empieza el bloque de las aplicaciones. Hasta ahora se ha visto cómo llegan los datos de un
+equipo a otro; ahora, quién los envía y para qué. Una aplicación de red, como el navegador, el correo o
+un juego en línea, son programas que corren en los equipos finales y hablan entre sí por la red. Los
+routers no ejecutan aplicaciones: por eso se puede inventar una nueva sin tocar el núcleo de la red.
+
+## Protocolos de aplicación
+
+<Explica concepto="protocolo-de-aplicacion">
+
+Un **protocolo de aplicación** fija cómo se hablan las partes de una aplicación: qué **tipos de mensaje**
+hay (petición, respuesta…), qué **campos** lleva cada uno y cómo se escriben, qué **significa** cada campo
+y **cuándo** y cómo se responde. Es un caso del [[protocolo|protocolo]] del tema 1.
+
+Algunos son **abiertos**: están publicados en un RFC y cualquiera puede hacer un programa que los hable,
+como HTTP (tema 10) o SMTP (tema 11). Otros son **propios** de una empresa, que no los publica, como los de
+muchas aplicaciones de mensajería o de juegos.
+
+Un protocolo de aplicación es solo una parte de la aplicación: el navegador es mucho más que HTTP.
+
+</Explica>
+
+## Quién habla con quién
+
+<Explica concepto="cliente-servidor">
+
+En la arquitectura **cliente-servidor** hay un **servidor** siempre encendido, con una dirección fija y
+conocida, que atiende las peticiones de muchos **clientes**. Los clientes no hablan entre ellos: solo con
+el servidor. Así funcionan la web, el correo o la mayoría de aplicaciones de móvil.
+
+Un solo ordenador no da abasto con millones de clientes, así que los servicios grandes usan **centros de
+datos** con miles de servidores, que se reparten las peticiones.
+
+</Explica>
+
+<Explica concepto="p2p">
+
+En la arquitectura **P2P** (*peer to peer*, de igual a igual) no hay un servidor que lo haga todo: los
+equipos, llamados **pares**, hablan directamente entre ellos, y cada uno pide y ofrece a la vez. Los pares
+son equipos de los usuarios, que se encienden, se apagan y cambian de dirección.
+
+Su gran ventaja es que **escala sola**: cada par que llega pide, pero también ofrece, y aporta capacidad.
+Sus inconvenientes son que es más difícil de gestionar, que los pares entran y salen sin avisar, y que
+los pares tras NAT tienen difícil hablar entre sí (tema 7). El tema 13 lo ve en detalle.
+
+Muchas aplicaciones mezclan las dos: una videollamada puede usar un servidor para encontrar al otro y,
+después, enviar el vídeo directamente de un equipo a otro.
+
+</Explica>
+
+## Procesos y sockets
+
+<Explica concepto="proceso">
+
+Lo que se comunica no son equipos, sino **procesos**: programas en marcha. En cada conversación, el
+proceso que empieza es el **cliente**, y el que espera a que lo llamen es el **servidor**. En P2P, un mismo
+par es cliente cuando pide y servidor cuando le piden.
+
+Para llegar a un proceso hacen falta dos cosas: la [[direccion-ip|dirección IP]] del equipo y el
+[[puerto|puerto]] en el que escucha el proceso.
+
+</Explica>
+
+<Explica concepto="socket">
+
+Un **socket** es el punto por el que un proceso envía datos al transporte y los recibe de él: la frontera
+entre la aplicación, que escribe el programador, y el transporte, que pone el sistema. El programa crea un
+socket, lo asocia a un puerto, envía y recibe por él y, al acabar, lo cierra. Lo que pasa por debajo del
+socket (segmentos, acuses, rutas) no lo controla el programa; como mucho elige el transporte, TCP o UDP.
+
+Los sockets son la forma de programar aplicaciones de red: el tema 15 los usa en Java.
+
+</Explica>
+
+## Qué necesita una aplicación
+
+<Explica concepto="necesidades-de-una-aplicacion">
+
+Cada aplicación pide cosas distintas a la red. Se pueden mirar cuatro:
+
+- **Pérdidas.** Un archivo o un correo no pueden perder ni un byte. Una videollamada aguanta perder un
+  trozo de imagen sin que se note mucho.
+- **Tasa de transferencia.** Un vídeo necesita una velocidad mínima para verse bien; por debajo, se corta.
+  Otras aplicaciones, las **elásticas**, como una descarga o el correo, usan la que haya: con más, acaban
+  antes, pero funcionan con poca.
+- **Retardo.** Una llamada o un juego necesitan que los datos lleguen en décimas de segundo. A una descarga
+  le da igual que el primer byte tarde un poco.
+- **Seguridad.** Una compra o un correo privado necesitan que nadie lea ni cambie los datos por el camino.
+
+</Explica>
+
+<Explica concepto="tasa-de-transferencia">
+
+La **tasa de transferencia** (*throughput*) es la velocidad a la que llegan de verdad los datos al
+receptor, en bits por segundo. Si los datos cruzan varios enlaces, la tasa de transferencia la marca el
+**enlace más lento** del camino, el **cuello de botella**: por mucho que corran los demás, los datos no
+pueden pasar por él más deprisa.
+
+Si varias conversaciones comparten un enlace, se lo reparten, y cada una recibe solo una parte.
+
+</Explica>
+
+**Ejemplo.** La estudiante descarga un vídeo de 500 MB de un servidor. El servidor sale a 1 Gbit/s, el
+núcleo va a 10 Gbit/s, la fibra del piso es de 300 Mbit/s y el Wi-Fi del portátil da 120 Mbit/s.
+
+<Diagrama nombre="tema-9/cuello" />
+
+El cuello de botella es el Wi-Fi, a 120 Mbit/s. La descarga tarda, como poco, 500 × 8 / 120 = 33,3 s.
+
+Si a la vez hay 20 descargas desde el mismo servidor, el enlace de 1 Gbit/s se reparte: 1000 / 20 = 50
+Mbit/s para cada una. Ahora el cuello de botella es el servidor, y la descarga tarda 500 × 8 / 50 = 80 s.
+
+## Qué transporte elige
+
+<Explica concepto="eleccion-de-transporte">
+
+Ningún transporte de Internet garantiza velocidad ni retardo, porque IP no los garantiza. Lo que puede
+elegir una aplicación es:
+
+- **TCP** si no puede perder nada: la web, el correo, las descargas, entrar en otro equipo. Paga con el
+  establecimiento, la espera de las retransmisiones y el freno del control de congestión.
+- **UDP** si prefiere llegar pronto aunque falte algo, o si sus mensajes son tan cortos que no merece
+  abrir conexión: DNS, llamadas, vídeo en directo, juegos.
+
+Algunas aplicaciones van sobre UDP y ponen ellas mismas la fiabilidad que necesitan, a su manera: es lo
+que hace QUIC, el transporte de HTTP/3 (tema 10).
+
+</Explica>
+
+<Explica concepto="tls">
+
+Ni TCP ni UDP cifran: cualquiera que esté en el camino puede leer los segmentos. **TLS** (*Transport Layer
+Security*) añade encima de TCP:
+
+- **Cifrado**: solo los dos extremos entienden los datos.
+- **Integridad**: si alguien cambia algo por el camino, se nota.
+- **Autenticación**: el cliente comprueba que el servidor es quien dice ser, con un certificado.
+
+TLS no es una capa nueva del sistema: es una biblioteca que usa la aplicación, por encima del socket TCP.
+La aplicación le da los datos en claro, y TLS los entrega cifrados a TCP. HTTPS es HTTP sobre TLS, en el
+puerto 443. El bloque de seguridad lo ve por dentro.
+
+</Explica>
+
+## Para practicar
+
+1. ¿Por qué una nueva aplicación de red no necesita cambiar ningún router?
+2. En una videollamada, primero un servidor pone en contacto a los dos equipos y después el vídeo va
+   directo de uno a otro. ¿Qué arquitectura usa cada parte?
+3. ¿Qué dos datos hacen falta para enviar algo a un proceso de otro equipo?
+4. Un archivo de 2 GB se descarga por un camino con enlaces de 1 Gbit/s, 400 Mbit/s y 50 Mbit/s. ¿Cuánto
+   tarda, como poco?
+5. ¿Qué añade TLS que TCP no tiene?

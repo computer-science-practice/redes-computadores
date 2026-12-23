@@ -1,0 +1,17 @@
+nombre:
+  es: Socket
+  en: Socket
+tipo: definicion
+definicion:
+  es: 'El punto por el que un proceso envía datos al transporte y los recibe: la frontera entre la aplicación y el transporte. El programa lo crea, lo asocia a un puerto, envía y recibe, y lo cierra; solo elige TCP o UDP.'
+  en: 'The point through which a process sends data to transport and receives it: the boundary between the application and transport. The program creates it, binds it to a port, sends and receives, and closes it; it only chooses TCP or UDP.'
+ejemplo:
+  es: Un servidor crea un socket TCP en el puerto 443 y espera conexiones.
+  en: A server creates a TCP socket on port 443 and waits for connections.
+relacionados:
+- proceso
+- puerto
+- eleccion-de-transporte
+errores:
+- es: 'Pensar que el programa controla los segmentos o las rutas: todo eso queda bajo el socket.'
+  en: 'Thinking the program controls segments or routes: all that lies below the socket.'

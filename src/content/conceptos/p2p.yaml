@@ -1,0 +1,24 @@
+nombre:
+  es: Arquitectura P2P
+  en: P2P architecture
+tipo: definicion
+definicion:
+  es: 'Peer to peer: los pares, equipos de los usuarios, hablan directamente entre sí, y cada uno pide y ofrece. Escala sola, porque cada par que llega aporta capacidad; es más difícil de gestionar, y los pares entran y salen sin avisar.'
+  en: 'Peer to peer: the peers, users'' devices, talk directly to each other, and each one both asks and offers. It scales by itself, because each new peer adds capacity; it is harder to manage, and peers come and go without warning.'
+ejemplo:
+  es: En una videollamada, el vídeo puede ir directo de un equipo a otro, sin pasar por un servidor.
+  en: In a video call, the video can go straight from one device to the other, without going through a server.
+alias:
+  es:
+  - par
+  - de igual a igual
+  - peer
+  en:
+  - peer
+  - peer to peer
+relacionados:
+- cliente-servidor
+- proceso
+errores:
+- es: 'Pensar que en P2P no hay clientes ni servidores: cada par hace de cliente al pedir y de servidor al dar.'
+  en: 'Thinking there are no clients or servers in P2P: each peer is a client when asking and a server when giving.'

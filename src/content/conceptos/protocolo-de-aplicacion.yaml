@@ -1,0 +1,24 @@
+nombre:
+  es: Protocolo de aplicación
+  en: Application protocol
+tipo: definicion
+definicion:
+  es: 'Fija cómo se hablan las partes de una aplicación: tipos de mensaje, sus campos y cómo se escriben, qué significa cada uno y cuándo se responde. Puede ser abierto (publicado en un RFC) o propio de una empresa.'
+  en: 'It sets how the parts of an application talk: message types, their fields and how they are written, what each means and when to reply. It can be open (published in an RFC) or proprietary to a company.'
+ejemplo:
+  es: 'HTTP es abierto: cualquiera puede hacer un navegador. El de una aplicación de mensajería suele ser propio.'
+  en: 'HTTP is open: anyone can make a browser. A messaging app''s is usually proprietary.'
+alias:
+  es:
+  - protocolo abierto
+  - protocolo propietario
+  en:
+  - open protocol
+  - proprietary protocol
+relacionados:
+- protocolo
+- cliente-servidor
+- rfc
+errores:
+- es: 'Confundir el protocolo con la aplicación: el navegador es mucho más que HTTP.'
+  en: 'Mixing up the protocol with the application: the browser is much more than HTTP.'

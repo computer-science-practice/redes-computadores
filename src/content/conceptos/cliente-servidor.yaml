@@ -1,0 +1,25 @@
+nombre:
+  es: Arquitectura cliente-servidor
+  en: Client-server architecture
+tipo: definicion
+definicion:
+  es: Un servidor siempre encendido, con dirección fija y conocida, atiende a muchos clientes, que no hablan entre sí. Los servicios grandes usan centros de datos con miles de servidores.
+  en: An always-on server, with a fixed, known address, serves many clients, which do not talk to each other. Large services use data centres with thousands of servers.
+ejemplo:
+  es: 'La web: el navegador pide y el servidor web responde.'
+  en: 'The web: the browser asks and the web server answers.'
+alias:
+  es:
+  - cliente
+  - servidor
+  - centro de datos
+  en:
+  - client
+  - server
+  - data centre
+relacionados:
+- p2p
+- proceso
+errores:
+- es: 'Pensar que un servidor es un solo ordenador: un servicio grande son miles.'
+  en: 'Thinking a server is a single computer: a large service is thousands.'

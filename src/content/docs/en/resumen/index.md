@@ -24,7 +24,7 @@ A condensed version of each topic, for revision.
 
 ## Internet applications
 
-9. Networked applications
+9. [Networked applications](tema-9/)
 10. The web and HTTP
 11. Email
 12. DNS

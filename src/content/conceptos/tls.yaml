@@ -1,0 +1,29 @@
+nombre:
+  es: TLS
+  en: TLS
+tipo: definicion
+definicion:
+  es: 'Transport Layer Security: una biblioteca que usa la aplicación sobre TCP para añadir cifrado, integridad y autenticación del servidor con un certificado. HTTPS es HTTP sobre TLS, en el puerto 443.'
+  en: 'Transport Layer Security: a library the application uses over TCP to add encryption, integrity and server authentication with a certificate. HTTPS is HTTP over TLS, on port 443.'
+ejemplo:
+  es: El navegador pasa la petición en claro a TLS, y TLS la da cifrada a TCP.
+  en: The browser passes the request in the clear to TLS, and TLS hands it encrypted to TCP.
+alias:
+  es:
+  - SSL
+  - HTTPS
+  - certificado
+  - cifrado
+  en:
+  - SSL
+  - HTTPS
+  - certificate
+  - encryption
+relacionados:
+- tcp
+- eleccion-de-transporte
+errores:
+- es: 'Pensar que TCP ya cifra: cualquiera en el camino puede leer un segmento TCP.'
+  en: 'Thinking TCP already encrypts: anyone on the path can read a TCP segment.'
+- es: 'Pensar que TLS es una capa del sistema como TCP: va en la aplicación, sobre el socket.'
+  en: 'Thinking TLS is a system layer like TCP: it sits in the application, above the socket.'

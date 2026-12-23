@@ -1,0 +1,24 @@
+nombre:
+  es: Proceso
+  en: Process
+tipo: definicion
+definicion:
+  es: 'Un programa en marcha. Lo que se comunica por la red son procesos: el que empieza la conversación es el cliente, y el que espera, el servidor. Para llegar a uno hacen falta la dirección IP del equipo y el puerto.'
+  en: 'A running program. What communicates over the network are processes: the one that starts the conversation is the client, and the one that waits, the server. Reaching one takes the device''s IP address and the port.'
+ejemplo:
+  es: El navegador (cliente) habla con el proceso servidor web de 198.51.100.10, puerto 443.
+  en: The browser (client) talks to the web server process at 198.51.100.10, port 443.
+alias:
+  es:
+  - proceso cliente
+  - proceso servidor
+  en:
+  - client process
+  - server process
+relacionados:
+- socket
+- puerto
+- cliente-servidor
+errores:
+- es: 'Pensar que basta la dirección IP: hace falta el puerto para saber qué proceso es.'
+  en: 'Thinking the IP address is enough: the port is needed to know which process it is.'

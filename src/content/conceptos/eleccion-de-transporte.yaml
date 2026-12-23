@@ -1,0 +1,22 @@
+nombre:
+  es: Elección de transporte
+  en: Choosing a transport
+tipo: definicion
+definicion:
+  es: Ningún transporte garantiza velocidad ni retardo. TCP, si no se puede perder nada (web, correo, descargas); UDP, si importa llegar pronto o los mensajes son muy cortos (DNS, llamadas, juegos). Algunas ponen su fiabilidad sobre UDP, como QUIC.
+  en: No transport guarantees speed or delay. TCP, if nothing can be lost (web, email, downloads); UDP, if arriving early matters or messages are very short (DNS, calls, games). Some add their own reliability over UDP, like QUIC.
+ejemplo:
+  es: 'Un juego en línea envía la posición de los jugadores por UDP: la vieja ya no sirve.'
+  en: 'An online game sends players'' positions over UDP: the old one is no use.'
+alias:
+  es:
+  - QUIC
+  en:
+  - QUIC
+relacionados:
+- tcp
+- udp
+- necesidades-de-una-aplicacion
+errores:
+- es: 'Elegir TCP para garantizar poco retardo: TCP garantiza la entrega, no el tiempo.'
+  en: 'Choosing TCP to guarantee low delay: TCP guarantees delivery, not timing.'

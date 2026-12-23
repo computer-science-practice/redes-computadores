@@ -47,7 +47,7 @@ order.
 
 ### Internet applications
 
-9. Networked applications
+9. [Networked applications](temario/tema-9/) · [summary](resumen/tema-9/)
 10. The web and HTTP
 11. Email
 12. DNS

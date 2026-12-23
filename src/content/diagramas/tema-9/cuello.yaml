@@ -1,0 +1,11 @@
+tipo: red
+descripcion: "El camino de la descarga. El servidor sale a Internet por un enlace de 1 Gbit/s; dentro de Internet, el núcleo va a 10 Gbit/s; de Internet al router del piso hay una fibra de 300 Mbit/s, y del router al portátil, un Wi-Fi de 120 Mbit/s, el enlace más lento.|The download's path. The server goes out to the Internet over a 1 Gbit/s link; inside the Internet, the core runs at 10 Gbit/s; from the Internet to the flat's router there is a 300 Mbit/s fibre, and from the router to the laptop, a 120 Mbit/s Wi-Fi, the slowest link."
+equipos:
+  srv: { tipo: servidor, nombre: Servidor|Server, en: [0, 0] }
+  internet: { tipo: nube, nombre: Internet, en: [0.95, 0], nota: "Núcleo: 10 Gbit/s|Core: 10 Gbit/s" }
+  casa: { tipo: router, nombre: Router del piso|Flat's router, en: [1.9, 0] }
+  pc: { tipo: portatil, nombre: Portátil|Laptop, en: [2.8, 0] }
+enlaces:
+  - { de: srv, a: internet, texto: 1 Gbit/s }
+  - { de: internet, a: casa, texto: 300 Mbit/s }
+  - { de: casa, a: pc, texto: 120 Mbit/s, inalambrico: true }

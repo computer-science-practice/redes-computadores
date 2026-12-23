@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- semanticas-de-invocacion
+enunciado:
+  es: Con la semántica "quizá", la petición se pierde. ¿Cuántas veces se ejecuta la función?
+  en: With "maybe" semantics, the request is lost. How many times does the function run?
+respuestas:
+  es:
+  - '0'
+  - 0 veces
+  en:
+  - '0'
+  - 0 times
+pistas:
+- es: No reenvía.
+  en: It does not resend.
+explicacion:
+  es: 'La petición no llegó y no se reenvía: 0 ejecuciones, y el cliente no sabe si fue la petición o
+    la respuesta lo que se perdió. Es la más débil de las [[semanticas-de-invocacion|semánticas]].'
+  en: 'The request did not arrive and is not resent: 0 runs, and the client does not know whether it was
+    the request or the reply that was lost. It is the weakest of the [[semanticas-de-invocacion|semantics]].'

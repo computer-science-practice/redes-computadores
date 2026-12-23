@@ -1,0 +1,31 @@
+tipo: test
+dificultad: baja
+conceptos:
+- local-frente-a-remota
+enunciado:
+  es: ¿Verdadero o falso? En una llamada remota, el servidor puede cambiar un objeto normal del cliente
+    a través de una referencia recibida como parámetro.
+  en: True or false? In a remote call, the server can change a normal client object through a reference
+    received as a parameter.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: No hay memoria común.
+  en: There is no common memory.
+explicacion:
+  es: 'Los parámetros viajan por valor: el servidor cambia una copia. Es una diferencia entre [[local-frente-a-remota|llamada
+    local y remota]].'
+  en: 'Parameters travel by value: the server changes a copy. It is a difference between [[local-frente-a-remota|local
+    and remote calls]].'

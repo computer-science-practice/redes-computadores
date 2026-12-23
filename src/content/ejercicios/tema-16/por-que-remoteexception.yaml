@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- objeto-remoto
+- local-frente-a-remota
+enunciado:
+  es: ¿Por qué los métodos de una interfaz remota de RMI pueden lanzar `RemoteException`?
+  en: Why can the methods of an RMI remote interface throw `RemoteException`?
+opciones:
+- texto:
+    es: Porque todos los métodos de Java la lanzan
+    en: Because all Java methods throw it
+  porque:
+    es: Solo los remotos.
+    en: Only remote ones.
+- texto:
+    es: Para avisar de que el resultado es una copia
+    en: To warn that the result is a copy
+  porque:
+    es: No avisa de eso.
+    en: It does not warn about that.
+- texto:
+    es: Para cifrar la llamada
+    en: To encrypt the call
+  porque:
+    es: No tiene que ver con cifrar.
+    en: It has nothing to do with encryption.
+- texto:
+    es: Para que el programa cuente con los fallos de red
+    en: So the program allows for network failures
+  correcta: true
+  porque:
+    es: Una llamada remota puede fallar a medias.
+    en: A remote call can fail halfway.
+pistas:
+- es: 'Es comprobada: obliga a tratarla.'
+  en: 'It is checked: it forces handling it.'
+explicacion:
+  es: Un [[objeto-remoto|objeto remoto]] puede no contestar; `RemoteException` obliga a tratarlo, porque
+    la [[local-frente-a-remota|llamada remota]] no es como la local.
+  en: A [[objeto-remoto|remote object]] may not answer; `RemoteException` forces handling it, because
+    the [[local-frente-a-remota|remote call]] is not like a local one.

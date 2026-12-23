@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- local-frente-a-remota
+enunciado:
+  es: Un cliente pasa a una función remota su lista de aulas favoritas, y la función le añade `"B3"`.
+    Después de la llamada, ¿qué tiene la lista del cliente?
+  en: A client passes a remote function its list of favourite classrooms, and the function adds `"B3"`
+    to it. After the call, what does the client's list hold?
+opciones:
+- texto:
+    es: 'Nada: la llamada la vacía'
+    en: 'Nothing: the call empties it'
+  porque:
+    es: La lista del cliente no viaja; viaja una copia.
+    en: The client's list does not travel; a copy does.
+- texto:
+    es: Depende de lo que tarde la red
+    en: It depends on how long the network takes
+  porque:
+    es: El tiempo no cambia qué se copia.
+    en: Time does not change what is copied.
+- texto:
+    es: Lo de antes y "B3"
+    en: What it had plus "B3"
+  porque:
+    es: Así sería en una llamada local.
+    en: That would be the case in a local call.
+- texto:
+    es: Lo mismo que antes
+    en: The same as before
+  correcta: true
+  porque:
+    es: Los parámetros viajan por valor.
+    en: Parameters travel by value.
+pistas:
+- es: En el servidor no hay memoria del cliente.
+  en: On the server there is no client memory.
+explicacion:
+  es: En una [[local-frente-a-remota|llamada remota]], la lista se serializa y el servidor trabaja con
+    su copia. Si el cliente quiere el cambio, la función tiene que devolver la lista.
+  en: In a [[local-frente-a-remota|remote call]], the list is serialised and the server works with its
+    copy. If the client wants the change, the function has to return the list.

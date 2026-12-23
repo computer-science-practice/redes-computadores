@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- representantes
+enunciado:
+  es: En una llamada remota, ¿qué hace el representante del cliente?
+  en: In a remote call, what does the client stub do?
+opciones:
+- texto:
+    es: Ejecuta la función en el cliente
+    en: Runs the function on the client
+  porque:
+    es: La función está en el servidor.
+    en: The function is on the server.
+- texto:
+    es: Busca el servidor en DNS cada vez
+    en: Looks up the server in DNS every time
+  porque:
+    es: Eso lo hace el servicio de nombres, antes.
+    en: The naming service does that, beforehand.
+- texto:
+    es: Serializa, envía y espera
+    en: Serialises, sends and waits
+  correcta: true
+  porque:
+    es: Y deserializa el resultado.
+    en: And deserialises the result.
+- texto:
+    es: Guarda las respuestas para no repetir
+    en: Stores replies so as not to repeat
+  porque:
+    es: Eso lo hace el servidor con "como mucho una vez".
+    en: The server does that with "at most once".
+pistas:
+- es: Tiene la misma cabecera que la función remota.
+  en: It has the same signature as the remote function.
+explicacion:
+  es: El [[representantes|representante]] del cliente convierte la llamada en un mensaje y el mensaje
+    de vuelta en un resultado.
+  en: The client [[representantes|stub]] turns the call into a message and the message back into a result.

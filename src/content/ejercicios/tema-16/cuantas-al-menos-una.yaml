@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- semanticas-de-invocacion
+enunciado:
+  es: Con "al menos una vez", la petición `reservar("A12", 10)` llega siempre al servidor, pero se pierden
+    las dos primeras respuestas. ¿Cuántas veces se ejecuta `reservar`?
+  en: With "at least once", the request `book("A12", 10)` always reaches the server, but the first two
+    replies are lost. How many times does `book` run?
+respuestas:
+  es:
+  - '3'
+  - 3 veces
+  en:
+  - '3'
+  - 3 times
+pistas:
+- es: Cada petición que llega se ejecuta.
+  en: Every request that arrives is run.
+explicacion:
+  es: 'El cliente envía tres veces y las tres llegan: 3 reservas. Con [[semanticas-de-invocacion|"al menos
+    una vez"]], solo es seguro si la operación es idempotente.'
+  en: 'The client sends three times and all three arrive: 3 bookings. With [[semanticas-de-invocacion|"at
+    least once"]], it is only safe if the operation is idempotent.'

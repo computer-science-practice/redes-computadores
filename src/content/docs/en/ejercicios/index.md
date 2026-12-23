@@ -35,3 +35,4 @@ checked instantly. Many are about a short case, a calculation or a message.
 
 14. [Communication paradigms and data encoding](tema-14/) · [exam](tema-14/examen/)
 15. [Sockets in Java](tema-15/) · [exam](tema-15/examen/)
+16. [Remote invocation](tema-16/) · [exam](tema-16/examen/)

@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- semanticas-de-invocacion
+enunciado:
+  es: El cliente espera 200 ms antes de reenviar. El RTT es de 30 ms y la función tarda 5 ms. La primera
+    respuesta se pierde y la segunda llega. ¿Cuántos ms pasan desde la primera petición hasta tener la
+    respuesta?
+  en: The client waits 200 ms before resending. The RTT is 30 ms and the function takes 5 ms. The first
+    reply is lost and the second arrives. How many ms pass from the first request until the reply is in
+    hand?
+respuestas:
+  es:
+  - '235'
+  - 235 ms
+  en:
+  - '235'
+  - 235 ms
+pistas:
+- es: El primer intento cuesta el tiempo de espera entero.
+  en: The first attempt costs the whole timeout.
+explicacion:
+  es: 200 (espera del primer intento) + 30 + 5 (el segundo) = 235 ms. Cada reintento de las [[semanticas-de-invocacion|semánticas
+    que reenvían]] cuesta un tiempo de espera.
+  en: 200 (first attempt's wait) + 30 + 5 (the second) = 235 ms. Each retry of the [[semanticas-de-invocacion|resending
+    semantics]] costs one timeout.

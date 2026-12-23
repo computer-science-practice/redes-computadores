@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- semanticas-de-invocacion
+enunciado:
+  es: El cliente espera 500 ms antes de reenviar. El RTT es de 40 ms y la función tarda 10 ms. En el primer
+    envío se pierde la petición; en el segundo, la respuesta; el tercero va bien. ¿Cuántos ms pasan hasta
+    tener la respuesta?
+  en: The client waits 500 ms before resending. The RTT is 40 ms and the function takes 10 ms. In the
+    first send the request is lost; in the second, the reply; the third goes well. How many ms pass until
+    the reply is in hand?
+respuestas:
+  es:
+  - '1050'
+  - 1050 ms
+  en:
+  - '1050'
+  - 1050 ms
+pistas:
+- es: 'Da igual qué se perdiera: el cliente espera lo mismo.'
+  en: 'It does not matter what was lost: the client waits the same.'
+explicacion:
+  es: 2 × 500 + 40 + 10 = 1050 ms. El cliente no sabe qué se perdió; solo que se acabó la espera ([[semanticas-de-invocacion|semánticas
+    de invocación]]).
+  en: 2 × 500 + 40 + 10 = 1050 ms. The client does not know what was lost; only that the wait ran out
+    ([[semanticas-de-invocacion|invocation semantics]]).

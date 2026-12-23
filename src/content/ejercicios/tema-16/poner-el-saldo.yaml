@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- idempotente
+enunciado:
+  es: Con "al menos una vez", el cliente llama a `ponerSaldo(110)`; las dos primeras respuestas se pierden.
+    ¿Cuál es el saldo al final?
+  en: With "at least once", the client calls `setBalance(110)`; the first two replies are lost. What is
+    the balance at the end?
+respuestas:
+  es:
+  - '110'
+  en:
+  - '110'
+pistas:
+- es: Se ejecuta tres veces, pero ¿cambia algo la segunda?
+  en: It runs three times, but does the second change anything?
+explicacion:
+  es: 'Se ejecuta 3 veces, pero poner un valor fijo es [[idempotente|idempotente]]: queda 110. Por eso
+    con estas operaciones basta "al menos una vez".'
+  en: 'It runs 3 times, but setting a fixed value is [[idempotente|idempotent]]: it stays 110. That is
+    why with these operations "at least once" is enough.'

@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- rpc
+- local-frente-a-remota
+enunciado:
+  es: El RTT al servidor es de 30 ms y la función tarda 5 ms en ejecutarse. Un programa hace 3 llamadas
+    remotas seguidas, cada una al acabar la anterior. ¿Cuántos ms tarda en total?
+  en: The RTT to the server is 30 ms and the function takes 5 ms to run. A program makes 3 remote calls
+    in a row, each when the previous one finishes. How many ms does it take in total?
+respuestas:
+  es:
+  - '105'
+  - 105 ms
+  en:
+  - '105'
+  - 105 ms
+pistas:
+- es: Cada llamada bloquea hasta su respuesta.
+  en: Each call blocks until its reply.
+explicacion:
+  es: '3 × (30 + 5) = 105 ms. Una llamada local tardaría nanosegundos: es la primera diferencia de la
+    [[local-frente-a-remota|llamada remota]], y por eso una [[rpc|RPC]] no se pone dentro de un bucle
+    sin pensarlo.'
+  en: '3 × (30 + 5) = 105 ms. A local call would take nanoseconds: it is the first difference of the [[local-frente-a-remota|remote
+    call]], and that is why an [[rpc|RPC]] is not put inside a loop without thinking.'

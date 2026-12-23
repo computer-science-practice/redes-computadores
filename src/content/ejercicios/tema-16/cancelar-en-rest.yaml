@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- rest
+enunciado:
+  es: ¿Cómo se cancela la reserva 57 en un servicio REST?
+  en: How is booking 57 cancelled in a REST service?
+opciones:
+- texto:
+    es: DELETE /reservas/57
+    en: DELETE /reservas/57
+  correcta: true
+  porque:
+    es: Borra ese recurso.
+    en: It deletes that resource.
+- texto:
+    es: GET /reservas/57/cancelar
+    en: GET /reservas/57/cancelar
+  porque:
+    es: GET no debe cambiar nada.
+    en: GET must not change anything.
+- texto:
+    es: 'PUT /reservas con {"cancelar": 57}'
+    en: 'PUT /reservas with {"cancelar": 57}'
+  porque:
+    es: PUT reemplazaría toda la lista.
+    en: PUT would replace the whole list.
+- texto:
+    es: 'POST /cancelarReserva con {"id": 57}'
+    en: 'POST /cancelarReserva with {"id": 57}'
+  porque:
+    es: Es una RPC con forma de URL.
+    en: It is an RPC shaped like a URL.
+pistas:
+- es: El recurso es la reserva; la acción, borrar.
+  en: The resource is the booking; the action, delete.
+explicacion:
+  es: En [[rest|REST]], la reserva 57 es el recurso `/reservas/57`, y cancelarla es borrarlo con `DELETE`.
+  en: In [[rest|REST]], booking 57 is the resource `/reservas/57`, and cancelling it is deleting it with
+    `DELETE`.

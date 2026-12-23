@@ -1,0 +1,27 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- servicio-de-nombres
+- rpc
+enunciado:
+  es: El RTT al servicio de nombres y al servidor es de 20 ms en los dos casos. Un cliente busca el servidor
+    una vez, guarda la dirección y hace 5 llamadas remotas seguidas. Sin contar lo que tardan las funciones,
+    ¿cuántos ms tarda en total?
+  en: The RTT to the naming service and to the server is 20 ms in both cases. A client looks up the server
+    once, keeps the address and makes 5 remote calls in a row. Not counting how long the functions take,
+    how many ms does it take in total?
+respuestas:
+  es:
+  - '120'
+  - 120 ms
+  en:
+  - '120'
+  - 120 ms
+pistas:
+- es: Una búsqueda y 5 llamadas, cada una un RTT.
+  en: One lookup and 5 calls, each one RTT.
+explicacion:
+  es: (1 + 5) × 20 = 120 ms. Buscar en el [[servicio-de-nombres|servicio de nombres]] antes de cada [[rpc|llamada]]
+    costaría 200 ms.
+  en: (1 + 5) × 20 = 120 ms. Looking up the [[servicio-de-nombres|naming service]] before each [[rpc|call]]
+    would cost 200 ms.

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- rest
+- idempotente
+enunciado:
+  es: ¿Cuál de estos métodos de HTTP no es idempotente?
+  en: Which of these HTTP methods is not idempotent?
+opciones:
+- texto:
+    es: POST
+    en: POST
+  correcta: true
+  porque:
+    es: Cada vez crea un recurso nuevo.
+    en: Each time it creates a new resource.
+- texto:
+    es: PUT
+    en: PUT
+  porque:
+    es: Deja el recurso con el mismo valor.
+    en: It leaves the resource with the same value.
+- texto:
+    es: DELETE
+    en: DELETE
+  porque:
+    es: Borrar lo ya borrado no cambia nada.
+    en: Deleting what is already deleted changes nothing.
+- texto:
+    es: GET
+    en: GET
+  porque:
+    es: Solo lee.
+    en: It only reads.
+pistas:
+- es: ¿Cuál deja algo distinto al repetirlo?
+  en: Which leaves something different when repeated?
+explicacion:
+  es: '`GET`, `PUT` y `DELETE` son [[idempotente|idempotentes]]; `POST` no. Por eso en [[rest|REST]] un
+    `POST` repetido puede crear dos reservas.'
+  en: '`GET`, `PUT` and `DELETE` are [[idempotente|idempotent]]; `POST` is not. That is why in [[rest|REST]]
+    a repeated `POST` can create two bookings.'

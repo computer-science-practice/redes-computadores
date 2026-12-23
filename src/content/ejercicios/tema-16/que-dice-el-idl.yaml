@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interfaz-remota
+enunciado:
+  es: ¿Qué se escribe en un lenguaje de definición de interfaces (IDL)?
+  en: What is written in an interface definition language (IDL)?
+opciones:
+- texto:
+    es: Los mensajes ya serializados
+    en: The already serialised messages
+  porque:
+    es: Se crean al llamar.
+    en: They are created when calling.
+- texto:
+    es: El código de las funciones
+    en: The functions' code
+  porque:
+    es: Ese va en el servidor, en su lenguaje.
+    en: That goes on the server, in its language.
+- texto:
+    es: La dirección del servidor
+    en: The server's address
+  porque:
+    es: Eso lo da el servicio de nombres.
+    en: The naming service gives that.
+- texto:
+    es: Las funciones, con sus tipos
+    en: The functions, with their types
+  correcta: true
+  porque:
+    es: Sin su código.
+    en: Without their code.
+pistas:
+- es: Es lo que comparten los dos lados.
+  en: It is what both sides share.
+explicacion:
+  es: La [[interfaz-remota|interfaz]] en IDL describe qué ofrece el servicio, sin depender del lenguaje
+    de cada programa.
+  en: The [[interfaz-remota|interface]] in IDL describes what the service offers, regardless of each program's
+    language.

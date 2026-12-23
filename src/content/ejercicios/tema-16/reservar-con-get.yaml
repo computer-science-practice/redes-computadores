@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- rest
+- idempotente
+enunciado:
+  es: Un servicio ofrece `GET /reservar?aula=A12&hora=10` para reservar. ¿Qué problema tiene?
+  en: A service offers `GET /reservar?aula=A12&hora=10` to book. What is wrong with it?
+opciones:
+- texto:
+    es: GET no debe cambiar nada en el servidor
+    en: GET must not change anything on the server
+  correcta: true
+  porque:
+    es: Y la URL lleva un verbo.
+    en: And the URL carries a verb.
+- texto:
+    es: Que GET no admite parámetros
+    en: That GET does not allow parameters
+  porque:
+    es: Los admite en la URL.
+    en: It allows them in the URL.
+- texto:
+    es: Que la URL es demasiado larga para HTTP
+    en: That the URL is too long for HTTP
+  porque:
+    es: Su largo no importa.
+    en: Its length does not matter.
+- texto:
+    es: 'Ninguno: GET es el método más rápido'
+    en: 'None: GET is the fastest method'
+  porque:
+    es: La velocidad no es el problema.
+    en: Speed is not the problem.
+pistas:
+- es: ¿Qué hacen las cachés y los navegadores con un GET?
+  en: What do caches and browsers do with a GET?
+explicacion:
+  es: 'En [[rest|REST]], `GET` solo lee y es [[idempotente|idempotente]], así que la web lo repite y lo
+    guarda sin preguntar. Reservar es crear: `POST /aulas/A12/reservas`.'
+  en: 'In [[rest|REST]], `GET` only reads and is [[idempotente|idempotent]], so the web repeats and caches
+    it without asking. Booking is creating: `POST /aulas/A12/reservas`.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- rest
+enunciado:
+  es: En un servicio REST, ¿qué método de HTTP se usa para leer un recurso?
+  en: In a REST service, which HTTP method is used to read a resource?
+opciones:
+- texto:
+    es: POST
+    en: POST
+  porque:
+    es: Crea algo nuevo.
+    en: It creates something new.
+- texto:
+    es: GET
+    en: GET
+  correcta: true
+  porque:
+    es: Sin cambiar nada.
+    en: Without changing anything.
+- texto:
+    es: DELETE
+    en: DELETE
+  porque:
+    es: Borra.
+    en: It deletes.
+- texto:
+    es: PUT
+    en: PUT
+  porque:
+    es: Cambia o reemplaza.
+    en: It changes or replaces.
+pistas:
+- es: Es el de pedir una página.
+  en: It is the one for asking for a page.
+explicacion:
+  es: En [[rest|REST]], `GET` lee, `POST` crea, `PUT` cambia y `DELETE` borra.
+  en: In [[rest|REST]], `GET` reads, `POST` creates, `PUT` changes and `DELETE` deletes.

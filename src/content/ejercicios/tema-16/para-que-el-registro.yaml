@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- servicio-de-nombres
+- objeto-remoto
+enunciado:
+  es: ¿Para qué sirve el registro de RMI?
+  en: What is the RMI registry for?
+opciones:
+- texto:
+    es: Para guardar las respuestas
+    en: To store replies
+  porque:
+    es: Eso es de "como mucho una vez".
+    en: That belongs to "at most once".
+- texto:
+    es: Dar la referencia remota por nombre
+    en: Giving the remote reference by name
+  correcta: true
+  porque:
+    es: El servidor anota cada objeto al arrancar.
+    en: The server records each object on start-up.
+- texto:
+    es: Para serializar los parámetros
+    en: To serialise the parameters
+  porque:
+    es: Lo hacen los representantes.
+    en: The stubs do it.
+- texto:
+    es: Para traducir nombres de equipos a direcciones
+    en: To translate host names into addresses
+  porque:
+    es: Eso es DNS.
+    en: That is DNS.
+pistas:
+- es: Es un servicio de nombres.
+  en: It is a naming service.
+explicacion:
+  es: 'El registro es el [[servicio-de-nombres|servicio de nombres]] de RMI: del nombre de un [[objeto-remoto|objeto
+    remoto]] a su referencia.'
+  en: 'The registry is RMI''s [[servicio-de-nombres|naming service]]: from a [[objeto-remoto|remote object]]''s
+    name to its reference.'

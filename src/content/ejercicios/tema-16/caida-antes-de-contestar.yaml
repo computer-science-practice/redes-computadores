@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- semanticas-de-invocacion
+enunciado:
+  es: Con "como mucho una vez", el servidor ejecuta `reservar`, y se cae antes de enviar la respuesta.
+    ¿Qué sabe el cliente?
+  en: With "at most once", the server runs `book`, and crashes before sending the reply. What does the
+    client know?
+opciones:
+- texto:
+    es: 'Nada seguro: puede haberse ejecutado o no'
+    en: 'Nothing certain: it may or may not have run'
+  correcta: true
+  porque:
+    es: No distingue caída antes o después.
+    en: It cannot tell a crash before from one after.
+- texto:
+    es: Que se ha ejecutado una vez exactamente
+    en: That it has run exactly once
+  porque:
+    es: No puede saberlo sin respuesta.
+    en: It cannot know without a reply.
+- texto:
+    es: Que no se ha ejecutado
+    en: That it has not run
+  porque:
+    es: Sí se ejecutó, pero el cliente no lo sabe.
+    en: It did run, but the client does not know.
+- texto:
+    es: Que se ejecutará al reiniciar el servidor
+    en: That it will run when the server restarts
+  porque:
+    es: El servidor no la vuelve a hacer sola.
+    en: The server does not redo it on its own.
+pistas:
+- es: ¿Ve el cliente alguna diferencia con una caída antes de ejecutar?
+  en: Does the client see any difference from a crash before running?
+explicacion:
+  es: 'Por eso "exactamente una vez" no se puede garantizar: sin respuesta, la caída antes o después de
+    ejecutar se ve igual. Es el límite de las [[semanticas-de-invocacion|semánticas de invocación]].'
+  en: 'That is why "exactly once" cannot be guaranteed: without a reply, a crash before or after running
+    looks the same. It is the limit of [[semanticas-de-invocacion|invocation semantics]].'

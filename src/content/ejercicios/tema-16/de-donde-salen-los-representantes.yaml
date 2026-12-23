@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interfaz-remota
+- representantes
+enunciado:
+  es: ¿De dónde salen los representantes de una llamada remota?
+  en: Where do a remote call's stubs come from?
+opciones:
+- texto:
+    es: Los escribe el programador del cliente
+    en: The client programmer writes them
+  porque:
+    es: Sería repetir el mismo código siempre.
+    en: It would mean repeating the same code every time.
+- texto:
+    es: Los crea un generador a partir de la interfaz
+    en: A generator creates them from the interface
+  correcta: true
+  porque:
+    es: Nadie los escribe a mano.
+    en: Nobody writes them by hand.
+- texto:
+    es: Los envía el servidor en cada respuesta
+    en: The server sends them in every reply
+  porque:
+    es: Están antes de la primera llamada.
+    en: They exist before the first call.
+- texto:
+    es: Los descarga el cliente de DNS
+    en: The client downloads them from DNS
+  porque:
+    es: DNS da direcciones.
+    en: DNS gives addresses.
+pistas:
+- es: La interfaz dice funciones, parámetros y resultados.
+  en: The interface says functions, parameters and results.
+explicacion:
+  es: A partir de la [[interfaz-remota|interfaz]] en IDL, un generador crea los [[representantes|representantes]]
+    de cada lado.
+  en: From the [[interfaz-remota|interface]] in IDL, a generator creates the [[representantes|stubs]]
+    for each side.

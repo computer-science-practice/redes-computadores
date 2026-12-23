@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- semanticas-de-invocacion
+enunciado:
+  es: 'Lo mismo, pero con "como mucho una vez": la petición llega siempre, y se pierden las dos primeras
+    respuestas. ¿Cuántas veces se ejecuta `reservar`?'
+  en: 'The same, but with "at most once": the request always arrives, and the first two replies are lost.
+    How many times does `book` run?'
+respuestas:
+  es:
+  - '1'
+  - 1 vez
+  - 1 veces
+  en:
+  - '1'
+  - 1 time
+  - 1 times
+pistas:
+- es: El servidor reconoce las repetidas por su identificador.
+  en: The server recognises repeats by their identifier.
+explicacion:
+  es: 'La primera se ejecuta; las otras dos llevan el mismo identificador, y el servidor contesta con
+    la respuesta guardada: 1. Así funciona [[semanticas-de-invocacion|"como mucho una vez"]].'
+  en: 'The first runs; the other two carry the same identifier, and the server answers with the stored
+    reply: 1. That is how [[semanticas-de-invocacion|"at most once"]] works.'

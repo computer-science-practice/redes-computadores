@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- semanticas-de-invocacion
+enunciado:
+  es: ¿Qué semántica de invocación no reenvía nunca la petición?
+  en: Which invocation semantics never resends the request?
+opciones:
+- texto:
+    es: Como mucho una vez
+    en: At most once
+  porque:
+    es: Reenvía, y el servidor filtra las repetidas.
+    en: It resends, and the server filters repeats.
+- texto:
+    es: Al menos una vez
+    en: At least once
+  porque:
+    es: Reenvía hasta tener respuesta.
+    en: It resends until there is a reply.
+- texto:
+    es: Exactamente una vez
+    en: Exactly once
+  porque:
+    es: No se puede garantizar.
+    en: It cannot be guaranteed.
+- texto:
+    es: Quizá
+    en: Maybe
+  correcta: true
+  porque:
+    es: 0 o 1 ejecuciones, sin saber cuál.
+    en: 0 or 1 runs, without knowing which.
+pistas:
+- es: Su nombre dice que no hay garantías.
+  en: Its name says there are no guarantees.
+explicacion:
+  es: 'Con "quizá", si se pierde algo, no se sabe si la función se ejecutó: [[semanticas-de-invocacion|semánticas
+    de invocación]].'
+  en: 'With "maybe", if something is lost, it is unknown whether the function ran: [[semanticas-de-invocacion|invocation
+    semantics]].'

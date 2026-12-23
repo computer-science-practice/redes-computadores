@@ -1,0 +1,76 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- semanticas-de-invocacion
+- idempotente
+enunciado:
+  es: En la figura, el servidor ejecuta cada petición que le llega, sin mirar si es repetida. ¿Cuántas
+    reservas hay al final?
+  en: In the figure, the server runs every request it receives, without checking whether it is a repeat.
+    How many bookings are there at the end?
+figura:
+  diagrama:
+    tipo: mensajes
+    descripcion: Un reintento. El cliente envía la petición reservar, el servidor la ejecuta y contesta,
+      pero la respuesta se pierde. Al acabarse el tiempo de espera, el cliente reenvía la misma petición.
+      Si el servidor la ejecuta otra vez, hay dos reservas; si la reconoce como repetida, contesta con
+      el resultado guardado.|A retry. The client sends the book request, the server runs it and answers,
+      but the reply is lost. When the timeout runs out, the client resends the same request. If the server
+      runs it again, there are two bookings; if it recognises it as a repeat, it answers with the stored
+      result.
+    separacion: 320
+    escala: 34
+    equipos:
+      c: Cliente|Client
+      s: Servidor|Server
+    mensajes:
+    - de: c
+      a: s
+      sale: 0
+      llega: 1
+      texto: reservar("A12", 10)|book("A12", 10)
+    - de: s
+      a: c
+      sale: 1.4
+      llega: 2.4
+      texto: Respuesta|Reply
+      perdido: true
+    - de: c
+      a: s
+      sale: 3.4
+      llega: 4.4
+      texto: reservar("A12", 10), otra vez|book("A12", 10), again
+    - de: s
+      a: c
+      sale: 4.8
+      llega: 5.8
+      texto: Respuesta|Reply
+    marcas:
+    - equipo: s
+      en: 1.2
+      texto: Reserva|Books
+      lado: derecha
+    - equipo: s
+      en: 4.6
+      texto: ¿Otra reserva?|Another booking?
+      lado: derecha
+    intervalos:
+    - equipo: c
+      desde: 0
+      hasta: 3.4
+      texto: Espera|Timeout
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Las dos peticiones llegan.
+  en: Both requests arrive.
+explicacion:
+  es: 'Se perdió la respuesta, no la petición: el reintento reserva otra vez. "Reservar" no es [[idempotente|idempotente]],
+    así que necesita [[semanticas-de-invocacion|"como mucho una vez"]].'
+  en: 'The reply was lost, not the request: the retry books again. "Book" is not [[idempotente|idempotent]],
+    so it needs [[semanticas-de-invocacion|"at most once"]].'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- idempotente
+enunciado:
+  es: ¿Cuál de estas operaciones es idempotente?
+  en: Which of these operations is idempotent?
+opciones:
+- texto:
+    es: Poner el aforo del aula A12 a 40
+    en: Set classroom A12's capacity to 40
+  correcta: true
+  porque:
+    es: Repetirla deja 40.
+    en: Repeating it leaves 40.
+- texto:
+    es: Reservar una plaza en el aula A12
+    en: Book a place in classroom A12
+  porque:
+    es: Cada vez, una reserva más.
+    en: Each time, one more booking.
+- texto:
+    es: Sumar 5 al aforo del aula A12
+    en: Add 5 to classroom A12's capacity
+  porque:
+    es: Cada vez, 5 más.
+    en: Each time, 5 more.
+- texto:
+    es: Añadir un aviso a la lista de avisos
+    en: Add a notice to the notice list
+  porque:
+    es: Cada vez, un aviso más.
+    en: Each time, one more notice.
+pistas:
+- es: Hacerla dos veces, ¿cambia algo más que hacerla una?
+  en: Does doing it twice change anything more than doing it once?
+explicacion:
+  es: 'Una operación [[idempotente|idempotente]] deja lo mismo hecha una o varias veces: poner un valor
+    fijo lo es; sumar o añadir, no.'
+  en: 'An [[idempotente|idempotent]] operation leaves the same whether done once or several times: setting
+    a fixed value is; adding or appending is not.'

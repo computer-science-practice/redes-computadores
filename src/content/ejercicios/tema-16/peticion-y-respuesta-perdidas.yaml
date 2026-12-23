@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- semanticas-de-invocacion
+enunciado:
+  es: 'Con "al menos una vez": en el primer envío se pierde la petición; en el segundo, la respuesta;
+    el tercero va bien. ¿Cuántas veces se ejecuta la función?'
+  en: 'With "at least once": in the first send the request is lost; in the second, the reply; the third
+    goes well. How many times does the function run?'
+respuestas:
+  es:
+  - '2'
+  - 2 veces
+  en:
+  - '2'
+  - 2 times
+pistas:
+- es: Solo se ejecuta la que llega al servidor.
+  en: Only what reaches the server runs.
+explicacion:
+  es: 'Primer envío: no llega, 0. Segundo: llega y se ejecuta, pero la respuesta se pierde. Tercero: se
+    ejecuta otra vez. Total, 2: [[semanticas-de-invocacion|"al menos una vez"]].'
+  en: 'First send: it does not arrive, 0. Second: it arrives and runs, but the reply is lost. Third: it
+    runs again. Total, 2: [[semanticas-de-invocacion|"at least once"]].'

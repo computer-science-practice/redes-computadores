@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- rest
+enunciado:
+  es: Un cliente pide `GET /aulas/A12` y luego `GET /siguiente`, esperando que el servidor le dé el aula
+    que va después de la última que pidió. ¿Qué principio de REST no respeta?
+  en: A client requests `GET /aulas/A12` and then `GET /siguiente`, expecting the server to give it the
+    classroom after the last one it asked for. Which REST principle does it not respect?
+opciones:
+- texto:
+    es: 'Sin estado: cada petición lleva todo lo necesario'
+    en: 'Stateless: each request carries everything needed'
+  correcta: true
+  porque:
+    es: El servidor no recuerda la anterior.
+    en: The server does not remember the previous one.
+- texto:
+    es: 'Métodos uniformes: siempre GET, POST, PUT y DELETE'
+    en: 'Uniform methods: always GET, POST, PUT and DELETE'
+  porque:
+    es: Usa GET, que es correcto.
+    en: It uses GET, which is correct.
+- texto:
+    es: 'Representaciones: los datos van en JSON'
+    en: 'Representations: data goes in JSON'
+  porque:
+    es: El formato no es el problema.
+    en: The format is not the problem.
+- texto:
+    es: 'Caché: las respuestas se pueden guardar'
+    en: 'Cache: replies can be stored'
+  porque:
+    es: No tiene que ver con guardar respuestas.
+    en: It has nothing to do with storing replies.
+pistas:
+- es: ¿Qué tendría que recordar el servidor?
+  en: What would the server have to remember?
+explicacion:
+  es: '[[rest|REST]] es sin estado: el servidor no guarda nada del cliente entre peticiones. Lo correcto
+    es `GET /aulas/A12/siguiente`, con toda la información en la URL.'
+  en: '[[rest|REST]] is stateless: the server keeps nothing about the client between requests. The right
+    way is `GET /aulas/A12/siguiente`, with all the information in the URL.'

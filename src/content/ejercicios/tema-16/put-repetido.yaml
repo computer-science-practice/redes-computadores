@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- rest
+- idempotente
+enunciado:
+  es: 'Un cliente envía `PUT /aulas/A12` con `{"aforo": 40}`, y por un reintento le llega al servidor
+    dos veces. ¿Cómo queda el aula?'
+  en: 'A client sends `PUT /aulas/A12` with `{"aforo": 40}`, and because of a retry the server gets it
+    twice. How does the classroom end up?'
+opciones:
+- texto:
+    es: Con aforo 80
+    en: With capacity 80
+  porque:
+    es: 'PUT no suma: pone el valor.'
+    en: 'PUT does not add: it sets the value.'
+- texto:
+    es: Hay dos aulas A12
+    en: There are two A12 classrooms
+  porque:
+    es: PUT no crea otro recurso en otra URL.
+    en: PUT does not create another resource at another URL.
+- texto:
+    es: El servidor contesta 409 a la segunda
+    en: The server answers 409 to the second
+  porque:
+    es: 'No hay conflicto: es el mismo valor.'
+    en: 'There is no conflict: it is the same value.'
+- texto:
+    es: Con aforo 40, igual que con una sola
+    en: With capacity 40, the same as with one
+  correcta: true
+  porque:
+    es: 'PUT reemplaza: es idempotente.'
+    en: 'PUT replaces: it is idempotent.'
+pistas:
+- es: PUT deja el recurso con lo que se envía.
+  en: PUT leaves the resource with what is sent.
+explicacion:
+  es: '`PUT` reemplaza el recurso por lo que se envía, así que repetirlo deja lo mismo: es [[idempotente|idempotente]],
+    y los reintentos en [[rest|REST]] no hacen daño.'
+  en: '`PUT` replaces the resource with what is sent, so repeating it leaves the same: it is [[idempotente|idempotent]],
+    and retries in [[rest|REST]] do no harm.'

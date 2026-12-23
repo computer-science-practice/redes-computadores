@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- idempotente
+- semanticas-de-invocacion
+enunciado:
+  es: El servicio de aulas solo ofrece "al menos una vez". ¿Cómo se consigue que un reintento no cree
+    dos reservas?
+  en: The classroom service only offers "at least once". How can a retry be kept from creating two bookings?
+opciones:
+- texto:
+    es: Serializar en JSON en vez de XDR
+    en: Serialising in JSON instead of XDR
+  porque:
+    es: El formato no cambia cuántas veces se ejecuta.
+    en: The format does not change how many times it runs.
+- texto:
+    es: Esperar menos antes de reenviar
+    en: Waiting less before resending
+  porque:
+    es: Así se reenvía más, no menos.
+    en: That resends more, not less.
+- texto:
+    es: Usar UDP en vez de TCP
+    en: Using UDP instead of TCP
+  porque:
+    es: El transporte no evita la repetición.
+    en: The transport does not prevent the repeat.
+- texto:
+    es: Un identificador por reserva
+    en: One identifier per booking
+  correcta: true
+  porque:
+    es: Así la operación es idempotente.
+    en: That makes the operation idempotent.
+pistas:
+- es: Hay que convertir la operación en idempotente.
+  en: The operation must be made idempotent.
+explicacion:
+  es: '"Crear la reserva 8f3" es [[idempotente|idempotente]]: repetirla no crea otra. Así, "al menos una
+    vez" basta ([[semanticas-de-invocacion|semánticas]]).'
+  en: '"Create booking 8f3" is [[idempotente|idempotent]]: repeating it does not create another. That
+    way, "at least once" is enough ([[semanticas-de-invocacion|semantics]]).'

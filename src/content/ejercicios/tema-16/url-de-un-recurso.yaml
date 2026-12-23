@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- rest
+enunciado:
+  es: ¿Cuál de estas URL sigue el estilo REST?
+  en: Which of these URLs follows the REST style?
+opciones:
+- texto:
+    es: /api?funcion=plazasLibres
+    en: /api?funcion=plazasLibres
+  porque:
+    es: Es una RPC disfrazada.
+    en: It is a disguised RPC.
+- texto:
+    es: /reservarAula?aula=A12
+    en: /reservarAula?aula=A12
+  porque:
+    es: Lleva el verbo en la URL.
+    en: It carries the verb in the URL.
+- texto:
+    es: /hacerConsulta
+    en: /hacerConsulta
+  porque:
+    es: Es una acción, no un recurso.
+    en: It is an action, not a resource.
+- texto:
+    es: /aulas/A12/reservas
+    en: /aulas/A12/reservas
+  correcta: true
+  porque:
+    es: Nombra un recurso.
+    en: It names a resource.
+pistas:
+- es: La URL dice qué; el método, qué se hace.
+  en: The URL says what; the method, what is done.
+explicacion:
+  es: En [[rest|REST]], la URL nombra el recurso y el método de HTTP dice la acción.
+  en: In [[rest|REST]], the URL names the resource and the HTTP method says the action.

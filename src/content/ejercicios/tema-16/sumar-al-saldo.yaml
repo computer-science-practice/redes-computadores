@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- idempotente
+- semanticas-de-invocacion
+enunciado:
+  es: El saldo del bono de impresión es 100. Con "al menos una vez", el cliente llama a `sumar(10)`; la
+    primera respuesta se pierde y la segunda llega. ¿Cuál es el saldo al final?
+  en: The print credit balance is 100. With "at least once", the client calls `add(10)`; the first reply
+    is lost and the second arrives. What is the balance at the end?
+respuestas:
+  es:
+  - '120'
+  en:
+  - '120'
+pistas:
+- es: Se ejecuta tantas veces como peticiones llegan.
+  en: It runs as many times as requests arrive.
+explicacion:
+  es: '`sumar` se ejecuta 2 veces: 100 + 2 × 10 = 120. No es [[idempotente|idempotente]]; con [[semanticas-de-invocacion|"como
+    mucho una vez"]] quedaría 110.'
+  en: '`add` runs 2 times: 100 + 2 × 10 = 120. It is not [[idempotente|idempotent]]; with [[semanticas-de-invocacion|"at
+    most once"]] it would be 110.'

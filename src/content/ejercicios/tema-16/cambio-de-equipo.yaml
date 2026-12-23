@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- servicio-de-nombres
+- servicio-de-localizacion
+enunciado:
+  es: El servicio de aulas pasa a otro equipo, con otra dirección. Los clientes lo buscan en un servicio
+    de nombres. ¿Qué hay que hacer para que lo sigan encontrando?
+  en: The classroom service moves to another machine, with another address. Clients look it up in a naming
+    service. What must be done so they keep finding it?
+opciones:
+- texto:
+    es: Cambiar el código de todos los clientes
+    en: Changing every client's code
+  porque:
+    es: Para eso está el servicio de nombres.
+    en: That is what the naming service is for.
+- texto:
+    es: 'Nada: los clientes guardan la dirección antigua para siempre'
+    en: 'Nothing: clients keep the old address forever'
+  porque:
+    es: Entonces no lo encontrarían.
+    en: Then they would not find it.
+- texto:
+    es: Cambiar el nombre del servicio
+    en: Changing the service's name
+  porque:
+    es: Los clientes buscan el de siempre.
+    en: Clients look up the usual one.
+- texto:
+    es: Que el servidor se registre otra vez con la dirección nueva
+    en: The server registering again with the new address
+  correcta: true
+  porque:
+    es: El nombre no cambia.
+    en: The name does not change.
+pistas:
+- es: ¿Qué parte del par nombre-dirección cambia?
+  en: Which part of the name-address pair changes?
+explicacion:
+  es: Con un [[servicio-de-nombres|servicio de nombres]], los clientes solo conocen el nombre; basta con
+    registrar la dirección nueva. Si cambiara de sitio a menudo, un [[servicio-de-localizacion|servicio
+    de localización]] lo seguiría solo.
+  en: With a [[servicio-de-nombres|naming service]], clients only know the name; registering the new address
+    is enough. If it moved often, a [[servicio-de-localizacion|location service]] would track it by itself.

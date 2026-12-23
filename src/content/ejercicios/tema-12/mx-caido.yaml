@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- registro-mx
+- servidor-de-correo
+enunciado:
+  es: '`correo.example` tiene `MX 10 mx1.correo.example` y `MX 20 mx2.correo.example`. `mx1` está apagado.
+    ¿Qué hace el servidor de la universidad con un correo para `amiga@correo.example`?'
+  en: '`correo.example` has `MX 10 mx1.correo.example` and `MX 20 mx2.correo.example`. `mx1` is switched
+    off. What does the university server do with an email for `amiga@correo.example`?'
+opciones:
+- texto:
+    es: Pregunta a la raíz por otro MX
+    en: It asks the root for another MX
+  porque:
+    es: La raíz no sabe de MX.
+    en: The root knows nothing about MX.
+- texto:
+    es: Lo guarda hasta que vuelva mx1
+    en: It keeps it until mx1 comes back
+  porque:
+    es: Hay otro servidor que sí contesta.
+    en: There is another server that does answer.
+- texto:
+    es: Lo devuelve con un error 550
+    en: It bounces it with a 550 error
+  porque:
+    es: Nadie ha dicho que el buzón no exista.
+    en: Nobody said the mailbox does not exist.
+- texto:
+    es: Lo entrega a mx2, el de reserva
+    en: It delivers it to mx2, the backup
+  correcta: true
+  porque:
+    es: Si el preferido no contesta, prueba el siguiente.
+    en: If the preferred one does not answer, it tries the next.
+pistas:
+- es: Para eso hay más de un MX.
+  en: That is what having more than one MX is for.
+explicacion:
+  es: 'El [[registro-mx|MX]] con preferencia 20 es de reserva: el [[servidor-de-correo|servidor]] lo usa
+    cuando el de 10 no contesta.'
+  en: 'The [[registro-mx|MX]] with preference 20 is a backup: the [[servidor-de-correo|server]] uses it
+    when the one with 10 does not answer.'

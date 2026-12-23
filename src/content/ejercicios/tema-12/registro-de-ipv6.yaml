@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- registro-a
+enunciado:
+  es: ¿Qué tipo de registro da la dirección IPv6 de un nombre?
+  en: Which record type gives a name's IPv6 address?
+opciones:
+- texto:
+    es: PTR
+    en: PTR
+  porque:
+    es: Va de dirección a nombre.
+    en: It goes from address to name.
+- texto:
+    es: AAAA
+    en: AAAA
+  correcta: true
+  porque:
+    es: Para IPv4, A.
+    en: For IPv4, A.
+- texto:
+    es: A
+    en: A
+  porque:
+    es: Da la IPv4.
+    en: It gives the IPv4 one.
+- texto:
+    es: NS
+    en: NS
+  porque:
+    es: Da el servidor autoritativo.
+    en: It gives the authoritative server.
+pistas:
+- es: La dirección es cuatro veces más larga.
+  en: The address is four times longer.
+explicacion:
+  es: El [[registro-a|registro A]] da la IPv4 y el AAAA, la IPv6.
+  en: The [[registro-a|A record]] gives the IPv4 address and AAAA, the IPv6 one.

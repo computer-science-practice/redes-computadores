@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cache-dns
+- registro-dns
+enunciado:
+  es: ¿Qué es el TTL de un registro DNS?
+  en: What is a DNS record's TTL?
+opciones:
+- texto:
+    es: Los servidores que hay que recorrer
+    en: The servers that must be visited
+  porque:
+    es: Eso depende de lo que hay en caché.
+    en: That depends on what is cached.
+- texto:
+    es: El tiempo que tarda la respuesta
+    en: The time the answer takes
+  porque:
+    es: Eso depende de los RTT.
+    en: That depends on the RTTs.
+- texto:
+    es: Los saltos que puede dar la consulta
+    en: The hops the query can make
+  porque:
+    es: Ese es el TTL de la cabecera IP.
+    en: That is the IP header's TTL.
+- texto:
+    es: Los segundos que se puede guardar en caché
+    en: The seconds it can be kept in a cache
+  correcta: true
+  porque:
+    es: Pasado ese tiempo, se pregunta de nuevo.
+    en: After that time, it is asked again.
+pistas:
+- es: Lo pone el autoritativo y lo usan las cachés.
+  en: The authoritative server sets it and caches use it.
+explicacion:
+  es: En un [[registro-dns|registro]], el TTL dice cuántos segundos puede guardarlo la [[cache-dns|caché]].
+  en: In a [[registro-dns|record]], the TTL says how many seconds the [[cache-dns|cache]] can keep it.

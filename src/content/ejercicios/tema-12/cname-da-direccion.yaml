@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- registro-cname
+enunciado:
+  es: ¿Verdadero o falso? Un registro CNAME da directamente la dirección IP de un alias.
+  en: True or false? A CNAME record directly gives an alias's IP address.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué hay en el valor de un CNAME?
+  en: What is in a CNAME's value?
+explicacion:
+  es: Un [[registro-cname|CNAME]] da otro nombre, el canónico, y hay que seguir buscando su registro A.
+  en: A [[registro-cname|CNAME]] gives another name, the canonical one, and its A record must still be
+    looked up.

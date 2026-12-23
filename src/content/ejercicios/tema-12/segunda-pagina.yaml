@@ -1,0 +1,76 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- cache-dns
+- consulta-iterativa
+enunciado:
+  es: Con los RTT de la figura y las cachés vacías, la estudiante abre `www.universidad.example` y, un
+    minuto después, `biblioteca.universidad.example`. ¿Cuántos ms tarda la segunda consulta DNS?
+  en: With the figure's RTTs and empty caches, the student opens `www.universidad.example` and, a minute
+    later, `biblioteca.universidad.example`. How many ms does the second DNS query take?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: El portátil y su servidor DNS local, a 4 ms de ida y vuelta. Desde el local, un servidor
+      raíz a 20 ms, el servidor de .example a 35 ms y el autoritativo de universidad.example a 15 ms.|The
+      laptop and its local DNS server, 4 ms round trip apart. From the local server, a root server at
+      20 ms, the .example server at 35 ms and the universidad.example authoritative server at 15 ms.
+    equipos:
+      pc:
+        tipo: portatil
+        nombre: Portátil|Laptop
+        en:
+        - 0
+        - 1
+      local:
+        tipo: servidor
+        nombre: DNS local|Local DNS
+        en:
+        - 1.1
+        - 1
+      raiz:
+        tipo: servidor
+        nombre: Raíz|Root
+        en:
+        - 2.5
+        - 0
+      tld:
+        tipo: servidor
+        nombre: .example
+        en:
+        - 2.5
+        - 1
+      aut:
+        tipo: servidor
+        nombre: universidad.example
+        en:
+        - 2.5
+        - 2
+    enlaces:
+    - de: pc
+      a: local
+      texto: 4 ms
+    - de: local
+      a: raiz
+      texto: 20 ms
+    - de: local
+      a: tld
+      texto: 35 ms
+    - de: local
+      a: aut
+      texto: 15 ms
+respuestas:
+  es:
+  - '19'
+  - 19 ms
+  en:
+  - '19'
+  - 19 ms
+pistas:
+- es: ¿Qué aprendió el local en la primera consulta?
+  en: What did the local server learn in the first query?
+explicacion:
+  es: 'La primera, 74 ms, dejó en [[cache-dns|caché]] los servidores de `universidad.example`. La segunda
+    solo pregunta al autoritativo: 4 + 15 = 19 ms, en una sola [[consulta-iterativa|consulta iterativa]].'
+  en: 'The first one, 74 ms, left the `universidad.example` servers in the [[cache-dns|cache]]. The second
+    only asks the authoritative server: 4 + 15 = 19 ms, in a single [[consulta-iterativa|iterative query]].'

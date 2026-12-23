@@ -1,0 +1,36 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- mensaje-dns
+- registro-ns
+- consulta-iterativa
+enunciado:
+  es: El servidor local recibe esta respuesta de un servidor raíz. ¿A qué dirección envía la siguiente
+    pregunta? Escribe una de las posibles.
+  en: The local server receives this answer from a root server. Which address does it send the next question
+    to? Write one of the possible ones.
+figura:
+  codigo:
+    es: "Pregunta:\n  www.correo.example.     IN  A\nRespuesta:\n  (vacía)\nAutoridad:\n  example.   \
+      \     172800  IN  NS  a.tld.example.\n  example.        172800  IN  NS  b.tld.example.\nAdicional:\n\
+      \  a.tld.example.  172800  IN  A   192.0.2.11\n  b.tld.example.  172800  IN  A   198.51.100.12\n"
+    en: "Question:\n  www.correo.example.     IN  A\nAnswer:\n  (empty)\nAuthority:\n  example.      \
+      \  172800  IN  NS  a.tld.example.\n  example.        172800  IN  NS  b.tld.example.\nAdditional:\n\
+      \  a.tld.example.  172800  IN  A   192.0.2.11\n  b.tld.example.  172800  IN  A   198.51.100.12"
+respuestas:
+  es:
+  - 192.0.2.11
+  - 198.51.100.12
+  en:
+  - 192.0.2.11
+  - 198.51.100.12
+pistas:
+- es: La autoridad dice quién; lo adicional, dónde.
+  en: The authority says who; the additional part, where.
+explicacion:
+  es: 'Es una referencia de una [[consulta-iterativa|consulta iterativa]]: los [[registro-ns|NS]] de `example.`
+    son `a.tld.example` y `b.tld.example`, y lo adicional del [[mensaje-dns|mensaje]] da sus direcciones,
+    192.0.2.11 y 198.51.100.12.'
+  en: 'It is a referral from an [[consulta-iterativa|iterative query]]: the [[registro-ns|NS]] of `example.`
+    are `a.tld.example` and `b.tld.example`, and the [[mensaje-dns|message]]''s additional part gives
+    their addresses, 192.0.2.11 and 198.51.100.12.'

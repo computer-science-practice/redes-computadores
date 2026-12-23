@@ -1,0 +1,64 @@
+tipo: test
+dificultad: media
+conceptos:
+- registro-cname
+- registro-a
+enunciado:
+  es: 'Con estos registros, ¿a qué dirección se conecta el navegador al abrir `campus.universidad.example`?
+
+
+    | Nombre | Tipo | Valor |
+
+    |---|---|---|
+
+    | campus.universidad.example | CNAME | www.universidad.example |
+
+    | www.universidad.example | A | 203.0.113.10 |
+
+    | intranet.universidad.example | A | 203.0.113.20 |'
+  en: 'With these records, which address does the browser connect to when opening `campus.universidad.example`?
+
+
+    | Name | Type | Value |
+
+    |---|---|---|
+
+    | campus.universidad.example | CNAME | www.universidad.example |
+
+    | www.universidad.example | A | 203.0.113.10 |
+
+    | intranet.universidad.example | A | 203.0.113.20 |'
+opciones:
+- texto:
+    es: www.universidad.example
+    en: www.universidad.example
+  porque:
+    es: 'Es un nombre: hay que buscar su A.'
+    en: 'It is a name: its A must be looked up.'
+- texto:
+    es: 203.0.113.20
+    en: 203.0.113.20
+  porque:
+    es: Es la de la intranet.
+    en: That is the intranet's.
+- texto:
+    es: 'Ninguna: campus no tiene registro A'
+    en: 'None: campus has no A record'
+  porque:
+    es: El CNAME lleva a uno.
+    en: The CNAME leads to one.
+- texto:
+    es: 203.0.113.10
+    en: 203.0.113.10
+  correcta: true
+  porque:
+    es: El A del nombre canónico.
+    en: The canonical name's A.
+pistas:
+- es: Sigue el alias hasta un registro A.
+  en: Follow the alias to an A record.
+explicacion:
+  es: '`campus` es un [[registro-cname|CNAME]] de `www.universidad.example`, y su [[registro-a|registro
+    A]] es 203.0.113.10.'
+  en: '`campus` is a [[registro-cname|CNAME]] of `www.universidad.example`, and its [[registro-a|A record]]
+    is 203.0.113.10.'

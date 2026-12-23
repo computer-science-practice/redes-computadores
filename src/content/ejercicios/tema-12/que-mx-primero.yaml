@@ -1,0 +1,64 @@
+tipo: test
+dificultad: media
+conceptos:
+- registro-mx
+enunciado:
+  es: 'Estos son los registros MX de `correo.example`. ¿A qué servidor intenta entregar primero el servidor
+    de la universidad?
+
+
+    | Nombre | Tipo | Preferencia | Valor |
+
+    |---|---|---|---|
+
+    | correo.example | MX | 20 | reserva.correo.example |
+
+    | correo.example | MX | 10 | mx.correo.example |
+
+    | correo.example | MX | 30 | lejano.correo.example |'
+  en: 'These are the MX records of `correo.example`. Which server does the university server try to deliver
+    to first?
+
+
+    | Name | Type | Preference | Value |
+
+    |---|---|---|---|
+
+    | correo.example | MX | 20 | reserva.correo.example |
+
+    | correo.example | MX | 10 | mx.correo.example |
+
+    | correo.example | MX | 30 | lejano.correo.example |'
+opciones:
+- texto:
+    es: reserva.correo.example
+    en: reserva.correo.example
+  porque:
+    es: Es el primero de la tabla, no el preferido.
+    en: It is the first in the table, not the preferred one.
+- texto:
+    es: Uno cualquiera de los tres
+    en: Any one of the three
+  porque:
+    es: La preferencia marca el orden.
+    en: The preference sets the order.
+- texto:
+    es: mx.correo.example
+    en: mx.correo.example
+  correcta: true
+  porque:
+    es: Tiene la preferencia más baja.
+    en: It has the lowest preference.
+- texto:
+    es: lejano.correo.example
+    en: lejano.correo.example
+  porque:
+    es: 'Tiene la más alta: es el último.'
+    en: 'It has the highest: it is the last.'
+pistas:
+- es: Gana el número más bajo.
+  en: The lowest number wins.
+explicacion:
+  es: En un [[registro-mx|registro MX]], se intenta primero la preferencia más baja (10); los demás son
+    de reserva.
+  en: In an [[registro-mx|MX record]], the lowest preference (10) is tried first; the others are backups.

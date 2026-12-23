@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- cache-dns
+enunciado:
+  es: A las 12:00:00, el local guarda el A de `www.universidad.example` (TTL 300 s) y los NS de `universidad.example`
+    (TTL 172800 s). A las 12:06:00, un equipo pide `www.universidad.example`. ¿Cuántos mensajes DNS hay,
+    contando los del equipo con el local?
+  en: At 12:00:00, the local server stores the A of `www.universidad.example` (TTL 300 s) and the NS of
+    `universidad.example` (TTL 172800 s). At 12:06:00, a host asks for `www.universidad.example`. How
+    many DNS messages are there, counting those between the host and the local server?
+respuestas:
+  es:
+  - '4'
+  - cuatro
+  en:
+  - '4'
+  - four
+pistas:
+- es: Cada registro caduca a su hora.
+  en: Each record expires at its own time.
+explicacion:
+  es: 'El A caducó a las 12:05:00, pero los NS siguen en [[cache-dns|caché]]: el local pregunta solo al
+    autoritativo. 2 + 2 = 4.'
+  en: 'The A expired at 12:05:00, but the NS are still [[cache-dns|cached]]: the local server only asks
+    the authoritative server. 2 + 2 = 4.'

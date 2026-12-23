@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- servidor-autoritativo
+- jerarquia-dns
+enunciado:
+  es: ¿Qué servidor DNS tiene los datos de verdad de `universidad.example`, como la dirección de su web?
+  en: Which DNS server holds the real data of `universidad.example`, such as its website's address?
+opciones:
+- texto:
+    es: Su servidor autoritativo
+    en: Its authoritative server
+  correcta: true
+  porque:
+    es: Los demás solo tienen copias o referencias.
+    en: The others only have copies or referrals.
+- texto:
+    es: El servidor raíz
+    en: The root server
+  porque:
+    es: Solo sabe quién lleva cada dominio de primer nivel.
+    en: It only knows who handles each top-level domain.
+- texto:
+    es: El servidor local del portátil
+    en: The laptop's local server
+  porque:
+    es: Como mucho, tiene una copia en caché.
+    en: At most, it has a cached copy.
+- texto:
+    es: El servidor de .example
+    en: The .example server
+  porque:
+    es: Sabe quién lleva universidad.example, no sus datos.
+    en: It knows who handles universidad.example, not its data.
+pistas:
+- es: Es el que mantiene la propia universidad.
+  en: It is the one the university itself runs.
+explicacion:
+  es: El [[servidor-autoritativo|servidor autoritativo]] tiene los registros del dominio; en la [[jerarquia-dns|jerarquía]],
+    los de arriba solo dicen a quién preguntar.
+  en: The [[servidor-autoritativo|authoritative server]] holds the domain's records; in the [[jerarquia-dns|hierarchy]],
+    the ones above only say whom to ask.

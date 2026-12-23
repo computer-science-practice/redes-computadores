@@ -1,0 +1,73 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- cache-dns
+enunciado:
+  es: Con los mismos RTT, el servidor local ya conoce los servidores de `.example`, pero no los de `universidad.example`.
+    ¿Cuántos ms tarda ahora la respuesta?
+  en: With the same RTTs, the local server already knows the `.example` servers, but not those of `universidad.example`.
+    How many ms does the answer take now?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: El portátil y su servidor DNS local, a 3 ms de ida y vuelta. Desde el local, un servidor
+      raíz a 25 ms, el servidor de .example a 40 ms y el autoritativo de universidad.example a 18 ms.|The
+      laptop and its local DNS server, 3 ms round trip apart. From the local server, a root server at
+      25 ms, the .example server at 40 ms and the universidad.example authoritative server at 18 ms.
+    equipos:
+      pc:
+        tipo: portatil
+        nombre: Portátil|Laptop
+        en:
+        - 0
+        - 1
+      local:
+        tipo: servidor
+        nombre: DNS local|Local DNS
+        en:
+        - 1.1
+        - 1
+      raiz:
+        tipo: servidor
+        nombre: Raíz|Root
+        en:
+        - 2.5
+        - 0
+      tld:
+        tipo: servidor
+        nombre: .example
+        en:
+        - 2.5
+        - 1
+      aut:
+        tipo: servidor
+        nombre: universidad.example
+        en:
+        - 2.5
+        - 2
+    enlaces:
+    - de: pc
+      a: local
+      texto: 3 ms
+    - de: local
+      a: raiz
+      texto: 25 ms
+    - de: local
+      a: tld
+      texto: 40 ms
+    - de: local
+      a: aut
+      texto: 18 ms
+respuestas:
+  es:
+  - '61'
+  - 61 ms
+  en:
+  - '61'
+  - 61 ms
+pistas:
+- es: Se salta un servidor.
+  en: One server is skipped.
+explicacion:
+  es: '3 + 40 + 18 = 61 ms: con la [[cache-dns|caché]], no se pregunta a la raíz.'
+  en: '3 + 40 + 18 = 61 ms: with the [[cache-dns|cache]], the root is not asked.'

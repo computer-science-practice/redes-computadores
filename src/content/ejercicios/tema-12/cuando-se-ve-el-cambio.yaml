@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- cache-dns
+enunciado:
+  es: El servidor local guarda la dirección de `www.universidad.example` a las 09:30, con un TTL de 7200
+    s. A las 10:00, la universidad cambia la dirección. ¿A qué hora, como muy tarde, empieza el local
+    a dar la nueva? Escríbela como hh:mm.
+  en: The local server stores the address of `www.universidad.example` at 09:30, with a TTL of 7200 s.
+    At 10:00, the university changes the address. At what time, at the latest, does the local server start
+    giving the new one? Write it as hh:mm.
+respuestas:
+  es:
+  - '11:30'
+  en:
+  - '11:30'
+pistas:
+- es: El TTL empieza a contar cuando se guarda, no cuando cambia.
+  en: The TTL starts counting when it is stored, not when it changes.
+explicacion:
+  es: '7200 s son 2 horas: la copia caduca a las 09:30 + 2 h = 11:30. Hasta entonces, la [[cache-dns|caché]]
+    da la antigua.'
+  en: '7200 s is 2 hours: the copy expires at 09:30 + 2 h = 11:30. Until then, the [[cache-dns|cache]]
+    gives the old one.'

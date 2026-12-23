@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- registro-mx
+enunciado:
+  es: ¿Qué tipo de registro dice cuál es el servidor de correo de un dominio?
+  en: Which record type says which is a domain's mail server?
+opciones:
+- texto:
+    es: CNAME
+    en: CNAME
+  porque:
+    es: Da el nombre canónico de un alias.
+    en: It gives an alias's canonical name.
+- texto:
+    es: NS
+    en: NS
+  porque:
+    es: Da el servidor DNS autoritativo.
+    en: It gives the authoritative DNS server.
+- texto:
+    es: MX
+    en: MX
+  correcta: true
+  porque:
+    es: Con su número de preferencia.
+    en: With its preference number.
+- texto:
+    es: A
+    en: A
+  porque:
+    es: Da una dirección IPv4.
+    en: It gives an IPv4 address.
+pistas:
+- es: Es lo que busca un servidor SMTP antes de enviar.
+  en: It is what an SMTP server looks up before sending.
+explicacion:
+  es: El [[registro-mx|registro MX]] da el servidor de correo de un dominio.
+  en: The [[registro-mx|MX record]] gives a domain's mail server.

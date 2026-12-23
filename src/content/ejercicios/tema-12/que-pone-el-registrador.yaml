@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- alta-de-dominio
+- registro-ns
+enunciado:
+  es: La universidad da de alta `universidad.example` con un registrador. ¿Qué registros se añaden al
+    servidor de `.example`?
+  en: The university registers `universidad.example` with a registrar. Which records are added to the
+    `.example` server?
+opciones:
+- texto:
+    es: El MX de universidad.example
+    en: The MX of universidad.example
+  porque:
+    es: Va en el autoritativo de la universidad.
+    en: It goes on the university's authoritative server.
+- texto:
+    es: El A de www.universidad.example
+    en: The A of www.universidad.example
+  porque:
+    es: Va en el autoritativo de la universidad.
+    en: It goes on the university's authoritative server.
+- texto:
+    es: Los NS del dominio, con sus A
+    en: The domain's NS, with their A
+  correcta: true
+  porque:
+    es: Para dar la referencia.
+    en: To give the referral.
+- texto:
+    es: Todos los registros del dominio, sin excepción
+    en: All the domain's records, without exception
+  porque:
+    es: El TLD solo dice a quién preguntar.
+    en: The TLD only says whom to ask.
+pistas:
+- es: El TLD tiene que saber a quién mandar las consultas.
+  en: The TLD must know where to send the queries.
+explicacion:
+  es: En el [[alta-de-dominio|alta de un dominio]], el TLD recibe los [[registro-ns|NS]] y sus A; lo de
+    dentro lo pone la organización.
+  en: When [[alta-de-dominio|registering a domain]], the TLD receives the [[registro-ns|NS]] and their
+    A; what is inside is set by the organisation.

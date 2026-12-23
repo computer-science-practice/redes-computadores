@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dns
+enunciado:
+  es: ¿Sobre qué protocolo de transporte, y en qué puerto, van normalmente las consultas DNS?
+  en: Over which transport protocol, and on which port, do DNS queries normally go?
+opciones:
+- texto:
+    es: TCP, puerto 25
+    en: TCP, port 25
+  porque:
+    es: Es el de SMTP entre servidores.
+    en: That is SMTP's between servers.
+- texto:
+    es: UDP, puerto 53
+    en: UDP, port 53
+  correcta: true
+  porque:
+    es: Pregunta y respuesta cortas, sin conexión.
+    en: Short question and answer, with no connection.
+- texto:
+    es: TCP, puerto 80
+    en: TCP, port 80
+  porque:
+    es: Es el de HTTP.
+    en: That is HTTP's.
+- texto:
+    es: UDP, puerto 443
+    en: UDP, port 443
+  porque:
+    es: Es el de HTTP/3.
+    en: That is HTTP/3's.
+pistas:
+- es: Una pregunta y una respuesta, sin abrir conexión.
+  en: One question and one answer, without opening a connection.
+explicacion:
+  es: '[[dns|DNS]] va sobre UDP, en el puerto 53; si la respuesta no cabe, se repite por TCP.'
+  en: '[[dns|DNS]] runs over UDP, on port 53; if the answer does not fit, it is repeated over TCP.'

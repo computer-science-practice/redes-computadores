@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- registro-mx
+- registro-a
+- cache-dns
+enunciado:
+  es: El servidor de correo de la universidad va a entregar a `amiga@correo.example`. Su servidor local
+    solo tiene en caché los servidores de `.example`. Pide primero el MX de `correo.example` y, con la
+    respuesta (`mx.correo.example`), su registro A; cada respuesta trae solo lo que se pregunta. ¿Cuántos
+    mensajes DNS hay en total, contando los del servidor de correo con el local?
+  en: The university mail server is about to deliver to `amiga@correo.example`. Its local server only
+    has the `.example` servers cached. It first asks for the MX of `correo.example` and, with the answer
+    (`mx.correo.example`), for its A record; each answer brings only what is asked. How many DNS messages
+    are there in total, counting those between the mail server and the local server?
+respuestas:
+  es:
+  - '10'
+  - 10 mensajes
+  en:
+  - '10'
+  - 10 messages
+pistas:
+- es: En la segunda consulta, el local ya conoce los servidores de correo.example.
+  en: In the second query, the local server already knows the correo.example servers.
+explicacion:
+  es: '[[registro-mx|MX]]: 2 + .example (2) + autoritativo (2) = 6. [[registro-a|A]]: los autoritativos
+    de `correo.example` ya están en [[cache-dns|caché]], así que 2 + 2 = 4. Total, 10.'
+  en: '[[registro-mx|MX]]: 2 + .example (2) + authoritative (2) = 6. [[registro-a|A]]: the `correo.example`
+    authoritative servers are already [[cache-dns|cached]], so 2 + 2 = 4. Total, 10.'

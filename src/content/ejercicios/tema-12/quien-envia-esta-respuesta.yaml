@@ -1,0 +1,50 @@
+tipo: test
+dificultad: media
+conceptos:
+- mensaje-dns
+- servidor-tld
+enunciado:
+  es: El servidor local recibe esta respuesta. ¿Quién la ha enviado?
+  en: The local server receives this answer. Who sent it?
+figura:
+  codigo:
+    es: "Pregunta:\n  www.universidad.example.          IN  A\nRespuesta:\n  (vacía)\nAutoridad:\n  universidad.example.\
+      \      172800  IN  NS  ns1.universidad.example.\nAdicional:\n  ns1.universidad.example.  172800\
+      \  IN  A   198.51.100.53\n"
+    en: "Question:\n  www.universidad.example.          IN  A\nAnswer:\n  (empty)\nAuthority:\n  universidad.example.\
+      \      172800  IN  NS  ns1.universidad.example.\nAdditional:\n  ns1.universidad.example.  172800\
+      \  IN  A   198.51.100.53"
+opciones:
+- texto:
+    es: El servidor de .example
+    en: The .example server
+  correcta: true
+  porque:
+    es: 'Da el NS de universidad.example: una referencia.'
+    en: 'It gives universidad.example''s NS: a referral.'
+- texto:
+    es: El autoritativo de universidad.example
+    en: The universidad.example authoritative server
+  porque:
+    es: Daría la dirección en la respuesta.
+    en: It would give the address in the answer.
+- texto:
+    es: Un servidor raíz
+    en: A root server
+  porque:
+    es: Daría los NS de .example.
+    en: It would give the .example NS.
+- texto:
+    es: El portátil
+    en: The laptop
+  porque:
+    es: El portátil pregunta, no contesta.
+    en: The laptop asks, it does not answer.
+pistas:
+- es: Mira de qué dominio son los NS de la autoridad.
+  en: Look at which domain the authority's NS belong to.
+explicacion:
+  es: Una respuesta vacía con los NS de `universidad.example` es la referencia que da el [[servidor-tld|servidor
+    de .example]]. En el [[mensaje-dns|mensaje]], la autoridad dice a quién preguntar.
+  en: An empty answer with the NS of `universidad.example` is the referral the [[servidor-tld|.example
+    server]] gives. In the [[mensaje-dns|message]], the authority says whom to ask.

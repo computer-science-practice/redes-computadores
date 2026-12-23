@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- registro-mx
+- cache-dns
+enunciado:
+  es: El servidor de correo de la universidad está a 1 ms de ida y vuelta de su local, y el local está
+    a 20 ms de cada servidor DNS. Con las cachés vacías, pide el MX de `correo.example` y luego el A de
+    `mx.correo.example` (cada respuesta trae solo lo que se pregunta). ¿Cuántos ms pasan hasta que sabe
+    la dirección?
+  en: The university mail server is 1 ms round trip from its local server, and the local server is 20
+    ms from each DNS server. With empty caches, it asks for the MX of `correo.example` and then the A
+    of `mx.correo.example` (each answer brings only what is asked). How many ms pass until it knows the
+    address?
+respuestas:
+  es:
+  - '82'
+  - 82 ms
+  en:
+  - '82'
+  - 82 ms
+pistas:
+- es: La segunda consulta ya no pasa por la raíz ni por .example.
+  en: The second query no longer goes through the root or .example.
+explicacion:
+  es: '[[registro-mx|MX]]: 1 + 3 × 20 = 61 ms. A: los autoritativos ya están en [[cache-dns|caché]], 1
+    + 20 = 21 ms. En total, 82 ms.'
+  en: '[[registro-mx|MX]]: 1 + 3 × 20 = 61 ms. A: the authoritative servers are already [[cache-dns|cached]],
+    1 + 20 = 21 ms. In total, 82 ms.'

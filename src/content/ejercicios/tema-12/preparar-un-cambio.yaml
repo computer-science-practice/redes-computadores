@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cache-dns
+enunciado:
+  es: El A de `www.universidad.example` tiene un TTL de 86400 s. La universidad va a cambiar su dirección
+    el lunes a las 9:00, y quiere que todos vean la nueva en pocos minutos. ¿Qué tiene que hacer?
+  en: The A of `www.universidad.example` has a TTL of 86400 s. The university is going to change its address
+    on Monday at 9:00, and wants everyone to see the new one within a few minutes. What must it do?
+opciones:
+- texto:
+    es: Bajar el TTL el lunes a las 9:00, con el cambio
+    en: Lower the TTL on Monday at 9:00, with the change
+  porque:
+    es: Las copias guardadas el domingo duran hasta un día.
+    en: Copies stored on Sunday last up to a day.
+- texto:
+    es: 'Nada: el autoritativo avisa a las cachés'
+    en: 'Nothing: the authoritative server notifies the caches'
+  porque:
+    es: 'DNS no avisa a nadie: cada caché espera su TTL.'
+    en: 'DNS notifies nobody: each cache waits for its TTL.'
+- texto:
+    es: Pedir al servidor raíz que borre las cachés
+    en: Ask the root server to clear the caches
+  porque:
+    es: La raíz no controla las cachés.
+    en: The root does not control the caches.
+- texto:
+    es: Bajar el TTL a pocos minutos al menos un día antes
+    en: Lower the TTL to a few minutes at least a day before
+  correcta: true
+  porque:
+    es: Así las copias de 86400 s ya han caducado.
+    en: That way the 86400 s copies have already expired.
+pistas:
+- es: Una copia guardada justo antes del cambio dura un TTL entero.
+  en: A copy stored just before the change lasts a whole TTL.
+explicacion:
+  es: 'La [[cache-dns|caché]] guarda cada copia durante el TTL que tenía al recibirla. Para que el cambio
+    se vea pronto, el TTL corto tiene que estar puesto antes de que caduquen las copias largas: un día
+    antes.'
+  en: 'The [[cache-dns|cache]] keeps each copy for the TTL it had when received. For the change to show
+    soon, the short TTL must be in place before the long copies expire: a day before.'

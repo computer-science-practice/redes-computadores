@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dns
+enunciado:
+  es: ¿Por qué DNS no está en un solo servidor central?
+  en: Why is DNS not on a single central server?
+opciones:
+- texto:
+    es: Porque cada país tiene que tener su propio DNS
+    en: Because each country must have its own DNS
+  porque:
+    es: No es una obligación de los países.
+    en: It is not a country obligation.
+- texto:
+    es: Porque UDP no deja tener un servidor central
+    en: Because UDP does not allow a central server
+  porque:
+    es: UDP no tiene nada que ver.
+    en: UDP has nothing to do with it.
+- texto:
+    es: Si ese servidor fallara, se pararía todo Internet
+    en: If that server failed, the whole Internet would stop
+  correcta: true
+  porque:
+    es: Además de la carga y la distancia.
+    en: As well as the load and the distance.
+- texto:
+    es: Porque los nombres no caben en un disco
+    en: Because the names do not fit on a disk
+  porque:
+    es: El problema no es el espacio.
+    en: The problem is not space.
+pistas:
+- es: Piensa en qué pasaría si se cayera.
+  en: Think about what would happen if it went down.
+explicacion:
+  es: Un [[dns|DNS]] central sería un punto único de fallo, recibiría todas las consultas del mundo y
+    estaría lejos de casi todos.
+  en: A central [[dns|DNS]] would be a single point of failure, would receive every query in the world
+    and would be far from almost everyone.

@@ -1,0 +1,102 @@
+tipo: test
+dificultad: media
+conceptos:
+- consulta-recursiva
+- consulta-iterativa
+enunciado:
+  es: En la figura, las preguntas van numeradas. ¿Cuál es una consulta recursiva?
+  en: In the figure, the questions are numbered. Which is a recursive query?
+figura:
+  diagrama:
+    tipo: mensajes
+    descripcion: 'Una consulta DNS con cinco líneas: el portátil, el servidor local, un servidor raíz,
+      el de .example y el autoritativo. Las cuatro preguntas van numeradas: 1, del portátil al local;
+      2, del local a la raíz; 3, del local a .example; 4, del local al autoritativo. Cada una tiene su
+      respuesta, y la del autoritativo es 203.0.113.10.|A DNS query with five lines: the laptop, the local
+      server, a root server, the .example one and the authoritative one. The four questions are numbered:
+      1, from the laptop to the local server; 2, from the local server to the root; 3, from the local
+      server to .example; 4, from the local server to the authoritative one. Each has its answer, and
+      the authoritative one''s is 203.0.113.10.'
+    separacion: 110
+    escala: 36
+    equipos:
+      p: Portátil|Laptop
+      l: Local
+      r: Raíz|Root
+      t: .example
+      a: Autoritativo|Authoritative
+    mensajes:
+    - de: p
+      a: l
+      sale: 0
+      llega: 0.6
+      texto: '1: ¿www?|1: www?'
+    - de: l
+      a: r
+      sale: 1
+      llega: 1.6
+      texto: '2: ¿www?|2: www?'
+    - de: r
+      a: l
+      sale: 2.2
+      llega: 2.8
+      texto: Ve a .example|Go to .example
+    - de: l
+      a: t
+      sale: 3.2
+      llega: 3.9
+      texto: '3: ¿www?|3: www?'
+    - de: t
+      a: l
+      sale: 4.4
+      llega: 5.1
+      texto: Ve a universidad|Go to universidad
+    - de: l
+      a: a
+      sale: 5.5
+      llega: 6.3
+      texto: '4: ¿www?|4: www?'
+    - de: a
+      a: l
+      sale: 6.8
+      llega: 7.6
+      texto: 203.0.113.10
+    - de: l
+      a: p
+      sale: 8
+      llega: 8.6
+      texto: 203.0.113.10
+opciones:
+- texto:
+    es: La 1
+    en: Number 1
+  correcta: true
+  porque:
+    es: El portátil pide la respuesta final.
+    en: The laptop asks for the final answer.
+- texto:
+    es: La 2
+    en: Number 2
+  porque:
+    es: La raíz contesta con una referencia.
+    en: The root answers with a referral.
+- texto:
+    es: La 3
+    en: Number 3
+  porque:
+    es: El servidor de .example contesta con una referencia.
+    en: The .example server answers with a referral.
+- texto:
+    es: Todas
+    en: All of them
+  porque:
+    es: La raíz y el TLD solo contestan iterativas.
+    en: The root and TLD only answer iterative ones.
+pistas:
+- es: ¿Quién da los pasos de la búsqueda?
+  en: Who takes the steps of the search?
+explicacion:
+  es: 'La 1 es una [[consulta-recursiva|consulta recursiva]]: el local busca por el portátil. Las demás
+    son [[consulta-iterativa|iterativas]]: cada servidor contesta lo que sabe.'
+  en: 'Number 1 is a [[consulta-recursiva|recursive query]]: the local server searches for the laptop.
+    The others are [[consulta-iterativa|iterative]]: each server answers what it knows.'

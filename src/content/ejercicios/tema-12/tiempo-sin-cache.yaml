@@ -1,0 +1,76 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- consulta-iterativa
+- servidor-dns-local
+enunciado:
+  es: En la figura, el RTT de cada tramo. Sin nada en ninguna caché, ¿cuántos ms tarda el portátil en
+    tener la dirección de `www.universidad.example`? No cuentes el tiempo de procesado.
+  en: In the figure, each stretch's RTT. With nothing in any cache, how many ms does the laptop take to
+    get the address of `www.universidad.example`? Do not count processing time.
+figura:
+  diagrama:
+    tipo: red
+    descripcion: El portátil y su servidor DNS local, a 3 ms de ida y vuelta. Desde el local, un servidor
+      raíz a 25 ms, el servidor de .example a 40 ms y el autoritativo de universidad.example a 18 ms.|The
+      laptop and its local DNS server, 3 ms round trip apart. From the local server, a root server at
+      25 ms, the .example server at 40 ms and the universidad.example authoritative server at 18 ms.
+    equipos:
+      pc:
+        tipo: portatil
+        nombre: Portátil|Laptop
+        en:
+        - 0
+        - 1
+      local:
+        tipo: servidor
+        nombre: DNS local|Local DNS
+        en:
+        - 1.1
+        - 1
+      raiz:
+        tipo: servidor
+        nombre: Raíz|Root
+        en:
+        - 2.5
+        - 0
+      tld:
+        tipo: servidor
+        nombre: .example
+        en:
+        - 2.5
+        - 1
+      aut:
+        tipo: servidor
+        nombre: universidad.example
+        en:
+        - 2.5
+        - 2
+    enlaces:
+    - de: pc
+      a: local
+      texto: 3 ms
+    - de: local
+      a: raiz
+      texto: 25 ms
+    - de: local
+      a: tld
+      texto: 40 ms
+    - de: local
+      a: aut
+      texto: 18 ms
+respuestas:
+  es:
+  - '86'
+  - 86 ms
+  en:
+  - '86'
+  - 86 ms
+pistas:
+- es: Una ida y vuelta con el local y otra con cada servidor.
+  en: One round trip with the local server and one with each server.
+explicacion:
+  es: '3 + 25 + 40 + 18 = 86 ms: el [[servidor-dns-local|servidor local]] hace una [[consulta-iterativa|consulta
+    iterativa]] a cada uno, una tras otra.'
+  en: '3 + 25 + 40 + 18 = 86 ms: the [[servidor-dns-local|local server]] makes an [[consulta-iterativa|iterative
+    query]] to each, one after another.'

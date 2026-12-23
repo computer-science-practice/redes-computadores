@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- nombre-de-dominio
+enunciado:
+  es: ¿Cuál es el dominio de primer nivel de `www.museo.es`? Escribe solo la etiqueta.
+  en: What is the top-level domain of `www.museo.es`? Write just the label.
+respuestas:
+  es:
+  - es
+  - .es
+  en:
+  - es
+  - .es
+pistas:
+- es: Los nombres se leen de derecha a izquierda.
+  en: Names are read from right to left.
+explicacion:
+  es: 'La etiqueta de más a la derecha, `es`, es el dominio de primer nivel (de país). `museo.es` está
+    dentro, y `www` es un equipo de `museo.es`: así se lee un [[nombre-de-dominio|nombre de dominio]].'
+  en: 'The rightmost label, `es`, is the top-level (country) domain. `museo.es` is inside it, and `www`
+    is a host of `museo.es`: that is how a [[nombre-de-dominio|domain name]] is read.'

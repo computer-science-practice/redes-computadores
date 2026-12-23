@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- servidor-dns-local
+- dhcp
+enunciado:
+  es: ¿Cómo sabe el portátil, al conectarse a la red de la universidad, cuál es su servidor DNS local?
+  en: How does the laptop, when connecting to the university network, know which is its local DNS server?
+opciones:
+- texto:
+    es: Se lo da DHCP, con su dirección IP
+    en: DHCP gives it, with its IP address
+  correcta: true
+  porque:
+    es: En los mismos mensajes.
+    en: In the same messages.
+- texto:
+    es: Viene grabado de fábrica en la tarjeta
+    en: It is burnt into the card at the factory
+  porque:
+    es: En la tarjeta solo está la MAC.
+    en: Only the MAC is on the card.
+- texto:
+    es: Lo busca con una consulta DNS
+    en: It looks it up with a DNS query
+  porque:
+    es: Para eso necesita saberlo antes.
+    en: For that it needs to know it first.
+- texto:
+    es: Se lo pregunta a un servidor raíz
+    en: It asks a root server
+  porque:
+    es: Para preguntar, ya necesita un servidor.
+    en: To ask, it already needs a server.
+pistas:
+- es: Es lo mismo que le dice su dirección IP.
+  en: It is the same thing that tells it its IP address.
+explicacion:
+  es: El [[servidor-dns-local|servidor DNS local]] lo da [[dhcp|DHCP]], junto con la dirección, la máscara
+    y la puerta de enlace.
+  en: The [[servidor-dns-local|local DNS server]] is given by [[dhcp|DHCP]], along with the address, the
+    mask and the gateway.

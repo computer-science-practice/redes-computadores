@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- cache-dns
+- consulta-iterativa
+enunciado:
+  es: El servidor local ya tiene en caché los servidores de `.example`, pero nada de `correo.example`.
+    Un equipo pide la dirección de `www.correo.example`. ¿Cuántos mensajes DNS hacen falta en total, contando
+    los del equipo con el local?
+  en: The local server already has the `.example` servers cached, but nothing about `correo.example`.
+    A host asks for the address of `www.correo.example`. How many DNS messages are needed in total, counting
+    those between the host and the local server?
+respuestas:
+  es:
+  - '6'
+  - 6 mensajes
+  en:
+  - '6'
+  - 6 messages
+pistas:
+- es: La raíz ya no hace falta.
+  en: The root is no longer needed.
+explicacion:
+  es: 'Pregunta y respuesta del equipo con el local (2), con el servidor de `.example` (2) y con el autoritativo
+    de `correo.example` (2): 6. La [[cache-dns|caché]] se salta la [[consulta-iterativa|consulta]] a la
+    raíz.'
+  en: 'Question and answer between the host and the local server (2), with the `.example` server (2) and
+    with the `correo.example` authoritative server (2): 6. The [[cache-dns|cache]] skips the [[consulta-iterativa|query]]
+    to the root.'

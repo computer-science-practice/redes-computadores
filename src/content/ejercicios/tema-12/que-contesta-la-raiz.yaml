@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- servidor-raiz
+- consulta-iterativa
+enunciado:
+  es: El servidor local pregunta a un servidor raíz por `www.universidad.example`. ¿Qué le contesta?
+  en: The local server asks a root server about `www.universidad.example`. What does it answer?
+opciones:
+- texto:
+    es: La dirección de www.universidad.example
+    en: The address of www.universidad.example
+  porque:
+    es: La raíz no la sabe.
+    en: The root does not know it.
+- texto:
+    es: Que no existe ese nombre
+    en: That the name does not exist
+  porque:
+    es: Existe; solo que no lo lleva la raíz.
+    en: It exists; the root just does not handle it.
+- texto:
+    es: Que pregunte a los servidores de .example
+    en: To ask the .example servers
+  correcta: true
+  porque:
+    es: Una referencia al nivel de abajo.
+    en: A referral to the level below.
+- texto:
+    es: Que pregunte a universidad.example
+    en: To ask universidad.example
+  porque:
+    es: Eso lo dice el servidor de .example.
+    en: The .example server says that.
+pistas:
+- es: La raíz conoce los dominios de primer nivel.
+  en: The root knows the top-level domains.
+explicacion:
+  es: 'El [[servidor-raiz|servidor raíz]] contesta una [[consulta-iterativa|consulta iterativa]] con una
+    referencia: los servidores de `.example`.'
+  en: 'The [[servidor-raiz|root server]] answers an [[consulta-iterativa|iterative query]] with a referral:
+    the `.example` servers.'

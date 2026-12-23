@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- registro-ptr
+enunciado:
+  es: ¿Con qué nombre se busca el registro PTR de la dirección 198.51.100.25?
+  en: Which name is used to look up the PTR record of the address 198.51.100.25?
+respuestas:
+  es:
+  - 25.100.51.198.in-addr.arpa
+  - 25.100.51.198.in-addr.arpa.
+  en:
+  - 25.100.51.198.in-addr.arpa
+  - 25.100.51.198.in-addr.arpa.
+pistas:
+- es: Los bytes, al revés, delante de in-addr.arpa.
+  en: The bytes, backwards, before in-addr.arpa.
+explicacion:
+  es: 'Los cuatro números de la dirección se escriben en orden inverso: `25.100.51.198.in-addr.arpa`.
+    El [[registro-ptr|registro PTR]] de ese nombre da el nombre del equipo.'
+  en: 'The address''s four numbers are written in reverse order: `25.100.51.198.in-addr.arpa`. The [[registro-ptr|PTR
+    record]] of that name gives the host''s name.'

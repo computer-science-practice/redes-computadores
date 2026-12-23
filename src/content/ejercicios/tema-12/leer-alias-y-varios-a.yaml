@@ -1,0 +1,53 @@
+tipo: test
+dificultad: alta
+conceptos:
+- registro-cname
+- registro-a
+- mensaje-dns
+enunciado:
+  es: El autoritativo contesta esto. ¿Qué es cierto?
+  en: The authoritative server answers this. What is true?
+figura:
+  codigo:
+    es: "Pregunta:\n  campus.universidad.example.  IN  A\nRespuesta:\n  campus.universidad.example.  3600\
+      \  IN  CNAME  web.universidad.example.\n  web.universidad.example.     300   IN  A      203.0.113.44\n\
+      \  web.universidad.example.     300   IN  A      203.0.113.45\n"
+    en: "Question:\n  campus.universidad.example.  IN  A\nAnswer:\n  campus.universidad.example.  3600\
+      \  IN  CNAME  web.universidad.example.\n  web.universidad.example.     300   IN  A      203.0.113.44\n\
+      \  web.universidad.example.     300   IN  A      203.0.113.45"
+opciones:
+- texto:
+    es: campus es un alias de web, que tiene dos servidores
+    en: campus is an alias of web, which has two servers
+  correcta: true
+  porque:
+    es: Dos A para repartir la carga.
+    en: Two A to spread the load.
+- texto:
+    es: campus tiene dos direcciones propias y web es su alias
+    en: campus has two addresses of its own and web is its alias
+  porque:
+    es: 'Es al revés: el CNAME está en campus.'
+    en: 'It is the other way round: the CNAME is on campus.'
+- texto:
+    es: El navegador tiene que preguntar otra vez por web
+    en: The browser must ask again for web
+  porque:
+    es: Los A de web ya vienen en la respuesta.
+    en: The A of web already come in the answer.
+- texto:
+    es: Las dos direcciones caducan a la vez que el alias
+    en: Both addresses expire along with the alias
+  porque:
+    es: Los A caducan a los 300 s; el alias, a los 3600.
+    en: The A expire after 300 s; the alias, after 3600.
+pistas:
+- es: Cada registro lleva su propio TTL.
+  en: Each record carries its own TTL.
+explicacion:
+  es: '`campus` es un [[registro-cname|CNAME]] de `web`, y `web` tiene dos [[registro-a|registros A]]:
+    el autoritativo da los dos y cambia el orden para repartir la carga. En el [[mensaje-dns|mensaje]],
+    cada registro tiene su TTL.'
+  en: '`campus` is a [[registro-cname|CNAME]] of `web`, and `web` has two [[registro-a|A records]]: the
+    authoritative server gives both and changes the order to spread the load. In the [[mensaje-dns|message]],
+    each record has its TTL.'

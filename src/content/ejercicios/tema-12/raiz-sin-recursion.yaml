@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- consulta-recursiva
+- servidor-raiz
+enunciado:
+  es: ¿Por qué los servidores raíz no aceptan consultas recursivas?
+  en: Why do root servers not accept recursive queries?
+opciones:
+- texto:
+    es: Tendrían que seguir millones de búsquedas a medias
+    en: They would have to follow millions of half-finished searches
+  correcta: true
+  porque:
+    es: El local lo hace solo para su red.
+    en: The local server does it only for its network.
+- texto:
+    es: Porque solo hay 13 servidores raíz en el mundo
+    en: Because there are only 13 root servers in the world
+  porque:
+    es: Hay 13 nombres, con más de mil copias.
+    en: There are 13 names, with more than a thousand copies.
+- texto:
+    es: Porque las consultas recursivas van sobre TCP
+    en: Because recursive queries run over TCP
+  porque:
+    es: Las dos van sobre UDP.
+    en: Both run over UDP.
+- texto:
+    es: Porque no saben la dirección de los servidores TLD
+    en: Because they do not know the TLD servers' address
+  porque:
+    es: Es justo lo que saben.
+    en: That is exactly what they know.
+pistas:
+- es: Una consulta recursiva obliga a esperar y recordar.
+  en: A recursive query forces waiting and remembering.
+explicacion:
+  es: Con una [[consulta-recursiva|consulta recursiva]], el [[servidor-raiz|servidor raíz]] guardaría
+    el estado de cada búsqueda hasta acabarla; por eso ese trabajo lo hace el local.
+  en: With a [[consulta-recursiva|recursive query]], the [[servidor-raiz|root server]] would keep the
+    state of each search until it finished; that is why the local server does that work.

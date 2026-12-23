@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- registro-cname
+- registro-a
+enunciado:
+  es: '`campus`, `www` e `intranet` de `universidad.example` son CNAME de `servidor.universidad.example`,
+    que tiene un registro A. La universidad cambia de máquina y de dirección. ¿Cuántos registros tiene
+    que cambiar?'
+  en: '`campus`, `www` and `intranet` of `universidad.example` are CNAMEs of `servidor.universidad.example`,
+    which has an A record. The university changes machine and address. How many records must it change?'
+opciones:
+- texto:
+    es: 'Uno: el A del nombre canónico'
+    en: 'One: the canonical name''s A'
+  correcta: true
+  porque:
+    es: Los alias siguen apuntando al mismo nombre.
+    en: The aliases still point to the same name.
+- texto:
+    es: 'Tres: uno por cada alias'
+    en: 'Three: one per alias'
+  porque:
+    es: Los alias dan un nombre, que no cambia.
+    en: The aliases give a name, which does not change.
+- texto:
+    es: 'Cuatro: los tres alias y el A'
+    en: 'Four: the three aliases and the A'
+  porque:
+    es: Los alias no llevan la dirección.
+    en: The aliases do not carry the address.
+- texto:
+    es: 'Ninguno: DNS detecta solo el cambio'
+    en: 'None: DNS detects the change by itself'
+  porque:
+    es: Alguien tiene que cambiar el A.
+    en: Someone has to change the A.
+pistas:
+- es: ¿Dónde está escrita la dirección?
+  en: Where is the address written?
+explicacion:
+  es: Los [[registro-cname|CNAME]] dan el nombre canónico; la dirección solo está en su [[registro-a|registro
+    A]].
+  en: The [[registro-cname|CNAMEs]] give the canonical name; the address is only in its [[registro-a|A
+    record]].

@@ -1,0 +1,287 @@
+---
+title: 'Topic 19. Threats and encryption'
+description: What a secure network is and what threatens it. The properties to be protected, the most common attacks (malware and botnets, denial of service, eavesdropping, spoofing, man-in-the-middle), the vocabulary of encryption and how it is attacked, the classical ciphers (Caesar, monoalphabetic and polyalphabetic) and modern symmetric encryption, with block ciphers, DES and AES and the ECB and CBC modes.
+sidebar:
+  label: '19. Threats and encryption'
+  order: 19
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+So far, the protocols in this course have been designed so that things **work**: packets arrive, names are
+resolved, bookings are made. But the Internet is not a friendly place: anyone can send packets, and along
+the way they pass through machines that belong to neither the sender nor the receiver. Topics 19 to 22 are
+about **security**: what can go wrong and which tools prevent it.
+
+In the examples, **Ana** sends a message to **Bruno**, and an **intruder** tries to read it, change it or
+pass as one of the two.
+
+## What a secure network is
+
+<Explica concepto="propiedades-de-seguridad">
+
+A communication is secure if it has these properties:
+
+- **Confidentiality**: only Ana and Bruno understand the message. An intruder can capture it, but not read
+  it.
+- **Integrity**: if someone changes the message along the way, Bruno notices.
+- **Authentication**: Bruno can check that the message really comes from Ana, and not from someone passing
+  as her.
+- **Availability**: the service keeps working for whoever is entitled to use it.
+
+Each secure protocol (topic 22) combines tools to achieve some of them: encryption (this topic and 20) gives
+confidentiality; digests and signatures (topic 21), integrity and authentication.
+
+</Explica>
+
+## Attacks
+
+<Explica concepto="malware">
+
+**Malware** (*malicious software*) is a program that gets into a machine to do something its owner does not
+want:
+
+- A **virus** attaches itself to another file or program and runs when the user opens it.
+- A **worm** spreads **by itself** over the network: it exploits a flaw in a service to get into another
+  machine, and carries on from there.
+- A **Trojan** looks like a useful program, but hides a malicious part.
+- **Ransomware** encrypts the machine's files and asks for a payment in exchange for the key.
+- **Spyware** spies on what the user does (keystrokes, passwords) and sends it elsewhere.
+
+</Explica>
+
+<Explica concepto="botnet">
+
+An infected machine can end up taking orders from an attacker without its owner knowing. Thousands or
+millions of such machines form a **botnet** (network of bots), which the attacker controls remotely to send
+spam, try passwords or attack others. Many are small, poorly watched devices: cameras, home routers.
+
+</Explica>
+
+<Explica concepto="denegacion-de-servicio">
+
+A **denial-of-service** (**DoS**) attack does not try to read anything: it tries to make a service stop
+working for everyone else. There are three ways:
+
+- **Exploiting a flaw**: a few malformed packets make the service or the system crash.
+- **Flooding the link**: sending so much traffic that the server's access link fills up and the good
+  packets are lost in the queues (topic 3).
+- **Exhausting connections**: opening thousands of half-open connections. In a **SYN flood**, the attacker
+  sends SYNs (topic 8) with fake addresses and never completes the handshake; the server keeps each
+  half-open connection until its table fills up.
+
+If the attack comes from many machines at once, usually a botnet, it is a **distributed denial of service**
+(**DDoS**). It is much harder to stop: there is no single address to block, and the traffic looks like that
+of real users.
+
+</Explica>
+
+<Explica concepto="escuchas">
+
+In **eavesdropping** (*sniffing*), the intruder captures the packets passing through a place: a Wi-Fi
+network, which anyone nearby can hear, or a link or router the traffic goes through. Anything sent
+unencrypted (a password over HTTP, an email over SMTP) can be read. It is a **passive** attack: it changes
+nothing, which is why it is almost impossible to detect. The defence is **encryption**.
+
+</Explica>
+
+<Explica concepto="suplantacion">
+
+In **spoofing**, the intruder passes as someone else. The simplest is **source IP address** spoofing: a
+program can write whatever address it likes in the IP header, and routers generally forward the datagram
+without checking it (topic 5). Email addresses are also spoofed (the `From:` field from topic 11 is written by the
+sender), as are DNS replies.
+
+The defence is **authentication** (topic 21): checking who sends something with something only they can
+have.
+
+</Explica>
+
+<Explica concepto="intermediario">
+
+In a **man-in-the-middle** attack, the intruder gets **in between** Ana and Bruno: each believes they are
+talking to the other, but they talk to the intruder, who reads what goes by, can change it and passes it on.
+For example, a fake Wi-Fi access point with the café network's name: all the traffic of whoever connects goes
+through the intruder's machine.
+
+Encrypting is not enough to prevent it: if Ana encrypts for the intruder believing it is Bruno, the intruder
+reads it. The other end has to be authenticated (topics 21 and 22).
+
+</Explica>
+
+## The vocabulary of encryption
+
+<Explica concepto="cifrado">
+
+To **encrypt** is to transform a message so that only someone with a piece of secret information can
+understand it:
+
+- The **plaintext** is the original message; the **ciphertext**, the result.
+- The encryption **algorithm** says how it is transformed, and uses a **key**. The same algorithm with
+  another key gives another ciphertext.
+- To **decrypt** is the way back, with the matching key.
+
+**Kerckhoffs's principle** (1883) says an encryption system must be secure even if the attacker knows the
+algorithm: the only secret is the **key**. Modern algorithms are public, which lets many people look for
+their flaws.
+
+</Explica>
+
+<Explica concepto="ataques-al-cifrado">
+
+Depending on what the attacker has:
+
+- **Ciphertext only**: they have captured encrypted messages, nothing else.
+- **Known plaintext**: they have some pairs of plaintext and its ciphertext. For example, they know every
+  message starts with `GET /`.
+- **Chosen plaintext**: they can get the ciphertext of texts of their choosing.
+
+A good algorithm withstands all three. The attack that is always possible is **brute force**: trying every
+key until one gives a meaningful text. That is why **many** possible keys are needed: with *n*-bit keys
+there are 2<sup>*n*</sup>, and in the worst case all must be tried (on average, half).
+
+</Explica>
+
+## Classical ciphers
+
+Classical ciphers work with letters. The examples use the 26 letters from A to Z, without the Spanish Ñ,
+numbered from 0 (A) to 25 (Z).
+
+<Explica concepto="cifrado-cesar">
+
+The **Caesar cipher** shifts each letter *k* positions in the alphabet, starting again after Z. The key is
+*k*. With *k* = 3, A becomes D, U becomes X and L becomes O:
+
+```text
+Plaintext:   A U L A
+Ciphertext:  D X O D
+```
+
+There are only 25 useful keys (26 leaves the text the same), so it is broken by brute force, trying them all
+by hand.
+
+</Explica>
+
+<Explica concepto="cifrado-monoalfabetico">
+
+The **monoalphabetic cipher** replaces each letter with another according to a fixed table, any reordering
+of the alphabet, not just a shift:
+
+```text
+Plaintext:   A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+Ciphertext:  Q W E R T Y U I O P A S D F G H J K L Z X C V B N M
+```
+
+With this table, `RESERVA` is encrypted as `KTLTKCQ`. There are 26! ≈ 4 × 10<sup>26</sup> possible tables,
+too many to try them all, but each letter is **always** encrypted the same way, and that gives it away.
+
+</Explica>
+
+<Explica concepto="analisis-de-frecuencias">
+
+In each language, some letters appear much more than others: in Spanish, E and A are the most frequent, and
+W and K hardly appear. With a monoalphabetic cipher, the most frequent letter in the ciphertext is probably
+the encryption of E or A. By counting the letters of a long enough ciphertext, and trying the most common
+words (`de`, `la`, `que`), the table is gradually rebuilt. This is **frequency analysis**, and it breaks any
+monoalphabetic cipher without trying keys one by one.
+
+</Explica>
+
+<Explica concepto="cifrado-polialfabetico">
+
+A **polyalphabetic cipher** uses **several** monoalphabetic ciphers and switches between them according to
+the position. The best known, **Vigenère**'s, uses a keyword: each letter of the key gives the Caesar shift of
+the letter in its place (A = 0, B = 1… R = 17), and the key repeats. With the key `RED` (shifts 17, 4 and
+3):
+
+```text
+Plaintext:   R  E  S  E  R  V  A
+Key:         R  E  D  R  E  D  R
+Ciphertext:  I  I  V  V  V  Y  R
+```
+
+The same letter is encrypted differently depending on where it is (each E comes out as I or as V), and
+different letters can give the same one (S, E and R give V). Direct frequency analysis stops working,
+although if the key's **length** is found out, the text splits into groups encrypted with Caesar, and each
+falls separately.
+
+</Explica>
+
+## Symmetric encryption
+
+<Explica concepto="cifrado-simetrico">
+
+In **symmetric** (or **secret-key**) encryption, Ana and Bruno use **the same key** to encrypt and decrypt.
+All the ciphers above are symmetric, and so are the modern ones below. They are very fast, but they have a
+problem: Ana and Bruno have to agree on the key **beforehand**, without anyone else seeing it. If they send
+it over the network unprotected, the intruder captures it. And in a group of *n* people who want to talk in
+pairs in secret, *n*(*n* − 1)/2 different keys are needed.
+
+Topic 20 solves key distribution with public-key cryptography.
+
+</Explica>
+
+<Explica concepto="cifrado-por-bloques">
+
+Modern symmetric ciphers work with bits. A **block cipher** splits the message into **blocks** of a fixed
+size (64 or 128 bits) and encrypts each one into another block of the same size. If the last block is not
+full, it is completed with **padding**.
+
+Each key chooses a way of converting the blocks, and the algorithm applies it in several **rounds** of
+substitutions (swapping pieces for others according to a table) and permutations (moving bits around), so
+that every bit of the ciphertext depends on all the bits of the block and of the key.
+
+</Explica>
+
+<Explica concepto="aes">
+
+- **DES** (*Data Encryption Standard*, 1977): 64-bit blocks and a **56-bit** key. Today it is broken by
+  brute force: 2<sup>56</sup> ≈ 7.2 × 10<sup>16</sup> keys, at 10<sup>12</sup> keys per second, is about
+  20 hours in the worst case. **3DES** applies it three times in a row to lengthen the key, but it is slow.
+- **AES** (*Advanced Encryption Standard*, 2001): the current standard. **128-bit** blocks and **128, 192
+  or 256-bit** keys. With 128 bits there are 2<sup>128</sup> ≈ 3.4 × 10<sup>38</sup> keys: at
+  10<sup>12</sup> per second, trying them all would take about 10<sup>19</sup> years.
+
+Each extra bit of key **doubles** the number of keys and the brute-force time.
+
+</Explica>
+
+<Explica concepto="modo-ecb">
+
+How is a message of many blocks encrypted? The simplest way, **ECB** mode (*Electronic Codebook*), encrypts
+each block separately with the same key. But then **two equal blocks give the same ciphertext**: the
+intruder does not read the message, but sees which parts repeat, and if they know one they can recognise it
+whenever it comes up again. It is the same flaw as the monoalphabetic cipher, at block scale.
+
+</Explica>
+
+<Diagrama nombre="tema-19/cbc" />
+
+<Explica concepto="cbc">
+
+**CBC** mode (*Cipher Block Chaining*) mixes each block with the previous block's ciphertext before
+encrypting it, using the **XOR** operation (⊕: the bit is 1 if the two differ):
+
+- c<sub>1</sub> = E(m<sub>1</sub> ⊕ IV)
+- c<sub>i</sub> = E(m<sub>i</sub> ⊕ c<sub>i−1</sub>) for the following ones.
+
+The first block has no previous one, and is mixed with an **initialisation vector** (**IV**), a block chosen
+**at random** for each message and sent **unencrypted** in front of the ciphertext: it is not secret, it only
+has to be unpredictable. So:
+
+- Two equal blocks of the same message give different ciphertexts.
+- The same message encrypted twice comes out different, because the IV changes.
+
+To decrypt, Bruno computes m<sub>i</sub> = D(c<sub>i</sub>) ⊕ c<sub>i−1</sub>, starting with the IV.
+
+</Explica>
+
+## Practice
+
+1. An attack takes the enrolment website down without reading any data. Which property does it attack?
+2. Encrypt `RED` with Caesar and *k* = 5.
+3. Why is having 26! possible keys not enough for a monoalphabetic cipher to be secure?
+4. With Vigenère and the key `RED`, how is the letter A in the second position encrypted?
+5. With a 64-bit key instead of 56, how many times longer does brute force take?
+6. In the figure, what does the intruder see with ECB that they do not see with CBC?

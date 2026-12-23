@@ -1,0 +1,21 @@
+nombre:
+  es: Cifrado polialfabético
+  en: Polyalphabetic cipher
+tipo: definicion
+definicion:
+  es: Usa varios cifrados monoalfabéticos y cambia de uno a otro según la posición. En el de Vigenère, cada letra de una palabra clave da el desplazamiento César de la letra que le toca, y la clave se repite. La misma letra se cifra distinto según dónde esté.
+  en: Uses several monoalphabetic ciphers and switches between them by position. In Vigenère's, each letter of a keyword gives the Caesar shift of the letter in its place, and the key repeats. The same letter is encrypted differently depending on where it is.
+ejemplo:
+  es: Con la clave RED, RESERVA da IIVVVYR.
+  en: With the key RED, RESERVA gives IIVVVYR.
+alias:
+  es:
+  - Vigenère
+  en:
+  - Vigenère
+relacionados:
+- cifrado-cesar
+- analisis-de-frecuencias
+errores:
+- es: 'Pensar que es irrompible: sabiendo la longitud de la clave, se separa en cifrados César.'
+  en: 'Thinking it is unbreakable: knowing the key length, it splits into Caesar ciphers.'

@@ -1,0 +1,285 @@
+---
+title: 'Tema 19. Amenazas y cifrado'
+description: Qué es una red segura y qué la amenaza. Las propiedades que se quieren proteger, los ataques más comunes (malware y botnets, denegación de servicio, escuchas, suplantación, intermediarios), el vocabulario del cifrado y cómo se ataca, los cifrados clásicos (César, monoalfabético y polialfabético) y el cifrado simétrico moderno, con cifrado por bloques, DES y AES y los modos ECB y CBC.
+sidebar:
+  label: '19. Amenazas y cifrado'
+  order: 19
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Hasta ahora, los protocolos de este curso se han diseñado para que las cosas **funcionen**: que los paquetes
+lleguen, que los nombres se resuelvan, que las reservas se hagan. Pero Internet no es un sitio amistoso:
+cualquiera puede enviar paquetes, y por el camino pasan por equipos que no son del emisor ni del receptor.
+Los temas 19 a 22 tratan de la **seguridad**: qué puede salir mal y con qué herramientas se evita.
+
+En los ejemplos, **Ana** envía un mensaje a **Bruno**, y un **intruso** intenta leerlo, cambiarlo o hacerse
+pasar por uno de los dos.
+
+## Qué es una red segura
+
+<Explica concepto="propiedades-de-seguridad">
+
+Una comunicación es segura si cumple estas propiedades:
+
+- **Confidencialidad**: solo Ana y Bruno entienden el mensaje. Un intruso puede capturarlo, pero no
+  leerlo.
+- **Integridad**: si alguien cambia el mensaje por el camino, Bruno lo nota.
+- **Autenticación**: Bruno puede comprobar que el mensaje viene de verdad de Ana, y no de alguien que se
+  hace pasar por ella.
+- **Disponibilidad**: el servicio sigue funcionando para quien tiene derecho a usarlo.
+
+Cada protocolo seguro (tema 22) combina herramientas para conseguir algunas de ellas: el cifrado (este tema
+y el 20) da confidencialidad; los resúmenes y las firmas (tema 21), integridad y autenticación.
+
+</Explica>
+
+## Ataques
+
+<Explica concepto="malware">
+
+El **malware** (*software malicioso*) es un programa que se mete en un equipo para hacer algo que su dueño
+no quiere:
+
+- Un **virus** se pega a otro archivo o programa y se ejecuta cuando el usuario lo abre.
+- Un **gusano** se extiende **solo** por la red: aprovecha un fallo de un servicio para entrar en otro
+  equipo, y desde ahí sigue.
+- Un **troyano** parece un programa útil, pero esconde una parte maliciosa.
+- El **ransomware** cifra los archivos del equipo y pide un pago a cambio de la clave.
+- El **spyware** espía lo que hace el usuario (las teclas, las contraseñas) y lo envía a otro sitio.
+
+</Explica>
+
+<Explica concepto="botnet">
+
+Un equipo infectado puede quedar a las órdenes de un atacante sin que su dueño lo sepa. Miles o millones de
+equipos así forman una **botnet** (red de bots), que el atacante controla de lejos para enviar correo basura,
+probar contraseñas o atacar a otros. Muchos son equipos pequeños y poco vigilados: cámaras, routers de casa.
+
+</Explica>
+
+<Explica concepto="denegacion-de-servicio">
+
+Un ataque de **denegación de servicio** (**DoS**, *Denial of Service*) no busca leer nada: busca que un
+servicio deje de funcionar para los demás. Hay tres formas:
+
+- **Aprovechar un fallo**: unos pocos paquetes mal formados hacen que el servicio o el sistema se caiga.
+- **Inundar el enlace**: enviar tanto tráfico que el enlace de acceso del servidor se llena y los paquetes
+  buenos se pierden en las colas (tema 3).
+- **Agotar las conexiones**: abrir miles de conexiones a medias. En una **inundación de SYN**, el atacante
+  envía SYN (tema 8) con direcciones falsas y nunca completa el establecimiento; el servidor guarda cada
+  conexión a medias hasta llenar su tabla.
+
+Si el ataque viene de muchos equipos a la vez, normalmente una botnet, es una **denegación de servicio
+distribuida** (**DDoS**). Es mucho más difícil de parar: no hay una sola dirección que bloquear, y el tráfico
+se parece al de los usuarios de verdad.
+
+</Explica>
+
+<Explica concepto="escuchas">
+
+En una **escucha** (*sniffing*), el intruso captura los paquetes que pasan por un sitio: una red Wi-Fi, que
+cualquiera cerca puede oír, o un enlace o un router por el que pasa el tráfico. Todo lo que vaya sin cifrar
+(una contraseña en HTTP, un correo en SMTP) se puede leer. Es un ataque **pasivo**: no cambia nada, y por
+eso es casi imposible de detectar. La defensa es el **cifrado**.
+
+</Explica>
+
+<Explica concepto="suplantacion">
+
+En una **suplantación** (*spoofing*), el intruso se hace pasar por otro. La más sencilla es la de la
+**dirección IP de origen**: un programa puede escribir en la cabecera IP la dirección que quiera, y los
+routers, en general, reenvían el datagrama sin comprobarla (tema 5). También se suplantan direcciones de correo (el campo
+`From:` del tema 11 lo escribe el emisor) o respuestas de DNS.
+
+La defensa es la **autenticación** (tema 21): comprobar quién envía algo con algo que solo él puede
+tener.
+
+</Explica>
+
+<Explica concepto="intermediario">
+
+En un ataque de **intermediario** (*man-in-the-middle*), el intruso se pone **en medio** de Ana y Bruno: cada
+uno cree que habla con el otro, pero habla con el intruso, que lee lo que pasa, puede cambiarlo y lo reenvía.
+Por ejemplo, un punto de acceso Wi-Fi falso con el nombre de la red de la cafetería: todo el tráfico de
+quien se conecte pasa por el equipo del intruso.
+
+Para evitarlo no basta con cifrar: si Ana cifra para el intruso creyendo que es Bruno, el intruso lo lee.
+Hace falta autenticar al otro extremo (temas 21 y 22).
+
+</Explica>
+
+## El vocabulario del cifrado
+
+<Explica concepto="cifrado">
+
+**Cifrar** es transformar un mensaje para que solo pueda entenderlo quien tenga una información secreta:
+
+- El **texto en claro** es el mensaje original; el **texto cifrado**, el resultado.
+- El **algoritmo** de cifrado dice cómo se transforma, y usa una **clave**. El mismo algoritmo con otra
+  clave da otro texto cifrado.
+- **Descifrar** es el camino de vuelta, con la clave que corresponda.
+
+El **principio de Kerckhoffs** (1883) dice que un sistema de cifrado tiene que ser seguro aunque el
+atacante conozca el algoritmo: lo único secreto es la **clave**. Los algoritmos modernos son públicos, y
+eso permite que mucha gente busque sus fallos.
+
+</Explica>
+
+<Explica concepto="ataques-al-cifrado">
+
+Según lo que tenga el atacante:
+
+- **Solo texto cifrado**: ha capturado mensajes cifrados, nada más.
+- **Texto en claro conocido**: tiene algunos pares de texto en claro y su cifrado. Por ejemplo, sabe que
+  todos los mensajes empiezan por `GET /`.
+- **Texto en claro elegido**: puede conseguir el cifrado de los textos que él elija.
+
+Un buen algoritmo aguanta los tres. El ataque que siempre es posible es la **fuerza bruta**: probar todas las
+claves hasta que una dé un texto con sentido. Por eso hacen falta **muchas** claves posibles: con claves de
+*n* bits hay 2<sup>*n*</sup>, y en el peor caso hay que probarlas todas (de media, la mitad).
+
+</Explica>
+
+## Cifrados clásicos
+
+Los cifrados clásicos trabajan con letras. En los ejemplos se usan las 26 letras de la A a la Z, sin la Ñ,
+numeradas de 0 (A) a 25 (Z).
+
+<Explica concepto="cifrado-cesar">
+
+El **cifrado César** desplaza cada letra *k* posiciones en el alfabeto, volviendo a empezar tras la Z. La clave
+es *k*. Con *k* = 3, la A pasa a D, la U a X y la L a O:
+
+```text
+En claro:  A U L A
+Cifrado:   D X O D
+```
+
+Solo hay 25 claves útiles (la 26 deja el texto igual), así que se rompe por fuerza bruta probándolas
+todas a mano.
+
+</Explica>
+
+<Explica concepto="cifrado-monoalfabetico">
+
+El **cifrado monoalfabético** cambia cada letra por otra según una tabla fija, cualquier reordenación del
+alfabeto, no un simple desplazamiento:
+
+```text
+En claro:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+Cifrado:   Q W E R T Y U I O P A S D F G H J K L Z X C V B N M
+```
+
+Con esta tabla, `RESERVA` se cifra como `KTLTKCQ`. Hay 26! ≈ 4 × 10<sup>26</sup> tablas posibles,
+demasiadas para probarlas todas, pero cada letra se cifra **siempre igual**, y eso lo delata.
+
+</Explica>
+
+<Explica concepto="analisis-de-frecuencias">
+
+En cada idioma, unas letras aparecen mucho más que otras: en español, la E y la A son las más frecuentes, y
+la W y la K casi no salen. Con un cifrado monoalfabético, la letra más frecuente del texto cifrado es,
+probablemente, la cifra de la E o de la A. Contando las letras de un texto cifrado lo bastante largo, y
+probando con las palabras más comunes (`de`, `la`, `que`), se va reconstruyendo la tabla. Es el **análisis
+de frecuencias**, y rompe cualquier cifrado monoalfabético sin probar las claves una a una.
+
+</Explica>
+
+<Explica concepto="cifrado-polialfabetico">
+
+Un **cifrado polialfabético** usa **varios** cifrados monoalfabéticos y va cambiando de uno a otro según la
+posición. El más conocido, el de **Vigenère**, usa una palabra clave: cada letra de la clave dice el
+desplazamiento César de la letra que le toca (A = 0, B = 1… R = 17), y la clave se repite. Con la clave
+`RED` (desplazamientos 17, 4 y 3):
+
+```text
+En claro:  R  E  S  E  R  V  A
+Clave:     R  E  D  R  E  D  R
+Cifrado:   I  I  V  V  V  Y  R
+```
+
+La misma letra se cifra distinto según dónde está (cada E sale como I o como V), y letras distintas pueden
+dar la misma (S, E y R dan V). El análisis de frecuencias directo deja de funcionar, aunque si se averigua
+la **longitud** de la clave, el texto se separa en grupos cifrados con César, y cada uno cae por separado.
+
+</Explica>
+
+## Cifrado simétrico
+
+<Explica concepto="cifrado-simetrico">
+
+En el **cifrado simétrico** (o de **clave secreta**), Ana y Bruno usan **la misma clave** para cifrar y
+descifrar. Todos los cifrados de arriba son simétricos, y también los modernos de abajo. Son muy rápidos,
+pero tienen un problema: Ana y Bruno tienen que acordar la clave **antes**, sin que nadie más la vea. Si se
+la envían por la red sin protegerla, el intruso la captura. Y en un grupo de *n* personas que quieren hablar
+de dos en dos en secreto hacen falta *n*(*n* − 1)/2 claves distintas.
+
+El tema 20 resuelve el reparto de claves con la criptografía de clave pública.
+
+</Explica>
+
+<Explica concepto="cifrado-por-bloques">
+
+Los cifrados simétricos modernos trabajan con bits. Un **cifrado por bloques** parte el mensaje en
+**bloques** de tamaño fijo (64 o 128 bits) y cifra cada uno en otro bloque del mismo tamaño. Si el
+último bloque no se llena, se completa con **relleno**.
+
+Cada clave elige una forma de convertir los bloques, y el algoritmo la aplica en varias **rondas** de
+sustituciones (cambiar trozos por otros según una tabla) y permutaciones (cambiar los bits de sitio), de
+forma que cada bit del cifrado dependa de todos los del bloque y de la clave.
+
+</Explica>
+
+<Explica concepto="aes">
+
+- **DES** (*Data Encryption Standard*, 1977): bloques de 64 bits y clave de **56 bits**. Hoy se rompe por
+  fuerza bruta: 2<sup>56</sup> ≈ 7,2 × 10<sup>16</sup> claves, a 10<sup>12</sup> claves por segundo, son
+  unas 20 horas en el peor caso. **3DES** lo aplica tres veces seguidas para alargar la clave, pero es lento.
+- **AES** (*Advanced Encryption Standard*, 2001): el estándar actual. Bloques de **128 bits** y claves de
+  **128, 192 o 256 bits**. Con 128 bits hay 2<sup>128</sup> ≈ 3,4 × 10<sup>38</sup> claves: a 10<sup>12</sup>
+  por segundo, probarlas todas llevaría unos 10<sup>19</sup> años.
+
+Cada bit más de clave **duplica** el número de claves y el tiempo de la fuerza bruta.
+
+</Explica>
+
+<Explica concepto="modo-ecb">
+
+¿Cómo se cifra un mensaje de muchos bloques? Lo más sencillo, el modo **ECB** (*Electronic Codebook*), cifra
+cada bloque por separado con la misma clave. Pero entonces **dos bloques iguales dan el mismo cifrado**: el
+intruso no lee el mensaje, pero ve qué partes se repiten, y si conoce una puede reconocerla siempre que
+vuelva a salir. Es el mismo defecto del cifrado monoalfabético, a escala de bloques.
+
+</Explica>
+
+<Diagrama nombre="tema-19/cbc" />
+
+<Explica concepto="cbc">
+
+El modo **CBC** (*Cipher Block Chaining*, encadenado) mezcla cada bloque con el cifrado del anterior antes
+de cifrarlo, con la operación **XOR** (⊕: el bit sale 1 si los dos son distintos):
+
+- c<sub>1</sub> = E(m<sub>1</sub> ⊕ IV)
+- c<sub>i</sub> = E(m<sub>i</sub> ⊕ c<sub>i−1</sub>) para los siguientes.
+
+El primer bloque no tiene anterior, y se mezcla con un **vector de inicialización** (**IV**), un bloque
+elegido **al azar** para cada mensaje y enviado **sin cifrar** delante del texto cifrado: no es secreto, solo
+tiene que ser imprevisible. Así:
+
+- Dos bloques iguales del mismo mensaje dan cifrados distintos.
+- El mismo mensaje cifrado dos veces sale distinto, porque cambia el IV.
+
+Para descifrar, Bruno hace m<sub>i</sub> = D(c<sub>i</sub>) ⊕ c<sub>i−1</sub>, empezando con el IV.
+
+</Explica>
+
+## Para practicar
+
+1. Un ataque deja sin servicio a la web de matrícula sin leer ningún dato. ¿Qué propiedad ataca?
+2. Cifra `RED` con César y *k* = 5.
+3. ¿Por qué no basta con tener 26! claves posibles para que un cifrado monoalfabético sea seguro?
+4. Con Vigenère y la clave `RED`, ¿cómo se cifra la letra A en la segunda posición?
+5. Con una clave de 64 bits en lugar de 56, ¿cuántas veces más tarda la fuerza bruta?
+6. En la figura, ¿qué ve el intruso con ECB que no ve con CBC?

@@ -1,0 +1,26 @@
+nombre:
+  es: Denegación de servicio
+  en: Denial of service
+tipo: definicion
+definicion:
+  es: 'DoS: dejar un servicio sin funcionar para los demás, aprovechando un fallo, inundando su enlace o agotando sus conexiones (inundación de SYN). Si viene de muchos equipos a la vez, como una botnet, es distribuida (DDoS), y mucho más difícil de parar.'
+  en: 'DoS: making a service stop working for others, by exploiting a flaw, flooding its link or exhausting its connections (SYN flood). If it comes from many machines at once, such as a botnet, it is distributed (DDoS), and much harder to stop.'
+ejemplo:
+  es: Miles de SYN con direcciones falsas llenan la tabla de conexiones a medias del servidor.
+  en: Thousands of SYNs with fake addresses fill the server's table of half-open connections.
+alias:
+  es:
+  - DoS
+  - DDoS
+  - inundación de SYN
+  en:
+  - DoS
+  - DDoS
+  - SYN flood
+relacionados:
+- botnet
+- propiedades-de-seguridad
+- establecimiento-en-tres-pasos
+errores:
+- es: 'Pensar que una DDoS se para bloqueando una dirección: viene de miles.'
+  en: 'Thinking a DDoS is stopped by blocking one address: it comes from thousands.'

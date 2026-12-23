@@ -1,0 +1,18 @@
+nombre:
+  es: Modo ECB
+  en: ECB mode
+tipo: definicion
+definicion:
+  es: 'Electronic Codebook: cada bloque se cifra por separado con la misma clave. Dos bloques iguales dan el mismo cifrado, y el intruso ve qué se repite.'
+  en: 'Electronic Codebook: each block is encrypted separately with the same key. Two equal blocks give the same ciphertext, and the intruder sees what repeats.'
+ejemplo:
+  es: Si m1 = m3, con ECB c1 = c3.
+  en: If m1 = m3, with ECB c1 = c3.
+alias:
+  es:
+  - ECB
+  en:
+  - ECB
+relacionados:
+- cbc
+- cifrado-por-bloques

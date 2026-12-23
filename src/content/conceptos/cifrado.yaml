@@ -1,0 +1,30 @@
+nombre:
+  es: Cifrado
+  en: Encryption
+tipo: definicion
+definicion:
+  es: 'Transformar el texto en claro en texto cifrado con un algoritmo y una clave, de forma que solo quien tenga la clave pueda descifrarlo. Principio de Kerckhoffs: el algoritmo puede ser público; lo único secreto es la clave.'
+  en: 'Transforming plaintext into ciphertext with an algorithm and a key, so that only someone with the key can decrypt it. Kerckhoffs''s principle: the algorithm may be public; the only secret is the key.'
+ejemplo:
+  es: AULA cifrado con César y clave 3 da DXOD.
+  en: AULA encrypted with Caesar and key 3 gives DXOD.
+alias:
+  es:
+  - texto en claro
+  - texto cifrado
+  - clave
+  - principio de Kerckhoffs
+  - descifrar
+  en:
+  - plaintext
+  - ciphertext
+  - key
+  - Kerckhoffs's principle
+  - decrypt
+relacionados:
+- ataques-al-cifrado
+- cifrado-simetrico
+- propiedades-de-seguridad
+errores:
+- es: 'Pensar que un algoritmo secreto es más seguro: la seguridad tiene que estar en la clave.'
+  en: 'Thinking a secret algorithm is more secure: security must lie in the key.'

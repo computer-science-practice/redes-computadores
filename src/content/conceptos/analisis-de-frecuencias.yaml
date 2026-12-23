@@ -1,0 +1,13 @@
+nombre:
+  es: Análisis de frecuencias
+  en: Frequency analysis
+tipo: definicion
+definicion:
+  es: Contar las letras de un texto cifrado y compararlas con las frecuencias del idioma (en español, la E y la A son las más comunes). Rompe cualquier cifrado monoalfabético sin probar las claves.
+  en: Counting the letters of a ciphertext and comparing them with the language's frequencies (in Spanish, E and A are the most common). It breaks any monoalphabetic cipher without trying the keys.
+ejemplo:
+  es: Si la letra más común del texto cifrado es la T, probablemente es la cifra de la E o la A.
+  en: If the most common letter of the ciphertext is T, it is probably the encryption of E or A.
+relacionados:
+- cifrado-monoalfabetico
+- cifrado-polialfabetico

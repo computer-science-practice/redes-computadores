@@ -64,7 +64,7 @@ orden.
 
 ### Seguridad
 
-19. Amenazas y cifrado
+19. [Amenazas y cifrado](temario/tema-19/) · [resumen](resumen/tema-19/)
 20. Criptografía de clave pública
 21. Integridad y autenticación
 22. Protocolos seguros: PGP, TLS e IPsec

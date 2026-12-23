@@ -1,0 +1,20 @@
+nombre:
+  es: Cifrado César
+  en: Caesar cipher
+tipo: definicion
+definicion:
+  es: 'Desplaza cada letra k posiciones en el alfabeto, volviendo a empezar tras la Z. La clave es k, y solo hay 25 útiles: se rompe probándolas todas.'
+  en: 'Shifts each letter k positions in the alphabet, starting again after Z. The key is k, and there are only 25 useful ones: it is broken by trying them all.'
+ejemplo:
+  es: Con k = 3, AULA da DXOD.
+  en: With k = 3, AULA gives DXOD.
+alias:
+  es:
+  - César
+  - desplazamiento
+  en:
+  - Caesar
+  - shift cipher
+relacionados:
+- cifrado-monoalfabetico
+- cifrado-polialfabetico

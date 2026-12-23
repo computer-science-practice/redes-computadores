@@ -1,0 +1,19 @@
+nombre:
+  es: Botnet
+  en: Botnet
+tipo: definicion
+definicion:
+  es: Red de equipos infectados que un atacante controla de lejos sin que sus dueños lo sepan, para enviar correo basura, probar contraseñas o lanzar ataques de denegación de servicio distribuida.
+  en: A network of infected machines that an attacker controls remotely without their owners knowing, to send spam, try passwords or launch distributed denial-of-service attacks.
+ejemplo:
+  es: Cien mil cámaras de vigilancia infectadas envían tráfico a la vez a la web de matrícula.
+  en: A hundred thousand infected security cameras send traffic at once to the enrolment website.
+alias:
+  es:
+  - red de bots
+  - bot
+  en:
+  - bot
+relacionados:
+- malware
+- denegacion-de-servicio

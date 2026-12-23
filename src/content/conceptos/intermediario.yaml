@@ -1,0 +1,23 @@
+nombre:
+  es: Ataque de intermediario
+  en: Man-in-the-middle attack
+tipo: definicion
+definicion:
+  es: 'El intruso se pone entre los dos extremos: cada uno cree hablar con el otro, pero habla con él, que lee, cambia y reenvía. Cifrar no basta si no se autentica al otro extremo.'
+  en: 'The intruder gets between the two ends: each believes they talk to the other, but they talk to the intruder, who reads, changes and forwards. Encrypting is not enough if the other end is not authenticated.'
+ejemplo:
+  es: Un punto de acceso Wi-Fi falso con el nombre de la red de la biblioteca.
+  en: A fake Wi-Fi access point with the library network's name.
+alias:
+  es:
+  - man-in-the-middle
+  - MITM
+  en:
+  - man-in-the-middle
+  - MITM
+relacionados:
+- suplantacion
+- escuchas
+errores:
+- es: 'Pensar que con cifrar basta: si se cifra para el intruso creyendo que es el otro, el intruso lo lee.'
+  en: 'Thinking encrypting is enough: if one encrypts for the intruder believing it is the other end, the intruder reads it.'

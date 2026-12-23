@@ -1,0 +1,24 @@
+nombre:
+  es: Cifrado simétrico
+  en: Symmetric encryption
+tipo: definicion
+definicion:
+  es: 'De clave secreta: la misma clave cifra y descifra. Es rápido, pero los dos extremos tienen que acordar la clave antes sin que nadie la vea, y n personas que hablan de dos en dos necesitan n(n − 1)/2 claves.'
+  en: 'Secret-key: the same key encrypts and decrypts. It is fast, but both ends have to agree on the key beforehand without anyone seeing it, and n people talking in pairs need n(n − 1)/2 keys.'
+ejemplo:
+  es: 10 personas necesitan 45 claves distintas.
+  en: 10 people need 45 different keys.
+alias:
+  es:
+  - clave secreta
+  - clave compartida
+  en:
+  - secret key
+  - shared key
+relacionados:
+- cifrado
+- cifrado-por-bloques
+- aes
+errores:
+- es: 'Enviar la clave por la red sin protegerla: el intruso la captura y descifra todo.'
+  en: 'Sending the key over the network unprotected: the intruder captures it and decrypts everything.'

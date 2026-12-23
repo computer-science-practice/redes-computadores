@@ -1,0 +1,22 @@
+tipo: campos
+descripcion: "Un mensaje de tres bloques en el que el primero y el tercero son iguales, cifrado de dos formas. En claro: m1, m2 y m3, con m3 igual a m1. Con ECB, cada bloque se cifra solo: salen c1, c2 y otra vez c1, y se ve que el primero y el tercero coinciden. Con CBC, delante va un vector de inicialización elegido al azar; c1 es el cifrado de m1 XOR IV, c2 el de m2 XOR c1, y c3 el de m3 XOR c2, y los tres bloques salen distintos.|A three-block message in which the first and the third are equal, encrypted in two ways. In plaintext: m1, m2 and m3, with m3 equal to m1. With ECB, each block is encrypted alone: out come c1, c2 and c1 again, and the first and third can be seen to match. With CBC, an initialisation vector chosen at random goes in front; c1 is the encryption of m1 XOR IV, c2 that of m2 XOR c1, and c3 that of m3 XOR c2, and the three blocks come out different."
+escala: 11
+filas:
+  - titulo: En claro|Plaintext
+    desde: 8
+    campos:
+      - { texto: m1, ancho: 8, tono: 1 }
+      - { texto: m2, ancho: 8, tono: 2 }
+      - { texto: m3, ancho: 8, tono: 1, debajo: "= m1" }
+  - titulo: ECB
+    desde: 8
+    campos:
+      - { texto: c1, ancho: 8, tono: 1, debajo: "E(m1)" }
+      - { texto: c2, ancho: 8, tono: 2, debajo: "E(m2)" }
+      - { texto: c1, ancho: 8, tono: 1, debajo: "E(m3) = c1" }
+  - titulo: CBC
+    campos:
+      - { texto: IV, ancho: 8, debajo: "Al azar|Random" }
+      - { texto: c1, ancho: 8, tono: 3, debajo: "E(m1 ⊕ IV)" }
+      - { texto: c2, ancho: 8, tono: 3, debajo: "E(m2 ⊕ c1)" }
+      - { texto: c3, ancho: 8, tono: 3, debajo: "E(m3 ⊕ c2)" }

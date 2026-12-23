@@ -1,0 +1,20 @@
+nombre:
+  es: Suplantación
+  en: Spoofing
+tipo: definicion
+definicion:
+  es: 'Hacerse pasar por otro: escribir una dirección IP de origen falsa (en general, los routers no la comprueban), un remitente de correo falso o una respuesta de DNS falsa. La defensa es la autenticación.'
+  en: 'Passing as someone else: writing a fake source IP address (routers generally do not check it), a fake email sender or a fake DNS reply. The defence is authentication.'
+ejemplo:
+  es: Un datagrama con origen 203.0.113.10 que no viene de ese equipo.
+  en: A datagram with source 203.0.113.10 that does not come from that machine.
+alias:
+  es:
+  - spoofing
+  - dirección de origen falsa
+  en:
+  - spoofing
+  - fake source address
+relacionados:
+- intermediario
+- propiedades-de-seguridad

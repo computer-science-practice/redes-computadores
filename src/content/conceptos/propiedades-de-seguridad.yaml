@@ -1,0 +1,25 @@
+nombre:
+  es: Propiedades de una comunicación segura
+  en: Properties of a secure communication
+tipo: definicion
+definicion:
+  es: Confidencialidad (solo emisor y receptor entienden el mensaje), integridad (un cambio por el camino se nota), autenticación (se comprueba quién lo envía) y disponibilidad (el servicio sigue funcionando para quien tiene derecho).
+  en: Confidentiality (only sender and receiver understand the message), integrity (a change along the way is noticed), authentication (who sends it is checked) and availability (the service keeps working for those entitled).
+ejemplo:
+  es: Una denegación de servicio ataca la disponibilidad; una escucha, la confidencialidad.
+  en: A denial of service attacks availability; eavesdropping, confidentiality.
+alias:
+  es:
+  - confidencialidad
+  - integridad
+  - autenticación
+  - disponibilidad
+  en:
+  - confidentiality
+  - integrity
+  - authentication
+  - availability
+relacionados:
+- cifrado
+- escuchas
+- denegacion-de-servicio

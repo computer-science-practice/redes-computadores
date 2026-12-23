@@ -1,0 +1,27 @@
+nombre:
+  es: Modo CBC
+  en: CBC mode
+tipo: definicion
+definicion:
+  es: 'Cipher Block Chaining: cada bloque se mezcla con XOR con el cifrado del anterior antes de cifrarlo; el primero, con un vector de inicialización (IV) al azar que va sin cifrar. Bloques iguales y mensajes repetidos salen distintos.'
+  en: 'Cipher Block Chaining: each block is mixed by XOR with the previous ciphertext before encrypting it; the first, with a random initialisation vector (IV) sent unencrypted. Equal blocks and repeated messages come out different.'
+ejemplo:
+  es: c1 = E(m1 ⊕ IV), c2 = E(m2 ⊕ c1); para descifrar, m2 = D(c2) ⊕ c1.
+  en: c1 = E(m1 ⊕ IV), c2 = E(m2 ⊕ c1); to decrypt, m2 = D(c2) ⊕ c1.
+alias:
+  es:
+  - CBC
+  - vector de inicialización
+  - IV
+  - XOR
+  en:
+  - CBC
+  - initialisation vector
+  - IV
+  - XOR
+relacionados:
+- modo-ecb
+- cifrado-por-bloques
+errores:
+- es: 'Pensar que el IV es secreto: va sin cifrar; solo tiene que ser imprevisible.'
+  en: 'Thinking the IV is secret: it goes unencrypted; it only has to be unpredictable.'

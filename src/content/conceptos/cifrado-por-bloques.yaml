@@ -1,0 +1,23 @@
+nombre:
+  es: Cifrado por bloques
+  en: Block cipher
+tipo: definicion
+definicion:
+  es: Parte el mensaje en bloques de tamaño fijo (64 o 128 bits) y cifra cada uno en otro del mismo tamaño, con varias rondas de sustituciones y permutaciones que dependen de la clave. El último bloque se completa con relleno.
+  en: Splits the message into fixed-size blocks (64 or 128 bits) and encrypts each into another of the same size, with several rounds of substitutions and permutations that depend on the key. The last block is completed with padding.
+ejemplo:
+  es: 'Un mensaje de 300 bits con bloques de 128 ocupa 3 bloques: 384 bits con el relleno.'
+  en: 'A 300-bit message with 128-bit blocks takes 3 blocks: 384 bits with padding.'
+alias:
+  es:
+  - bloque
+  - relleno
+  - ronda
+  en:
+  - block
+  - padding
+  - round
+relacionados:
+- aes
+- modo-ecb
+- cbc

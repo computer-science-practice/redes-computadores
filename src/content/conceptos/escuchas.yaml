@@ -1,0 +1,20 @@
+nombre:
+  es: Escucha
+  en: Eavesdropping
+tipo: definicion
+definicion:
+  es: 'Capturar los paquetes que pasan por una red Wi-Fi, un enlace o un router, y leer lo que vaya sin cifrar. Es un ataque pasivo: no cambia nada y es casi imposible de detectar. La defensa es cifrar.'
+  en: 'Capturing the packets that pass through a Wi-Fi network, a link or a router, and reading whatever is unencrypted. It is a passive attack: it changes nothing and is almost impossible to detect. The defence is encryption.'
+ejemplo:
+  es: En la Wi-Fi de la cafetería, alguien captura una contraseña enviada con HTTP.
+  en: On the café Wi-Fi, someone captures a password sent over HTTP.
+alias:
+  es:
+  - sniffing
+  - ataque pasivo
+  en:
+  - sniffing
+  - passive attack
+relacionados:
+- cifrado
+- propiedades-de-seguridad

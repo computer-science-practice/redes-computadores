@@ -216,8 +216,8 @@ ms, y V2, a los 1,5 ms.
 | Turno rotatorio | C1, V1, C2, V2, C3 |
 
 - En FIFO, V1 llegó después que C3, así que sale después.
-- Con prioridad, C1 sale primero porque en el instante 0 no hay nada de V. En el 1 ms ya espera V1, que
-  pasa delante; en el 2 ms ya ha llegado V2, que también pasa.
+- Con prioridad, C1 sale primero porque en el instante 0 no hay nada de V. Cuando el enlace queda libre,
+  en el instante 1 ms, ya espera V1, que pasa delante; en el 2 ms ya ha llegado V2, que también pasa.
 - En el turno rotatorio, a C1 le sigue V1, después C2, después V2 y al final C3.
 
 Con WFQ y pesos 1 para la videollamada y 3 para la copia, en un enlace de 20 Mbit/s la copia se lleva 20

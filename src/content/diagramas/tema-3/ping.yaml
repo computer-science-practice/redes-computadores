@@ -1,0 +1,9 @@
+tipo: mensajes
+descripcion: "Un ping en el tiempo. El portátil envía un paquete pequeño, que tarda un rato en llegar al servidor; el servidor contesta, y la respuesta tarda otro rato en volver. El tiempo de ida y vuelta va desde que sale el paquete hasta que vuelve la respuesta, e incluye lo que tarda el servidor en contestar.|A ping over time. The laptop sends a small packet, which takes a while to reach the server; the server answers, and the answer takes another while to come back. The round-trip time goes from when the packet leaves until the answer comes back, and includes how long the server takes to answer."
+equipos: { portatil: Portátil|Laptop, servidor: Servidor|Server }
+mensajes:
+  - { de: portatil, a: servidor, sale: 0, llega: 2, texto: Ping }
+  - { de: servidor, a: portatil, sale: 2.5, llega: 4.5, texto: Respuesta|Reply }
+intervalos:
+  - { equipo: portatil, desde: 0, hasta: 4.5, texto: RTT }
+  - { equipo: servidor, desde: 2, hasta: 2.5, texto: Contesta|Answers, lado: derecha }

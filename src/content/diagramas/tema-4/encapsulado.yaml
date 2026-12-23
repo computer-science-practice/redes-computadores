@@ -1,0 +1,20 @@
+tipo: campos
+descripcion: "El encapsulado de un mensaje de 60 bytes, con los anchos a escala. El mensaje va dentro de un segmento, con la cabecera de TCP, de 20 bytes; el segmento, dentro de un datagrama, con la de IP, de 20; y el datagrama, dentro de una trama, con la cabecera de Ethernet, de 14, y su cola, de 4.|The encapsulation of a 60-byte message, with widths to scale. The message goes inside a segment, with the TCP header, 20 bytes; the segment, inside a datagram, with the IP header, 20; and the datagram, inside a frame, with the Ethernet header, 14, and its trailer, 4."
+escala: 4
+filas:
+  - titulo: Mensaje|Message
+    desde: 54
+    campos: [{ texto: HTTP, ancho: 60 }]
+  - titulo: Segmento|Segment
+    desde: 34
+    campos: [{ texto: TCP, ancho: 20, tono: 1 }, { texto: Mensaje|Message, ancho: 60 }]
+  - titulo: Datagrama|Datagram
+    desde: 14
+    campos: [{ texto: IP, ancho: 20, tono: 2 }, { texto: TCP, ancho: 20, tono: 1 }, { texto: Mensaje|Message, ancho: 60 }]
+  - titulo: Trama|Frame
+    campos:
+      - { texto: Eth., ancho: 14, tono: 3, debajo: "14" }
+      - { texto: IP, ancho: 20, tono: 2, debajo: "20" }
+      - { texto: TCP, ancho: 20, tono: 1, debajo: "20" }
+      - { texto: Mensaje|Message, ancho: 60, debajo: "60" }
+      - { texto: "", ancho: 4, tono: 3, debajo: "4" }

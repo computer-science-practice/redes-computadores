@@ -1,0 +1,15 @@
+tipo: red
+descripcion: "El camino de la videollamada. El piso se une por fibra a su proveedor de acceso, que es cliente de un proveedor de primer nivel. Este tiene peering con otro proveedor de primer nivel, del que es cliente el proveedor de acceso de la familia, en Lima, que llega hasta su móvil.|The video call's path. The flat joins its access provider over fibre, which is a customer of a tier 1 provider. That one has peering with another tier 1 provider, whose customer is the family's access provider in Lima, which reaches their phone."
+equipos:
+  piso: { tipo: router, nombre: Piso|Flat, en: [0, 2.3] }
+  accesoES: { tipo: nube, nombre: "Acceso\n(España)|Access\n(Spain)", en: [0, 1.3] }
+  t1a: { tipo: nube, nombre: Primer nivel A|Tier 1 A, en: [1, 0] }
+  t1b: { tipo: nube, nombre: Primer nivel B|Tier 1 B, en: [2, 0] }
+  accesoPE: { tipo: nube, nombre: "Acceso\n(Perú)|Access\n(Peru)", en: [3, 1.3] }
+  movil: { tipo: movil, nombre: Móvil en Lima|Phone in Lima, en: [3, 2.3] }
+enlaces:
+  - { de: piso, a: accesoES, texto: Fibra|Fibre }
+  - { de: accesoES, a: t1a, texto: cliente|customer }
+  - { de: t1a, a: t1b, texto: peering }
+  - { de: accesoPE, a: t1b, texto: cliente|customer }
+  - { de: accesoPE, a: movil, inalambrico: true }

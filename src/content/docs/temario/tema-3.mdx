@@ -7,6 +7,7 @@ sidebar:
 ---
 
 import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
 
 El jugador del piso nota que, contra un servidor de Madrid, su personaje responde al instante, y contra
 uno de Nueva York, con un pequeño retraso, aunque la conexión es la misma. Su compañera sube un vídeo
@@ -145,6 +146,8 @@ El total es 2167,23 µs, unos 2,17 ms. En el Wi-Fi, la propagación usa la veloc
 m/s); en los otros dos, la de la fibra (2 · 10⁸ m/s). El enlace más rápido es el que más tarda, porque es
 el más largo.
 
+<Diagrama nombre="tema-3/extremo" />
+
 <Explica concepto="tiempo-de-ida-y-vuelta">
 
 El **tiempo de ida y vuelta** (RTT, *Round-Trip Time*) es lo que pasa desde que un equipo envía un
@@ -156,6 +159,8 @@ Ojo: el RTT no es el retardo de propagación. Lo incluye dos veces, pero tambié
 ida y de vuelta.
 
 </Explica>
+
+<Diagrama nombre="tema-3/ping" />
 
 ## Traceroute
 

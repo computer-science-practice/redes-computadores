@@ -7,6 +7,7 @@ sidebar:
 ---
 
 import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
 
 En el piso del tema 1, una de las estudiantes habla por videollamada con su familia, que vive en Lima.
 Hace unos años, su abuela habría llamado a la misma familia desde un teléfono fijo, por la red
@@ -74,6 +75,8 @@ hay tres enlaces, todos de 100 Mbit/s, y dos routers.
 
 Si el primer router reenviara cada bit en cuanto le llega, el paquete tardaría menos. Pero no lo hace:
 espera a tenerlo entero.
+
+<Diagrama nombre="tema-2/camino" />
 
 ## Conmutación de circuitos
 
@@ -194,6 +197,8 @@ de acceso. Ese proveedor no llega a Perú, así que lo pasa a un proveedor de pr
 cliente. El proveedor de primer nivel lo lleva al otro lado del océano por un cable submarino y lo
 entrega al proveedor de la familia, que a lo mejor no es cliente suyo, sino de otro con el que tiene
 peering. Del proveedor de la familia, el paquete llega por su red de acceso hasta el móvil de Lima.
+
+<Diagrama nombre="tema-2/lima" />
 
 ## Para practicar
 

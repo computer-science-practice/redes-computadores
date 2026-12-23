@@ -1,0 +1,17 @@
+tipo: red
+descripcion: "La red del piso. El portátil y el móvil se conectan por Wi-Fi a la caja del operador; la tele y la consola, por cable. La caja se une por fibra a la red del proveedor de acceso, y por ella al resto de Internet.|The flat's network. The laptop and the phone connect over Wi-Fi to the provider's box; the TV and the console, by cable. The box joins the access provider's network over fibre, and through it the rest of the Internet."
+equipos:
+  portatil: { tipo: portatil, nombre: Portátil|Laptop, en: [0, 0] }
+  movil: { tipo: movil, nombre: Móvil|Phone, en: [0, 1.2] }
+  caja: { tipo: router, nombre: "Caja del operador|Provider's box", en: [1, 0.6] }
+  tele: { tipo: ordenador, nombre: Tele|TV, en: [0.6, 2.1] }
+  consola: { tipo: ordenador, nombre: Consola|Console, en: [1.5, 2.1] }
+  proveedor: { tipo: nube, nombre: "Proveedor de acceso\ny resto de Internet|Access provider\nand rest of the Internet", en: [2.6, 0.6] }
+enlaces:
+  - { de: portatil, a: caja, texto: Wi-Fi, inalambrico: true }
+  - { de: movil, a: caja, inalambrico: true }
+  - { de: caja, a: tele, texto: Cable }
+  - { de: caja, a: consola }
+  - { de: caja, a: proveedor, texto: Fibra|Fibre }
+zonas:
+  - { nombre: Red del piso|The flat's network, equipos: [portatil, movil, caja, tele, consola] }

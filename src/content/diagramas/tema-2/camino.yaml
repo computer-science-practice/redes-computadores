@@ -1,0 +1,11 @@
+tipo: red
+descripcion: "El camino del ejemplo: del portátil al servidor de la universidad hay dos routers y tres enlaces, todos de 100 Mbit/s. Cada router recibe el paquete entero antes de reenviarlo.|The example's path: from the laptop to the university server there are two routers and three links, all at 100 Mbit/s. Each router receives the whole packet before forwarding it."
+equipos:
+  portatil: { tipo: portatil, nombre: Portátil|Laptop, en: [0, 0] }
+  r1: { tipo: router, nombre: Router 1, en: [1, 0] }
+  r2: { tipo: router, nombre: Router 2, en: [2, 0] }
+  servidor: { tipo: servidor, nombre: Servidor|Server, en: [3, 0] }
+enlaces:
+  - { de: portatil, a: r1, texto: 100 Mbit/s }
+  - { de: r1, a: r2, texto: 100 Mbit/s }
+  - { de: r2, a: servidor, texto: 100 Mbit/s }

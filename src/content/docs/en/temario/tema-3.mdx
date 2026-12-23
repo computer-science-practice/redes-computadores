@@ -7,6 +7,7 @@ sidebar:
 ---
 
 import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
 
 The gamer in the flat notices that, against a server in Madrid, his character responds instantly, and
 against one in New York, with a slight delay, even though the connection is the same. His flatmate
@@ -143,6 +144,8 @@ The total is 2167,23 µs, about 2,17 ms. On the Wi-Fi, propagation uses the spee
 m/s); on the other two, that of fibre (2 · 10⁸ m/s). The fastest link is the one that takes longest,
 because it is the longest.
 
+<Diagrama nombre="tema-3/extremo" />
+
 <Explica concepto="tiempo-de-ida-y-vuelta">
 
 The **round-trip time** (RTT) is what passes from when a device sends a small packet until the answer
@@ -153,6 +156,8 @@ Careful: the RTT is not the propagation delay. It includes it twice, but also th
 coming back.
 
 </Explica>
+
+<Diagrama nombre="tema-3/ping" />
 
 ## Traceroute
 

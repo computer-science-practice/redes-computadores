@@ -1,0 +1,11 @@
+tipo: red
+descripcion: "El camino del ejemplo: del portátil al router de casa por Wi-Fi, 100 Mbit/s y 10 m; del router de casa al del proveedor por fibra, 600 Mbit/s y 4 km; y de ahí al servidor de la universidad, 10 Gbit/s y 400 km.|The example's path: from the laptop to the home router over Wi-Fi, 100 Mbit/s and 10 m; from the home router to the provider's over fibre, 600 Mbit/s and 4 km; and from there to the university server, 10 Gbit/s and 400 km."
+equipos:
+  portatil: { tipo: portatil, nombre: Portátil|Laptop, en: [0, 0] }
+  casa: { tipo: router, nombre: Router de casa|Home router, en: [1, 0] }
+  proveedor: { tipo: router, nombre: "Router del\nproveedor|Provider's\nrouter", en: [2, 0] }
+  servidor: { tipo: servidor, nombre: Servidor|Server, en: [3, 0] }
+enlaces:
+  - { de: portatil, a: casa, texto: "100 Mbit/s\n10 m", inalambrico: true }
+  - { de: casa, a: proveedor, texto: "600 Mbit/s\n4 km" }
+  - { de: proveedor, a: servidor, texto: "10 Gbit/s\n400 km" }

@@ -7,6 +7,7 @@ sidebar:
 ---
 
 import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
 
 In the flat from topic 1, one of the students is on a video call with her family, who live in Lima. A
 few years ago, her grandmother would have called the same family from a landline, over the classic
@@ -71,6 +72,8 @@ links, all of 100 Mbit/s, and two routers.
 
 If the first router forwarded each bit as soon as it arrived, the packet would take less time. But it
 does not: it waits until it has the whole packet.
+
+<Diagrama nombre="tema-2/camino" />
 
 ## Circuit switching
 
@@ -189,6 +192,8 @@ network. That provider does not reach Peru, so it passes the packet to a tier-1 
 of. The tier-1 provider carries it across the ocean over an undersea cable and hands it to the family's
 provider, which may not be its customer, but the customer of another one it peers with. From the family's
 provider, the packet reaches the phone in Lima over its access network.
+
+<Diagrama nombre="tema-2/lima" />
 
 ## Practice
 

@@ -1,0 +1,20 @@
+nombre:
+  es: Emisión en directo
+  en: Live streaming
+tipo: definicion
+definicion:
+  es: 'La cámara o el programa envían el vídeo al servidor de emisión con RTMP, sobre TCP; el servidor lo comprime a varias calidades, lo corta en segmentos y los añade al manifiesto, y los reproductores lo descargan por HTTP con HLS o DASH. Va con retraso: segmentos cerrados y búfer.'
+  en: 'The camera or program sends the video to the streaming server with RTMP, over TCP; the server compresses it at several qualities, cuts it into segments and adds them to the manifest, and players download them over HTTP with HLS or DASH. It lags behind: closed segments and buffer.'
+ejemplo:
+  es: Con segmentos de 6 s y tres en el búfer, el directo se ve con más de 18 s de retraso.
+  en: With 6 s segments and three in the buffer, the live stream is seen over 18 s late.
+alias:
+  es:
+  - RTMP
+  - directo
+  en:
+  - RTMP
+  - live
+relacionados:
+- hls
+- dash

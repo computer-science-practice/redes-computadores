@@ -1,0 +1,26 @@
+nombre:
+  es: DASH
+  en: DASH
+tipo: definicion
+definicion:
+  es: 'Dynamic Adaptive Streaming over HTTP: el vídeo, en varias versiones a distintas tasas, partidas en segmentos de unos segundos; un manifiesto las describe. El reproductor elige la versión de cada segmento según la velocidad que mide y su búfer.'
+  en: 'Dynamic Adaptive Streaming over HTTP: the video, in several versions at different rates, split into segments of a few seconds; a manifest describes them. The player chooses each segment''s version according to the speed it measures and its buffer.'
+ejemplo:
+  es: 'Mide 3,5 Mbit/s y hay versiones de 1, 2,5 y 5: pide la de 2,5.'
+  en: 'It measures 3.5 Mbit/s and there are versions at 1, 2.5 and 5: it asks for 2.5.'
+alias:
+  es:
+  - manifiesto
+  - segmento
+  - vídeo adaptativo
+  en:
+  - manifest
+  - segment
+  - adaptive video
+relacionados:
+- video-por-http
+- hls
+- tasa-de-bits-de-video
+errores:
+- es: 'Pensar que el servidor elige la calidad: la elige el cliente; el servidor es un servidor web normal.'
+  en: 'Thinking the server chooses the quality: the client does; the server is a normal web server.'

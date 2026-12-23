@@ -1,0 +1,18 @@
+nombre:
+  es: HLS
+  en: HLS
+tipo: definicion
+definicion:
+  es: 'HTTP Live Streaming: lo mismo que DASH con otros formatos; el manifiesto es una lista de reproducción de texto (.m3u8), una por calidad. Lo creó Apple.'
+  en: 'HTTP Live Streaming: the same as DASH with other formats; the manifest is a text playlist (.m3u8), one per quality. Apple created it.'
+ejemplo:
+  es: Un directo llega a los móviles como una lista .m3u8 que se va alargando con segmentos nuevos.
+  en: A live stream reaches phones as an .m3u8 list that keeps growing with new segments.
+alias:
+  es:
+  - m3u8
+  en:
+  - m3u8
+relacionados:
+- dash
+- emision-en-directo

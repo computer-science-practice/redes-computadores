@@ -1,0 +1,17 @@
+tipo: red
+descripcion: "Una red de distribución de contenidos. Arriba, el servidor de origen de la universidad. Debajo, dos servidores de la CDN en dos ciudades, cada uno con una copia del vídeo, que reciben del origen una sola vez. Cada servidor de la CDN atiende a los clientes de su zona: dos debajo de cada uno.|A content delivery network. At the top, the university's origin server. Below, two CDN servers in two cities, each with a copy of the video, which they receive from the origin only once. Each CDN server serves the clients in its area: two below each one."
+equipos:
+  origen: { tipo: servidor, nombre: Origen|Origin, en: [1.4, 0] }
+  a: { tipo: servidor, nombre: CDN Bilbao, en: [0.5, 1], nota: "Copia|Copy" }
+  b: { tipo: servidor, nombre: CDN Sevilla, en: [2.3, 1], nota: "Copia|Copy" }
+  c1: { tipo: portatil, nombre: Cliente|Client, en: [0, 2] }
+  c2: { tipo: ordenador, nombre: Cliente|Client, en: [1, 2] }
+  c3: { tipo: portatil, nombre: Cliente|Client, en: [1.8, 2] }
+  c4: { tipo: ordenador, nombre: Cliente|Client, en: [2.8, 2] }
+enlaces:
+  - { de: origen, a: a, texto: "Una vez|Once" }
+  - { de: origen, a: b, texto: "Una vez|Once" }
+  - { de: a, a: c1 }
+  - { de: a, a: c2 }
+  - { de: b, a: c3 }
+  - { de: b, a: c4 }

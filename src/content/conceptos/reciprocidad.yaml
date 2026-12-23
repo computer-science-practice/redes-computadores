@@ -1,0 +1,20 @@
+nombre:
+  es: Reciprocidad
+  en: Tit-for-tat
+tipo: regla
+definicion:
+  es: Cada par sube a los pocos vecinos que más rápido le dan (por ejemplo, 4, revisados cada 10 s), y cada 30 s a uno más elegido al azar, para que los nuevos empiecen y para descubrir vecinos mejores.
+  en: Each peer uploads to the few neighbours giving to it fastest (for example, 4, reviewed every 10 s), and every 30 s to one more chosen at random, so new peers can start and to discover better neighbours.
+ejemplo:
+  es: Un par que no sube nada apenas recibe trozos, salvo por el vecino elegido al azar.
+  en: A peer uploading nothing hardly receives chunks, except through the randomly chosen neighbour.
+alias:
+  es:
+  - a quien da, se le da
+  - vecino al azar
+  en:
+  - tit-for-tat
+  - random neighbour
+relacionados:
+- enjambre
+- el-mas-raro-primero

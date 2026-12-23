@@ -1,0 +1,21 @@
+nombre:
+  es: Enjambre
+  en: Swarm
+tipo: definicion
+definicion:
+  es: El conjunto de pares que intercambian los trozos de un mismo archivo, todos del mismo tamaño. Cada par descarga trozos de unos y sube a otros los que ya tiene. Así funciona BitTorrent.
+  en: The set of peers swapping the chunks of the same file, all of the same size. Each peer downloads chunks from some and uploads to others the ones it already has. That is how BitTorrent works.
+ejemplo:
+  es: La imagen de 4 GB, en trozos de 256 kB, se reparte entre los estudiantes que la están descargando.
+  en: The 4 GB image, in 256 kB chunks, is shared among the students downloading it.
+alias:
+  es:
+  - trozo
+  - BitTorrent
+  en:
+  - chunk
+  - BitTorrent
+relacionados:
+- rastreador
+- el-mas-raro-primero
+- reciprocidad

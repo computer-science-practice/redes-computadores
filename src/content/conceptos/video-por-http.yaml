@@ -1,0 +1,20 @@
+nombre:
+  es: Vídeo por HTTP
+  en: Video over HTTP
+tipo: definicion
+definicion:
+  es: El vídeo es un archivo en un servidor web y el reproductor lo pide con GET, sobre TCP. Para aguantar los cambios de velocidad, el reproductor guarda unos segundos en un búfer antes de empezar; si el búfer se vacía, la imagen se para.
+  en: The video is a file on a web server and the player asks for it with GET, over TCP. To cope with speed changes, the player keeps a few seconds in a buffer before starting; if the buffer empties, the picture freezes.
+ejemplo:
+  es: Si el vídeo es de 2 Mbit/s y llega a 1, el búfer pierde medio segundo de vídeo por segundo.
+  en: If the video is 2 Mbit/s and arrives at 1, the buffer loses half a second of video per second.
+alias:
+  es:
+  - búfer
+  - buffer
+  en:
+  - buffer
+relacionados:
+- tasa-de-bits-de-video
+- dash
+- http

@@ -1,0 +1,201 @@
+---
+title: 'Topic 13. P2P and video'
+description: How large files and video are delivered to many people. Why P2P scales, chunk swapping with a tracker and its rules, video and its bit rate, video over HTTP with its buffer, DASH and HLS, live streaming and content delivery networks.
+sidebar:
+  label: '13. P2P and video'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+The university publishes the 4 GB installation image of a free operating system, and the course's recorded
+lectures. Thousands of students want both in the same week. With what has been seen so far, they would all
+download from the same server over HTTP, and the university's outgoing link would not cope. This topic is
+about two ways of delivering a lot of content to a lot of people: having those who download also upload
+(P2P), and putting copies of the content close to whoever asks for it (delivery networks).
+
+## P2P: those who download also upload
+
+<Explica concepto="escalabilidad-p2p">
+
+In the **client-server** model, the server uploads a whole copy of the file to each client: with twice the
+clients, it needs twice the upload, or takes twice as long. There comes a point where it cannot cope.
+
+In the **P2P** model (topic 9), each peer that downloads a chunk can upload it to others. With more peers
+there is more demand, but also **more upload capacity**: all of theirs. That is why P2P **scales by
+itself**: the time to deliver the file grows very slowly with the number of peers, while in client-server
+it grows in proportion.
+
+The price: peers come and go as they please, upload little (home connections usually upload less than they
+download) and have no reason to cooperate.
+
+</Explica>
+
+<Explica concepto="enjambre">
+
+To deliver a file, it is split into **chunks** of the same size (for example, 256 kB). The set of peers
+swapping chunks of that file is the **swarm**. Each peer downloads chunks from some, and at the same time
+uploads to others the ones it already has. When it has them all, it can leave or stay uploading. That is
+how **BitTorrent**, the most used P2P file-sharing system, works, and what follows is what it does.
+
+</Explica>
+
+<Explica concepto="rastreador">
+
+A new peer needs to know who else is in the swarm. The **tracker** tells it: a server keeping the list of
+peers of each swarm. On arrival, the peer signs up and receives a list of some peers (about 50), with which
+it opens TCP connections: its **neighbours**. The tracker does not have the file or pass chunks: it only
+introduces peers to each other.
+
+To join, the peer first downloads a small description file with the tracker's address, the chunk size and
+a digest of each chunk, to check it arrives intact.
+
+</Explica>
+
+<Diagrama nombre="tema-13/enjambre" />
+
+<Explica concepto="el-mas-raro-primero">
+
+Each neighbour says which chunks it has. Which to ask for first? The one **fewest neighbours have**:
+**rarest first**. If the peers that have it leave, it would be lost; asking for it early means there will
+soon be more copies, and chunks spread evenly through the swarm.
+
+</Explica>
+
+<Explica concepto="reciprocidad">
+
+Whom to upload to? Each peer uploads to the **few neighbours giving to it fastest** (for example, the best
+4, reviewed every 10 seconds): those who give, get. That way, whoever uploads a lot receives a lot, and
+whoever does not upload hardly receives anything.
+
+Also, every 30 seconds, it uploads to one more neighbour **chosen at random**. That way new peers, who have
+nothing to give yet, get their first chunks, and each peer can discover better neighbours than the ones it
+has.
+
+</Explica>
+
+## Video
+
+<Explica concepto="tasa-de-bits-de-video">
+
+A video is a sequence of images (for example, 30 per second). Uncompressed it would take a huge amount of
+space, so it is compressed by taking advantage of the fact that:
+
+- Within an image, neighbouring points tend to look alike (a wall is almost all the same colour).
+- An image looks very much like the previous one: it is enough to send what changes.
+
+What one second of compressed video takes is its **bit rate**: about 1 to 3 Mbit/s for normal quality and
+more than 10 Mbit/s for high definition. The same video can be compressed at several rates: the higher the
+rate, the higher the quality and the size.
+
+**Size = bit rate × duration.** A 50-minute lecture at 2 Mbit/s takes 2 × 3000 = 6000 Mbit, 750 MB.
+
+</Explica>
+
+<Explica concepto="video-por-http">
+
+Today almost all video is watched **over HTTP**: the video is just another file on a web server, and the
+player asks for it with GET. As it runs over TCP, nothing is lost, but the speed goes up and down with
+congestion.
+
+That is why the player does not show what arrives straight away: it keeps it in a **buffer** and waits to
+have a few seconds of video before starting. As long as it arrives faster than it is watched, the buffer
+grows; if it arrives more slowly, it gets used up, and if it empties, the picture **freezes** until it
+fills up again.
+
+</Explica>
+
+**Example.** The player waits to have 4 s of video to start. If the video is 2 Mbit/s and arrives at
+5 Mbit/s, every second 2.5 s of video come in and 1 goes out: the buffer grows 1.5 s per second. If the
+network drops to 1 Mbit/s, half a second of video comes in per second and the buffer loses 0.5 s per
+second: the 4 s last 8 s before it freezes.
+
+<Explica concepto="dash">
+
+With a single version of the video, those with a good connection see it worse than they could, and those
+with a bad one keep freezing. **DASH** (*Dynamic Adaptive Streaming over HTTP*) solves it like this:
+
+- The video is stored in **several versions**, at different bit rates, and each one is split into
+  **segments** of a few seconds.
+- A **manifest** (a text file) says which versions there are and where each segment is.
+- The player downloads the manifest and then asks for the segments one by one. Before each one, it measures
+  how fast they are arriving and checks the buffer, and **chooses the version**: the best that fits what it
+  receives.
+
+That way, quality adapts segment by segment: if the network gets worse, the next segment is requested
+smaller. It is the **client** that decides: the server is a normal web server.
+
+</Explica>
+
+<Diagrama nombre="tema-13/dash" />
+
+<Explica concepto="hls">
+
+**HLS** (*HTTP Live Streaming*) does the same as DASH with other formats: a manifest that is a text playlist
+(`.m3u8` files), with one list per quality and segments of a few seconds. Apple created it, and it is the
+one that brand's phones and browsers read out of the box; other players read both.
+
+</Explica>
+
+<Explica concepto="emision-en-directo">
+
+In a **live stream**, segments are created on the fly:
+
+1. The camera or the streaming program sends the video to the streaming server, usually with **RTMP**
+   (*Real-Time Messaging Protocol*), over TCP.
+2. The server compresses it at several qualities, cuts it into segments and adds each new segment to the
+   manifest.
+3. Players ask for the manifest again every so often and download the new segments over HTTP, with HLS or
+   DASH.
+
+That is why a live stream over HTTP lags behind: you have to wait for a segment to close, and players keep
+some in the buffer. With 6 s segments and three in the buffer, the lag is over 18 s.
+
+</Explica>
+
+## Content delivery networks
+
+<Explica concepto="cdn">
+
+A **content delivery network** (**CDN**) is a set of servers spread over many places (hundreds of cities,
+inside providers' networks or at exchange points, topic 2) that keep **copies** of the content. Each client
+downloads from the nearest CDN server, not from the origin:
+
+- Video arrives sooner and with fewer stalls: there are fewer routers and links in between.
+- The origin server and its link do not receive every client.
+- If a CDN server fails, another one is used.
+
+CDN servers work like a cache (topic 10): if they do not have something, they ask the origin for it and keep
+a copy.
+
+</Explica>
+
+<Diagrama nombre="tema-13/cdn" />
+
+<Explica concepto="redireccion-dns">
+
+How does each client reach the CDN server meant for it? With **DNS** (topic 12):
+
+1. The video's name, `video.universidad.example`, has on the university's authoritative server a **CNAME**
+   to a CDN name, such as `u123.cdn.example`.
+2. The client's local server then asks the CDN's authoritative servers.
+3. The CDN's authoritative server sees **which local server is asking**, works out where the client is, and
+   answers with the address of a CDN server close to it (and with little load).
+
+That way, the same name gives different addresses depending on where it is asked from. The TTL of these
+answers is short (seconds or minutes), so that the server can be changed if one gets full or fails.
+
+</Explica>
+
+## Practice
+
+1. A server uploads at 1 Gbit/s. How many whole copies of the 4 GB image can it upload in an hour? Why does
+   it not need to upload so many in P2P?
+2. How many 256 kB chunks does a 4 GB file have? (1 GB = 1024 MB and 1 MB = 1024 kB.)
+3. A peer is missing two chunks: one only one of its neighbours has, and the other, all of them. Which
+   does it ask for first?
+4. How much space does a 90-minute video at 4 Mbit/s take?
+5. With DASH, the player measures 3.5 Mbit/s and there are versions at 1, 2.5 and 5 Mbit/s. Which does it
+   ask for?
+6. Which DNS record does the university use to send its clients to the CDN?

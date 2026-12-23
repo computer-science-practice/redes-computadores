@@ -1,0 +1,16 @@
+nombre:
+  es: El más raro primero
+  en: Rarest first
+tipo: regla
+definicion:
+  es: De los trozos que le faltan, un par pide primero el que menos vecinos tienen, para que no se pierda si se van y para que todos los trozos tengan pronto muchas copias.
+  en: Of the chunks it is missing, a peer first asks for the one fewest neighbours have, so it is not lost if they leave and so all chunks soon have many copies.
+ejemplo:
+  es: Si el trozo 7 lo tiene un vecino y el trozo 2 lo tienen diez, pide primero el 7.
+  en: If chunk 7 is held by one neighbour and chunk 2 by ten, it asks for 7 first.
+relacionados:
+- enjambre
+- reciprocidad
+errores:
+- es: 'Pedir primero el trozo más común porque es más fácil: el raro es el que corre peligro.'
+  en: 'Asking for the most common chunk first because it is easier: the rare one is the one at risk.'

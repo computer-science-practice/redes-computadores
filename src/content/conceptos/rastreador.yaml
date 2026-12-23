@@ -1,0 +1,23 @@
+nombre:
+  es: Rastreador
+  en: Tracker
+tipo: definicion
+definicion:
+  es: Servidor que lleva la lista de pares de cada enjambre. Al par que llega le da una lista de unos 50, con los que abre conexiones TCP (sus vecinos). No tiene el archivo ni pasa trozos.
+  en: A server keeping the list of peers of each swarm. It gives a newly arrived peer a list of about 50, with which it opens TCP connections (its neighbours). It does not have the file or pass chunks.
+ejemplo:
+  es: El par nuevo pregunta al rastreador quién hay y empieza a pedir trozos a sus vecinos.
+  en: The new peer asks the tracker who is there and starts asking its neighbours for chunks.
+alias:
+  es:
+  - tracker
+  - vecinos
+  en:
+  - tracker
+  - neighbours
+relacionados:
+- enjambre
+- p2p
+errores:
+- es: 'Pensar que el rastreador reparte el archivo: solo presenta a unos pares con otros.'
+  en: 'Thinking the tracker distributes the file: it only introduces peers to each other.'

@@ -1,0 +1,17 @@
+tipo: mensajes
+descripcion: "Un reproductor con DASH y un servidor web. El reproductor pide el manifiesto y lo recibe. Luego pide el segmento 1 en la versión de 2,5 Mbit/s; como llega deprisa, pide el segmento 2 en la de 5 Mbit/s; la red empeora, y pide el segmento 3 en la de 1 Mbit/s.|A DASH player and a web server. The player asks for the manifest and receives it. Then it asks for segment 1 in the 2.5 Mbit/s version; as it arrives quickly, it asks for segment 2 in the 5 Mbit/s one; the network gets worse, and it asks for segment 3 in the 1 Mbit/s one."
+separacion: 320
+escala: 30
+equipos: { r: Reproductor|Player, s: Servidor web|Web server }
+mensajes:
+  - { de: r, a: s, sale: 0, llega: 0.6, texto: "GET manifiesto|GET manifest" }
+  - { de: s, a: r, sale: 0.9, llega: 1.5, texto: "Versiones: 1, 2,5 y 5 Mbit/s|Versions: 1, 2.5 and 5 Mbit/s" }
+  - { de: r, a: s, sale: 2.1, llega: 2.7, texto: "GET segmento 1, 2,5 Mbit/s|GET segment 1, 2.5 Mbit/s" }
+  - { de: s, a: r, sale: 3, llega: 3.8, texto: "Segmento 1|Segment 1" }
+  - { de: r, a: s, sale: 4.4, llega: 5, texto: "GET segmento 2, 5 Mbit/s|GET segment 2, 5 Mbit/s" }
+  - { de: s, a: r, sale: 5.3, llega: 6.3, texto: "Segmento 2|Segment 2" }
+  - { de: r, a: s, sale: 6.9, llega: 7.5, texto: "GET segmento 3, 1 Mbit/s|GET segment 3, 1 Mbit/s" }
+  - { de: s, a: r, sale: 7.8, llega: 8.4, texto: "Segmento 3|Segment 3" }
+marcas:
+  - { equipo: r, en: 3.8, texto: "Llega deprisa|Arrives fast", lado: izquierda }
+  - { equipo: r, en: 6.3, texto: "Llega despacio|Arrives slowly", lado: izquierda }

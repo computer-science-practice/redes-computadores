@@ -1,0 +1,21 @@
+nombre:
+  es: Tasa de bits de un vídeo
+  en: Video bit rate
+tipo: definicion
+definicion:
+  es: 'Lo que ocupa un segundo de vídeo comprimido: unos 1 a 3 Mbit/s en calidad normal y más de 10 en alta definición. La compresión aprovecha que los puntos vecinos y las imágenes seguidas se parecen. Tamaño = tasa × duración.'
+  en: 'What one second of compressed video takes: about 1 to 3 Mbit/s at normal quality and more than 10 in high definition. Compression takes advantage of neighbouring points and consecutive images looking alike. Size = rate × duration.'
+ejemplo:
+  es: 'Una clase de 50 min a 2 Mbit/s: 2 × 3000 = 6000 Mbit, 750 MB.'
+  en: 'A 50 min lecture at 2 Mbit/s: 2 × 3000 = 6000 Mbit, 750 MB.'
+alias:
+  es:
+  - compresión de vídeo
+  en:
+  - video compression
+relacionados:
+- video-por-http
+- dash
+errores:
+- es: 'Olvidar pasar de bits a bytes: 6000 Mbit son 750 MB, no 6000 MB.'
+  en: 'Forgetting to convert bits to bytes: 6000 Mbit is 750 MB, not 6000 MB.'

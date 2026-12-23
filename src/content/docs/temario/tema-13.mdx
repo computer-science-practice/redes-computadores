@@ -1,0 +1,199 @@
+---
+title: 'Tema 13. P2P y vídeo'
+description: Cómo se reparten archivos grandes y vídeo a mucha gente. Por qué el P2P escala, el intercambio por trozos con un rastreador y sus reglas, el vídeo y su tasa de bits, el vídeo por HTTP con su búfer, DASH y HLS, la emisión en directo y las redes de distribución de contenidos.
+sidebar:
+  label: '13. P2P y vídeo'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+La universidad publica la imagen de instalación de un sistema operativo libre, de 4 GB, y las clases
+grabadas del curso. Miles de estudiantes quieren las dos cosas la misma semana. Con lo visto hasta ahora,
+todos descargarían de un mismo servidor por HTTP, y el enlace de salida de la universidad no daría abasto.
+Este tema trata de dos formas de repartir mucho contenido a mucha gente: que los que descargan también
+suban (P2P), y poner copias del contenido cerca de quien lo pide (redes de distribución).
+
+## P2P: los que descargan también suben
+
+<Explica concepto="escalabilidad-p2p">
+
+En el modelo **cliente-servidor**, el servidor sube una copia entera del archivo a cada cliente: con el
+doble de clientes, necesita el doble de subida, o tarda el doble. Llega un momento en que no da abasto.
+
+En el modelo **P2P** (tema 9), cada par que descarga un trozo puede subirlo a otros. Con más pares hay más
+demanda, pero también **más capacidad de subida**: la de todos ellos. Por eso el P2P **escala solo**: el
+tiempo de repartir el archivo crece muy despacio con el número de pares, mientras que en cliente-servidor
+crece en proporción.
+
+El precio: los pares entran y salen cuando quieren, suben poco (las conexiones de casa suelen subir menos de
+lo que bajan) y no tienen por qué colaborar.
+
+</Explica>
+
+<Explica concepto="enjambre">
+
+Para repartir un archivo, se parte en **trozos** del mismo tamaño (por ejemplo, de 256 kB). El conjunto de
+pares que están intercambiando trozos de ese archivo es el **enjambre**. Cada par descarga trozos de unos,
+y a la vez sube a otros los que ya tiene. Cuando tiene todos, puede marcharse o quedarse subiendo. Así funciona **BitTorrent**, el sistema P2P de reparto de
+archivos más usado, y lo que sigue es lo que hace él.
+
+</Explica>
+
+<Explica concepto="rastreador">
+
+Un par nuevo necesita saber quién más está en el enjambre. Se lo dice el **rastreador** (*tracker*): un
+servidor que lleva la lista de pares de cada enjambre. Al llegar, el par se apunta y recibe una lista de
+algunos pares (unos 50), con los que abre conexiones TCP: sus **vecinos**. El rastreador no tiene el archivo
+ni pasa trozos: solo presenta a unos pares con otros.
+
+Para entrar, el par descarga antes un pequeño archivo de descripción con la dirección del rastreador, el
+tamaño de los trozos y un resumen de cada trozo, para comprobar que llega bien.
+
+</Explica>
+
+<Diagrama nombre="tema-13/enjambre" />
+
+<Explica concepto="el-mas-raro-primero">
+
+Cada vecino dice qué trozos tiene. ¿Cuál pedir primero? El que **menos vecinos tienen**: **el más raro
+primero**. Si los pares que lo tienen se marchan, se perdería; pidiéndolo antes, pronto habrá más copias, y
+los trozos se reparten por igual en el enjambre.
+
+</Explica>
+
+<Explica concepto="reciprocidad">
+
+¿A quién subir? Cada par sube a los **pocos vecinos que más rápido le están dando** a él (por ejemplo, los
+4 mejores, revisados cada 10 segundos): a quien da, se le da. Así, el que sube mucho recibe mucho, y el que
+no sube, apenas recibe.
+
+Además, cada 30 segundos, sube a un vecino más **elegido al azar**. Así los pares nuevos, que aún no tienen
+nada que dar, consiguen sus primeros trozos, y cada par puede descubrir vecinos mejores que los que tiene.
+
+</Explica>
+
+## El vídeo
+
+<Explica concepto="tasa-de-bits-de-video">
+
+Un vídeo es una sucesión de imágenes (por ejemplo, 30 por segundo). Sin comprimir ocuparía muchísimo, así
+que se comprime aprovechando que:
+
+- Dentro de una imagen, los puntos vecinos suelen parecerse (una pared es casi toda del mismo color).
+- Una imagen se parece mucho a la anterior: basta con enviar lo que cambia.
+
+Lo que ocupa un segundo de vídeo comprimido es su **tasa de bits**: unos 1 a 3 Mbit/s para calidad normal
+y más de 10 Mbit/s para alta definición. Un mismo vídeo se puede comprimir a varias tasas: a más tasa, más
+calidad y más tamaño.
+
+**Tamaño = tasa de bits × duración.** Una clase de 50 minutos a 2 Mbit/s ocupa 2 × 3000 = 6000 Mbit,
+750 MB.
+
+</Explica>
+
+<Explica concepto="video-por-http">
+
+Hoy casi todo el vídeo se ve **por HTTP**: el vídeo es un archivo más en un servidor web, y el reproductor
+lo pide con GET. Como va sobre TCP, no se pierde nada, pero la velocidad sube y baja según la congestión.
+
+Por eso el reproductor no enseña lo que llega en el momento: lo guarda en un **búfer** y espera a tener
+unos segundos de vídeo antes de empezar. Mientras llegue más deprisa de lo que se ve, el búfer crece; si
+llega más despacio, se va gastando, y si se vacía, la imagen **se para** hasta que se vuelve a llenar.
+
+</Explica>
+
+**Ejemplo.** El reproductor espera a tener 4 s de vídeo para empezar. Si el vídeo es de 2 Mbit/s y llega a
+5 Mbit/s, cada segundo entran 2,5 s de vídeo y sale 1: el búfer crece 1,5 s por segundo. Si la red baja a
+1 Mbit/s, entra medio segundo de vídeo por segundo y el búfer pierde 0,5 s por segundo: los 4 s duran 8 s
+antes de que se pare.
+
+<Explica concepto="dash">
+
+Con una sola versión del vídeo, quien tiene buena conexión lo ve peor de lo que podría, y quien la tiene
+mala se queda parado. **DASH** (*Dynamic Adaptive Streaming over HTTP*) lo resuelve así:
+
+- El vídeo se guarda en **varias versiones**, a distintas tasas de bits, y cada una se parte en
+  **segmentos** de unos segundos.
+- Un **manifiesto** (un archivo de texto) dice qué versiones hay y dónde está cada segmento.
+- El reproductor descarga el manifiesto y luego pide los segmentos uno a uno. Antes de cada uno, mide a qué
+  velocidad le llegan y mira cómo va el búfer, y **elige la versión**: la mejor que cabe en lo que recibe.
+
+Así, la calidad se adapta segmento a segmento: si la red empeora, el siguiente segmento se pide más
+pequeño. Es el **cliente** el que decide: el servidor es un servidor web normal.
+
+</Explica>
+
+<Diagrama nombre="tema-13/dash" />
+
+<Explica concepto="hls">
+
+**HLS** (*HTTP Live Streaming*) hace lo mismo que DASH con otros formatos: un manifiesto que es una lista
+de reproducción de texto (archivos `.m3u8`), con una lista por cada calidad y segmentos de unos segundos.
+Lo creó Apple, y es el que leen de serie los móviles y navegadores de esa marca; otros reproductores leen
+los dos.
+
+</Explica>
+
+<Explica concepto="emision-en-directo">
+
+En una **emisión en directo**, los segmentos se van creando sobre la marcha:
+
+1. La cámara o el programa de emisión envía el vídeo al servidor de emisión, normalmente con **RTMP**
+   (*Real-Time Messaging Protocol*), sobre TCP.
+2. El servidor lo comprime a varias calidades, lo corta en segmentos y va añadiendo cada segmento nuevo al
+   manifiesto.
+3. Los reproductores vuelven a pedir el manifiesto cada poco y descargan los segmentos nuevos por HTTP, con
+   HLS o DASH.
+
+Por eso un directo por HTTP va con retraso: hay que esperar a que se cierre un segmento, y los reproductores
+guardan algunos en el búfer. Con segmentos de 6 s y tres en el búfer, el retraso pasa de 18 s.
+
+</Explica>
+
+## Redes de distribución de contenidos
+
+<Explica concepto="cdn">
+
+Una **red de distribución de contenidos** (**CDN**, *Content Delivery Network*) es un conjunto de
+servidores repartidos por muchos lugares (cientos de ciudades, dentro de las redes de los proveedores o en
+los puntos de intercambio, tema 2) que guardan **copias** del contenido. Cada cliente descarga del servidor
+de la CDN más cercano, no del de origen:
+
+- El vídeo llega antes y con menos cortes: hay menos routers y enlaces por medio.
+- El servidor de origen y su enlace no reciben a todos los clientes.
+- Si un servidor de la CDN falla, se usa otro.
+
+Los servidores de la CDN funcionan como una caché (tema 10): si no tienen algo, lo piden al origen y se
+quedan una copia.
+
+</Explica>
+
+<Diagrama nombre="tema-13/cdn" />
+
+<Explica concepto="redireccion-dns">
+
+¿Cómo llega cada cliente al servidor de la CDN que le toca? Con **DNS** (tema 12):
+
+1. El nombre del vídeo, `video.universidad.example`, tiene en el autoritativo de la universidad un
+   **CNAME** a un nombre de la CDN, como `u123.cdn.example`.
+2. El servidor local del cliente pregunta entonces a los autoritativos de la CDN.
+3. El autoritativo de la CDN ve **desde qué servidor local le preguntan**, deduce dónde está el cliente, y
+   contesta con la dirección de un servidor de la CDN cercano a él (y con poca carga).
+
+Así, un mismo nombre da direcciones distintas según desde dónde se pregunte. El TTL de estas respuestas es
+corto (segundos o minutos), para poder cambiar de servidor si uno se llena o falla.
+
+</Explica>
+
+## Para practicar
+
+1. Un servidor sube a 1 Gbit/s. ¿Cuántas copias enteras de la imagen de 4 GB puede subir en una hora? ¿Por
+   qué en P2P no hace falta que suba tantas?
+2. ¿Cuántos trozos de 256 kB tiene un archivo de 4 GB? (1 GB = 1024 MB y 1 MB = 1024 kB.)
+3. A un par le faltan dos trozos: uno lo tiene solo uno de sus vecinos, y el otro, todos. ¿Cuál pide
+   primero?
+4. ¿Cuánto ocupa un vídeo de 90 minutos a 4 Mbit/s?
+5. Con DASH, el reproductor mide 3,5 Mbit/s y hay versiones de 1, 2,5 y 5 Mbit/s. ¿Cuál pide?
+6. ¿Qué registro DNS usa la universidad para mandar a sus clientes a la CDN?

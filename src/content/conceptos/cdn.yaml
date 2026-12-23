@@ -1,0 +1,20 @@
+nombre:
+  es: Red de distribución de contenidos
+  en: Content delivery network
+tipo: definicion
+definicion:
+  es: 'CDN: servidores repartidos por muchos lugares (en las redes de los proveedores o en los puntos de intercambio) con copias del contenido. Cada cliente descarga del más cercano: llega antes, se descarga el origen y se aguantan fallos. Funcionan como una caché.'
+  en: 'CDN: servers spread over many places (in providers'' networks or at exchange points) with copies of the content. Each client downloads from the nearest one: it arrives sooner, the origin is relieved and failures are tolerated. They work like a cache.'
+ejemplo:
+  es: Las clases grabadas llegan desde un servidor de la CDN en la ciudad del estudiante, no desde la universidad.
+  en: The recorded lectures come from a CDN server in the student's city, not from the university.
+alias:
+  es:
+  - CDN
+  - servidor de origen
+  en:
+  - CDN
+  - origin server
+relacionados:
+- redireccion-dns
+- cache-web

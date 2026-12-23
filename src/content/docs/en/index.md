@@ -51,7 +51,7 @@ order.
 10. [The web and HTTP](temario/tema-10/) · [summary](resumen/tema-10/) · [exercises](ejercicios/tema-10/) · [exam](ejercicios/tema-10/examen/)
 11. [Email](temario/tema-11/) · [summary](resumen/tema-11/) · [exercises](ejercicios/tema-11/) · [exam](ejercicios/tema-11/examen/)
 12. [DNS](temario/tema-12/) · [summary](resumen/tema-12/) · [exercises](ejercicios/tema-12/) · [exam](ejercicios/tema-12/examen/)
-13. P2P and video over the Internet
+13. [P2P and video over the Internet](temario/tema-13/) · [summary](resumen/tema-13/)
 
 ### Networked programs and the cloud
 

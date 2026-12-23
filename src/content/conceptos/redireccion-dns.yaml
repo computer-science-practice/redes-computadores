@@ -1,0 +1,17 @@
+nombre:
+  es: Redirección por DNS
+  en: DNS redirection
+tipo: metodo
+definicion:
+  es: 'Cómo llega cada cliente a su servidor de la CDN: el nombre del contenido tiene un CNAME a un nombre de la CDN; el autoritativo de la CDN ve qué servidor local pregunta y contesta con la dirección de un servidor cercano, con un TTL corto.'
+  en: 'How each client reaches its CDN server: the content''s name has a CNAME to a CDN name; the CDN''s authoritative server sees which local server is asking and answers with the address of a nearby server, with a short TTL.'
+ejemplo:
+  es: video.universidad.example CNAME u123.cdn.example; desde Bilbao, u123.cdn.example da la dirección del servidor de Bilbao.
+  en: video.universidad.example CNAME u123.cdn.example; from Bilbao, u123.cdn.example gives the Bilbao server's address.
+relacionados:
+- cdn
+- registro-cname
+- servidor-dns-local
+errores:
+- es: 'Pensar que la CDN ve dónde está el cliente: ve el servidor local que pregunta, y deduce la zona por él.'
+  en: 'Thinking the CDN sees where the client is: it sees the local server asking, and works out the area from it.'

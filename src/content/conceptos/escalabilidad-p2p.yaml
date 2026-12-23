@@ -1,0 +1,17 @@
+nombre:
+  es: Escalabilidad del P2P
+  en: P2P scalability
+tipo: definicion
+definicion:
+  es: 'En cliente-servidor, el servidor sube una copia a cada cliente, y el tiempo crece en proporción al número de clientes. En P2P, cada par que descarga también sube, así que con más pares hay más capacidad: el tiempo crece muy despacio.'
+  en: 'In client-server, the server uploads a copy to each client, and the time grows in proportion to the number of clients. In P2P, each peer that downloads also uploads, so with more peers there is more capacity: the time grows very slowly.'
+ejemplo:
+  es: Con el doble de estudiantes, el servidor tarda el doble; en P2P, los nuevos también suben trozos.
+  en: With twice the students, the server takes twice as long; in P2P, the new ones also upload chunks.
+relacionados:
+- p2p
+- enjambre
+- cliente-servidor
+errores:
+- es: 'Pensar que en P2P cada par nuevo solo añade carga: también añade su capacidad de subida.'
+  en: 'Thinking each new P2P peer only adds load: it also adds its upload capacity.'

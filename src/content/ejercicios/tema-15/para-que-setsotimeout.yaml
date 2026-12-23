@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tiempo-de-espera
+enunciado:
+  es: ¿Para qué sirve `socket.setSoTimeout(3000)`?
+  en: What is `socket.setSoTimeout(3000)` for?
+opciones:
+- texto:
+    es: Para que una lectura no espere más de 3 s
+    en: So that a read does not wait more than 3 s
+  correcta: true
+  porque:
+    es: Después lanza SocketTimeoutException.
+    en: Then it throws SocketTimeoutException.
+- texto:
+    es: Para cerrar el socket a los 3 s
+    en: To close the socket after 3 s
+  porque:
+    es: No lo cierra.
+    en: It does not close it.
+- texto:
+    es: Para que la conexión dure 3 s
+    en: So the connection lasts 3 s
+  porque:
+    es: Solo limita cada espera.
+    en: It only limits each wait.
+- texto:
+    es: Para enviar un datagrama cada 3 s
+    en: To send a datagram every 3 s
+  porque:
+    es: No envía nada.
+    en: It sends nothing.
+pistas:
+- es: Pone un límite a las llamadas que bloquean.
+  en: It limits blocking calls.
+explicacion:
+  es: El [[tiempo-de-espera|tiempo de espera]] limita cada `receive` o `readLine`; si se pasa, `SocketTimeoutException`.
+  en: The [[tiempo-de-espera|timeout]] limits each `receive` or `readLine`; if it passes, `SocketTimeoutException`.

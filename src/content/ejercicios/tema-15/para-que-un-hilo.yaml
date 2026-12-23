@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- servidor-concurrente
+enunciado:
+  es: ¿Para qué atiende un servidor a cada cliente en un hilo distinto?
+  en: Why does a server serve each client in a different thread?
+opciones:
+- texto:
+    es: Para que uno lento no retrase a otros
+    en: So a slow one does not delay others
+  correcta: true
+  porque:
+    es: Cada uno avanza a la vez.
+    en: Each advances at the same time.
+- texto:
+    es: Para no tener que usar accept
+    en: To avoid using accept
+  porque:
+    es: El bucle principal sigue haciendo accept.
+    en: The main loop still calls accept.
+- texto:
+    es: Para usar un puerto distinto por cliente
+    en: To use a different port per client
+  porque:
+    es: Todos llegan al mismo puerto.
+    en: They all reach the same port.
+- texto:
+    es: Para que los datos viajen cifrados
+    en: So the data travels encrypted
+  porque:
+    es: Los hilos no cifran.
+    en: Threads do not encrypt.
+pistas:
+- es: ¿Qué pasa con uno de uno en uno?
+  en: What happens with one-at-a-time?
+explicacion:
+  es: 'Un [[servidor-concurrente|servidor concurrente]] atiende a varios a la vez: el lento solo se retrasa
+    a sí mismo.'
+  en: 'A [[servidor-concurrente|concurrent server]] serves several at once: the slow one only delays itself.'

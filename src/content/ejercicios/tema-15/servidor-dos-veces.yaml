@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- serversocket
+- excepciones-de-red
+enunciado:
+  es: Con el servidor de aulas en marcha (puerto 6000), alguien arranca en el mismo equipo otra copia
+    del servidor. ¿Qué pasa con la segunda copia?
+  en: With the classroom server running (port 6000), someone starts another copy of the server on the
+    same machine. What happens to the second copy?
+opciones:
+- texto:
+    es: Lanza ConnectException
+    en: It throws ConnectException
+  porque:
+    es: Es del cliente, cuando nadie escucha.
+    en: It is the client's, when nobody listens.
+- texto:
+    es: 'Lanza BindException: el puerto ya está en uso'
+    en: 'It throws BindException: the port is already in use'
+  correcta: true
+  porque:
+    es: Al crear el ServerSocket.
+    en: When creating the ServerSocket.
+- texto:
+    es: Escucha en el 6001
+    en: It listens on 6001
+  porque:
+    es: El puerto lo fija el programa.
+    en: The program sets the port.
+- texto:
+    es: Se reparten los clientes entre las dos
+    en: They share the clients between them
+  porque:
+    es: Un puerto TCP de escucha es de un solo programa.
+    en: A TCP listening port belongs to a single program.
+pistas:
+- es: El puerto 6000 ya tiene dueño.
+  en: Port 6000 already has an owner.
+explicacion:
+  es: '`new ServerSocket(6000)` falla si otro programa ya escucha en ese puerto: `BindException`, una
+    de las [[excepciones-de-red|excepciones de red]] del [[serversocket|ServerSocket]].'
+  en: '`new ServerSocket(6000)` fails if another program already listens on that port: `BindException`,
+    one of the [[serversocket|ServerSocket]]''s [[excepciones-de-red|network exceptions]].'

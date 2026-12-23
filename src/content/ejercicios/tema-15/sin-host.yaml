@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cliente-http-con-sockets
+enunciado:
+  es: 'Un cliente HTTP con sockets envía `GET / HTTP/1.1`, `Connection: close` y la línea en blanco, pero
+    sin `Host`. ¿Qué escribe en su primera línea?'
+  en: 'An HTTP client with sockets sends `GET / HTTP/1.1`, `Connection: close` and the blank line, but
+    no `Host`. What does it print on its first line?'
+opciones:
+- texto:
+    es: HTTP/1.1 200 OK
+    en: HTTP/1.1 200 OK
+  porque:
+    es: Sin Host, el servidor no la acepta.
+    en: Without Host, the server does not accept it.
+- texto:
+    es: HTTP/1.1 404 Not Found
+    en: HTTP/1.1 404 Not Found
+  porque:
+    es: No es que falte la página.
+    en: It is not that the page is missing.
+- texto:
+    es: HTTP/1.1 400 Bad Request
+    en: HTTP/1.1 400 Bad Request
+  correcta: true
+  porque:
+    es: Host es obligatorio en HTTP/1.1.
+    en: Host is required in HTTP/1.1.
+- texto:
+    es: 'null'
+    en: 'null'
+  porque:
+    es: El servidor contesta antes de cerrar.
+    en: The server answers before closing.
+pistas:
+- es: Un servidor puede tener varios sitios en la misma dirección.
+  en: A server can host several sites at the same address.
+explicacion:
+  es: HTTP/1.1 exige `Host`, porque una dirección puede tener muchos sitios. Sin él, el servidor contesta
+    `400`. El [[cliente-http-con-sockets|cliente HTTP]] escribe la línea de estado primero.
+  en: HTTP/1.1 requires `Host`, because one address can host many sites. Without it, the server answers
+    `400`. The [[cliente-http-con-sockets|HTTP client]] prints the status line first.

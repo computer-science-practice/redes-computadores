@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- inetaddress
+- excepciones-de-red
+enunciado:
+  es: ¿Qué excepción lanza `InetAddress.getByName("nadie.example")` si ese nombre no existe en DNS?
+  en: Which exception does `InetAddress.getByName("nadie.example")` throw if that name does not exist
+    in DNS?
+opciones:
+- texto:
+    es: UnknownHostException
+    en: UnknownHostException
+  correcta: true
+  porque:
+    es: Equipo desconocido.
+    en: Unknown host.
+- texto:
+    es: ConnectException
+    en: ConnectException
+  porque:
+    es: Aún no se ha intentado conectar.
+    en: No connection has been attempted yet.
+- texto:
+    es: BindException
+    en: BindException
+  porque:
+    es: Es de puertos en uso.
+    en: It is about ports in use.
+- texto:
+    es: NullPointerException
+    en: NullPointerException
+  porque:
+    es: 'No devuelve null: avisa con su excepción.'
+    en: 'It does not return null: it warns with its exception.'
+pistas:
+- es: La búsqueda con DNS falla.
+  en: The DNS lookup fails.
+explicacion:
+  es: '[[inetaddress|InetAddress]] busca con DNS, y si no encuentra el nombre lanza `UnknownHostException`.'
+  en: '[[inetaddress|InetAddress]] looks up with DNS, and if it does not find the name it throws `UnknownHostException`.'

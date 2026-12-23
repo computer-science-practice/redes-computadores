@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- tiempo-de-espera
+- limites-del-datagrama
+enunciado:
+  es: Un sensor envía su aviso por UDP y espera la confirmación con `setSoTimeout(2000)`. Si salta `SocketTimeoutException`,
+    reenvía, y lo intenta 3 veces en total antes de rendirse. Si se pierden todos, ¿cuántos segundos pasan
+    hasta que se rinde?
+  en: A sensor sends its notice over UDP and waits for the acknowledgement with `setSoTimeout(2000)`.
+    If `SocketTimeoutException` is thrown, it resends, and tries 3 times in total before giving up. If
+    all are lost, how many seconds pass until it gives up?
+respuestas:
+  es:
+  - '6'
+  - 6 s
+  - 6 segundos
+  en:
+  - '6'
+  - 6 s
+  - 6 seconds
+pistas:
+- es: Cada intento espera el tiempo entero.
+  en: Each attempt waits the whole time.
+explicacion:
+  es: 3 intentos × 2000 ms = 6000 ms = 6 s. El [[tiempo-de-espera|tiempo de espera]] es la forma de notar
+    una pérdida en UDP ([[limites-del-datagrama|límites del datagrama]]).
+  en: 3 attempts × 2000 ms = 6000 ms = 6 s. The [[tiempo-de-espera|timeout]] is the way of noticing a
+    loss in UDP ([[limites-del-datagrama|datagram limits]]).

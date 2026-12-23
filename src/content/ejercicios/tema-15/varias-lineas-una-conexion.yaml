@@ -1,0 +1,62 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- delimitar-mensajes
+- flujos
+- socket-tcp-java
+enunciado:
+  es: El servidor ya está en marcha cuando se ejecuta el cliente. ¿Qué escribe el cliente?
+  en: The server is already running when the client is run. What does the client print?
+figura:
+  java:
+    es: "import java.io.*;\nimport java.net.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class\
+      \ ServidorLongitudes {\n    public static void main(String[] args) throws IOException {\n      \
+      \  try (ServerSocket servidor = new ServerSocket(7020)) {\n            while (true) {\n        \
+      \        try (Socket cliente = servidor.accept();\n                     BufferedReader entrada =\
+      \ new BufferedReader(\n                         new InputStreamReader(cliente.getInputStream(),\
+      \ StandardCharsets.UTF_8));\n                     PrintWriter salida = new PrintWriter(\n      \
+      \                   new OutputStreamWriter(cliente.getOutputStream(), StandardCharsets.UTF_8), true))\
+      \ {\n                    String linea;\n                    while ((linea = entrada.readLine())\
+      \ != null) {\n                        salida.println(linea.length());\n                    }\n \
+      \               }\n            }\n        }\n    }\n}\n\nimport java.io.*;\nimport java.net.*;\n\
+      import java.nio.charset.StandardCharsets;\n\npublic class ClienteLongitudes {\n    public static\
+      \ void main(String[] args) throws IOException {\n        try (Socket socket = new Socket(\"localhost\"\
+      , 7020);\n             BufferedReader entrada = new BufferedReader(\n                 new InputStreamReader(socket.getInputStream(),\
+      \ StandardCharsets.UTF_8));\n             PrintWriter salida = new PrintWriter(\n              \
+      \   new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8), true)) {\n       \
+      \     salida.println(\"red\");\n            salida.println(\"sockets\");\n            int total\
+      \ = Integer.parseInt(entrada.readLine());\n            total += Integer.parseInt(entrada.readLine());\n\
+      \            System.out.println(total);\n        }\n    }\n}\n"
+    en: "import java.io.*;\nimport java.net.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class\
+      \ LengthServer {\n    public static void main(String[] args) throws IOException {\n        try (ServerSocket\
+      \ server = new ServerSocket(7020)) {\n            while (true) {\n                try (Socket client\
+      \ = server.accept();\n                     BufferedReader in = new BufferedReader(\n           \
+      \              new InputStreamReader(client.getInputStream(), StandardCharsets.UTF_8));\n      \
+      \               PrintWriter out = new PrintWriter(\n                         new OutputStreamWriter(client.getOutputStream(),\
+      \ StandardCharsets.UTF_8), true)) {\n                    String line;\n                    while\
+      \ ((line = in.readLine()) != null) {\n                        out.println(line.length());\n    \
+      \                }\n                }\n            }\n        }\n    }\n}\n\nimport java.io.*;\n\
+      import java.net.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class LengthClient {\n \
+      \   public static void main(String[] args) throws IOException {\n        try (Socket socket = new\
+      \ Socket(\"localhost\", 7020);\n             BufferedReader in = new BufferedReader(\n         \
+      \        new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));\n            \
+      \ PrintWriter out = new PrintWriter(\n                 new OutputStreamWriter(socket.getOutputStream(),\
+      \ StandardCharsets.UTF_8), true)) {\n            out.println(\"red\");\n            out.println(\"\
+      sockets\");\n            int total = Integer.parseInt(in.readLine());\n            total += Integer.parseInt(in.readLine());\n\
+      \            System.out.println(total);\n        }\n    }\n}"
+respuestas:
+  es:
+  - '10'
+  en:
+  - '10'
+pistas:
+- es: El servidor contesta a cada línea con su longitud, hasta que el cliente cierra.
+  en: The server answers each line with its length, until the client closes.
+explicacion:
+  es: 'Por la misma conexión van dos peticiones: `red` (3) y `sockets` (7). El cliente suma las dos respuestas:
+    10. Cada línea es un mensaje ([[delimitar-mensajes|delimitar mensajes]]), y el bucle del servidor
+    acaba cuando `readLine` da `null`, al cerrar el cliente ([[flujos|flujos]], [[socket-tcp-java|socket
+    TCP]]).'
+  en: 'Two requests go over the same connection: `red` (3) and `sockets` (7). The client adds both replies:
+    10. Each line is a message ([[delimitar-mensajes|message framing]]), and the server''s loop ends when
+    `readLine` gives `null`, when the client closes ([[flujos|streams]], [[socket-tcp-java|TCP socket]]).'

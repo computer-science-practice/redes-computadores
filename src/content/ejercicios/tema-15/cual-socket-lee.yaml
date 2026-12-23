@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- serversocket
+- socket-tcp-java
+enunciado:
+  es: En el servidor de aulas del tema, `servidor` es el `ServerSocket` y `cliente` lo que devuelve `accept()`.
+    ¿De cuál se saca el flujo para leer la petición?
+  en: In the topic's classroom server, `server` is the `ServerSocket` and `client` what `accept()` returns.
+    Which one is the stream for reading the request taken from?
+opciones:
+- texto:
+    es: De servidor
+    en: From server
+  porque:
+    es: Solo escucha; no tiene flujos.
+    en: It only listens; it has no streams.
+- texto:
+    es: De un DatagramSocket aparte
+    en: From a separate DatagramSocket
+  porque:
+    es: La petición llega por TCP.
+    en: The request arrives over TCP.
+- texto:
+    es: De cliente
+    en: From client
+  correcta: true
+  porque:
+    es: Es el Socket de esa conexión.
+    en: It is that connection's Socket.
+- texto:
+    es: De los dos, uno para cada línea
+    en: From both, one for each line
+  porque:
+    es: Todo va por el Socket del cliente.
+    en: Everything goes through the client's Socket.
+pistas:
+- es: El ServerSocket no sirve para enviar ni recibir datos.
+  en: The ServerSocket is not for sending or receiving data.
+explicacion:
+  es: El [[serversocket|ServerSocket]] solo espera clientes; se lee y se escribe por el [[socket-tcp-java|Socket]]
+    que da `accept()`.
+  en: The [[serversocket|ServerSocket]] only waits for clients; reading and writing go through the [[socket-tcp-java|Socket]]
+    `accept()` gives.

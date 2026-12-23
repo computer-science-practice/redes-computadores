@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- llamada-bloqueante
+- flujos
+enunciado:
+  es: El servidor lee dos líneas con `readLine()` antes de contestar. El cliente envía una sola línea
+    y se pone a leer la respuesta, sin cerrar. ¿Qué pasa?
+  en: The server reads two lines with `readLine()` before answering. The client sends a single line and
+    starts reading the reply, without closing. What happens?
+opciones:
+- texto:
+    es: El servidor contesta con la primera línea
+    en: The server answers with the first line
+  porque:
+    es: No llega a escribir.
+    en: It never gets to write.
+- texto:
+    es: Los dos se quedan esperando para siempre
+    en: Both wait forever
+  correcta: true
+  porque:
+    es: Cada uno espera al otro.
+    en: Each waits for the other.
+- texto:
+    es: El cliente recibe ConnectException
+    en: The client gets ConnectException
+  porque:
+    es: La conexión está hecha.
+    en: The connection is made.
+- texto:
+    es: El segundo readLine del servidor devuelve null
+    en: The server's second readLine returns null
+  porque:
+    es: Solo si el cliente cerrara.
+    en: Only if the client closed.
+pistas:
+- es: '`readLine` espera una línea o el cierre.'
+  en: '`readLine` waits for a line or the close.'
+explicacion:
+  es: 'El segundo `readLine` del servidor espera una línea que no llega, y el cliente espera la respuesta:
+    dos [[llamada-bloqueante|llamadas bloqueantes]]. Si el cliente cerrara, ese `readLine` devolvería
+    `null` ([[flujos|flujos]]).'
+  en: 'The server''s second `readLine` waits for a line that never comes, and the client waits for the
+    reply: two [[llamada-bloqueante|blocking calls]]. If the client closed, that `readLine` would return
+    `null` ([[flujos|streams]]).'

@@ -1,0 +1,111 @@
+tipo: test
+dificultad: media
+conceptos:
+- serversocket
+- llamada-bloqueante
+enunciado:
+  es: En la figura, ¿en qué momento vuelve `accept()` en el servidor?
+  en: In the figure, when does `accept()` return on the server?
+figura:
+  diagrama:
+    tipo: mensajes
+    descripcion: 'El cliente y el servidor de aulas por TCP. El cliente crea su Socket: se envían SYN,
+      SYN-ACK y ACK, y el constructor vuelve al llegar el SYN-ACK; en el servidor, accept vuelve al llegar
+      el ACK. El cliente envía la línea PLAZAS A12, y el readLine del servidor vuelve. El servidor contesta
+      40, y el readLine del cliente vuelve. Después el servidor cierra (FIN) y el cliente también (FIN).|The
+      classroom client and server over TCP. The client creates its Socket: SYN, SYN-ACK and ACK are sent,
+      and the constructor returns when the SYN-ACK arrives; on the server, accept returns when the ACK
+      arrives. The client sends the line PLACES A12, and the server''s readLine returns. The server answers
+      40, and the client''s readLine returns. Then the server closes (FIN) and so does the client (FIN).'
+    separacion: 300
+    escala: 30
+    equipos:
+      c: Cliente|Client
+      s: Servidor|Server
+    mensajes:
+    - de: c
+      a: s
+      sale: 0
+      llega: 1
+      texto: SYN
+    - de: s
+      a: c
+      sale: 1.3
+      llega: 2.3
+      texto: SYN-ACK
+    - de: c
+      a: s
+      sale: 2.6
+      llega: 3.6
+      texto: ACK
+    - de: c
+      a: s
+      sale: 4
+      llega: 5
+      texto: PLAZAS A12|PLACES A12
+    - de: s
+      a: c
+      sale: 5.4
+      llega: 6.4
+      texto: '40'
+    - de: s
+      a: c
+      sale: 6.8
+      llega: 7.8
+      texto: FIN
+    - de: c
+      a: s
+      sale: 8.2
+      llega: 9.2
+      texto: FIN
+    marcas:
+    - equipo: c
+      en: 2.3
+      texto: new Socket vuelve|new Socket returns
+      lado: izquierda
+    - equipo: s
+      en: 3.6
+      texto: accept vuelve|accept returns
+      lado: derecha
+    - equipo: s
+      en: 5
+      texto: readLine vuelve|readLine returns
+      lado: derecha
+    - equipo: c
+      en: 6.4
+      texto: readLine vuelve|readLine returns
+      lado: izquierda
+opciones:
+- texto:
+    es: Al crear el ServerSocket
+    en: When the ServerSocket is created
+  porque:
+    es: Entonces empieza a esperar.
+    en: That is when it starts waiting.
+- texto:
+    es: Al llegar la línea PLAZAS A12
+    en: When the PLAZAS A12 line arrives
+  porque:
+    es: Eso es lo que espera readLine.
+    en: That is what readLine waits for.
+- texto:
+    es: Al llegar el ACK del cliente
+    en: When the client's ACK arrives
+  correcta: true
+  porque:
+    es: Con la conexión ya establecida.
+    en: With the connection already set up.
+- texto:
+    es: Al llegar el SYN
+    en: When the SYN arrives
+  porque:
+    es: La conexión aún no está hecha.
+    en: The connection is not done yet.
+pistas:
+- es: Mira las marcas del servidor.
+  en: Look at the server's marks.
+explicacion:
+  es: '`accept()` es una [[llamada-bloqueante|llamada bloqueante]] que vuelve cuando el establecimiento
+    en tres pasos ha acabado; el [[serversocket|ServerSocket]] da entonces el `Socket` del cliente.'
+  en: '`accept()` is a [[llamada-bloqueante|blocking call]] that returns when the three-way handshake
+    is done; the [[serversocket|ServerSocket]] then gives the client''s `Socket`.'

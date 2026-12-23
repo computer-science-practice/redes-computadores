@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- cliente-http-con-sockets
+enunciado:
+  es: 'Un cliente HTTP con sockets escribe `salida.print("GET / HTTP/1.1\r\nHost: www.example.com\r\nConnection:
+    close\r\n")` y `salida.flush()`, y luego lee la respuesta. ¿Qué pasa?'
+  en: 'An HTTP client with sockets writes `out.print("GET / HTTP/1.1\r\nHost: www.example.com\r\nConnection:
+    close\r\n")` and `out.flush()`, and then reads the response. What happens?'
+opciones:
+- texto:
+    es: Recibe la página normalmente
+    en: It receives the page normally
+  porque:
+    es: El servidor no sabe que la petición ha acabado.
+    en: The server does not know the request has ended.
+- texto:
+    es: Se queda esperando para siempre
+    en: It waits forever
+  correcta: true
+  porque:
+    es: El servidor espera más cabeceras.
+    en: The server waits for more headers.
+- texto:
+    es: Recibe 400 Bad Request
+    en: It receives 400 Bad Request
+  porque:
+    es: El Host está; lo que falta es el final.
+    en: Host is there; the end is missing.
+- texto:
+    es: Lanza ConnectException
+    en: It throws ConnectException
+  porque:
+    es: La conexión sí está hecha.
+    en: The connection is made.
+pistas:
+- es: ¿Cómo sabe el servidor que se acabaron las cabeceras?
+  en: How does the server know the headers are over?
+explicacion:
+  es: Las cabeceras de HTTP acaban con una línea en blanco (`\r\n` sola). Sin ella, el servidor sigue
+    esperando, y el [[cliente-http-con-sockets|cliente HTTP]] también.
+  en: HTTP headers end with a blank line (`\r\n` alone). Without it, the server keeps waiting, and so
+    does the [[cliente-http-con-sockets|HTTP client]].

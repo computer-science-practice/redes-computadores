@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- flujos
+enunciado:
+  es: ¿Cuándo devuelve `readLine()` el valor `null`?
+  en: When does `readLine()` return `null`?
+opciones:
+- texto:
+    es: Cuando la línea es demasiado larga
+    en: When the line is too long
+  porque:
+    es: No tiene límite de línea.
+    en: It has no line limit.
+- texto:
+    es: Cuando llega una línea vacía
+    en: When an empty line arrives
+  porque:
+    es: Devuelve "", un texto vacío.
+    en: It returns "", an empty text.
+- texto:
+    es: Cuando no ha llegado nada todavía
+    en: When nothing has arrived yet
+  porque:
+    es: En ese caso espera.
+    en: In that case it waits.
+- texto:
+    es: Cuando el otro lado ha cerrado la conexión
+    en: When the other side has closed the connection
+  correcta: true
+  porque:
+    es: Ya no llegará nada más.
+    en: Nothing more will arrive.
+pistas:
+- es: Una línea vacía no es lo mismo que el final.
+  en: An empty line is not the same as the end.
+explicacion:
+  es: En los [[flujos|flujos]], `readLine()` espera una línea; devuelve `null` solo al final del flujo,
+    cuando el otro cierra.
+  en: In [[flujos|streams]], `readLine()` waits for a line; it returns `null` only at the end of the stream,
+    when the other side closes.

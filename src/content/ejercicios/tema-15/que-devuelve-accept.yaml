@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- serversocket
+enunciado:
+  es: ¿Qué devuelve `servidor.accept()`?
+  en: What does `server.accept()` return?
+opciones:
+- texto:
+    es: La dirección IP del cliente
+    en: The client's IP address
+  porque:
+    es: Se puede sacar del Socket, pero no es lo que devuelve.
+    en: It can be taken from the Socket, but it is not what it returns.
+- texto:
+    es: Un Socket nuevo para hablar con ese cliente
+    en: A new Socket to talk to that client
+  correcta: true
+  porque:
+    es: Uno por cliente.
+    en: One per client.
+- texto:
+    es: El mismo ServerSocket, ya conectado
+    en: The same ServerSocket, now connected
+  porque:
+    es: El ServerSocket sigue escuchando.
+    en: The ServerSocket keeps listening.
+- texto:
+    es: La primera línea que envía el cliente
+    en: The first line the client sends
+  porque:
+    es: Eso lo da readLine.
+    en: readLine gives that.
+pistas:
+- es: El ServerSocket sigue escuchando a otros.
+  en: The ServerSocket keeps listening for others.
+explicacion:
+  es: '`accept()` espera una conexión y devuelve un `Socket` para ese cliente; el [[serversocket|ServerSocket]]
+    sigue escuchando.'
+  en: '`accept()` waits for a connection and returns a `Socket` for that client; the [[serversocket|ServerSocket]]
+    keeps listening.'

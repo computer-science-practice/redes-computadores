@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- limites-del-datagrama
+- socket-udp-java
+enunciado:
+  es: Tras `socket.receive(paquete)`, ¿cuál de estas expresiones da exactamente el texto recibido?
+  en: After `socket.receive(packet)`, which of these expressions gives exactly the received text?
+opciones:
+- texto:
+    es: '`new String(paquete.getData(), 0, buffer.length, UTF_8)`'
+    en: '`new String(packet.getData(), 0, buffer.length, UTF_8)`'
+  porque:
+    es: buffer.length es el tamaño del búfer, no lo recibido.
+    en: buffer.length is the buffer size, not what was received.
+- texto:
+    es: '`paquete.toString()`'
+    en: '`packet.toString()`'
+  porque:
+    es: Describe el objeto, no su contenido.
+    en: It describes the object, not its content.
+- texto:
+    es: '`new String(paquete.getData(), UTF_8)`'
+    en: '`new String(packet.getData(), UTF_8)`'
+  porque:
+    es: Toma el búfer entero, con restos.
+    en: It takes the whole buffer, with leftovers.
+- texto:
+    es: '`new String(paquete.getData(), 0, paquete.getLength(), UTF_8)`'
+    en: '`new String(packet.getData(), 0, packet.getLength(), UTF_8)`'
+  correcta: true
+  porque:
+    es: Solo los bytes que han llegado.
+    en: Only the bytes that arrived.
+pistas:
+- es: ¿Qué método dice cuántos bytes han llegado?
+  en: Which method says how many bytes arrived?
+explicacion:
+  es: '`getData()` es el búfer entero; lo recibido son los `getLength()` primeros bytes: [[limites-del-datagrama|límites
+    del datagrama]] del [[socket-udp-java|socket UDP]].'
+  en: '`getData()` is the whole buffer; what was received is the first `getLength()` bytes: [[limites-del-datagrama|datagram
+    limits]] of the [[socket-udp-java|UDP socket]].'

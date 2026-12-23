@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- servidor-concurrente
+- serversocket
+enunciado:
+  es: En un servidor concurrente, ¿qué hace el hilo principal?
+  en: In a concurrent server, what does the main thread do?
+opciones:
+- texto:
+    es: Acepta conexiones y pasa cada Socket a un hilo
+    en: Accepts connections and hands each Socket to a thread
+  correcta: true
+  porque:
+    es: No atiende a nadie él mismo.
+    en: It serves nobody itself.
+- texto:
+    es: Crea un ServerSocket por cliente
+    en: Creates one ServerSocket per client
+  porque:
+    es: Hay uno solo, en el puerto conocido.
+    en: There is only one, on the well-known port.
+- texto:
+    es: Lee las peticiones de todos los clientes
+    en: Reads every client's requests
+  porque:
+    es: Eso lo hace el hilo de cada uno.
+    en: Each one's thread does that.
+- texto:
+    es: Espera a que acabe cada hilo
+    en: Waits for each thread to finish
+  porque:
+    es: Así volvería a ser de uno en uno.
+    en: That would be one-at-a-time again.
+pistas:
+- es: Su bucle solo tiene dos líneas.
+  en: Its loop has only two lines.
+explicacion:
+  es: En un [[servidor-concurrente|servidor concurrente]], el bucle principal hace `accept()` en el [[serversocket|ServerSocket]]
+    y lanza un hilo con ese `Socket`.
+  en: In a [[servidor-concurrente|concurrent server]], the main loop calls `accept()` on the [[serversocket|ServerSocket]]
+    and starts a thread with that `Socket`.

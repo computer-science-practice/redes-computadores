@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- excepciones-de-red
+enunciado:
+  es: Un cliente hace `new Socket("aulas.universidad.example", 7000)`, pero en ese puerto no escucha ningún
+    programa. ¿Qué excepción salta?
+  en: A client does `new Socket("aulas.universidad.example", 7000)`, but no program listens on that port.
+    Which exception is thrown?
+opciones:
+- texto:
+    es: BindException
+    en: BindException
+  porque:
+    es: Es para un puerto propio que ya está en uso.
+    en: It is for one's own port already in use.
+- texto:
+    es: UnknownHostException
+    en: UnknownHostException
+  porque:
+    es: El nombre sí existe.
+    en: The name does exist.
+- texto:
+    es: SocketTimeoutException
+    en: SocketTimeoutException
+  porque:
+    es: Es al acabarse un tiempo de espera.
+    en: It is when a timeout runs out.
+- texto:
+    es: ConnectException
+    en: ConnectException
+  correcta: true
+  porque:
+    es: Conexión rechazada.
+    en: Connection refused.
+pistas:
+- es: El equipo existe, el puerto no tiene a nadie.
+  en: The host exists, the port has nobody.
+explicacion:
+  es: 'Si nadie escucha, la conexión se rechaza: `ConnectException`, una de las [[excepciones-de-red|excepciones
+    de red]].'
+  en: 'If nobody listens, the connection is refused: `ConnectException`, one of the [[excepciones-de-red|network
+    exceptions]].'

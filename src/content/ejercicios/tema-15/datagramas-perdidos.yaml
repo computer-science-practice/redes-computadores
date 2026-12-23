@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- limites-del-datagrama
+enunciado:
+  es: Un sensor envía 5 datagramas al receptor de aulas, y en la red se pierde 1. ¿Cuántas líneas escribe
+    el receptor?
+  en: A sensor sends 5 datagrams to the classroom receiver, and 1 is lost in the network. How many lines
+    does the receiver print?
+respuestas:
+  es:
+  - '4'
+  - 4 líneas
+  en:
+  - '4'
+  - 4 lines
+pistas:
+- es: Nadie reenvía el perdido.
+  en: Nobody resends the lost one.
+explicacion:
+  es: 'Con UDP no hay reenvíos: llegan 4 y el perdido no se nota. Si importa, el programa tiene que pedir
+    respuesta y reenviar: [[limites-del-datagrama|límites del datagrama]].'
+  en: 'With UDP there are no resends: 4 arrive and the lost one goes unnoticed. If it matters, the program
+    must ask for a reply and resend: [[limites-del-datagrama|datagram limits]].'

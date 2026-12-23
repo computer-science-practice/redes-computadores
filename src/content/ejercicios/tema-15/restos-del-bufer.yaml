@@ -1,0 +1,55 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- limites-del-datagrama
+- socket-udp-java
+enunciado:
+  es: El receptor ya está en marcha cuando se ejecuta el emisor, y los dos datagramas llegan en orden.
+    ¿Qué escribe el receptor en su segunda línea? (`trim()` quita los bytes a cero del final.)
+  en: The receiver is already running when the sender is run, and both datagrams arrive in order. What
+    does the receiver print on its second line? (`trim()` removes the zero bytes at the end.)
+figura:
+  java:
+    es: "import java.io.*;\nimport java.net.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class\
+      \ Receptor {\n    public static void main(String[] args) throws IOException {\n        try (DatagramSocket\
+      \ socket = new DatagramSocket(7011)) {\n            byte[] buffer = new byte[64];\n            for\
+      \ (int i = 0; i < 2; i++) {\n                DatagramPacket paquete = new DatagramPacket(buffer,\
+      \ buffer.length);\n                socket.receive(paquete);           // espera un datagrama\n \
+      \               String texto = new String(buffer, StandardCharsets.UTF_8).trim();\n            \
+      \    System.out.println(texto);\n            }\n        }\n    }\n}\n\nimport java.io.*;\nimport\
+      \ java.net.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class Emisor {\n    public static\
+      \ void main(String[] args) throws IOException {\n        try (DatagramSocket socket = new DatagramSocket())\
+      \ {\n            InetAddress destino = InetAddress.getByName(\"localhost\");\n            byte[]\
+      \ datos1 = \"B3 ocupada\".getBytes(StandardCharsets.UTF_8);\n            socket.send(new DatagramPacket(datos1,\
+      \ datos1.length, destino, 7011));\n            byte[] datos2 = \"A12 libre\".getBytes(StandardCharsets.UTF_8);\n\
+      \            socket.send(new DatagramPacket(datos2, datos2.length, destino, 7011));\n        }\n\
+      \    }\n}\n"
+    en: "import java.io.*;\nimport java.net.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class\
+      \ Receiver {\n    public static void main(String[] args) throws IOException {\n        try (DatagramSocket\
+      \ socket = new DatagramSocket(7011)) {\n            byte[] buffer = new byte[64];\n            for\
+      \ (int i = 0; i < 2; i++) {\n                DatagramPacket packet = new DatagramPacket(buffer,\
+      \ buffer.length);\n                socket.receive(packet);           // waits for a datagram\n \
+      \               String text = new String(buffer, StandardCharsets.UTF_8).trim();\n             \
+      \   System.out.println(text);\n            }\n        }\n    }\n}\n\nimport java.io.*;\nimport java.net.*;\n\
+      import java.nio.charset.StandardCharsets;\n\npublic class Sender {\n    public static void main(String[]\
+      \ args) throws IOException {\n        try (DatagramSocket socket = new DatagramSocket()) {\n   \
+      \         InetAddress dest = InetAddress.getByName(\"localhost\");\n            byte[] data1 = \"\
+      B3 taken\".getBytes(StandardCharsets.UTF_8);\n            socket.send(new DatagramPacket(data1,\
+      \ data1.length, dest, 7011));\n            byte[] data2 = \"A12 free\".getBytes(StandardCharsets.UTF_8);\n\
+      \            socket.send(new DatagramPacket(data2, data2.length, dest, 7011));\n        }\n    }\n\
+      }"
+respuestas:
+  es:
+  - A12 librea
+  en:
+  - A12 free
+pistas:
+- es: El búfer es el mismo para los dos, y no se usa getLength().
+  en: The buffer is the same for both, and getLength() is not used.
+explicacion:
+  es: 'El primer datagrama deja `B3 ocupada` en el búfer. El segundo, más corto, escribe encima sus 9
+    bytes, y el resto sigue ahí: `A12 librea`. Hay que usar `getLength()`: [[limites-del-datagrama|límites
+    del datagrama]] del [[socket-udp-java|socket UDP]].'
+  en: 'The first datagram leaves `B3 taken` in the buffer. The second, shorter, writes its 8 bytes over
+    it, and the rest stays: `A12 free`. `getLength()` must be used: [[limites-del-datagrama|datagram limits]]
+    of the [[socket-udp-java|UDP socket]].'

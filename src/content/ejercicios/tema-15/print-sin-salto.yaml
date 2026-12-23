@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- delimitar-mensajes
+- flujos
+enunciado:
+  es: El cliente de aulas escribe la petición con `print("PLAZAS A12")` en lugar de `println`, y vacía
+    el búfer con `flush()`. El servidor la lee con `readLine()`. ¿Qué pasa?
+  en: The classroom client writes the request with `print("PLACES A12")` instead of `println`, and flushes
+    with `flush()`. The server reads it with `readLine()`. What happens?
+opciones:
+- texto:
+    es: El servidor lee la petición normalmente
+    en: The server reads the request normally
+  porque:
+    es: readLine necesita el salto.
+    en: readLine needs the newline.
+- texto:
+    es: El servidor sigue esperando el fin de línea
+    en: The server keeps waiting for the end of line
+  correcta: true
+  porque:
+    es: La línea no está completa.
+    en: The line is not complete.
+- texto:
+    es: El cliente recibe 40
+    en: The client receives 40
+  porque:
+    es: El servidor no llega a contestar.
+    en: The server never gets to answer.
+- texto:
+    es: El servidor lee una línea vacía
+    en: The server reads an empty line
+  porque:
+    es: No ha llegado ningún salto.
+    en: No newline has arrived.
+pistas:
+- es: El protocolo usa el salto de línea como separador.
+  en: The protocol uses the newline as separator.
+explicacion:
+  es: Los bytes llegan, pero `readLine` espera el separador. Para [[delimitar-mensajes|delimitar mensajes]]
+    por líneas hay que enviar el salto; los [[flujos|flujos]] no lo añaden solos con `print`.
+  en: The bytes arrive, but `readLine` waits for the separator. To [[delimitar-mensajes|frame messages]]
+    by lines the newline must be sent; [[flujos|streams]] do not add it on their own with `print`.

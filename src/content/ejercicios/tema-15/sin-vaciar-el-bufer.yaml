@@ -1,0 +1,58 @@
+tipo: test
+dificultad: media
+conceptos:
+- flujos
+- llamada-bloqueante
+enunciado:
+  es: Este cliente se conecta al servidor de aulas del tema. ¿Qué pasa al ejecutarlo?
+  en: This client connects to the topic's classroom server. What happens when it runs?
+figura:
+  java:
+    es: "import java.io.*;\nimport java.net.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class\
+      \ ClienteAulas {\n    public static void main(String[] args) throws IOException {\n        try (Socket\
+      \ socket = new Socket(\"localhost\", 7004);\n             BufferedReader entrada = new BufferedReader(\n\
+      \                 new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));\n   \
+      \          PrintWriter salida = new PrintWriter(\n                 new OutputStreamWriter(socket.getOutputStream(),\
+      \ StandardCharsets.UTF_8))) {\n            salida.println(\"PLAZAS A12\");\n            System.out.println(entrada.readLine());\n\
+      \        }\n    }\n}\n"
+    en: "import java.io.*;\nimport java.net.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class\
+      \ ClassroomClient {\n    public static void main(String[] args) throws IOException {\n        try\
+      \ (Socket socket = new Socket(\"localhost\", 7004);\n             BufferedReader in = new BufferedReader(\n\
+      \                 new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));\n   \
+      \          PrintWriter out = new PrintWriter(\n                 new OutputStreamWriter(socket.getOutputStream(),\
+      \ StandardCharsets.UTF_8))) {\n            out.println(\"PLACES A12\");\n            System.out.println(in.readLine());\n\
+      \        }\n    }\n}"
+opciones:
+- texto:
+    es: Escribe null, porque el servidor cierra
+    en: It prints null, because the server closes
+  porque:
+    es: 'El servidor no cierra: sigue esperando la línea.'
+    en: 'The server does not close: it keeps waiting for the line.'
+- texto:
+    es: Se queda esperando para siempre
+    en: It waits forever
+  correcta: true
+  porque:
+    es: El PrintWriter no tiene el true.
+    en: The PrintWriter lacks the true.
+- texto:
+    es: Escribe 40, la respuesta del servidor
+    en: It prints 40, the server's reply
+  porque:
+    es: El servidor nunca recibe la petición.
+    en: The server never receives the request.
+- texto:
+    es: Lanza ConnectException
+    en: It throws ConnectException
+  porque:
+    es: La conexión sí se establece.
+    en: The connection is established.
+pistas:
+- es: Compara cómo se crea el PrintWriter con el del tema.
+  en: Compare how the PrintWriter is created with the topic's.
+explicacion:
+  es: 'Sin `true` ni `flush()`, el `println` se queda en el búfer del [[flujos|flujo]]. El servidor espera
+    la línea y el cliente la respuesta: dos [[llamada-bloqueante|llamadas bloqueantes]] a la vez.'
+  en: 'Without `true` or `flush()`, the `println` stays in the [[flujos|stream]]''s buffer. The server
+    waits for the line and the client for the reply: two [[llamada-bloqueante|blocking calls]] at once.'

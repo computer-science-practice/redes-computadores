@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- llamada-bloqueante
+enunciado:
+  es: ¿Cuál de estas llamadas deja el programa parado hasta que se conecta un cliente?
+  en: Which of these calls leaves the program stopped until a client connects?
+opciones:
+- texto:
+    es: println()
+    en: println()
+  porque:
+    es: Escribe y sigue.
+    en: It writes and carries on.
+- texto:
+    es: accept()
+    en: accept()
+  correcta: true
+  porque:
+    es: Espera una conexión.
+    en: It waits for a connection.
+- texto:
+    es: getOutputStream()
+    en: getOutputStream()
+  porque:
+    es: Devuelve el flujo sin esperar.
+    en: It returns the stream without waiting.
+- texto:
+    es: new ServerSocket(6000)
+    en: new ServerSocket(6000)
+  porque:
+    es: Solo reserva el puerto.
+    en: It only reserves the port.
+pistas:
+- es: Es la del servidor.
+  en: It is the server's.
+explicacion:
+  es: '`accept()` es una [[llamada-bloqueante|llamada bloqueante]]: no vuelve hasta que hay un cliente.'
+  en: '`accept()` is a [[llamada-bloqueante|blocking call]]: it does not return until there is a client.'

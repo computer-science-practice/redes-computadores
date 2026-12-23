@@ -1,0 +1,55 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- serversocket
+- socket-tcp-java
+enunciado:
+  es: Con el servidor en marcha, el cliente se ejecuta tres veces seguidas. ¿Qué escribe la tercera vez?
+  en: With the server running, the client is run three times in a row. What does it print the third time?
+figura:
+  java:
+    es: "import java.io.*;\nimport java.net.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class\
+      \ ServidorTurnos {\n    public static void main(String[] args) throws IOException {\n        try\
+      \ (ServerSocket servidor = new ServerSocket(7012)) {\n            int atendidos = 0;\n         \
+      \   while (true) {\n                try (Socket cliente = servidor.accept();\n                 \
+      \    BufferedReader entrada = new BufferedReader(\n                         new InputStreamReader(cliente.getInputStream(),\
+      \ StandardCharsets.UTF_8));\n                     PrintWriter salida = new PrintWriter(\n      \
+      \                   new OutputStreamWriter(cliente.getOutputStream(), StandardCharsets.UTF_8), true))\
+      \ {\n                    atendidos++;\n                    salida.println(\"Eres el cliente \" +\
+      \ atendidos);\n                }\n            }\n        }\n    }\n}\n\nimport java.io.*;\nimport\
+      \ java.net.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class ClienteTurnos {\n    public\
+      \ static void main(String[] args) throws IOException {\n        try (Socket socket = new Socket(\"\
+      localhost\", 7012);\n             BufferedReader entrada = new BufferedReader(\n               \
+      \  new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));\n             PrintWriter\
+      \ salida = new PrintWriter(\n                 new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8),\
+      \ true)) {\n            System.out.println(entrada.readLine());\n        }\n    }\n}\n"
+    en: "import java.io.*;\nimport java.net.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class\
+      \ TurnServer {\n    public static void main(String[] args) throws IOException {\n        try (ServerSocket\
+      \ server = new ServerSocket(7012)) {\n            int served = 0;\n            while (true) {\n\
+      \                try (Socket client = server.accept();\n                     BufferedReader in =\
+      \ new BufferedReader(\n                         new InputStreamReader(client.getInputStream(), StandardCharsets.UTF_8));\n\
+      \                     PrintWriter out = new PrintWriter(\n                         new OutputStreamWriter(client.getOutputStream(),\
+      \ StandardCharsets.UTF_8), true)) {\n                    served++;\n                    out.println(\"\
+      You are client \" + served);\n                }\n            }\n        }\n    }\n}\n\nimport java.io.*;\n\
+      import java.net.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class TurnClient {\n   \
+      \ public static void main(String[] args) throws IOException {\n        try (Socket socket = new\
+      \ Socket(\"localhost\", 7012);\n             BufferedReader in = new BufferedReader(\n         \
+      \        new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));\n            \
+      \ PrintWriter out = new PrintWriter(\n                 new OutputStreamWriter(socket.getOutputStream(),\
+      \ StandardCharsets.UTF_8), true)) {\n            System.out.println(in.readLine());\n        }\n\
+      \    }\n}"
+respuestas:
+  es:
+  - Eres el cliente 3
+  en:
+  - You are client 3
+pistas:
+- es: El contador está fuera del bucle.
+  en: The counter is outside the loop.
+explicacion:
+  es: El contador vive mientras el servidor está en marcha; cada `accept()` da un [[socket-tcp-java|Socket]]
+    nuevo y suma uno. La tercera conexión recibe 3. El [[serversocket|ServerSocket]] es el mismo para
+    las tres.
+  en: The counter lives as long as the server runs; each `accept()` gives a new [[socket-tcp-java|Socket]]
+    and adds one. The third connection receives 3. The [[serversocket|ServerSocket]] is the same for all
+    three.

@@ -1,0 +1,31 @@
+tipo: test
+dificultad: baja
+conceptos:
+- socket-udp-java
+enunciado:
+  es: ¿Verdadero o falso? `new DatagramSocket()`, sin número, crea un socket en un puerto libre cualquiera
+    que elige el sistema.
+  en: True or false? `new DatagramSocket()`, with no number, creates a socket on any free port the system
+    chooses.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: Es lo que hace el sensor.
+  en: It is what the sensor does.
+explicacion:
+  es: 'Un cliente no necesita un puerto conocido: el [[socket-udp-java|socket UDP]] sin número recibe
+    uno libre, y el servidor contesta a ese.'
+  en: 'A client does not need a well-known port: the [[socket-udp-java|UDP socket]] with no number gets
+    a free one, and the server answers to it.'

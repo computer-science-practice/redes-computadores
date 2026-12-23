@@ -1,0 +1,49 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- limites-del-datagrama
+- socket-udp-java
+enunciado:
+  es: El receptor ya está en marcha cuando se ejecuta el emisor. ¿Qué escribe el receptor?
+  en: The receiver is already running when the sender is run. What does the receiver print?
+figura:
+  java:
+    es: "import java.io.*;\nimport java.net.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class\
+      \ Receptor {\n    public static void main(String[] args) throws IOException {\n        try (DatagramSocket\
+      \ socket = new DatagramSocket(7002)) {\n            byte[] buffer = new byte[3];\n            for\
+      \ (int i = 0; i < 1; i++) {\n                DatagramPacket paquete = new DatagramPacket(buffer,\
+      \ buffer.length);\n                socket.receive(paquete);           // espera un datagrama\n \
+      \               String texto = new String(paquete.getData(), 0, paquete.getLength(), StandardCharsets.UTF_8);\n\
+      \                System.out.println(texto);\n            }\n        }\n    }\n}\n\nimport java.io.*;\n\
+      import java.net.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class Emisor {\n    public\
+      \ static void main(String[] args) throws IOException {\n        try (DatagramSocket socket = new\
+      \ DatagramSocket()) {\n            InetAddress destino = InetAddress.getByName(\"localhost\");\n\
+      \            byte[] datos1 = \"A12 libre\".getBytes(StandardCharsets.UTF_8);\n            socket.send(new\
+      \ DatagramPacket(datos1, datos1.length, destino, 7002));\n        }\n    }\n}\n"
+    en: "import java.io.*;\nimport java.net.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class\
+      \ Receiver {\n    public static void main(String[] args) throws IOException {\n        try (DatagramSocket\
+      \ socket = new DatagramSocket(7002)) {\n            byte[] buffer = new byte[3];\n            for\
+      \ (int i = 0; i < 1; i++) {\n                DatagramPacket packet = new DatagramPacket(buffer,\
+      \ buffer.length);\n                socket.receive(packet);           // waits for a datagram\n \
+      \               String text = new String(packet.getData(), 0, packet.getLength(), StandardCharsets.UTF_8);\n\
+      \                System.out.println(text);\n            }\n        }\n    }\n}\n\nimport java.io.*;\n\
+      import java.net.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class Sender {\n    public\
+      \ static void main(String[] args) throws IOException {\n        try (DatagramSocket socket = new\
+      \ DatagramSocket()) {\n            InetAddress dest = InetAddress.getByName(\"localhost\");\n  \
+      \          byte[] data1 = \"A12 free\".getBytes(StandardCharsets.UTF_8);\n            socket.send(new\
+      \ DatagramPacket(data1, data1.length, dest, 7002));\n        }\n    }\n}"
+respuestas:
+  es:
+  - A12
+  en:
+  - A12
+pistas:
+- es: Mira el tamaño del búfer.
+  en: Look at the buffer size.
+explicacion:
+  es: 'El búfer tiene 3 bytes: del datagrama `"A12 libre"` se copian los 3 primeros y el resto se pierde.
+    `getLength()` vale 3: `A12`. Son los [[limites-del-datagrama|límites del datagrama]] del [[socket-udp-java|socket
+    UDP]].'
+  en: 'The buffer has 3 bytes: of the datagram `"A12 free"` the first 3 are copied and the rest is lost.
+    `getLength()` is 3: `A12`. Those are the [[limites-del-datagrama|datagram limits]] of the [[socket-udp-java|UDP
+    socket]].'

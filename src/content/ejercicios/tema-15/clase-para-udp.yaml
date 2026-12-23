@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- socket-udp-java
+enunciado:
+  es: ¿Qué clase de Java es el socket para enviar y recibir datagramas UDP?
+  en: Which Java class is the socket for sending and receiving UDP datagrams?
+opciones:
+- texto:
+    es: Socket
+    en: Socket
+  porque:
+    es: Es un extremo de una conexión TCP.
+    en: It is one end of a TCP connection.
+- texto:
+    es: InetAddress
+    en: InetAddress
+  porque:
+    es: Es una dirección IP.
+    en: It is an IP address.
+- texto:
+    es: ServerSocket
+    en: ServerSocket
+  porque:
+    es: Escucha conexiones TCP.
+    en: It listens for TCP connections.
+- texto:
+    es: DatagramSocket
+    en: DatagramSocket
+  correcta: true
+  porque:
+    es: Con DatagramPacket para cada datagrama.
+    en: With DatagramPacket for each datagram.
+pistas:
+- es: Datagrama en inglés es datagram.
+  en: It has "datagram" in its name.
+explicacion:
+  es: El [[socket-udp-java|socket UDP]] es `DatagramSocket`, y cada datagrama, un `DatagramPacket`.
+  en: The [[socket-udp-java|UDP socket]] is `DatagramSocket`, and each datagram, a `DatagramPacket`.

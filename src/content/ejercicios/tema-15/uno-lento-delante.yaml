@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- servidor-concurrente
+enunciado:
+  es: A un servidor de uno en uno llegan a la vez 3 clientes. El primero es lento y tarda 10 s; los otros
+    tardan 1 s cada uno. ¿Cuántos segundos espera el último hasta acabar? ¿Y con un hilo por cliente?
+    Escribe los dos números separados por un espacio.
+  en: 3 clients arrive at once at a one-at-a-time server. The first is slow and takes 10 s; the others
+    take 1 s each. How many seconds does the last one wait until done? And with one thread per client?
+    Write both numbers separated by a space.
+respuestas:
+  es:
+  - 12 1
+  - 12, 1
+  en:
+  - 12 1
+  - 12, 1
+pistas:
+- es: Uno detrás de otro, el último espera a todos.
+  en: One after another, the last waits for all.
+explicacion:
+  es: 'De uno en uno: 10 + 2 × 1 = 12 s. Con un [[servidor-concurrente|servidor concurrente]], el último
+    solo tarda lo suyo: 1 s.'
+  en: 'One at a time: 10 + 2 × 1 = 12 s. With a [[servidor-concurrente|concurrent server]], the last only
+    takes its own time: 1 s.'

@@ -1,0 +1,27 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- servidor-concurrente
+- llamada-bloqueante
+enunciado:
+  es: Un servidor de uno en uno tarda 2 s en atender a cada cliente. Llegan 3 clientes a la vez. ¿Cuántos
+    segundos pasan hasta que acaba el último?
+  en: A one-at-a-time server takes 2 s to serve each client. 3 clients arrive at once. How many seconds
+    pass until the last one is done?
+respuestas:
+  es:
+  - '6'
+  - 6 s
+  - 6 segundos
+  en:
+  - '6'
+  - 6 s
+  - 6 seconds
+pistas:
+- es: Mientras atiende a uno, los demás esperan.
+  en: While it serves one, the others wait.
+explicacion:
+  es: 'Uno detrás de otro: 3 × 2 = 6 s. Con un [[servidor-concurrente|servidor concurrente]], unos 2 s:
+    cada cliente en su hilo.'
+  en: 'One after another: 3 × 2 = 6 s. With a [[servidor-concurrente|concurrent server]], about 2 s: each
+    client in its thread.'

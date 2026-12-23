@@ -1,0 +1,30 @@
+tipo: test
+dificultad: baja
+conceptos:
+- delimitar-mensajes
+enunciado:
+  es: ¿Verdadero o falso? Si un cliente TCP escribe dos veces, el servidor siempre recibe dos trozos,
+    uno por escritura.
+  en: True or false? If a TCP client writes twice, the server always receives two pieces, one per write.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: TCP es un flujo de bytes.
+  en: TCP is a byte stream.
+explicacion:
+  es: 'TCP puede juntar o partir lo escrito; las fronteras entre mensajes las marca el protocolo: [[delimitar-mensajes|delimitar
+    mensajes]].'
+  en: 'TCP may join or split what is written; message boundaries are marked by the protocol: [[delimitar-mensajes|message
+    framing]].'

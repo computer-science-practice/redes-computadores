@@ -1,0 +1,40 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- sobrecarga-de-cabeceras
+- trama
+- retardo-de-transmision
+enunciado:
+  es: Un segmento con 1460 bytes de datos sale en una trama Ethernet, con TCP e IPv4 sin opciones, por
+    un enlace de 100 Mbit/s. ¿Cuántos microsegundos cuesta transmitir la trama?
+  en: A segment with 1460 bytes of data leaves in an Ethernet frame, with TCP and IPv4 without options,
+    over a 100 Mbit/s link. How many microseconds does it take to transmit the frame?
+respuestas:
+  es:
+  - 121,44
+  - '121.44'
+  - 121,44 µs
+  - 121,44 us
+  - 121,44 microsegundos
+  - 121.44 µs
+  - 121.44 us
+  - 121.44 microsegundos
+  en:
+  - 121,44
+  - '121.44'
+  - 121,44 µs
+  - 121,44 us
+  - 121,44 microseconds
+  - 121.44 µs
+  - 121.44 us
+  - 121.44 microseconds
+pistas:
+- es: Lo que se transmite es la trama entera, con sus cabeceras.
+  en: What is transmitted is the whole frame, with its headers.
+explicacion:
+  es: 'La [[trama|trama]] ocupa 1460 + 20 + 20 + 18 = 1518 bytes = 12144 bits; 12144 / 100000000 s = 121,44
+    µs. Si solo se cuentan los datos, saldrían 116,8 µs: la [[sobrecarga-de-cabeceras|sobrecarga]] también
+    cuesta tiempo.'
+  en: 'The [[trama|frame]] takes 1460 + 20 + 20 + 18 = 1518 bytes = 12144 bits; 12144 / 100000000 s =
+    121,44 µs. Counting only the data would give 116,8 µs: the [[sobrecarga-de-cabeceras|overhead]] costs
+    time too.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- arquitectura-en-capas
+enunciado:
+  es: En una arquitectura en capas, ¿con quién habla el protocolo de una capa?
+  en: In a layered architecture, who does a layer's protocol talk to?
+opciones:
+- texto:
+    es: Con todas las capas del otro equipo
+    en: Every layer on the other machine
+  porque:
+    es: Cada capa solo entiende su cabecera.
+    en: Each layer only understands its own header.
+- texto:
+    es: Con la capa de encima de su equipo
+    en: The layer above on its own machine
+  porque:
+    es: A esa le da un servicio; su protocolo no es con ella.
+    en: It gives that one a service; its protocol is not with it.
+- texto:
+    es: Con la misma capa del otro equipo
+    en: The same layer on the other machine
+  correcta: true
+  porque:
+    es: Para eso usa la capa de debajo.
+    en: It uses the layer below to do so.
+- texto:
+    es: Con el primer router del camino
+    en: The first router on the path
+  porque:
+    es: Solo si es de red o de debajo.
+    en: Only if it is network or below.
+pistas:
+- es: El navegador habla con…
+  en: The browser talks to…
+explicacion:
+  es: 'En una [[arquitectura-en-capas|arquitectura en capas]], cada protocolo habla con su igual del otro
+    equipo: el navegador, con el servidor web.'
+  en: 'In a [[arquitectura-en-capas|layered architecture]], each protocol talks to its peer on the other
+    machine: the browser, to the web server.'

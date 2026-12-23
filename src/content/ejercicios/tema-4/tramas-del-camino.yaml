@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- trama
+- datagrama
+enunciado:
+  es: Del portátil al servidor de la universidad, un datagrama pasa por el router de casa y por dos routers
+    del proveedor. ¿Cuántas tramas distintas lo llevan?
+  en: From the laptop to the university server, a datagram goes through the home router and two of the
+    provider's routers. How many different frames carry it?
+respuestas:
+  es:
+  - '4'
+  - cuatro
+  - 4 tramas
+  - cuatro tramas
+  en:
+  - '4'
+  - four
+  - 4 frames
+  - four frames
+pistas:
+- es: Una trama por enlace. ¿Cuántos enlaces hay con tres routers en medio?
+  en: One frame per link. How many links are there with three routers in between?
+explicacion:
+  es: 'Con tres routers hay cuatro enlaces, y cada router hace una [[trama|trama]] nueva: cuatro tramas.
+    El [[datagrama|datagrama]] es el mismo en todas.'
+  en: 'With three routers there are four links, and each router builds a new [[trama|frame]]: four frames.
+    The [[datagrama|datagram]] is the same in all of them.'

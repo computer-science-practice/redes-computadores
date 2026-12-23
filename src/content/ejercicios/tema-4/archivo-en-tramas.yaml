@@ -1,0 +1,27 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- sobrecarga-de-cabeceras
+- segmento
+enunciado:
+  es: El ordenador de sobremesa sube un archivo de 4380 bytes por TCP, IPv4 y Ethernet, sin opciones,
+    con 1460 bytes de datos por segmento. ¿Cuántos bytes salen en total por el cable?
+  en: The desktop computer uploads a 4380-byte file over TCP, IPv4 and Ethernet, without options, with
+    1460 bytes of data per segment. How many bytes go out over the cable in total?
+respuestas:
+  es:
+  - '4554'
+  - 4554 bytes
+  - 4554 B
+  en:
+  - '4554'
+  - 4554 bytes
+  - 4554 B
+pistas:
+- es: Primero, cuántos segmentos hacen falta. Cada uno va en su trama.
+  en: First, how many segments are needed. Each goes in its own frame.
+explicacion:
+  es: '4380 / 1460 = 3 segmentos, y cada uno en una trama de 1460 + 20 + 20 + 18 = 1518 bytes: 3 × 1518
+    = 4554 bytes. La [[sobrecarga-de-cabeceras|sobrecarga]] se paga en cada [[segmento|segmento]].'
+  en: '4380 / 1460 = 3 segments, each in a frame of 1460 + 20 + 20 + 18 = 1518 bytes: 3 × 1518 = 4554
+    bytes. The [[sobrecarga-de-cabeceras|overhead]] is paid on every [[segmento|segment]].'

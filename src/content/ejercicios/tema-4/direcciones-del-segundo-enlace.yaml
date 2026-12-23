@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- trama
+- datagrama
+enunciado:
+  es: Un datagrama va del portátil al servidor de la universidad. En el enlace del router de casa al primer
+    router del proveedor, ¿qué destinos lleva?
+  en: A datagram goes from the laptop to the university server. On the link from the home router to the
+    provider's first router, which destinations does it carry?
+opciones:
+- texto:
+    es: MAC del primer router del proveedor e IP del servidor
+    en: MAC of the provider's first router and IP of the server
+  correcta: true
+  porque:
+    es: La trama va al siguiente equipo; el datagrama, al final.
+    en: The frame goes to the next machine; the datagram, to the end.
+- texto:
+    es: MAC del servidor e IP del servidor
+    en: MAC of the server and IP of the server
+  porque:
+    es: 'La MAC solo sirve dentro del enlace: el servidor no está en este.'
+    en: 'The MAC only works within the link: the server is not on this one.'
+- texto:
+    es: MAC del router de casa e IP del servidor
+    en: MAC of the home router and IP of the server
+  porque:
+    es: El router de casa es el origen de esta trama.
+    en: The home router is this frame's source.
+- texto:
+    es: MAC del primer router del proveedor e IP de ese router
+    en: MAC of the provider's first router and IP of that router
+  porque:
+    es: La IP de destino no cambia por el camino.
+    en: The destination IP does not change along the way.
+pistas:
+- es: Una dirección es de un salto; la otra, de punta a punta.
+  en: One address is per hop; the other, end to end.
+explicacion:
+  es: 'La [[trama|trama]] va al siguiente equipo del enlace: su MAC de destino es la del router siguiente.
+    El [[datagrama|datagrama]] va al servidor: su IP de destino no cambia.'
+  en: 'The [[trama|frame]] goes to the next machine on the link: its destination MAC is the next router''s.
+    The [[datagrama|datagram]] goes to the server: its destination IP does not change.'

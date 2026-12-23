@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- encapsulado
+- trama
+- mensaje
+enunciado:
+  es: La estudiante pide la web de la universidad por Wi-Fi. ¿Cómo va una cosa dentro de otra en lo que
+    sale de su portátil, de fuera adentro?
+  en: The student requests the university website over Wi-Fi. How does one thing go inside another in
+    what leaves her laptop, from outside in?
+opciones:
+- texto:
+    es: Mensaje, segmento, datagrama, trama
+    en: Message, segment, datagram, frame
+  porque:
+    es: Ese es el orden de dentro afuera.
+    en: That is the order from inside out.
+- texto:
+    es: Trama, datagrama, segmento, mensaje
+    en: Frame, datagram, segment, message
+  correcta: true
+  porque:
+    es: Cada capa mete lo de arriba en lo suyo.
+    en: Each layer puts what is above inside its own.
+- texto:
+    es: Trama, segmento, datagrama, mensaje
+    en: Frame, segment, datagram, message
+  porque:
+    es: El segmento va dentro del datagrama.
+    en: The segment goes inside the datagram.
+- texto:
+    es: Datagrama, trama, segmento, mensaje
+    en: Datagram, frame, segment, message
+  porque:
+    es: 'La trama es la de fuera: es la última capa que pone cabecera.'
+    en: 'The frame is the outer one: it is the last layer that adds a header.'
+pistas:
+- es: La capa de más abajo que pone cabecera es la de fuera.
+  en: The lowest layer that adds a header is the outer one.
+explicacion:
+  es: Con el [[encapsulado|encapsulado]], la [[trama|trama]] lleva el datagrama, que lleva el segmento,
+    que lleva el [[mensaje|mensaje]] HTTP.
+  en: With [[encapsulado|encapsulation]], the [[trama|frame]] carries the datagram, which carries the
+    segment, which carries the HTTP [[mensaje|message]].

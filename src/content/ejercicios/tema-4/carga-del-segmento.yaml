@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- encapsulado
+- segmento
+enunciado:
+  es: En un segmento TCP, ¿qué es la carga útil?
+  en: In a TCP segment, what is the payload?
+opciones:
+- texto:
+    es: La cabecera de IP que lleva delante
+    en: The IP header in front of it
+  porque:
+    es: La cabecera IP va fuera del segmento.
+    en: The IP header goes outside the segment.
+- texto:
+    es: Las direcciones MAC de los dos equipos
+    en: The MAC addresses of both machines
+  porque:
+    es: Van en la trama.
+    en: They go in the frame.
+- texto:
+    es: Los puertos de origen y de destino
+    en: The source and destination ports
+  porque:
+    es: Van en la cabecera del segmento, no en la carga.
+    en: They go in the segment header, not the payload.
+- texto:
+    es: El mensaje de la aplicación, o un trozo de él
+    en: The application message, or a piece of it
+  correcta: true
+  porque:
+    es: Es lo que le da la capa de encima.
+    en: It is what the layer above gives it.
+pistas:
+- es: Lo que una capa recibe de la de arriba…
+  en: What a layer receives from the one above…
+explicacion:
+  es: En el [[encapsulado|encapsulado]], la carga útil de un [[segmento|segmento]] es el mensaje, o un
+    trozo.
+  en: In [[encapsulado|encapsulation]], a [[segmento|segment]]'s payload is the message, or a piece of
+    it.

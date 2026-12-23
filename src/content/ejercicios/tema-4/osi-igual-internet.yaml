@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- modelo-osi
+enunciado:
+  es: ¿Verdadero o falso? El modelo OSI tiene las mismas capas que la pila de Internet.
+  en: True or false? The OSI model has the same layers as the Internet stack.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: Cuenta las capas de cada uno.
+  en: Count each one's layers.
+explicacion:
+  es: 'El [[modelo-osi|modelo OSI]] tiene siete: añade la de presentación y la de sesión, que en Internet
+    hace cada aplicación.'
+  en: 'The [[modelo-osi|OSI model]] has seven: it adds presentation and session, which on the Internet
+    each application does.'

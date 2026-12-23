@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- capa-fisica
+enunciado:
+  es: ¿Verdadero o falso? La capa física añade su propia cabecera a la trama antes de enviarla.
+  en: True or false? The physical layer adds its own header to the frame before sending it.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué hace la capa física con la trama?
+  en: What does the physical layer do with the frame?
+explicacion:
+  es: 'La [[capa-fisica|capa física]] no añade cabecera: envía los bits de la trama por el medio, como
+    tensiones, luz u ondas de radio.'
+  en: 'The [[capa-fisica|physical layer]] adds no header: it sends the frame''s bits over the medium,
+    as voltages, light or radio waves.'

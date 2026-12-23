@@ -1,0 +1,32 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- sobrecarga-de-cabeceras
+enunciado:
+  es: Un mensaje de 100 bytes sale por UDP, IPv4 y Ethernet, sin opciones. ¿Qué eficiencia tiene, en porcentaje
+    con dos decimales?
+  en: A 100-byte message is sent over UDP, IPv4 and Ethernet, without options. What is its efficiency,
+    as a percentage with two decimals?
+respuestas:
+  es:
+  - 68,49
+  - '68.49'
+  - 68,49 %
+  - 68.49 %
+  - 68,49%
+  - 68.49%
+  en:
+  - 68,49
+  - '68.49'
+  - 68,49 %
+  - 68.49 %
+  - 68,49%
+  - 68.49%
+pistas:
+- es: Datos entre lo que ocupa la trama. La cabecera de UDP ocupa 8 bytes.
+  en: Data divided by what the frame takes. The UDP header takes 8 bytes.
+explicacion:
+  es: 'Trama: 100 + 8 + 20 + 18 = 146 bytes. Eficiencia: 100 / 146 = 68,493 %. Es lo contrario de la [[sobrecarga-de-cabeceras|sobrecarga
+    de las cabeceras]].'
+  en: 'Frame: 100 + 8 + 20 + 18 = 146 bytes. Efficiency: 100 / 146 = 68,493 %. It is the opposite of the
+    [[sobrecarga-de-cabeceras|header overhead]].'

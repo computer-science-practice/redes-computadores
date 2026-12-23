@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- modelo-osi
+enunciado:
+  es: En el modelo OSI, ¿qué capa se ocupa de cifrar o comprimir los datos?
+  en: In the OSI model, which layer deals with encrypting or compressing data?
+opciones:
+- texto:
+    es: La de transporte
+    en: Transport
+  porque:
+    es: Lleva los datos entre programas.
+    en: It carries data between programs.
+- texto:
+    es: La de presentación
+    en: Presentation
+  correcta: true
+  porque:
+    es: Se ocupa del formato de los datos.
+    en: It deals with the data format.
+- texto:
+    es: La de sesión
+    en: Session
+  porque:
+    es: Organiza el diálogo.
+    en: It organises the dialogue.
+- texto:
+    es: La física
+    en: Physical
+  porque:
+    es: Lleva los bits por el medio.
+    en: It carries the bits over the medium.
+pistas:
+- es: Es la capa 6.
+  en: It is layer 6.
+explicacion:
+  es: 'En el [[modelo-osi|modelo OSI]], la capa de presentación se ocupa del formato: codificar, comprimir,
+    cifrar.'
+  en: 'In the [[modelo-osi|OSI model]], the presentation layer deals with format: encoding, compressing,
+    encrypting.'

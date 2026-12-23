@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- segmento
+enunciado:
+  es: Un segmento es la unidad de datos de la capa…
+  en: A segment is the data unit of the…
+opciones:
+- texto:
+    es: De aplicación
+    en: Application layer
+  porque:
+    es: La de aplicación es el mensaje.
+    en: The application one is the message.
+- texto:
+    es: De enlace
+    en: Link layer
+  porque:
+    es: La de enlace es la trama.
+    en: The link one is the frame.
+- texto:
+    es: De transporte
+    en: Transport layer
+  correcta: true
+  porque:
+    es: Es el mensaje con la cabecera de TCP o de UDP.
+    en: It is the message with the TCP or UDP header.
+- texto:
+    es: De red
+    en: Network layer
+  porque:
+    es: La de red es el datagrama.
+    en: The network one is the datagram.
+pistas:
+- es: Lleva la cabecera de TCP.
+  en: It carries the TCP header.
+explicacion:
+  es: 'El [[segmento|segmento]] es de la capa de transporte: el mensaje, o un trozo, con la cabecera de
+    TCP o UDP.'
+  en: 'The [[segmento|segment]] belongs to the transport layer: the message, or a piece, with the TCP
+    or UDP header.'

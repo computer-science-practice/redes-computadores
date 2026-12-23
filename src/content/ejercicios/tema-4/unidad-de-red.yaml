@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- datagrama
+enunciado:
+  es: ¿Cómo se llama la unidad de datos de la capa de red?
+  en: What is the data unit of the network layer called?
+opciones:
+- texto:
+    es: Mensaje
+    en: Message
+  porque:
+    es: Es la de aplicación.
+    en: That is the application one.
+- texto:
+    es: Datagrama
+    en: Datagram
+  correcta: true
+  porque:
+    es: Un segmento con la cabecera de IP.
+    en: A segment with the IP header.
+- texto:
+    es: Trama
+    en: Frame
+  porque:
+    es: Es la de enlace.
+    en: That is the link one.
+- texto:
+    es: Segmento
+    en: Segment
+  porque:
+    es: Es la de transporte.
+    en: That is the transport one.
+pistas:
+- es: 'De arriba abajo: mensaje, segmento, …'
+  en: 'From top to bottom: message, segment, …'
+explicacion:
+  es: 'La unidad de la capa de red es el [[datagrama|datagrama]]: el segmento con la cabecera de IP.'
+  en: 'The network layer''s unit is the [[datagrama|datagram]]: the segment with the IP header.'

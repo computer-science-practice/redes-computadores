@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- pila-de-internet
+enunciado:
+  es: ¿Cuántas capas tiene la pila de Internet?
+  en: How many layers does the Internet stack have?
+respuestas:
+  es:
+  - '5'
+  - cinco
+  - 5 capas
+  - cinco capas
+  en:
+  - '5'
+  - five
+  - 5 layers
+  - five layers
+pistas:
+- es: Aplicación, transporte, …
+  en: Application, transport, …
+explicacion:
+  es: 'La [[pila-de-internet|pila de Internet]] tiene cinco: aplicación, transporte, red, enlace y física.'
+  en: 'The [[pila-de-internet|Internet stack]] has five: application, transport, network, link and physical.'

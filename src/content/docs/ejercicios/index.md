@@ -14,3 +14,4 @@ corta, con corrección al momento. Muchas tratan de un caso corto, de un cálcul
 1. [Qué es Internet](tema-1/) · [examen](tema-1/examen/)
 2. [El núcleo de la red](tema-2/) · [examen](tema-2/examen/)
 3. [Retardos y pérdidas](tema-3/) · [examen](tema-3/examen/)
+4. [Capas y encapsulado](tema-4/) · [examen](tema-4/examen/)

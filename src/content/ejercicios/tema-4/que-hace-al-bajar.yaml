@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- encapsulado
+enunciado:
+  es: Al enviar, ¿qué hace cada capa con lo que le da la capa de encima?
+  en: When sending, what does each layer do with what the layer above gives it?
+opciones:
+- texto:
+    es: Le pone delante su cabecera
+    en: It puts its header in front
+  correcta: true
+  porque:
+    es: Eso es el encapsulado.
+    en: That is encapsulation.
+- texto:
+    es: Lo parte en bits sin añadir nada
+    en: It splits it into bits, adding nothing
+  porque:
+    es: Eso solo lo hace la capa física.
+    en: Only the physical layer does that.
+- texto:
+    es: Lee y cambia las cabeceras de arriba
+    en: It reads and changes the headers above
+  porque:
+    es: 'Lo de arriba es su carga útil: no lo mira.'
+    en: 'What comes from above is its payload: it does not look at it.'
+- texto:
+    es: Le quita la cabecera de arriba
+    en: It removes the header from above
+  porque:
+    es: Eso se hace al recibir, cada capa con la suya.
+    en: That is done when receiving, each layer with its own.
+pistas:
+- es: Lo que recibe de arriba es su carga útil.
+  en: What it receives from above is its payload.
+explicacion:
+  es: En el [[encapsulado|encapsulado]], cada capa pone su cabecera delante de su carga útil, sin mirarla.
+  en: In [[encapsulado|encapsulation]], each layer puts its header in front of its payload, without looking
+    at it.

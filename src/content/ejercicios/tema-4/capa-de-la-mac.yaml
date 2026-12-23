@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- capa-de-enlace
+enunciado:
+  es: ¿De qué capa son las direcciones MAC?
+  en: Which layer do MAC addresses belong to?
+opciones:
+- texto:
+    es: De la de enlace
+    en: The link layer
+  correcta: true
+  porque:
+    es: Van en la cabecera de la trama.
+    en: They go in the frame header.
+- texto:
+    es: De la de transporte
+    en: The transport layer
+  porque:
+    es: La de transporte usa los puertos.
+    en: The transport layer uses ports.
+- texto:
+    es: De la de red
+    en: The network layer
+  porque:
+    es: La de red usa las direcciones IP.
+    en: The network layer uses IP addresses.
+- texto:
+    es: De la física
+    en: The physical layer
+  porque:
+    es: La física no añade cabecera.
+    en: The physical layer adds no header.
+pistas:
+- es: Solo sirven dentro de un enlace.
+  en: They only work within a link.
+explicacion:
+  es: 'Las direcciones MAC son de la [[capa-de-enlace|capa de enlace]]: van en la trama y solo sirven
+    dentro del enlace.'
+  en: 'MAC addresses belong to the [[capa-de-enlace|link layer]]: they go in the frame and only work within
+    the link.'

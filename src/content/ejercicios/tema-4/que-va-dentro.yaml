@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- encapsulado
+- segmento
+- trama
+enunciado:
+  es: ¿Cuáles de estas afirmaciones son correctas?
+  en: Which of these statements are correct?
+opciones:
+- texto:
+    es: Una trama viaja dentro de un datagrama
+    en: A frame travels inside a datagram
+  porque:
+    es: 'Es al revés: el datagrama va en la trama.'
+    en: 'It is the other way round: the datagram goes in the frame.'
+- texto:
+    es: Un mensaje grande puede ir repartido en varios segmentos
+    en: A large message may be spread over several segments
+  correcta: true
+  porque:
+    es: Cada uno lleva un trozo.
+    en: Each one carries a piece.
+- texto:
+    es: La capa física pone cabecera y cola a la trama
+    en: The physical layer adds a header and trailer to the frame
+  porque:
+    es: La cola es de la trama, de enlace; la física no añade nada.
+    en: The trailer belongs to the frame, link layer; physical adds nothing.
+- texto:
+    es: Un segmento viaja dentro de un datagrama
+    en: A segment travels inside a datagram
+  correcta: true
+  porque:
+    es: El datagrama lleva el segmento como carga útil.
+    en: The datagram carries the segment as its payload.
+pistas:
+- es: Repasa qué va dentro de qué.
+  en: Go over what goes inside what.
+explicacion:
+  es: Con el [[encapsulado|encapsulado]], el [[segmento|segmento]] va en el datagrama y el datagrama en
+    la [[trama|trama]]; un mensaje grande ocupa varios segmentos.
+  en: With [[encapsulado|encapsulation]], the [[segmento|segment]] goes in the datagram and the datagram
+    in the [[trama|frame]]; a large message takes several segments.

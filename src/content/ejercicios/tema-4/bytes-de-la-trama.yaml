@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- sobrecarga-de-cabeceras
+enunciado:
+  es: El ordenador de sobremesa envía un mensaje de 300 bytes por TCP, IPv4 y Ethernet, sin opciones.
+    ¿Cuántos bytes ocupa la trama?
+  en: The desktop computer sends a 300-byte message over TCP, IPv4 and Ethernet, without options. How
+    many bytes does the frame take?
+respuestas:
+  es:
+  - '358'
+  - 358 bytes
+  - 358 B
+  en:
+  - '358'
+  - 358 bytes
+  - 358 B
+pistas:
+- es: TCP 20, IPv4 20 y Ethernet 18.
+  en: TCP 20, IPv4 20 and Ethernet 18.
+explicacion:
+  es: '300 + 20 + 20 + 18 = 358 bytes. Es la [[sobrecarga-de-cabeceras|sobrecarga de las cabeceras]]:
+    Ethernet suma 14 de cabecera y 4 de cola.'
+  en: '300 + 20 + 20 + 18 = 358 bytes. It is the [[sobrecarga-de-cabeceras|header overhead]]: Ethernet
+    adds 14 of header and 4 of trailer.'

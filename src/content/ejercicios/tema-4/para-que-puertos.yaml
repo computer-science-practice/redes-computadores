@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- capa-de-transporte
+enunciado:
+  es: ¿Para qué lleva puertos la cabecera de la capa de transporte?
+  en: Why does the transport layer header carry ports?
+opciones:
+- texto:
+    es: Para detectar los bits que llegan mal
+    en: To detect bits that arrive wrong
+  porque:
+    es: Eso lo hace, sobre todo, la cola de la trama.
+    en: That is done above all by the frame trailer.
+- texto:
+    es: Para saber de qué equipo sale y a qué equipo va
+    en: To know which machine it comes from and which it goes to
+  porque:
+    es: Eso lo dicen las direcciones IP.
+    en: The IP addresses say that.
+- texto:
+    es: Para que cada router elija por qué enlace sale
+    en: So that each router chooses which link it leaves on
+  porque:
+    es: Los routers miran la dirección IP.
+    en: Routers look at the IP address.
+- texto:
+    es: Para saber de qué programa sale y a qué programa va
+    en: To know which program it comes from and which it goes to
+  correcta: true
+  porque:
+    es: En un equipo hay muchos programas usando la red.
+    en: A machine has many programs using the network.
+pistas:
+- es: El navegador y el reproductor de música pueden usar la red a la vez.
+  en: The browser and the music player can use the network at once.
+explicacion:
+  es: 'La [[capa-de-transporte|capa de transporte]] lleva datos entre programas: los puertos dicen cuál
+    es cada uno.'
+  en: 'The [[capa-de-transporte|transport layer]] carries data between programs: the ports say which is
+    which.'

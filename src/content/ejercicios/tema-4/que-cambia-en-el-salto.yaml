@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- trama
+- datagrama
+enunciado:
+  es: Un datagrama pasa por un router. ¿Qué cambia entre lo que entra y lo que sale?
+  en: A datagram goes through a router. What changes between what comes in and what goes out?
+opciones:
+- texto:
+    es: El mensaje HTTP que va dentro
+    en: The HTTP message inside
+  porque:
+    es: El router no llega a la capa de aplicación.
+    en: The router does not reach the application layer.
+- texto:
+    es: 'Nada: el router reenvía la trama tal cual'
+    en: 'Nothing: the router forwards the frame as it is'
+  porque:
+    es: Eso hace un switch, no un router.
+    en: A switch does that, not a router.
+- texto:
+    es: 'La trama: es nueva, con otras direcciones MAC'
+    en: 'The frame: it is new, with other MAC addresses'
+  correcta: true
+  porque:
+    es: El datagrama va dentro, con las mismas direcciones IP.
+    en: The datagram goes inside, with the same IP addresses.
+- texto:
+    es: Las direcciones IP de origen y de destino
+    en: The source and destination IP addresses
+  porque:
+    es: Son las mismas de punta a punta.
+    en: They are the same end to end.
+pistas:
+- es: ¿Qué cabecera quita y vuelve a poner el router?
+  en: Which header does the router remove and put back?
+explicacion:
+  es: 'El router quita la [[trama|trama]], lee el [[datagrama|datagrama]] y lo mete en una trama nueva:
+    cambian las direcciones MAC, no las IP.'
+  en: 'The router removes the [[trama|frame]], reads the [[datagrama|datagram]] and puts it into a new
+    frame: the MAC addresses change, not the IP ones.'

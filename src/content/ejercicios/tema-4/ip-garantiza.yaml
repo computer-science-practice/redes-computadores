@@ -1,0 +1,29 @@
+tipo: test
+dificultad: media
+conceptos:
+- capa-de-red
+enunciado:
+  es: ¿Verdadero o falso? IP garantiza que los datagramas lleguen y que lleguen en orden.
+  en: True or false? IP guarantees that datagrams arrive and that they arrive in order.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Quién vuelve a enviar lo que se pierde?
+  en: Who resends what is lost?
+explicacion:
+  es: 'La [[capa-de-red|capa de red]] no promete nada: un datagrama puede perderse, llegar dos veces o
+    desordenado. Si hace falta, lo arregla TCP, en los equipos finales.'
+  en: 'The [[capa-de-red|network layer]] promises nothing: a datagram may be lost, arrive twice or out
+    of order. If needed, TCP fixes it, at the end systems.'

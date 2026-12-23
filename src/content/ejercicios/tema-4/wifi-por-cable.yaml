@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- arquitectura-en-capas
+enunciado:
+  es: El portátil deja el Wi-Fi y se conecta por cable Ethernet. ¿Qué capas cambian?
+  en: The laptop leaves the Wi-Fi and connects with an Ethernet cable. Which layers change?
+opciones:
+- texto:
+    es: Todas las capas, de la física a la aplicación
+    en: Every layer, from physical to application
+  porque:
+    es: El navegador, TCP e IP siguen igual.
+    en: The browser, TCP and IP stay the same.
+- texto:
+    es: Solo la física
+    en: Only physical
+  porque:
+    es: 'También cambia el protocolo de enlace: de Wi-Fi a Ethernet.'
+    en: 'The link protocol changes too: from Wi-Fi to Ethernet.'
+- texto:
+    es: La de enlace y la física
+    en: Link and physical
+  correcta: true
+  porque:
+    es: Wi-Fi y Ethernet son protocolos de enlace, con su capa física.
+    en: Wi-Fi and Ethernet are link protocols, with their physical layer.
+- texto:
+    es: La de red, la de enlace y la física
+    en: Network, link and physical
+  porque:
+    es: IP sigue igual.
+    en: IP stays the same.
+pistas:
+- es: ¿Cambia algo para el navegador?
+  en: Does anything change for the browser?
+explicacion:
+  es: 'Es la ventaja de la [[arquitectura-en-capas|arquitectura en capas]]: cambian enlace y física, y
+    lo de encima sigue igual.'
+  en: 'It is the advantage of the [[arquitectura-en-capas|layered architecture]]: link and physical change,
+    and what is above stays the same.'

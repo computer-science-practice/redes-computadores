@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- capa-de-aplicacion
+enunciado:
+  es: ¿En qué capa de la pila de Internet trabaja HTTP?
+  en: Which layer of the Internet stack does HTTP work in?
+opciones:
+- texto:
+    es: Red
+    en: Network
+  porque:
+    es: Ahí está IP.
+    en: IP is there.
+- texto:
+    es: Enlace
+    en: Link
+  porque:
+    es: Ahí están Ethernet y Wi-Fi.
+    en: Ethernet and Wi-Fi are there.
+- texto:
+    es: Transporte
+    en: Transport
+  porque:
+    es: Ahí están TCP y UDP.
+    en: TCP and UDP are there.
+- texto:
+    es: Aplicación
+    en: Application
+  correcta: true
+  porque:
+    es: Es el protocolo con que se hablan el navegador y el servidor web.
+    en: It is the protocol the browser and the web server talk with.
+pistas:
+- es: ¿Qué capa es la de los programas?
+  en: Which layer is the programs' layer?
+explicacion:
+  es: 'HTTP es de la [[capa-de-aplicacion|capa de aplicación]]: lo usan el navegador y el servidor web
+    para hablarse.'
+  en: 'HTTP belongs to the [[capa-de-aplicacion|application layer]]: the browser and the web server use
+    it to talk to each other.'

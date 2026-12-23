@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- modelo-osi
+- capa-de-aplicacion
+enunciado:
+  es: Una aplicación cifra sus datos antes de enviarlos. ¿En qué capa de la pila de Internet pasa?
+  en: An application encrypts its data before sending it. Which layer of the Internet stack does that
+    happen in?
+opciones:
+- texto:
+    es: En la de aplicación
+    en: Application
+  correcta: true
+  porque:
+    es: Internet deja a cada aplicación las tareas de presentación.
+    en: The Internet leaves presentation tasks to each application.
+- texto:
+    es: En la física
+    en: Physical
+  porque:
+    es: La física solo envía los bits que le dan.
+    en: The physical layer only sends the bits it is given.
+- texto:
+    es: En la de transporte
+    en: Transport
+  porque:
+    es: Transporte lleva los datos que le dan, sin mirarlos.
+    en: Transport carries the data it is given, without looking at it.
+- texto:
+    es: En la de presentación
+    en: Presentation
+  porque:
+    es: Esa capa es del modelo OSI; la pila de Internet no la tiene.
+    en: That layer is OSI's; the Internet stack does not have it.
+pistas:
+- es: Pregunta por la pila de Internet, no por OSI.
+  en: The question is about the Internet stack, not OSI.
+explicacion:
+  es: 'En el [[modelo-osi|modelo OSI]] sería la capa de presentación, pero la pila de Internet no la tiene:
+    lo hace la propia [[capa-de-aplicacion|aplicación]].'
+  en: 'In the [[modelo-osi|OSI model]] it would be the presentation layer, but the Internet stack does
+    not have it: the [[capa-de-aplicacion|application]] itself does it.'

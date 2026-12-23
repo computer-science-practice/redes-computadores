@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- capa-de-enlace
+enunciado:
+  es: Un switch recibe una trama. ¿Qué cabecera lee para reenviarla?
+  en: A switch receives a frame. Which header does it read to forward it?
+opciones:
+- texto:
+    es: La de IP
+    en: The IP header
+  porque:
+    es: Eso lo haría un router.
+    en: A router would do that.
+- texto:
+    es: La de enlace
+    en: The link header
+  correcta: true
+  porque:
+    es: Con la dirección MAC de destino.
+    en: With the destination MAC address.
+- texto:
+    es: Todas, de fuera adentro
+    en: All of them, from outside in
+  porque:
+    es: Un switch no abre el datagrama.
+    en: A switch does not open the datagram.
+- texto:
+    es: La de TCP
+    en: The TCP header
+  porque:
+    es: Transporte solo está en los equipos finales.
+    en: Transport is only in end systems.
+pistas:
+- es: Un switch tiene física y enlace.
+  en: A switch has physical and link.
+explicacion:
+  es: 'Un switch solo llega a la [[capa-de-enlace|capa de enlace]]: lee la cabecera de la trama y la reenvía
+    tal cual.'
+  en: 'A switch only goes up to the [[capa-de-enlace|link layer]]: it reads the frame header and forwards
+    it as it is.'

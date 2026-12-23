@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- capa-de-red
+enunciado:
+  es: ¿Qué capas tiene un router?
+  en: Which layers does a router have?
+opciones:
+- texto:
+    es: Las cinco
+    en: All five
+  porque:
+    es: Transporte y aplicación son de los equipos finales.
+    en: Transport and application belong to end systems.
+- texto:
+    es: Física, enlace y red
+    en: Physical, link and network
+  correcta: true
+  porque:
+    es: Llega hasta IP para decidir el camino.
+    en: It goes up to IP to decide the path.
+- texto:
+    es: Física y enlace
+    en: Physical and link
+  porque:
+    es: Esas son las de un switch.
+    en: Those are a switch's.
+- texto:
+    es: Red y transporte
+    en: Network and transport
+  porque:
+    es: Sin física ni enlace no podría recibir nada.
+    en: Without physical and link it could not receive anything.
+pistas:
+- es: Tiene que leer la dirección IP de destino.
+  en: It has to read the destination IP address.
+explicacion:
+  es: 'Un router tiene física, enlace y [[capa-de-red|red]]: lee la cabecera IP para elegir el enlace
+    de salida.'
+  en: 'A router has physical, link and [[capa-de-red|network]]: it reads the IP header to choose the outgoing
+    link.'

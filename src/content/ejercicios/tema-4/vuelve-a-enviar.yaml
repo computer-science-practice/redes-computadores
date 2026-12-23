@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- capa-de-transporte
+enunciado:
+  es: ¿Qué protocolo vuelve a enviar los datos que se pierden por el camino?
+  en: Which protocol sends again the data lost on the way?
+opciones:
+- texto:
+    es: TCP
+    en: TCP
+  correcta: true
+  porque:
+    es: Lo entrega todo y en orden.
+    en: It delivers everything and in order.
+- texto:
+    es: IP
+    en: IP
+  porque:
+    es: 'No promete nada: el datagrama puede perderse.'
+    en: 'It promises nothing: the datagram may be lost.'
+- texto:
+    es: UDP
+    en: UDP
+  porque:
+    es: Solo envía; no comprueba que llegue.
+    en: It just sends; it does not check that it arrives.
+- texto:
+    es: Ethernet
+    en: Ethernet
+  porque:
+    es: Solo lleva tramas de un equipo al siguiente.
+    en: It only carries frames from one machine to the next.
+pistas:
+- es: Es un protocolo de transporte.
+  en: It is a transport protocol.
+explicacion:
+  es: De los dos protocolos de la [[capa-de-transporte|capa de transporte]], TCP es el que vuelve a enviar
+    lo perdido; UDP solo envía.
+  en: Of the two [[capa-de-transporte|transport layer]] protocols, TCP is the one that resends what is
+    lost; UDP just sends.

@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sobrecarga-de-cabeceras
+- segmento
+enunciado:
+  es: Un mensaje de 2000 bytes sale por TCP, IPv4 y Ethernet, sin opciones. Cada segmento lleva como mucho
+    1460 bytes de datos. ¿Qué eficiencia tiene el envío?
+  en: A 2000-byte message is sent over TCP, IPv4 and Ethernet, without options. Each segment carries at
+    most 1460 bytes of data. What is the efficiency of the sending?
+opciones:
+- texto:
+    es: 94,88 %
+    en: 94,88 %
+  porque:
+    es: Falta la cola de Ethernet, 4 bytes en cada trama.
+    en: The Ethernet trailer is missing, 4 bytes in each frame.
+- texto:
+    es: 97,18 %
+    en: 97,18 %
+  porque:
+    es: Eso sería en una sola trama, pero 2000 bytes no caben en una.
+    en: That would be in a single frame, but 2000 bytes do not fit in one.
+- texto:
+    es: 94,52 %
+    en: 94,52 %
+  correcta: true
+  porque:
+    es: 'Dos tramas: 1518 + 598 = 2116 bytes; 2000 / 2116.'
+    en: 'Two frames: 1518 + 598 = 2116 bytes; 2000 / 2116.'
+- texto:
+    es: 96,18 %
+    en: 96,18 %
+  porque:
+    es: Es la de una trama llena; la segunda va casi vacía.
+    en: That is a full frame's; the second one is almost empty.
+pistas:
+- es: '2000 bytes no caben en un segmento: ¿cuántos hacen falta y cuánto lleva cada uno?'
+  en: '2000 bytes do not fit in one segment: how many are needed and how much does each carry?'
+explicacion:
+  es: 'Dos segmentos, de 1460 y 540 bytes, y cada uno paga sus cabeceras: 2000 / 2116 = 94,52 %. La [[sobrecarga-de-cabeceras|sobrecarga]]
+    es mayor que con tramas llenas, porque el segundo [[segmento|segmento]] es pequeño.'
+  en: 'Two segments, of 1460 and 540 bytes, and each pays its headers: 2000 / 2116 = 94,52 %. The [[sobrecarga-de-cabeceras|overhead]]
+    is larger than with full frames, because the second [[segmento|segment]] is small.'

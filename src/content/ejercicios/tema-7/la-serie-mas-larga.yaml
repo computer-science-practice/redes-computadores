@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- direccion-ipv6
+enunciado:
+  es: Abrevia lo más posible `2001:0db8:0000:0001:0000:0000:0000:0001`.
+  en: Shorten `2001:0db8:0000:0001:0000:0000:0000:0001` as much as possible.
+respuestas:
+  es:
+  - 2001:db8:0:1::1
+  en:
+  - 2001:db8:0:1::1
+pistas:
+- es: 'Hay dos series de ceros: `::` acorta más en la más larga.'
+  en: 'There are two runs of zeros: `::` shortens more on the longer one.'
+explicacion:
+  es: 'El grupo 3 es un cero suelto y los grupos 5 a 7 son tres ceros seguidos. `::` va en la serie más
+    larga, y el cero suelto queda como `0`: 2001:db8:0:1::1. Así se abrevia una [[direccion-ipv6|dirección
+    IPv6]].'
+  en: 'Group 3 is a single zero and groups 5 to 7 are three zeros in a row. `::` goes on the longer run,
+    and the single zero stays as `0`: 2001:db8:0:1::1. That is how an [[direccion-ipv6|IPv6 address]]
+    is shortened.'

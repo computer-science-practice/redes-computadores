@@ -1,0 +1,98 @@
+tipo: test
+dificultad: baja
+conceptos:
+- nat
+enunciado:
+  es: En la figura, el portátil 1 abre una página del servidor web. ¿Qué dirección de origen ve el servidor?
+  en: In the figure, laptop 1 opens a page from the web server. Which source address does the server see?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: NAT en el piso. Dos portátiles de la red de casa, 192.168.1.10 y 192.168.1.11, se unen
+      por Wi-Fi al router NAT, que tiene fuera la dirección pública 203.0.113.5. Por Internet llegan al
+      servidor web 198.51.100.10.|NAT in the flat. Two laptops on the home network, 192.168.1.10 and 192.168.1.11,
+      connect over Wi-Fi to the NAT router, which has the public address 203.0.113.5 outside. Through
+      the Internet they reach the web server 198.51.100.10.
+    equipos:
+      p1:
+        tipo: portatil
+        nombre: Portátil 1|Laptop 1
+        en:
+        - 0
+        - 0
+        nota: 192.168.1.10
+      p2:
+        tipo: portatil
+        nombre: Portátil 2|Laptop 2
+        en:
+        - 0
+        - 1.2
+        nota: 192.168.1.11
+      router:
+        tipo: router
+        nombre: Router NAT|NAT router
+        en:
+        - 0.95
+        - 0.6
+        nota: 203.0.113.5
+      internet:
+        tipo: nube
+        nombre: Internet
+        en:
+        - 1.9
+        - 0.6
+      web:
+        tipo: servidor
+        nombre: Servidor web|Web server
+        en:
+        - 2.8
+        - 0.6
+        nota: 198.51.100.10
+    enlaces:
+    - de: p1
+      a: router
+      inalambrico: true
+    - de: p2
+      a: router
+      inalambrico: true
+    - de: router
+      a: internet
+    - de: internet
+      a: web
+    zonas:
+    - nombre: Red de casa|Home network
+      equipos:
+      - p1
+      - p2
+opciones:
+- texto:
+    es: 192.168.1.1
+    en: 192.168.1.1
+  porque:
+    es: Esa sería la del router dentro de casa.
+    en: That would be the router's inside one.
+- texto:
+    es: 203.0.113.5
+    en: 203.0.113.5
+  correcta: true
+  porque:
+    es: La pública del router.
+    en: The router's public one.
+- texto:
+    es: 192.168.1.10
+    en: 192.168.1.10
+  porque:
+    es: El router la cambia al salir.
+    en: The router changes it on the way out.
+- texto:
+    es: 198.51.100.10
+    en: 198.51.100.10
+  porque:
+    es: Esa es la del propio servidor.
+    en: That is the server's own.
+pistas:
+- es: ¿Qué hace el router NAT con la dirección de origen?
+  en: What does the NAT router do with the source address?
+explicacion:
+  es: Con [[nat|NAT]], todo lo que sale de la red de casa lleva la dirección pública del router, 203.0.113.5.
+  en: With [[nat|NAT]], everything leaving the home network carries the router's public address, 203.0.113.5.

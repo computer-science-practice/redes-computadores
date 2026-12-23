@@ -1,0 +1,107 @@
+tipo: test
+dificultad: media
+conceptos:
+- tunel
+- encapsulado
+enunciado:
+  es: En la figura, el ordenador envía un datagrama IPv6 al servidor. Entre el router 1 y el router B,
+    ¿qué dirección de destino mira el router 1?
+  en: In the figure, the computer sends an IPv6 datagram to the server. Between router 1 and router B,
+    which destination address does router 1 look at?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: Un túnel. Un ordenador con IPv6 se une al router A; entre el router A y el router B hay
+      un router 1 que solo tiene IPv4; tras el router B hay un servidor con IPv6. El router A tiene la
+      dirección IPv4 192.0.2.1, y el router B, 203.0.113.9. Entre A y B, cada datagrama IPv6 va dentro
+      de uno IPv4.|A tunnel. A computer with IPv6 connects to router A; between router A and router B
+      there is a router 1 that only has IPv4; behind router B there is a server with IPv6. Router A has
+      the IPv4 address 192.0.2.1, and router B, 203.0.113.9. Between A and B, each IPv6 datagram travels
+      inside an IPv4 one.
+    equipos:
+      pc:
+        tipo: ordenador
+        nombre: Ordenador|Computer
+        en:
+        - 0
+        - 0
+        nota: 2001:db8:1::5
+      a:
+        tipo: router
+        nombre: Router A
+        en:
+        - 0.72
+        - 0
+        nota: 192.0.2.1
+      r1:
+        tipo: router
+        nombre: Router 1
+        en:
+        - 1.4
+        - 0
+        nota: Solo IPv4|IPv4 only
+      b:
+        tipo: router
+        nombre: Router B
+        en:
+        - 2.08
+        - 0
+        nota: 203.0.113.9
+      srv:
+        tipo: servidor
+        nombre: Servidor|Server
+        en:
+        - 2.8
+        - 0
+        nota: 2001:db8:2::8
+    enlaces:
+    - de: pc
+      a: a
+    - de: a
+      a: r1
+      texto: IPv4(IPv6)
+    - de: r1
+      a: b
+      texto: IPv4(IPv6)
+    - de: b
+      a: srv
+    zonas:
+    - nombre: Túnel|Tunnel
+      equipos:
+      - a
+      - r1
+      - b
+opciones:
+- texto:
+    es: 2001:db8:1::5, la del ordenador
+    en: 2001:db8:1::5, the computer's
+  porque:
+    es: Es el origen del datagrama de dentro.
+    en: It is the source of the inner datagram.
+- texto:
+    es: 203.0.113.9, la IPv4 del router B
+    en: 203.0.113.9, router B's IPv4
+  correcta: true
+  porque:
+    es: Solo ve el datagrama IPv4 de fuera.
+    en: It only sees the outer IPv4 datagram.
+- texto:
+    es: 192.0.2.1, la del router A
+    en: 192.0.2.1, router A's
+  porque:
+    es: Esa es la de origen del túnel.
+    en: That is the tunnel's source.
+- texto:
+    es: 2001:db8:2::8, la del servidor
+    en: 2001:db8:2::8, the server's
+  porque:
+    es: Va dentro, y el router 1 no habla IPv6.
+    en: It is inside, and router 1 does not speak IPv6.
+pistas:
+- es: ¿Qué cabecera va por fuera entre A y B?
+  en: Which header goes on the outside between A and B?
+explicacion:
+  es: En el [[tunel|túnel]], A [[encapsulado|encapsula]] el datagrama IPv6 en uno IPv4 de 192.0.2.1 a
+    203.0.113.9, y el router 1 solo ve ese.
+  en: In the [[tunel|tunnel]], A [[encapsulado|encapsulates]] the IPv6 datagram in an IPv4 one from 192.0.2.1
+    to 203.0.113.9, and router 1 only sees that.

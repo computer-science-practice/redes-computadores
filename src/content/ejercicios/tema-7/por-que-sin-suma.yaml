@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cabecera-ipv6
+enunciado:
+  es: ¿Por qué la cabecera de IPv6 no lleva suma de comprobación?
+  en: Why does the IPv6 header have no checksum?
+opciones:
+- texto:
+    es: Porque la comprueba el router NAT al entrar en la red de casa
+    en: Because the NAT router checks it on entering the home network
+  porque:
+    es: No depende de NAT.
+    en: It does not depend on NAT.
+- texto:
+    es: Porque la cabecera ya ocupa 40 bytes y no cabía nada más
+    en: Because the header is already 40 bytes and nothing else fitted
+  porque:
+    es: La longitud no es el motivo.
+    en: Length is not the reason.
+- texto:
+    es: Porque con IPv6 ya no hay errores en la transmisión de los bits
+    en: Because with IPv6 there are no more errors in transmitting bits
+  porque:
+    es: 'Puede haberlos igual: los detectan otras capas.'
+    en: 'They can still happen: other layers detect them.'
+- texto:
+    es: Porque ya la hacen el enlace y el transporte, y así los routers van más deprisa
+    en: Because the link and transport already do it, so routers go faster
+  correcta: true
+  porque:
+    es: En IPv4 había que recalcularla cada vez que cambiaba el contador de saltos.
+    en: In IPv4 it had to be recomputed every time the hop counter changed.
+pistas:
+- es: El límite de saltos cambia en cada router.
+  en: The hop limit changes at every router.
+explicacion:
+  es: 'Al quitarla, la [[cabecera-ipv6|cabecera de IPv6]] se procesa más deprisa: cada router resta uno
+    al límite de saltos sin tener que recalcular ninguna suma.'
+  en: 'By removing it, the [[cabecera-ipv6|IPv6 header]] is processed faster: each router subtracts one
+    from the hop limit without having to recompute any checksum.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- doble-pila
+enunciado:
+  es: Un móvil tiene una dirección IPv4 y una IPv6, y usa IPv6 con los servidores que la tienen. ¿Cómo
+    se llama esto?
+  en: A phone has an IPv4 address and an IPv6 one, and uses IPv6 with servers that have it. What is this
+    called?
+opciones:
+- texto:
+    es: Túnel
+    en: Tunnel
+  porque:
+    es: El túnel mete IPv6 dentro de IPv4.
+    en: A tunnel puts IPv6 inside IPv4.
+- texto:
+    es: NAT
+    en: NAT
+  porque:
+    es: NAT cambia direcciones y puertos.
+    en: NAT changes addresses and ports.
+- texto:
+    es: Doble pila
+    en: Dual stack
+  correcta: true
+  porque:
+    es: Habla las dos versiones.
+    en: It speaks both versions.
+- texto:
+    es: Traducción NAT64
+    en: NAT64 translation
+  porque:
+    es: Eso lo hace un equipo de frontera, no el móvil.
+    en: A border device does that, not the phone.
+pistas:
+- es: El móvil no cambia nada en los datagramas.
+  en: The phone changes nothing in the datagrams.
+explicacion:
+  es: Con [[doble-pila|doble pila]], el equipo tiene las dos versiones y elige IPv6 cuando puede.
+  en: With [[doble-pila|dual stack]], the device has both versions and picks IPv6 when it can.

@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tabla-nat
+- nat
+enunciado:
+  es: Tras el router NAT del piso, un portátil abre 3 conexiones con un servidor y un móvil, 2, todas
+    a la vez. ¿Cuántas filas tiene la tabla NAT, y cuántas direcciones de origen distintas ve el servidor?
+  en: Behind the flat's NAT router, a laptop opens 3 connections to a server and a phone opens 2, all
+    at once. How many rows does the NAT table have, and how many different source addresses does the server
+    see?
+opciones:
+- texto:
+    es: 5 filas y 2 direcciones
+    en: 5 rows and 2 addresses
+  porque:
+    es: Fuera, los dos equipos llevan la misma dirección pública.
+    en: Outside, both devices carry the same public address.
+- texto:
+    es: 2 filas y 2 direcciones
+    en: 2 rows and 2 addresses
+  porque:
+    es: La tabla va por conexión, no por equipo, y fuera solo hay una dirección.
+    en: The table goes by connection, not by device, and outside there is only one address.
+- texto:
+    es: 5 filas y 1 dirección
+    en: 5 rows and 1 address
+  correcta: true
+  porque:
+    es: Una fila por conexión, todas con la dirección pública.
+    en: One row per connection, all with the public address.
+- texto:
+    es: 2 filas y 1 dirección
+    en: 2 rows and 1 address
+  porque:
+    es: Cada conexión necesita su fila, con su puerto de fuera.
+    en: Each connection needs its own row, with its outside port.
+pistas:
+- es: ¿Qué distingue a dos conexiones del mismo equipo fuera de casa?
+  en: What tells two connections from the same device apart outside the home?
+explicacion:
+  es: 'La [[tabla-nat|tabla NAT]] tiene una fila por conexión, 3 + 2 = 5, y el servidor ve todas desde
+    la dirección pública, con 5 puertos distintos: así funciona [[nat|NAT]].'
+  en: 'The [[tabla-nat|NAT table]] has one row per connection, 3 + 2 = 5, and the server sees them all
+    from the public address, with 5 different ports: that is how [[nat|NAT]] works.'

@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- direccion-ipv6
+enunciado:
+  es: ¿Cuántos grupos de ceros representa `::` en `2001:db8::7:0:1`?
+  en: How many zero groups does `::` stand for in `2001:db8::7:0:1`?
+respuestas:
+  es:
+  - '3'
+  - 3 grupos
+  en:
+  - '3'
+  - 3 groups
+pistas:
+- es: Cuenta los grupos que se ven, incluido el `0`.
+  en: Count the groups you can see, including the `0`.
+explicacion:
+  es: 'Se ven cinco grupos: 2001, db8, 7, 0 y 1. Hasta ocho faltan 3, que son los de `::`. El `0` es un
+    grupo escrito, no parte de `::`.'
+  en: 'Five groups can be seen: 2001, db8, 7, 0 and 1. Up to eight, 3 are missing, which are those of
+    `::`. The `0` is a written group, not part of `::`.'

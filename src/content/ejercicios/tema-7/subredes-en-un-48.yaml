@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- direccion-ipv6
+- subred
+- cidr
+enunciado:
+  es: Una organización recibe el bloque IPv6 `2001:db8:ab::/48` y lo parte en subredes `/64`. ¿Cuántas
+    subredes le salen?
+  en: An organisation receives the IPv6 block `2001:db8:ab::/48` and splits it into `/64` subnets. How
+    many subnets does it get?
+respuestas:
+  es:
+  - '65536'
+  - 65536 subredes
+  en:
+  - '65536'
+  - 65536 subnets
+pistas:
+- es: Cuenta los bits que hay entre el 48 y el 64.
+  en: Count the bits between 48 and 64.
+explicacion:
+  es: 'De /48 a /64 hay 16 bits más de red: 2¹⁶ = 65536 [[subred|subredes]], cada una con 2⁶⁴ direcciones.
+    Los prefijos de una [[direccion-ipv6|dirección IPv6]] funcionan como en [[cidr|CIDR]].'
+  en: 'From /48 to /64 there are 16 more network bits: 2¹⁶ = 65536 [[subred|subnets]], each with 2⁶⁴ addresses.
+    Prefixes in an [[direccion-ipv6|IPv6 address]] work as in [[cidr|CIDR]].'

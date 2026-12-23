@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- direcciones-privadas
+enunciado:
+  es: ¿Cuál de estas direcciones es privada?
+  en: Which of these addresses is private?
+opciones:
+- texto:
+    es: 192.169.0.1
+    en: 192.169.0.1
+  porque:
+    es: El bloque privado es 192.168, no 192.169.
+    en: The private block is 192.168, not 192.169.
+- texto:
+    es: 11.0.0.1
+    en: 11.0.0.1
+  porque:
+    es: El bloque privado es 10.0.0.0/8, no 11.
+    en: The private block is 10.0.0.0/8, not 11.
+- texto:
+    es: 172.32.0.1
+    en: 172.32.0.1
+  porque:
+    es: El bloque privado de 172 acaba en 172.31.
+    en: The private 172 block ends at 172.31.
+- texto:
+    es: 192.168.4.20
+    en: 192.168.4.20
+  correcta: true
+  porque:
+    es: Está en 192.168.0.0/16.
+    en: It is in 192.168.0.0/16.
+pistas:
+- es: Los bloques son 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16.
+  en: The blocks are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16.
+explicacion:
+  es: Solo 192.168.4.20 está en uno de los tres bloques de [[direcciones-privadas|direcciones privadas]].
+  en: Only 192.168.4.20 is in one of the three [[direcciones-privadas|private address]] blocks.

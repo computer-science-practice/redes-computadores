@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- direccion-ipv6
+enunciado:
+  es: ¿Cuál de estas no es una forma válida de escribir `2001:0db8:0000:0000:0005:0000:0000:0001`?
+  en: Which of these is not a valid way to write `2001:0db8:0000:0000:0005:0000:0000:0001`?
+opciones:
+- texto:
+    es: 2001:db8::5::1
+    en: 2001:db8::5::1
+  correcta: true
+  porque:
+    es: Usa `::` dos veces.
+    en: It uses `::` twice.
+- texto:
+    es: 2001:db8:0:0:5:0:0:1
+    en: 2001:db8:0:0:5:0:0:1
+  porque:
+    es: 'Es válida: sin `::`, solo sin ceros a la izquierda.'
+    en: 'It is valid: no `::`, just no leading zeros.'
+- texto:
+    es: 2001:db8::5:0:0:1
+    en: 2001:db8::5:0:0:1
+  porque:
+    es: 'Es válida: `::` una vez.'
+    en: 'It is valid: `::` once.'
+- texto:
+    es: 2001:db8:0:0:5::1
+    en: 2001:db8:0:0:5::1
+  porque:
+    es: 'Es válida: `::` una vez.'
+    en: 'It is valid: `::` once.'
+pistas:
+- es: ¿Cuántas veces se puede usar `::`?
+  en: How many times can `::` be used?
+explicacion:
+  es: Con `::` dos veces, no se sabe si son 1 y 3 grupos, 2 y 2 o 3 y 1. En una [[direccion-ipv6|dirección
+    IPv6]], `::` va una sola vez.
+  en: With `::` twice, it is not clear whether it is 1 and 3 groups, 2 and 2, or 3 and 1. In an [[direccion-ipv6|IPv6
+    address]], `::` goes only once.

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- direcciones-ipv6-especiales
+enunciado:
+  es: ¿Cuál de estas direcciones IPv6 podría tener un servidor web al que se llega desde cualquier parte
+    de Internet?
+  en: Which of these IPv6 addresses could a web server reachable from anywhere on the Internet have?
+opciones:
+- texto:
+    es: 2001:db8::5
+    en: 2001:db8::5
+  porque:
+    es: Empieza por 2, pero 2001:db8::/32 es de documentación.
+    en: It starts with 2, but 2001:db8::/32 is for documentation.
+- texto:
+    es: ::1
+    en: ::1
+  porque:
+    es: Es el propio equipo.
+    en: It is the device itself.
+- texto:
+    es: fe80::5
+    en: fe80::5
+  porque:
+    es: 'Es de enlace local: solo sirve en su enlace.'
+    en: 'It is link-local: it only works on its link.'
+- texto:
+    es: 2a00:1450::5
+    en: 2a00:1450::5
+  correcta: true
+  porque:
+    es: Está en 2000::/3, el de las globales.
+    en: It is in 2000::/3, the global one.
+pistas:
+- es: Una de ellas empieza por 2 y aun así no vale.
+  en: One of them starts with 2 and still does not work.
+explicacion:
+  es: De las [[direcciones-ipv6-especiales|direcciones IPv6 especiales]], solo las de 2000::/3 se usan
+    en Internet, y dentro de ese bloque, 2001:db8::/32 está reservado para documentación.
+  en: Of the [[direcciones-ipv6-especiales|special IPv6 addresses]], only 2000::/3 ones are used on the
+    Internet, and inside that block, 2001:db8::/32 is reserved for documentation.

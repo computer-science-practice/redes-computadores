@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- direcciones-privadas
+enunciado:
+  es: Miles de redes de casa usan a la vez `192.168.1.0/24`. ¿Por qué no se estorban?
+  en: Thousands of home networks use `192.168.1.0/24` at the same time. Why do they not get in each other's
+    way?
+opciones:
+- texto:
+    es: Porque cada operador les da un /24 distinto
+    en: Because each operator gives them a different /24
+  porque:
+    es: Todas usan el mismo bloque.
+    en: They all use the same block.
+- texto:
+    es: Porque los routers de Internet eligen el prefijo más largo
+    en: Because Internet routers pick the longest prefix
+  porque:
+    es: No tienen ninguna fila para esos bloques.
+    en: They have no row at all for those blocks.
+- texto:
+    es: Porque DHCP evita que dos casas tengan la misma
+    en: Because DHCP stops two homes from having the same one
+  porque:
+    es: DHCP solo reparte dentro de cada red.
+    en: DHCP only hands out inside each network.
+- texto:
+    es: Porque esos bloques no se anuncian en Internet, y no salen de cada red
+    en: Because those blocks are not announced on the Internet, and do not leave each network
+  correcta: true
+  porque:
+    es: Ningún router de Internet tiene fila para ellos.
+    en: No Internet router has a row for them.
+pistas:
+- es: ¿Qué pasa con un datagrama con destino privado fuera de su red?
+  en: What happens to a datagram with a private destination outside its network?
+explicacion:
+  es: Las [[direcciones-privadas|direcciones privadas]] no se anuncian, así que solo sirven dentro de
+    cada red y se pueden repetir.
+  en: '[[direcciones-privadas|Private addresses]] are not announced, so they only work inside each network
+    and can be repeated.'

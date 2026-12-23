@@ -1,0 +1,66 @@
+tipo: test
+dificultad: media
+conceptos:
+- tabla-nat
+- nat
+enunciado:
+  es: 'Esta es la tabla NAT del router del piso. Llega un datagrama para `203.0.113.5`, puerto 40 002.
+    ¿A quién se lo entrega?
+
+
+    | Dentro | Fuera |
+
+    |---|---|
+
+    | `192.168.1.10`, puerto 51 000 | `203.0.113.5`, puerto 40 001 |
+
+    | `192.168.1.11`, puerto 51 000 | `203.0.113.5`, puerto 40 002 |
+
+    | `192.168.1.10`, puerto 51 003 | `203.0.113.5`, puerto 40 003 |'
+  en: 'This is the NAT table of the flat''s router. A datagram arrives for `203.0.113.5`, port 40,002.
+    Whom does it deliver it to?
+
+
+    | Inside | Outside |
+
+    |---|---|
+
+    | `192.168.1.10`, port 51,000 | `203.0.113.5`, port 40,001 |
+
+    | `192.168.1.11`, port 51,000 | `203.0.113.5`, port 40,002 |
+
+    | `192.168.1.10`, port 51,003 | `203.0.113.5`, port 40,003 |'
+opciones:
+- texto:
+    es: A 192.168.1.11, puerto 51 000
+    en: To 192.168.1.11, port 51,000
+  correcta: true
+  porque:
+    es: Es la fila del puerto de fuera 40 002.
+    en: It is the row for outside port 40,002.
+- texto:
+    es: A todos los equipos de la red de casa
+    en: To every device on the home network
+  porque:
+    es: La tabla dice uno solo.
+    en: The table says only one.
+- texto:
+    es: A 192.168.1.10, puerto 51 003
+    en: To 192.168.1.10, port 51,003
+  porque:
+    es: Esa conexión salió por el 40 003.
+    en: That connection went out on 40,003.
+- texto:
+    es: A 192.168.1.10, puerto 51 000
+    en: To 192.168.1.10, port 51,000
+  porque:
+    es: Esa conexión salió por el 40 001.
+    en: That connection went out on 40,001.
+pistas:
+- es: Busca la fila por el puerto de fuera.
+  en: Look up the row by the outside port.
+explicacion:
+  es: La [[tabla-nat|tabla NAT]] lleva el puerto de fuera 40 002 a 192.168.1.11, puerto 51 000. Que dos
+    filas tengan el mismo puerto de dentro no importa.
+  en: The [[tabla-nat|NAT table]] maps outside port 40,002 to 192.168.1.11, port 51,000. That two rows
+    share the same inside port does not matter.

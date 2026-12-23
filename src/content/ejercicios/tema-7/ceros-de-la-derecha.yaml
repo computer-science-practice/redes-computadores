@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- direccion-ipv6
+enunciado:
+  es: ¿Cuál es la forma abreviada de `2001:0db8:4200:0000:0000:0000:0000:0001`?
+  en: What is the short form of `2001:0db8:4200:0000:0000:0000:0000:0001`?
+opciones:
+- texto:
+    es: 2001:db8:42::1
+    en: 2001:db8:42::1
+  porque:
+    es: '`4200` no es `42`: los ceros de la derecha cuentan.'
+    en: '`4200` is not `42`: trailing zeros count.'
+- texto:
+    es: 2001:db8:4200::1
+    en: 2001:db8:4200::1
+  correcta: true
+  porque:
+    es: Solo se quitan los ceros de la izquierda.
+    en: Only leading zeros are dropped.
+- texto:
+    es: 2001:db8:42:0:0:0:0:1
+    en: 2001:db8:42:0:0:0:0:1
+  porque:
+    es: '`4200` no es `42`.'
+    en: '`4200` is not `42`.'
+- texto:
+    es: 2001:db8:4200:1
+    en: 2001:db8:4200:1
+  porque:
+    es: 'Faltan grupos y no hay `::`: serían cuatro grupos.'
+    en: 'Groups are missing and there is no `::`: it would be four groups.'
+pistas:
+- es: '`0db8` es `db8` porque el cero está a la izquierda.'
+  en: '`0db8` is `db8` because the zero is on the left.'
+explicacion:
+  es: 'Quitar ceros de la derecha cambia el número: `4200` y `0042` son distintos. La [[direccion-ipv6|dirección]]
+    queda 2001:db8:4200::1.'
+  en: 'Dropping zeros on the right changes the number: `4200` and `0042` are different. The [[direccion-ipv6|address]]
+    becomes 2001:db8:4200::1.'

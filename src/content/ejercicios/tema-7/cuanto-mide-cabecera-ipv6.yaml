@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- cabecera-ipv6
+enunciado:
+  es: ¿Cuántos bytes mide la cabecera principal de IPv6?
+  en: How many bytes is the main IPv6 header?
+respuestas:
+  es:
+  - '40'
+  - 40 bytes
+  - 40 B
+  en:
+  - '40'
+  - 40 bytes
+  - 40 B
+pistas:
+- es: Siempre mide lo mismo; solo las direcciones ya son 32 bytes.
+  en: It is always the same size; the addresses alone are 32 bytes.
+explicacion:
+  es: 'La [[cabecera-ipv6|cabecera de IPv6]] mide siempre 40 bytes: 32 de las dos direcciones y 8 del
+    resto.'
+  en: 'The [[cabecera-ipv6|IPv6 header]] is always 40 bytes: 32 for the two addresses and 8 for the rest.'

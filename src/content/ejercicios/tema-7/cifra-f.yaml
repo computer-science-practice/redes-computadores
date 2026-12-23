@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- direccion-ipv6
+enunciado:
+  es: ¿Cuánto es la cifra hexadecimal `f` en binario?
+  en: What is the hexadecimal digit `f` in binary?
+respuestas:
+  es:
+  - '1111'
+  en:
+  - '1111'
+pistas:
+- es: '`f` vale 15.'
+  en: '`f` is worth 15.'
+explicacion:
+  es: '`f` = 15 = 8 + 4 + 2 + 1 = 1111. Cada cifra hexadecimal son 4 bits, y cuatro cifras hacen un grupo
+    de 16 en una [[direccion-ipv6|dirección IPv6]].'
+  en: '`f` = 15 = 8 + 4 + 2 + 1 = 1111. Each hexadecimal digit is 4 bits, and four digits make a 16-bit
+    group in an [[direccion-ipv6|IPv6 address]].'

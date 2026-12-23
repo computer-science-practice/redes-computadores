@@ -1,0 +1,48 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tabla-nat
+- nat
+enunciado:
+  es: 'El router NAT del piso, con dirección pública `203.0.113.5`, da los puertos de fuera por orden,
+    desde el 40 001. Abren conexiones, en este orden: 192.168.1.10 desde el 51 000, 192.168.1.11 desde
+    el 49 152, 192.168.1.10 desde el 51 001 y 192.168.1.12 desde el 51 000. Llega una respuesta para el
+    puerto 40 004. ¿A quién va?'
+  en: 'The flat''s NAT router, with public address `203.0.113.5`, hands out outside ports in order, starting
+    from 40,001. Connections are opened, in this order: 192.168.1.10 from 51,000, 192.168.1.11 from 49,152,
+    192.168.1.10 from 51,001 and 192.168.1.12 from 51,000. A reply arrives for port 40,004. Whom is it
+    for?'
+opciones:
+- texto:
+    es: 192.168.1.10, puerto 51 000
+    en: 192.168.1.10, port 51,000
+  porque:
+    es: Esa salió por el 40 001; tiene el mismo puerto de dentro, pero otro equipo.
+    en: That went out on 40,001; same inside port, but another device.
+- texto:
+    es: 192.168.1.11, puerto 49 152
+    en: 192.168.1.11, port 49,152
+  porque:
+    es: Esa salió por el 40 002.
+    en: That went out on 40,002.
+- texto:
+    es: 192.168.1.10, puerto 51 001
+    en: 192.168.1.10, port 51,001
+  porque:
+    es: Esa salió por el 40 003.
+    en: That went out on 40,003.
+- texto:
+    es: 192.168.1.12, puerto 51 000
+    en: 192.168.1.12, port 51,000
+  correcta: true
+  porque:
+    es: 'Es la cuarta conexión: 40 004.'
+    en: 'It is the fourth connection: 40,004.'
+pistas:
+- es: 'Escribe la tabla: una fila por conexión, con 40 001, 40 002…'
+  en: 'Write the table: one row per connection, with 40,001, 40,002…'
+explicacion:
+  es: 'La [[tabla-nat|tabla NAT]] queda: 192.168.1.10:51000 → 40 001; 192.168.1.11:49152 → 40 002; 192.168.1.10:51001
+    → 40 003; 192.168.1.12:51000 → 40 004. El 40 004 es de 192.168.1.12:51000.'
+  en: 'The [[tabla-nat|NAT table]] is: 192.168.1.10:51000 → 40,001; 192.168.1.11:49152 → 40,002; 192.168.1.10:51001
+    → 40,003; 192.168.1.12:51000 → 40,004. 40,004 belongs to 192.168.1.12:51000.'

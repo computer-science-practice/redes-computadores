@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- nat
+enunciado:
+  es: Un datagrama sale de la red de casa a Internet por un router NAT. ¿Qué cambia el router?
+  en: A datagram leaves the home network for the Internet through a NAT router. What does the router change?
+opciones:
+- texto:
+    es: La dirección y el puerto de origen
+    en: The source address and port
+  correcta: true
+  porque:
+    es: Pone su dirección pública y un puerto suyo.
+    en: It puts its public address and a port of its own.
+- texto:
+    es: La dirección y el puerto de destino
+    en: The destination address and port
+  porque:
+    es: El destino es el servidor, y no cambia al salir.
+    en: The destination is the server, and it does not change on the way out.
+- texto:
+    es: 'Nada: solo lo reenvía'
+    en: 'Nothing: it just forwards it'
+  porque:
+    es: Una dirección privada no puede salir a Internet.
+    en: A private address cannot go out to the Internet.
+- texto:
+    es: Solo la dirección de origen
+    en: Only the source address
+  porque:
+    es: Cambia también el puerto, para distinguir a los equipos.
+    en: It changes the port too, to tell the devices apart.
+pistas:
+- es: Las respuestas tienen que volver al router.
+  en: The replies have to come back to the router.
+explicacion:
+  es: '[[nat|NAT]] cambia la dirección de origen privada por la pública y el [[puerto|puerto]] de origen
+    por uno suyo; al volver, lo deshace.'
+  en: '[[nat|NAT]] replaces the private source address with the public one and the source [[puerto|port]]
+    with one of its own; on the way back, it undoes it.'

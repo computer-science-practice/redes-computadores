@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tunel
+- doble-pila
+enunciado:
+  es: Dos sedes de una empresa tienen redes solo IPv6, y el único operador que las une solo tiene IPv4.
+    ¿Qué conviene para que se comuniquen por IPv6?
+  en: Two sites of a company have IPv6-only networks, and the only operator joining them only has IPv4.
+    What is best for them to talk over IPv6?
+opciones:
+- texto:
+    es: Doble pila en los equipos de las sedes
+    en: Dual stack on the sites' devices
+  porque:
+    es: Seguiría sin haber IPv6 en el operador.
+    en: There would still be no IPv6 at the operator.
+- texto:
+    es: NAT con direcciones privadas en cada sede
+    en: NAT with private addresses at each site
+  porque:
+    es: Eso es IPv4, y no lleva IPv6 al otro lado.
+    en: That is IPv4, and it does not carry IPv6 to the other side.
+- texto:
+    es: 'Nada: IPv6 cruza cualquier red IPv4'
+    en: 'Nothing: IPv6 crosses any IPv4 network'
+  porque:
+    es: Un router solo IPv4 no entiende IPv6.
+    en: An IPv4-only router does not understand IPv6.
+- texto:
+    es: Un túnel entre los routers de las dos sedes
+    en: A tunnel between the two sites' routers
+  correcta: true
+  porque:
+    es: El operador solo verá datagramas IPv4.
+    en: The operator will only see IPv4 datagrams.
+pistas:
+- es: El tramo del medio solo entiende IPv4.
+  en: The middle stretch only understands IPv4.
+explicacion:
+  es: Un [[tunel|túnel]] mete IPv6 en IPv4 por el tramo que no tiene IPv6; la [[doble-pila|doble pila]]
+    solo sirve donde las dos versiones llegan.
+  en: A [[tunel|tunnel]] puts IPv6 inside IPv4 across the stretch without IPv6; [[doble-pila|dual stack]]
+    only helps where both versions reach.

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- problemas-de-nat
+- nat
+enunciado:
+  es: La caja del operador de una casa tiene fuera la dirección `100.72.14.3`. ¿Qué quiere decir?
+  en: The operator's box in a home has the outside address `100.72.14.3`. What does it mean?
+opciones:
+- texto:
+    es: Que es una dirección de documentación
+    en: That it is a documentation address
+  porque:
+    es: Las de documentación son otros bloques.
+    en: Documentation addresses are other blocks.
+- texto:
+    es: Que la casa está tras otro NAT, el del operador
+    en: That the home is behind another NAT, the operator's
+  correcta: true
+  porque:
+    es: 100.64.0.0/10 es para CGNAT.
+    en: 100.64.0.0/10 is for CGNAT.
+- texto:
+    es: Que la casa tiene una dirección pública normal
+    en: That the home has an ordinary public address
+  porque:
+    es: Ese bloque está reservado para el NAT del operador.
+    en: That block is reserved for the operator's NAT.
+- texto:
+    es: Que la caja no ha conseguido dirección por DHCP
+    en: That the box did not get an address by DHCP
+  porque:
+    es: Eso sería 169.254.0.0/16.
+    en: That would be 169.254.0.0/16.
+pistas:
+- es: 100.72 está entre 100.64 y 100.127.
+  en: 100.72 is between 100.64 and 100.127.
+explicacion:
+  es: '`100.64.0.0/10` va de 100.64.0.0 a 100.127.255.255 y lo usa el NAT de operador (CGNAT): la red
+    de casa queda tras dos [[nat|NAT]], uno de los [[problemas-de-nat|problemas]] que eso trae.'
+  en: '`100.64.0.0/10` goes from 100.64.0.0 to 100.127.255.255 and is used by carrier-grade NAT (CGNAT):
+    the home network sits behind two [[nat|NATs]], one of the [[problemas-de-nat|problems]] that brings.'

@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- tunel
+- cabecera-ipv6
+- sobrecarga-de-cabeceras
+enunciado:
+  es: Un segmento TCP con 1000 bytes de datos (y 20 de cabecera) va en un datagrama IPv6 por un túnel
+    sobre IPv4, sin opciones. ¿Cuántos bytes mide el datagrama IPv4 que cruza el túnel?
+  en: A TCP segment with 1000 bytes of data (and a 20-byte header) travels in an IPv6 datagram through
+    a tunnel over IPv4, with no options. How many bytes is the IPv4 datagram crossing the tunnel?
+respuestas:
+  es:
+  - '1080'
+  - 1080 bytes
+  - 1080 B
+  en:
+  - '1080'
+  - 1080 bytes
+  - 1080 B
+pistas:
+- es: 'Suma las tres cabeceras: TCP, IPv6 y la IPv4 de fuera.'
+  en: 'Add up the three headers: TCP, IPv6 and the outer IPv4.'
+explicacion:
+  es: 1000 + 20 (TCP) + 40 (IPv6) + 20 (IPv4) = 1080 bytes. El [[tunel|túnel]] añade una [[sobrecarga-de-cabeceras|cabecera]]
+    más, la IPv4, a la de 40 bytes de la [[cabecera-ipv6|cabecera de IPv6]].
+  en: 1000 + 20 (TCP) + 40 (IPv6) + 20 (IPv4) = 1080 bytes. The [[tunel|tunnel]] adds one more [[sobrecarga-de-cabeceras|header]],
+    the IPv4 one, to the 40-byte [[cabecera-ipv6|IPv6 header]].

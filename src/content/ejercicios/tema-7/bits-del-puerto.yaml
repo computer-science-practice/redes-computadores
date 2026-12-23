@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- puerto
+enunciado:
+  es: ¿Cuántos bits tiene un número de puerto?
+  en: How many bits does a port number have?
+respuestas:
+  es:
+  - '16'
+  - 16 bits
+  en:
+  - '16'
+  - 16 bits
+pistas:
+- es: El mayor puerto es 65 535.
+  en: The largest port is 65,535.
+explicacion:
+  es: 'Un [[puerto|puerto]] tiene 16 bits: de 0 a 2¹⁶ − 1 = 65 535.'
+  en: 'A [[puerto|port]] has 16 bits: from 0 to 2¹⁶ − 1 = 65,535.'

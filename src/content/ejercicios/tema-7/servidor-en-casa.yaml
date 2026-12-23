@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- problemas-de-nat
+enunciado:
+  es: En el piso quieren tener un servidor de juegos en `192.168.1.20`, puerto 25 565, al que se conecten
+    amigos de fuera. ¿Qué hay que hacer en el router?
+  en: In the flat they want to run a game server on `192.168.1.20`, port 25,565, that friends from outside
+    can connect to. What has to be done on the router?
+opciones:
+- texto:
+    es: 'Nada: NAT ya entrega todo lo que llega'
+    en: 'Nothing: NAT already delivers everything that arrives'
+  porque:
+    es: Sin fila, lo que llega se descarta.
+    en: Without a row, what arrives is dropped.
+- texto:
+    es: 'Una fila fija: el puerto 25 565, a 192.168.1.20'
+    en: 'A fixed row: port 25,565, to 192.168.1.20'
+  correcta: true
+  porque:
+    es: Es el reenvío de puertos.
+    en: It is port forwarding.
+- texto:
+    es: Darle al servidor una dirección del bloque 100.64.0.0/10
+    en: Give the server an address from the 100.64.0.0/10 block
+  porque:
+    es: Ese bloque es del NAT del operador.
+    en: That block belongs to the operator's NAT.
+- texto:
+    es: Quitarle la puerta de enlace al servidor de juegos
+    en: Remove the game server's default gateway
+  porque:
+    es: Así no podría ni contestar.
+    en: Then it could not even reply.
+pistas:
+- es: Las conexiones empiezan fuera.
+  en: The connections start outside.
+explicacion:
+  es: 'El reenvío de puertos es la solución a uno de los [[problemas-de-nat|problemas de NAT]]: una fila
+    de la tabla que no depende de que la conexión empiece dentro.'
+  en: 'Port forwarding is the fix for one of the [[problemas-de-nat|problems with NAT]]: a table row that
+    does not depend on the connection starting inside.'

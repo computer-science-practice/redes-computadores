@@ -1,0 +1,66 @@
+tipo: test
+dificultad: media
+conceptos:
+- problemas-de-nat
+- tabla-nat
+enunciado:
+  es: 'Con la misma tabla, llega un datagrama de fuera para `203.0.113.5`, puerto 40 007. ¿Qué hace el
+    router?
+
+
+    | Dentro | Fuera |
+
+    |---|---|
+
+    | `192.168.1.10`, puerto 51 000 | `203.0.113.5`, puerto 40 001 |
+
+    | `192.168.1.11`, puerto 51 000 | `203.0.113.5`, puerto 40 002 |
+
+    | `192.168.1.10`, puerto 51 003 | `203.0.113.5`, puerto 40 003 |'
+  en: 'With the same table, a datagram from outside arrives for `203.0.113.5`, port 40,007. What does
+    the router do?
+
+
+    | Inside | Outside |
+
+    |---|---|
+
+    | `192.168.1.10`, port 51,000 | `203.0.113.5`, port 40,001 |
+
+    | `192.168.1.11`, port 51,000 | `203.0.113.5`, port 40,002 |
+
+    | `192.168.1.10`, port 51,003 | `203.0.113.5`, port 40,003 |'
+opciones:
+- texto:
+    es: Lo entrega al último equipo que conectó
+    en: It delivers it to the last device that connected
+  porque:
+    es: No hay ninguna regla así.
+    en: There is no such rule.
+- texto:
+    es: Lo envía a todos los equipos de dentro
+    en: It sends it to every inside device
+  porque:
+    es: NAT no reparte a todos.
+    en: NAT does not hand it to everyone.
+- texto:
+    es: Lo descarta, porque no sabe a quién darlo
+    en: It drops it, because it does not know whom to give it to
+  correcta: true
+  porque:
+    es: No hay fila para ese puerto.
+    en: There is no row for that port.
+- texto:
+    es: Añade una fila nueva para él
+    en: It adds a new row for it
+  porque:
+    es: Las filas se crean con lo que sale, no con lo que entra.
+    en: Rows are created by what goes out, not by what comes in.
+pistas:
+- es: Las filas nacen cuando un equipo de dentro abre una conexión.
+  en: Rows are born when an inside device opens a connection.
+explicacion:
+  es: 'Es uno de los [[problemas-de-nat|problemas de NAT]]: lo que llega a un puerto que no está en la
+    [[tabla-nat|tabla]] se descarta, y desde fuera no se llega a nadie.'
+  en: 'It is one of the [[problemas-de-nat|problems with NAT]]: what arrives at a port not in the [[tabla-nat|table]]
+    is dropped, and nobody can be reached from outside.'

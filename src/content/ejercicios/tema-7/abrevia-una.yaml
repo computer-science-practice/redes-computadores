@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- direccion-ipv6
+enunciado:
+  es: Abrevia lo más posible la dirección `2001:0db8:00a0:0000:0000:0000:0000:0001`.
+  en: Shorten the address `2001:0db8:00a0:0000:0000:0000:0000:0001` as much as possible.
+respuestas:
+  es:
+  - 2001:db8:a0::1
+  en:
+  - 2001:db8:a0::1
+pistas:
+- es: Quita los ceros de la izquierda de cada grupo y cambia la serie de grupos a cero por `::`.
+  en: Drop the leading zeros of each group and replace the run of zero groups with `::`.
+explicacion:
+  es: '`0db8` es `db8`, `00a0` es `a0`, `0001` es `1`, y los cinco grupos a cero se cambian por `::`:
+    2001:db8:a0::1. Así se abrevia una [[direccion-ipv6|dirección IPv6]].'
+  en: '`0db8` is `db8`, `00a0` is `a0`, `0001` is `1`, and the five zero groups are replaced with `::`:
+    2001:db8:a0::1. That is how an [[direccion-ipv6|IPv6 address]] is shortened.'

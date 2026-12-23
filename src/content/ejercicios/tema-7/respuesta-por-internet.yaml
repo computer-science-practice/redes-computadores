@@ -1,0 +1,108 @@
+tipo: test
+dificultad: alta
+conceptos:
+- nat
+- tabla-nat
+- puerto
+enunciado:
+  es: En la figura, los dos portátiles se conectan al servidor web desde su puerto 51 000; el router da
+    el 40 001 al portátil 1 y el 40 002 al portátil 2. El servidor contesta al portátil 2. Entre Internet
+    y el router, ¿qué destino lleva la respuesta?
+  en: In the figure, both laptops connect to the web server from their port 51,000; the router gives 40,001
+    to laptop 1 and 40,002 to laptop 2. The server replies to laptop 2. Between the Internet and the router,
+    which destination does the reply carry?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: NAT en el piso. Dos portátiles de la red de casa, 192.168.1.10 y 192.168.1.11, se unen
+      por Wi-Fi al router NAT, que tiene fuera la dirección pública 203.0.113.5. Por Internet llegan al
+      servidor web 198.51.100.10.|NAT in the flat. Two laptops on the home network, 192.168.1.10 and 192.168.1.11,
+      connect over Wi-Fi to the NAT router, which has the public address 203.0.113.5 outside. Through
+      the Internet they reach the web server 198.51.100.10.
+    equipos:
+      p1:
+        tipo: portatil
+        nombre: Portátil 1|Laptop 1
+        en:
+        - 0
+        - 0
+        nota: 192.168.1.10
+      p2:
+        tipo: portatil
+        nombre: Portátil 2|Laptop 2
+        en:
+        - 0
+        - 1.2
+        nota: 192.168.1.11
+      router:
+        tipo: router
+        nombre: Router NAT|NAT router
+        en:
+        - 0.95
+        - 0.6
+        nota: 203.0.113.5
+      internet:
+        tipo: nube
+        nombre: Internet
+        en:
+        - 1.9
+        - 0.6
+      web:
+        tipo: servidor
+        nombre: Servidor web|Web server
+        en:
+        - 2.8
+        - 0.6
+        nota: 198.51.100.10
+    enlaces:
+    - de: p1
+      a: router
+      inalambrico: true
+    - de: p2
+      a: router
+      inalambrico: true
+    - de: router
+      a: internet
+    - de: internet
+      a: web
+    zonas:
+    - nombre: Red de casa|Home network
+      equipos:
+      - p1
+      - p2
+opciones:
+- texto:
+    es: 203.0.113.5, puerto 40 002
+    en: 203.0.113.5, port 40,002
+  correcta: true
+  porque:
+    es: El servidor contesta a lo que vio.
+    en: The server replies to what it saw.
+- texto:
+    es: 192.168.1.11, puerto 51 000
+    en: 192.168.1.11, port 51,000
+  porque:
+    es: Eso lo pone el router después, ya dentro de casa.
+    en: The router puts that later, inside the home.
+- texto:
+    es: 203.0.113.5, puerto 51 000
+    en: 203.0.113.5, port 51,000
+  porque:
+    es: El servidor nunca vio el puerto de dentro.
+    en: The server never saw the inside port.
+- texto:
+    es: 203.0.113.5, puerto 40 001
+    en: 203.0.113.5, port 40,001
+  porque:
+    es: Ese es el del portátil 1.
+    en: That is laptop 1's.
+pistas:
+- es: El servidor solo conoce lo que salió del router.
+  en: The server only knows what left the router.
+explicacion:
+  es: 'El servidor ve la conexión como 203.0.113.5:40 002 y contesta ahí. Al llegar, el router mira la
+    [[tabla-nat|tabla]] y cambia el destino por 192.168.1.11:51 000: así funciona [[nat|NAT]] con los
+    [[puerto|puertos]].'
+  en: 'The server sees the connection as 203.0.113.5:40,002 and replies there. On arrival, the router
+    looks at the [[tabla-nat|table]] and replaces the destination with 192.168.1.11:51,000: that is how
+    [[nat|NAT]] works with [[puerto|ports]].'

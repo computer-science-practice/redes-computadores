@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- cabecera-ipv6
+enunciado:
+  es: Un datagrama IPv6 sale con límite de saltos 64 y cruza 5 routers hasta su destino. ¿Con qué límite
+    de saltos llega?
+  en: An IPv6 datagram leaves with hop limit 64 and crosses 5 routers to its destination. What hop limit
+    does it arrive with?
+respuestas:
+  es:
+  - '59'
+  en:
+  - '59'
+pistas:
+- es: Cada router resta uno.
+  en: Each router subtracts one.
+explicacion:
+  es: 64 − 5 = 59. El límite de saltos de la [[cabecera-ipv6|cabecera de IPv6]] es el contador que usa
+    traceroute.
+  en: 64 − 5 = 59. The hop limit in the [[cabecera-ipv6|IPv6 header]] is the counter traceroute uses.

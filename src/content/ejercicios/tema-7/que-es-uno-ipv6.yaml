@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- direcciones-ipv6-especiales
+enunciado:
+  es: ¿Qué es la dirección IPv6 `::1`?
+  en: What is the IPv6 address `::1`?
+opciones:
+- texto:
+    es: La primera dirección de Internet
+    en: The first address on the Internet
+  porque:
+    es: No sale del equipo.
+    en: It does not leave the device.
+- texto:
+    es: La puerta de enlace de la subred
+    en: The subnet's default gateway
+  porque:
+    es: No tiene que ver con el router.
+    en: It has nothing to do with the router.
+- texto:
+    es: El propio equipo, como 127.0.0.1 en IPv4
+    en: The device itself, like 127.0.0.1 in IPv4
+  correcta: true
+  porque:
+    es: Es el loopback de IPv6.
+    en: It is IPv6's loopback.
+- texto:
+    es: La difusión de la subred
+    en: The subnet's broadcast
+  porque:
+    es: IPv6 no tiene difusión.
+    en: IPv6 has no broadcast.
+pistas:
+- es: Son 127 ceros y un 1.
+  en: It is 127 zeros and a 1.
+explicacion:
+  es: '`::1` es el *loopback*, una de las [[direcciones-ipv6-especiales|direcciones IPv6 especiales]].'
+  en: '`::1` is the *loopback*, one of the [[direcciones-ipv6-especiales|special IPv6 addresses]].'

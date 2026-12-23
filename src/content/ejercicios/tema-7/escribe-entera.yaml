@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- direccion-ipv6
+enunciado:
+  es: Escribe `2001:db8::a:0` entera, con los ocho grupos de cuatro cifras.
+  en: Write `2001:db8::a:0` in full, with all eight groups of four digits.
+respuestas:
+  es:
+  - 2001:0db8:0000:0000:0000:0000:000a:0000
+  en:
+  - 2001:0db8:0000:0000:0000:0000:000a:0000
+pistas:
+- es: Se ven cuatro grupos; `::` son los que faltan hasta ocho.
+  en: Four groups can be seen; `::` is those missing up to eight.
+explicacion:
+  es: 'Se ven 2001, db8, a y 0: `::` son 8 − 4 = 4 grupos a cero. Con los ceros de la izquierda: 2001:0db8:0000:0000:0000:0000:000a:0000.
+    Es la forma entera de la [[direccion-ipv6|dirección IPv6]].'
+  en: 'The groups 2001, db8, a and 0 can be seen: `::` is 8 − 4 = 4 zero groups. With the leading zeros:
+    2001:0db8:0000:0000:0000:0000:000a:0000. It is the full form of the [[direccion-ipv6|IPv6 address]].'

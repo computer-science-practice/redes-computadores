@@ -1,0 +1,22 @@
+nombre:
+  es: Puerto
+  en: Port
+tipo: definicion
+definicion:
+  es: Un número de 16 bits, de 0 a 65 535, en la cabecera de TCP o UDP, que indica a qué programa del equipo va un segmento. Cada segmento lleva el de origen y el de destino.
+  en: A 16-bit number, from 0 to 65,535, in the TCP or UDP header, that says which program on the device a segment is for. Each segment carries the source and the destination one.
+ejemplo:
+  es: El navegador, desde el puerto 51 000, se conecta al puerto 443 del servidor web.
+  en: The browser, from port 51,000, connects to the web server's port 443.
+alias:
+  es:
+  - número de puerto
+  en:
+  - port number
+relacionados:
+- nat
+- tabla-nat
+- segmento
+errores:
+- es: Confundirlo con los puertos de entrada o salida de un router, que son sus conexiones físicas.
+  en: Mixing it up with a router's input or output ports, which are its physical connections.

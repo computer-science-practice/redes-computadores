@@ -1,0 +1,28 @@
+nombre:
+  es: Dirección IPv6
+  en: IPv6 address
+tipo: definicion
+definicion:
+  es: Un número de 128 bits, en ocho grupos de cuatro cifras hexadecimales separados por dos puntos. Se abrevia quitando los ceros de la izquierda de cada grupo y, una sola vez, cambiando una serie de grupos a cero por ::.
+  en: A 128-bit number, in eight groups of four hexadecimal digits separated by colons. It is shortened by dropping each group's leading zeros and, only once, replacing a run of zero groups with ::.
+ejemplo:
+  es: 2001:0db8:0000:0000:0000:0000:0000:0042 se abrevia 2001:db8::42.
+  en: 2001:0db8:0000:0000:0000:0000:0000:0042 shortens to 2001:db8::42.
+alias:
+  es:
+  - IPv6
+  - hexadecimal
+  - '::'
+  en:
+  - IPv6
+  - hexadecimal
+  - '::'
+relacionados:
+- direcciones-ipv6-especiales
+- cabecera-ipv6
+- direccion-ip
+errores:
+- es: 'Usar :: dos veces: no se sabría cuántos ceros van en cada hueco.'
+  en: 'Using :: twice: it would not be clear how many zeros go in each gap.'
+- es: 'Quitar ceros de la derecha de un grupo: 0db8 es db8, pero 4200 no es 42.'
+  en: 'Dropping zeros from the right of a group: 0db8 is db8, but 4200 is not 42.'

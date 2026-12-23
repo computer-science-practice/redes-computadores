@@ -1,0 +1,199 @@
+---
+title: 'Tema 7. NAT e IPv6'
+description: Las dos salidas a la falta de direcciones IPv4. Las direcciones privadas, la traducción de direcciones y puertos (NAT) con su tabla y sus problemas, las direcciones IPv6 y cómo se abrevian, la cabecera de IPv6, y cómo conviven las dos versiones con la doble pila y los túneles.
+sidebar:
+  label: '7. NAT e IPv6'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+En el piso hay cuatro portátiles, cuatro móviles, la tele y la consola, y el operador les ha dado una sola
+dirección IPv4. Aun así, todos navegan a la vez. El tema 6 contaba que las direcciones IPv4 libres se
+agotaron; este tema ve las dos salidas que tiene Internet: compartir una dirección entre muchos equipos
+con NAT, y pasarse a IPv6, con muchísimas más direcciones.
+
+## Direcciones privadas
+
+<Explica concepto="direcciones-privadas">
+
+Las **direcciones privadas** son tres bloques que cualquiera puede usar dentro de su red, sin pedírselos a
+nadie, porque no se anuncian en Internet:
+
+- `10.0.0.0/8`
+- `172.16.0.0/12` (de `172.16.0.0` a `172.31.255.255`)
+- `192.168.0.0/16`
+
+Miles de redes de casa usan a la vez `192.168.1.0/24` sin estorbarse, porque ningún router de Internet
+tiene una fila para esos bloques: un datagrama con destino privado no sale de la red en la que está.
+
+</Explica>
+
+## NAT: muchos equipos tras una dirección
+
+Para salir a Internet desde una dirección privada, alguien tiene que cambiarla por una pública al pasar.
+Antes hay que ver qué más lleva un datagrama, además de las direcciones.
+
+<Explica concepto="puerto">
+
+Un **puerto** es un número de 16 bits, de 0 a 65 535, que va en la cabecera de TCP o de UDP e indica a qué
+programa del equipo va un segmento. Cada segmento lleva dos: el de origen y el de destino. Un servidor web
+escucha en el puerto 443 (o en el 80), y el navegador usa uno cualquiera que tenga libre, como el 51 000.
+Así, una dirección IP y un puerto dicen a qué programa de qué equipo va algo. El tema 8 los ve a fondo.
+
+</Explica>
+
+<Explica concepto="nat">
+
+**NAT** (*Network Address Translation*) es lo que hace el router de casa al unir una red privada con
+Internet. Cuando sale un datagrama, cambia la dirección de origen privada por la pública del router, y
+el puerto de origen por uno que elige él. Cuando llega la respuesta, deshace el cambio y la entrega al
+equipo de dentro. Hacia fuera, toda la red parece un solo equipo con muchas conexiones.
+
+</Explica>
+
+<Diagrama nombre="tema-7/nat" />
+
+<Explica concepto="tabla-nat">
+
+La **tabla NAT** es donde el router apunta cada cambio: una fila por conexión, con la dirección y el puerto
+de dentro y el puerto que les ha dado fuera. Con ella sabe a quién entregar cada respuesta.
+
+</Explica>
+
+**Ejemplo.** En el piso, el router tiene la dirección pública `203.0.113.5`. Dos portátiles se conectan a
+la vez al mismo servidor web, `198.51.100.10`, puerto 443, y los dos han elegido por casualidad el puerto
+de origen 51 000:
+
+| Dentro | Fuera |
+|---|---|
+| `192.168.1.10`, puerto 51 000 | `203.0.113.5`, puerto 40 001 |
+| `192.168.1.11`, puerto 51 000 | `203.0.113.5`, puerto 40 002 |
+
+El servidor ve dos conexiones de `203.0.113.5`, una desde el puerto 40 001 y otra desde el 40 002. Cuando
+llega un datagrama para `203.0.113.5`, puerto 40 002, el router mira la tabla, cambia el destino por
+`192.168.1.11`, puerto 51 000, y lo envía por la red de casa. Por eso no importa que los dos hayan
+elegido el mismo puerto: los distingue el puerto de fuera.
+
+Con 16 bits de puerto, una sola dirección pública puede llevar decenas de miles de conexiones a la vez.
+
+<Explica concepto="problemas-de-nat">
+
+NAT funciona bien mientras las conexiones empiezan dentro, pero tiene **problemas**:
+
+- **Desde fuera no se llega.** Si llega un datagrama a un puerto que no está en la tabla, el router no
+  sabe a quién darlo y lo descarta. Para tener un servidor en casa hay que añadir a mano una fila fija
+  (*reenvío de puertos*): "lo que llegue al puerto 8080, a `192.168.1.20`".
+- **Rompe el modelo de capas.** Un router debería mirar solo la cabecera de red, y NAT toca también los
+  puertos, que son de la capa de transporte.
+- **Rompe la idea de extremo a extremo.** Dos equipos tras NAT distintos no pueden conectarse
+  directamente sin ayuda de un tercero, algo que les cuesta a las llamadas y al P2P (tema 13).
+
+Además, muchos operadores ya no dan una dirección pública a cada casa: ponen otro NAT en su red, el
+**NAT de operador** (*CGNAT*), y la caja de casa recibe una dirección de `100.64.0.0/10`, un bloque
+reservado para eso. Así, la red de casa queda tras dos NAT.
+
+</Explica>
+
+## IPv6
+
+NAT alarga la vida de IPv4, pero la solución de fondo es una dirección más grande. **IPv6** se diseñó en la
+década de 1990 con ese fin, y a mediados de la de 2020 cerca de la mitad de los usuarios ya llega por
+IPv6 a los grandes servicios.
+
+<Explica concepto="direccion-ipv6">
+
+Una **dirección IPv6** tiene 128 bits, en vez de 32: hay 2¹²⁸, unos 3,4 · 10³⁸. Se escribe en ocho
+grupos de 16 bits separados por dos puntos. Cada grupo son cuatro cifras **hexadecimales**, que van del 0
+al 15 y valen 4 bits cada una: del 0 al 9 se escriben igual, y del 10 al 15 son las letras de la a a la f.
+Así, `f` es 1111, y `ffff`, dieciséis unos:
+
+`2001:0db8:0000:0000:0000:0000:0000:0042`
+
+Se abrevia con dos reglas:
+
+1. En cada grupo se quitan los ceros de la izquierda: `0db8` es `db8`, y `0000` es `0`.
+2. **Una sola vez**, una serie de grupos seguidos a cero se cambia por `::`.
+
+Con las dos, la dirección de arriba queda `2001:db8::42`. Para saber cuántos grupos faltan en `::`, se
+cuentan los que quedan (aquí, tres) y se rellenan hasta ocho con ceros (cinco). Si `::` apareciera dos
+veces, no se sabría cuántos ceros van en cada hueco: por eso solo se usa una vez.
+
+</Explica>
+
+Los prefijos se escriben como en IPv4: `2001:db8:1::/48` son las direcciones que empiezan por esos 48 bits.
+Una subred IPv6 suele ser un `/64`: 64 bits para la red y 64 para el equipo, que bastan para que cada
+equipo se elija su propia dirección dentro de la subred sin preguntar a nadie (*autoconfiguración*), o la
+reciba por DHCPv6.
+
+<Explica concepto="direcciones-ipv6-especiales">
+
+Algunas **direcciones IPv6** tienen un uso fijo, como en IPv4:
+
+- `::1`: el propio equipo (*loopback*), como `127.0.0.1`.
+- `::`: "sin dirección", como `0.0.0.0`.
+- `fe80::/10`: direcciones de **enlace local**, que cada interfaz se pone sola y solo sirven en su enlace.
+- `2001:db8::/32`: documentación y ejemplos.
+- `2000::/3`: las direcciones globales, las que se usan en Internet.
+
+En IPv6 no hay dirección de difusión: lo que en IPv4 iba a todos se envía a grupos de equipos
+(multidifusión).
+
+</Explica>
+
+<Explica concepto="cabecera-ipv6">
+
+La **cabecera de IPv6** mide siempre 40 bytes, y es más sencilla que la de IPv4, para que los routers la
+procesen más deprisa:
+
+- **Versión** (6), **clase de tráfico** (como la prioridad del tema 5) y **etiqueta de flujo**, que marca
+  los datagramas de una misma conversación para que los routers los traten igual.
+- **Longitud de la carga útil**, **siguiente cabecera** (qué va dentro: TCP, UDP u otra cabecera) y
+  **límite de saltos**, el contador de saltos que usa traceroute (tema 3): cada router le resta uno y, si
+  llega a cero, descarta el datagrama. En IPv4 se llama tiempo de vida (TTL).
+- **Dirección de origen** y **de destino**, de 16 bytes cada una.
+
+Desaparecen la suma de comprobación de la cabecera, un número para detectar errores que ya calculan el
+enlace y el transporte, y las opciones, que pasan a cabeceras aparte, encadenadas con "siguiente
+cabecera". Además, los routers ya no parten
+datagramas grandes: si uno no cabe en el enlace siguiente, lo descartan y avisan al origen, que envía
+trozos más pequeños.
+
+</Explica>
+
+## Cómo conviven IPv4 e IPv6
+
+Un equipo con solo IPv4 no entiende un datagrama IPv6, y no se puede cambiar todo Internet en un día. Por
+eso las dos versiones conviven.
+
+<Explica concepto="doble-pila">
+
+Con **doble pila**, un equipo o un router habla las dos versiones: tiene dirección IPv4 y dirección IPv6, y
+usa IPv6 cuando el otro extremo también la tiene, e IPv4 si no. Es lo habitual hoy en los móviles, los
+ordenadores y los servidores grandes.
+
+</Explica>
+
+<Explica concepto="tunel">
+
+Un **túnel** lleva datagramas IPv6 por una parte de la red que solo tiene IPv4: el router de la entrada
+mete el datagrama IPv6 entero como carga útil de un datagrama IPv4, dirigido al router de la salida, y este
+lo saca y sigue enviándolo como IPv6. Los routers de en medio solo ven un datagrama IPv4 normal. Es otro
+caso del [[encapsulado|encapsulado]] del tema 4, con IP dentro de IP.
+
+</Explica>
+
+<Diagrama nombre="tema-7/tunel" />
+
+Hay una tercera vía, la **traducción**: un equipo de frontera (*NAT64*) cambia cada datagrama IPv6 por uno
+IPv4 equivalente, para que una red solo IPv6 llegue a servidores que solo tienen IPv4.
+
+## Para practicar
+
+1. ¿Cuáles de estas direcciones son privadas: `172.20.5.1`, `172.40.5.1`, `192.168.200.3`, `100.70.1.1`?
+2. En la tabla del ejemplo, llega al router un datagrama para `203.0.113.5`, puerto 40 001. ¿A quién se lo
+   entrega? ¿Y uno para el puerto 40 003?
+3. Abrevia `2001:0db8:0000:0042:0000:0000:0000:0001`.
+4. ¿Cuántos grupos de ceros hay en `fe80::1:2`?
+5. ¿Qué ve un router IPv4 en medio de un túnel?

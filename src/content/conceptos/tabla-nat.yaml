@@ -1,0 +1,22 @@
+nombre:
+  es: Tabla NAT
+  en: NAT table
+tipo: definicion
+definicion:
+  es: 'Donde el router NAT apunta cada conexión: la dirección y el puerto de dentro, y el puerto que les ha dado fuera. Con ella entrega cada respuesta al equipo de dentro.'
+  en: 'Where the NAT router records each connection: the inside address and port, and the port it gave them outside. With it, it delivers each reply to the inside device.'
+ejemplo:
+  es: Llega algo para 203.0.113.5:40 002; la tabla dice 192.168.1.11:51 000, y allí lo entrega.
+  en: Something arrives for 203.0.113.5:40,002; the table says 192.168.1.11:51,000, and it delivers it there.
+alias:
+  es:
+  - tabla de traducción
+  en:
+  - translation table
+relacionados:
+- nat
+- puerto
+- problemas-de-nat
+errores:
+- es: 'Pensar que dos equipos con el mismo puerto de dentro chocan: el router les da puertos de fuera distintos.'
+  en: 'Thinking two devices with the same inside port clash: the router gives them different outside ports.'

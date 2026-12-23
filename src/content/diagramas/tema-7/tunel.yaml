@@ -1,0 +1,15 @@
+tipo: red
+descripcion: "Un túnel. Un ordenador y un servidor con IPv6 se unen a los routers A y B, que hablan las dos versiones. Entre A y B hay un router que solo tiene IPv4. A mete cada datagrama IPv6 dentro de uno IPv4 dirigido a B, y B lo saca y lo sigue enviando como IPv6.|A tunnel. A computer and a server with IPv6 connect to routers A and B, which speak both versions. Between A and B there is a router that only has IPv4. A puts each IPv6 datagram inside an IPv4 one addressed to B, and B takes it out and keeps sending it as IPv6."
+equipos:
+  pc: { tipo: ordenador, nombre: Ordenador|Computer, en: [0, 0], nota: IPv6 }
+  a: { tipo: router, nombre: Router A, en: [0.72, 0], nota: IPv4 + IPv6 }
+  r1: { tipo: router, nombre: Router 1, en: [1.4, 0], nota: Solo IPv4|IPv4 only }
+  b: { tipo: router, nombre: Router B, en: [2.08, 0], nota: IPv4 + IPv6 }
+  srv: { tipo: servidor, nombre: Servidor|Server, en: [2.8, 0], nota: IPv6 }
+enlaces:
+  - { de: pc, a: a }
+  - { de: a, a: r1, texto: IPv4(IPv6) }
+  - { de: r1, a: b, texto: IPv4(IPv6) }
+  - { de: b, a: srv }
+zonas:
+  - { nombre: "Túnel|Tunnel", equipos: [a, r1, b] }

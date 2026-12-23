@@ -1,0 +1,27 @@
+nombre:
+  es: NAT
+  en: NAT
+tipo: definicion
+definicion:
+  es: 'Network Address Translation: el router que une una red privada con Internet cambia, en lo que sale, la dirección y el puerto de origen por su dirección pública y un puerto suyo, y deshace el cambio en las respuestas.'
+  en: 'Network Address Translation: the router joining a private network to the Internet replaces, in what goes out, the source address and port with its public address and a port of its own, and undoes the change in the replies.'
+ejemplo:
+  es: 192.168.1.10, puerto 51 000, sale como 203.0.113.5, puerto 40 001.
+  en: 192.168.1.10, port 51,000, goes out as 203.0.113.5, port 40,001.
+alias:
+  es:
+  - traducción de direcciones
+  - NAPT
+  - PAT
+  en:
+  - address translation
+  - NAPT
+  - PAT
+relacionados:
+- tabla-nat
+- direcciones-privadas
+- puerto
+- problemas-de-nat
+errores:
+- es: 'Pensar que NAT solo cambia la dirección: cambia también el puerto, y así varios equipos comparten una dirección.'
+  en: 'Thinking NAT only changes the address: it changes the port too, and that is how several devices share one address.'

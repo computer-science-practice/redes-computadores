@@ -1,0 +1,25 @@
+nombre:
+  es: Cabecera de IPv6
+  en: IPv6 header
+tipo: definicion
+definicion:
+  es: 'Siempre 40 bytes: versión, clase de tráfico, etiqueta de flujo, longitud de la carga útil, siguiente cabecera, límite de saltos y las dos direcciones de 16 bytes. Sin suma de comprobación ni opciones, y los routers no parten datagramas.'
+  en: 'Always 40 bytes: version, traffic class, flow label, payload length, next header, hop limit and the two 16-byte addresses. No checksum or options, and routers do not split datagrams.'
+ejemplo:
+  es: 'Un datagrama IPv6 con un segmento TCP lleva "siguiente cabecera: TCP".'
+  en: 'An IPv6 datagram carrying a TCP segment has "next header: TCP".'
+alias:
+  es:
+  - límite de saltos
+  - etiqueta de flujo
+  - siguiente cabecera
+  en:
+  - hop limit
+  - flow label
+  - next header
+relacionados:
+- direccion-ipv6
+- datagrama
+errores:
+- es: 'Pensar que mide 20 bytes como la de IPv4: mide 40, por las direcciones más largas.'
+  en: 'Thinking it is 20 bytes like IPv4''s: it is 40, because of the longer addresses.'

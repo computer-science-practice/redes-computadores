@@ -1,0 +1,24 @@
+nombre:
+  es: Direcciones IPv6 especiales
+  en: Special IPv6 addresses
+tipo: definicion
+definicion:
+  es: '::1 es el propio equipo; :: es "sin dirección"; fe80::/10, enlace local, solo sirve en su enlace; 2001:db8::/32, documentación; 2000::/3, las globales de Internet. IPv6 no tiene difusión: usa multidifusión.'
+  en: '::1 is the device itself; :: is "no address"; fe80::/10, link-local, only works on its link; 2001:db8::/32, documentation; 2000::/3, the global Internet ones. IPv6 has no broadcast: it uses multicast.'
+ejemplo:
+  es: 'Una interfaz recién encendida ya tiene una dirección fe80:: aunque no haya router.'
+  en: 'A freshly started interface already has an fe80:: address even with no router.'
+alias:
+  es:
+  - enlace local
+  - link-local
+  - ::1
+  en:
+  - link-local
+  - ::1
+relacionados:
+- direccion-ipv6
+- direcciones-especiales
+errores:
+- es: 'Buscar la dirección de difusión de una subred IPv6: no la hay.'
+  en: 'Looking for an IPv6 subnet''s broadcast address: there is none.'

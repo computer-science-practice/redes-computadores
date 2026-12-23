@@ -43,7 +43,7 @@ orden.
 
 5. [La capa de red y el router](temario/tema-5/) · [resumen](resumen/tema-5/) · [ejercicios](ejercicios/tema-5/) · [examen](ejercicios/tema-5/examen/)
 6. [Direcciones IPv4](temario/tema-6/) · [resumen](resumen/tema-6/) · [ejercicios](ejercicios/tema-6/) · [examen](ejercicios/tema-6/examen/)
-7. NAT e IPv6
+7. [NAT e IPv6](temario/tema-7/) · [resumen](resumen/tema-7/)
 8. La capa de transporte: UDP y TCP
 
 ### Aplicaciones de Internet

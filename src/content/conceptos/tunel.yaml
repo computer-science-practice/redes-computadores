@@ -1,0 +1,25 @@
+nombre:
+  es: Túnel
+  en: Tunnel
+tipo: definicion
+definicion:
+  es: Llevar datagramas IPv6 por una red solo IPv4 metiendo cada uno, entero, como carga útil de un datagrama IPv4 entre los dos routers de los extremos. Los de en medio solo ven IPv4.
+  en: Carrying IPv6 datagrams across an IPv4-only network by putting each one, whole, as the payload of an IPv4 datagram between the two end routers. Those in between only see IPv4.
+ejemplo:
+  es: El router A mete un datagrama IPv6 en uno IPv4 dirigido al router B, que lo saca.
+  en: Router A puts an IPv6 datagram into an IPv4 one addressed to router B, which takes it out.
+alias:
+  es:
+  - tunelización
+  - 6in4
+  - encapsular IPv6 en IPv4
+  en:
+  - tunnelling
+  - 6in4
+  - IPv6 in IPv4
+relacionados:
+- doble-pila
+- encapsulado
+errores:
+- es: 'Pensar que los routers de en medio tienen que hablar IPv6: solo ven un datagrama IPv4.'
+  en: 'Thinking the routers in between must speak IPv6: they only see an IPv4 datagram.'

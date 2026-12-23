@@ -1,0 +1,200 @@
+---
+title: 'Topic 7. NAT and IPv6'
+description: The two ways out of the shortage of IPv4 addresses. Private addresses, network address and port translation (NAT) with its table and its problems, IPv6 addresses and how they are shortened, the IPv6 header, and how the two versions coexist with dual stack and tunnels.
+sidebar:
+  label: '7. NAT and IPv6'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+In the flat there are four laptops, four phones, the TV and the console, and the operator has given them a
+single IPv4 address. Even so, they all browse at once. Topic 6 explained that free IPv4 addresses ran out;
+this topic looks at the Internet's two ways out: sharing one address among many devices with NAT, and
+moving to IPv6, with vastly more addresses.
+
+## Private addresses
+
+<Explica concepto="direcciones-privadas">
+
+**Private addresses** are three blocks that anyone can use inside their network, without asking anyone,
+because they are not announced on the Internet:
+
+- `10.0.0.0/8`
+- `172.16.0.0/12` (from `172.16.0.0` to `172.31.255.255`)
+- `192.168.0.0/16`
+
+Thousands of home networks use `192.168.1.0/24` at the same time without getting in each other's way,
+because no Internet router has a row for those blocks: a datagram with a private destination does not
+leave the network it is in.
+
+</Explica>
+
+## NAT: many devices behind one address
+
+To reach the Internet from a private address, someone has to swap it for a public one on the way out.
+First, we need to see what else a datagram carries besides the addresses.
+
+<Explica concepto="puerto">
+
+A **port** is a 16-bit number, from 0 to 65,535, carried in the TCP or UDP header, that says which program
+on the device a segment is for. Each segment carries two: the source one and the destination one. A web
+server listens on port 443 (or 80), and the browser uses any free one, such as 51,000. So an IP address
+and a port say which program on which device something is for. Topic 8 covers them in depth.
+
+</Explica>
+
+<Explica concepto="nat">
+
+**NAT** (*Network Address Translation*) is what the home router does when it joins a private network to
+the Internet. When a datagram goes out, it replaces the private source address with the router's public
+one, and the source port with one it chooses. When the reply arrives, it undoes the change and delivers
+it to the inside device. From outside, the whole network looks like a single device with many
+connections.
+
+</Explica>
+
+<Diagrama nombre="tema-7/nat" />
+
+<Explica concepto="tabla-nat">
+
+The **NAT table** is where the router records each change: one row per connection, with the inside
+address and port and the port it has given them outside. With it, it knows whom to deliver each reply
+to.
+
+</Explica>
+
+**Example.** In the flat, the router has the public address `203.0.113.5`. Two laptops connect at the
+same time to the same web server, `198.51.100.10`, port 443, and both have happened to choose source port
+51,000:
+
+| Inside | Outside |
+|---|---|
+| `192.168.1.10`, port 51,000 | `203.0.113.5`, port 40,001 |
+| `192.168.1.11`, port 51,000 | `203.0.113.5`, port 40,002 |
+
+The server sees two connections from `203.0.113.5`, one from port 40,001 and another from 40,002. When a
+datagram for `203.0.113.5`, port 40,002, arrives, the router looks at the table, replaces the destination
+with `192.168.1.11`, port 51,000, and sends it over the home network. That is why it does not matter that
+both chose the same port: the outside port tells them apart.
+
+With 16 bits of port, a single public address can carry tens of thousands of connections at once.
+
+<Explica concepto="problemas-de-nat">
+
+NAT works well as long as connections start inside, but it has **problems**:
+
+- **It cannot be reached from outside.** If a datagram arrives at a port that is not in the table, the
+  router does not know whom to give it to and drops it. To run a server at home, a fixed row has to be
+  added by hand (*port forwarding*): "whatever arrives at port 8080, to `192.168.1.20`".
+- **It breaks the layer model.** A router should only look at the network header, and NAT also touches
+  ports, which belong to the transport layer.
+- **It breaks the end-to-end idea.** Two devices behind different NATs cannot connect directly without
+  help from a third party, which makes things hard for calls and P2P (topic 13).
+
+On top of that, many operators no longer give each home a public address: they put another NAT in their
+network, **carrier-grade NAT** (*CGNAT*), and the home box gets an address from `100.64.0.0/10`, a block
+reserved for that. The home network then sits behind two NATs.
+
+</Explica>
+
+## IPv6
+
+NAT extends IPv4's life, but the real solution is a bigger address. **IPv6** was designed in the 1990s for
+that purpose, and by the mid-2020s about half of users already reach the big services over IPv6.
+
+<Explica concepto="direccion-ipv6">
+
+An **IPv6 address** has 128 bits instead of 32: there are 2¹²⁸, about 3.4 · 10³⁸. It is written in eight
+groups of 16 bits separated by colons. Each group is four **hexadecimal** digits, which go from 0 to 15
+and are worth 4 bits each: 0 to 9 are written as usual, and 10 to 15 are the letters a to f. So `f` is
+1111, and `ffff`, sixteen ones:
+
+`2001:0db8:0000:0000:0000:0000:0000:0042`
+
+It is shortened with two rules:
+
+1. In each group, leading zeros are dropped: `0db8` is `db8`, and `0000` is `0`.
+2. **Only once**, a run of consecutive zero groups is replaced with `::`.
+
+With both, the address above becomes `2001:db8::42`. To know how many groups are missing at `::`, count
+those left (here, three) and fill up to eight with zeros (five). If `::` appeared twice, it would not be
+clear how many zeros go in each gap: that is why it is used only once.
+
+</Explica>
+
+Prefixes are written as in IPv4: `2001:db8:1::/48` are the addresses that start with those 48 bits. An
+IPv6 subnet is usually a `/64`: 64 bits for the network and 64 for the device, enough for each device to
+pick its own address within the subnet without asking anyone (*autoconfiguration*), or to receive it by
+DHCPv6.
+
+<Explica concepto="direcciones-ipv6-especiales">
+
+Some **IPv6 addresses** have a fixed use, as in IPv4:
+
+- `::1`: the device itself (*loopback*), like `127.0.0.1`.
+- `::`: "no address", like `0.0.0.0`.
+- `fe80::/10`: **link-local** addresses, which each interface gives itself and which only work on its
+  link.
+- `2001:db8::/32`: documentation and examples.
+- `2000::/3`: global addresses, the ones used on the Internet.
+
+IPv6 has no broadcast address: what in IPv4 went to everyone is sent to groups of devices (multicast).
+
+</Explica>
+
+<Explica concepto="cabecera-ipv6">
+
+The **IPv6 header** is always 40 bytes, and it is simpler than IPv4's, so that routers can process it
+faster:
+
+- **Version** (6), **traffic class** (like the priority in topic 5) and **flow label**, which marks the
+  datagrams of the same conversation so that routers treat them alike.
+- **Payload length**, **next header** (what goes inside: TCP, UDP or another header) and **hop limit**,
+  the hop counter traceroute uses (topic 3): each router subtracts one and, if it reaches zero, drops the
+  datagram. In IPv4 it is called time to live (TTL).
+- **Source** and **destination address**, 16 bytes each.
+
+The header checksum, a number for detecting errors that the link and transport already compute, is gone,
+and so are the options, which move to separate headers chained with "next header". Also, routers no
+longer split large datagrams: if one does not fit on the next link, they drop it and tell the source,
+which sends smaller pieces.
+
+</Explica>
+
+## How IPv4 and IPv6 coexist
+
+A device with only IPv4 does not understand an IPv6 datagram, and the whole Internet cannot be changed in
+a day. That is why the two versions coexist.
+
+<Explica concepto="doble-pila">
+
+With **dual stack**, a device or a router speaks both versions: it has an IPv4 address and an IPv6
+address, and uses IPv6 when the other end has it too, and IPv4 if not. This is usual today in phones,
+computers and large servers.
+
+</Explica>
+
+<Explica concepto="tunel">
+
+A **tunnel** carries IPv6 datagrams across a part of the network that only has IPv4: the entry router puts
+the whole IPv6 datagram as the payload of an IPv4 datagram addressed to the exit router, which takes it
+out and keeps sending it as IPv6. The routers in between only see an ordinary IPv4 datagram. It is
+another case of topic 4's [[encapsulado|encapsulation]], with IP inside IP.
+
+</Explica>
+
+<Diagrama nombre="tema-7/tunel" />
+
+There is a third way, **translation**: a border device (*NAT64*) turns each IPv6 datagram into an
+equivalent IPv4 one, so that an IPv6-only network can reach servers that only have IPv4.
+
+## Practice
+
+1. Which of these addresses are private: `172.20.5.1`, `172.40.5.1`, `192.168.200.3`, `100.70.1.1`?
+2. In the example table, a datagram for `203.0.113.5`, port 40,001, arrives at the router. Whom does it
+   deliver it to? And one for port 40,003?
+3. Shorten `2001:0db8:0000:0042:0000:0000:0000:0001`.
+4. How many zero groups are there in `fe80::1:2`?
+5. What does an IPv4 router in the middle of a tunnel see?

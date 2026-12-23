@@ -1,0 +1,18 @@
+nombre:
+  es: Doble pila
+  en: Dual stack
+tipo: definicion
+definicion:
+  es: Un equipo o un router que habla IPv4 e IPv6, con una dirección de cada, y usa IPv6 cuando el otro extremo también la tiene.
+  en: A device or router that speaks IPv4 and IPv6, with an address of each, and uses IPv6 when the other end has it too.
+ejemplo:
+  es: Un móvil con 100.70.3.9 y 2001:db8:5::7 llega por IPv6 a un servidor que tiene las dos.
+  en: A phone with 100.70.3.9 and 2001:db8:5::7 reaches over IPv6 a server that has both.
+alias:
+  es:
+  - dual stack
+  en:
+  - dual-stack
+relacionados:
+- tunel
+- direccion-ipv6

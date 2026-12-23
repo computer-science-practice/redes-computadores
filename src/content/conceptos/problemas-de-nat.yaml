@@ -1,0 +1,27 @@
+nombre:
+  es: Problemas de NAT
+  en: Problems with NAT
+tipo: definicion
+definicion:
+  es: Desde fuera no se llega a un equipo de dentro sin una fila fija (reenvío de puertos); el router toca los puertos, que son de transporte; y dos equipos tras NAT no se conectan directamente sin ayuda. Muchos operadores añaden otro NAT (CGNAT, con 100.64.0.0/10).
+  en: From outside, an inside device cannot be reached without a fixed row (port forwarding); the router touches ports, which belong to transport; and two devices behind NAT cannot connect directly without help. Many operators add another NAT (CGNAT, with 100.64.0.0/10).
+ejemplo:
+  es: Para tener un servidor en casa, se añade "lo que llegue al puerto 8080, a 192.168.1.20".
+  en: To run a server at home, the row "whatever arrives at port 8080, to 192.168.1.20" is added.
+alias:
+  es:
+  - reenvío de puertos
+  - CGNAT
+  - NAT de operador
+  - abrir puertos
+  en:
+  - port forwarding
+  - CGNAT
+  - carrier-grade NAT
+  - open ports
+relacionados:
+- nat
+- tabla-nat
+errores:
+- es: 'Pensar que con reenvío de puertos el router ya no hace NAT: lo sigue haciendo; solo añade una fila fija.'
+  en: 'Thinking that with port forwarding the router stops doing NAT: it still does it; it just adds a fixed row.'

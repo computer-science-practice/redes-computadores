@@ -1,0 +1,27 @@
+nombre:
+  es: Direcciones privadas
+  en: Private addresses
+tipo: definicion
+definicion:
+  es: 'Tres bloques que cualquiera puede usar dentro de su red porque no se anuncian en Internet: 10.0.0.0/8, 172.16.0.0/12 (de 172.16 a 172.31) y 192.168.0.0/16.'
+  en: 'Three blocks anyone can use inside their network because they are not announced on the Internet: 10.0.0.0/8, 172.16.0.0/12 (from 172.16 to 172.31) and 192.168.0.0/16.'
+ejemplo:
+  es: Miles de casas usan a la vez 192.168.1.0/24 sin estorbarse.
+  en: Thousands of homes use 192.168.1.0/24 at the same time without getting in each other's way.
+alias:
+  es:
+  - RFC 1918
+  - dirección privada
+  - IP privada
+  en:
+  - RFC 1918
+  - private address
+  - private IP
+relacionados:
+- nat
+- direcciones-especiales
+errores:
+- es: 'Pensar que todo 172.x.x.x es privado: solo de 172.16 a 172.31.'
+  en: 'Thinking all of 172.x.x.x is private: only 172.16 to 172.31.'
+- es: 'Pensar que un datagrama con destino privado cruza Internet: ningún router de Internet tiene fila para esos bloques.'
+  en: 'Thinking a datagram with a private destination crosses the Internet: no Internet router has a row for those blocks.'

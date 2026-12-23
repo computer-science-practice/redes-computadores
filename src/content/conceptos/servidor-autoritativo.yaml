@@ -1,0 +1,19 @@
+nombre:
+  es: Servidor autoritativo
+  en: Authoritative server
+tipo: definicion
+definicion:
+  es: 'Servidor DNS que tiene los datos de verdad de un dominio: sus direcciones, su servidor de correo. Lo mantiene la organización o una empresa contratada, y suele haber al menos dos.'
+  en: 'A DNS server holding a domain''s real data: its addresses, its mail server. It is run by the organisation or a hired company, and there are usually at least two.'
+ejemplo:
+  es: ns1.universidad.example contesta que www.universidad.example está en 203.0.113.10.
+  en: ns1.universidad.example answers that www.universidad.example is at 203.0.113.10.
+alias:
+  es:
+  - autoritativo
+  en:
+  - authoritative
+relacionados:
+- jerarquia-dns
+- servidor-tld
+- registro-ns

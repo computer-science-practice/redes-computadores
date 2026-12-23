@@ -1,0 +1,23 @@
+nombre:
+  es: Registro PTR
+  en: PTR record
+tipo: definicion
+definicion:
+  es: Sirve para la búsqueda inversa, de una dirección a su nombre. La dirección se escribe al revés dentro del dominio in-addr.arpa.
+  en: It is for reverse lookup, from an address to its name. The address is written backwards inside the in-addr.arpa domain.
+ejemplo:
+  es: 203.0.113.10 se busca como 10.113.0.203.in-addr.arpa, y su PTR es www.universidad.example.
+  en: 203.0.113.10 is looked up as 10.113.0.203.in-addr.arpa, and its PTR is www.universidad.example.
+alias:
+  es:
+  - búsqueda inversa
+  - in-addr.arpa
+  en:
+  - reverse lookup
+  - in-addr.arpa
+relacionados:
+- registro-dns
+- nombre-de-dominio
+errores:
+- es: 'Escribir la dirección en el orden normal dentro de in-addr.arpa: va al revés, porque los nombres se leen de derecha a izquierda.'
+  en: 'Writing the address in normal order inside in-addr.arpa: it goes backwards, because names are read from right to left.'

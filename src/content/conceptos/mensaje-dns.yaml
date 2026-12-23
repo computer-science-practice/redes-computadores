@@ -1,0 +1,22 @@
+nombre:
+  es: Mensaje DNS
+  en: DNS message
+tipo: definicion
+definicion:
+  es: 'Preguntas y respuestas tienen el mismo formato: cabecera (identificador de 16 bits y marcas: pregunta o respuesta, recursión pedida, autoritativa), pregunta, respuestas, autoridad (NS de las referencias) y adicional (como el A de esos servidores).'
+  en: 'Questions and answers share the same format: header (16-bit identifier and flags: question or answer, recursion requested, authoritative), question, answers, authority (referrals'' NS) and additional (such as those servers'' A).'
+ejemplo:
+  es: La respuesta del servidor de .example trae la respuesta vacía, dos NS en la autoridad y sus A en lo adicional.
+  en: The .example server's answer has an empty answer section, two NS in the authority and their A in the additional part.
+alias:
+  es:
+  - identificador
+  - autoridad
+  - adicional
+  en:
+  - identifier
+  - authority
+  - additional
+relacionados:
+- registro-ns
+- consulta-iterativa

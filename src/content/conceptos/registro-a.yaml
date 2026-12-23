@@ -1,0 +1,20 @@
+nombre:
+  es: Registro A
+  en: A record
+tipo: definicion
+definicion:
+  es: Da la dirección IPv4 de un nombre; el AAAA da la IPv6. Un nombre puede tener varios, y el orden cambia en cada respuesta para repartir la carga entre servidores.
+  en: It gives a name's IPv4 address; AAAA gives the IPv6 one. A name can have several, and the order changes in each answer to spread the load across servers.
+ejemplo:
+  es: www.universidad.example A 203.0.113.10; AAAA 2001:db8::10.
+  en: www.universidad.example A 203.0.113.10; AAAA 2001:db8::10.
+alias:
+  es:
+  - registro AAAA
+  - AAAA
+  en:
+  - AAAA record
+  - AAAA
+relacionados:
+- registro-dns
+- registro-cname

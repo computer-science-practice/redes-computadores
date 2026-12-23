@@ -1,0 +1,15 @@
+tipo: red
+descripcion: "La jerarquía de servidores DNS, en tres niveles. Arriba, los servidores raíz. Debajo, los de dominio de primer nivel: .com, .es y .example. Debajo de .example, los servidores autoritativos de universidad.example y de correo.example. Cada nivel sabe a quién preguntar en el de abajo.|The hierarchy of DNS servers, in three levels. At the top, the root servers. Below, the top-level domain ones: .com, .es and .example. Below .example, the authoritative servers of universidad.example and correo.example. Each level knows whom to ask in the one below."
+equipos:
+  raiz: { tipo: servidor, nombre: Raíz|Root, en: [1.4, 0] }
+  com: { tipo: servidor, nombre: ".com", en: [0.2, 1] }
+  es: { tipo: servidor, nombre: ".es", en: [1.1, 1] }
+  ex: { tipo: servidor, nombre: ".example", en: [2.2, 1] }
+  uni: { tipo: servidor, nombre: universidad.example, en: [1.6, 2] }
+  cor: { tipo: servidor, nombre: correo.example, en: [2.7, 2] }
+enlaces:
+  - { de: raiz, a: com }
+  - { de: raiz, a: es }
+  - { de: raiz, a: ex }
+  - { de: ex, a: uni }
+  - { de: ex, a: cor }

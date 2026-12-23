@@ -1,0 +1,23 @@
+nombre:
+  es: Caché DNS
+  en: DNS cache
+tipo: definicion
+definicion:
+  es: Cada servidor DNS y cada equipo guardan las respuestas que reciben durante su TTL (en segundos). Ahorra preguntas y tiempo, pero los cambios tardan en verse hasta que se acaba el TTL.
+  en: Every DNS server and every host keep the answers they receive for their TTL (in seconds). It saves questions and time, but changes take a while to show until the TTL runs out.
+ejemplo:
+  es: 'Con la dirección guardada, el servidor local contesta al momento: 2 mensajes en lugar de 8.'
+  en: 'With the address stored, the local server answers at once: 2 messages instead of 8.'
+alias:
+  es:
+  - TTL
+  - time to live
+  en:
+  - TTL
+  - time to live
+relacionados:
+- servidor-dns-local
+- registro-dns
+errores:
+- es: 'Pensar que un cambio de dirección se ve al instante en todo Internet: las cachés dan la antigua hasta que caduca su TTL.'
+  en: 'Thinking an address change shows at once across the Internet: caches give the old one until their TTL expires.'

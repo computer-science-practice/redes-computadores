@@ -1,0 +1,14 @@
+nombre:
+  es: Registro NS
+  en: NS record
+tipo: definicion
+definicion:
+  es: Dice qué servidor es autoritativo para un dominio. Los guardan los servidores TLD y raíz para dar referencias, acompañados del registro A de ese servidor.
+  en: It says which server is authoritative for a domain. TLD and root servers keep them to give referrals, along with that server's A record.
+ejemplo:
+  es: universidad.example NS ns1.universidad.example, con ns1.universidad.example A 198.51.100.53.
+  en: universidad.example NS ns1.universidad.example, with ns1.universidad.example A 198.51.100.53.
+relacionados:
+- servidor-autoritativo
+- servidor-tld
+- registro-dns

@@ -1,0 +1,19 @@
+nombre:
+  es: Consulta iterativa
+  en: Iterative query
+tipo: definicion
+definicion:
+  es: 'Consulta DNS en la que el servidor contesta con lo que sabe: la respuesta, o a quién preguntar después (una referencia). Es la del servidor local a la raíz, al TLD y al autoritativo.'
+  en: 'A DNS query in which the server answers with what it knows: the answer, or whom to ask next (a referral). It is the one from the local server to the root, the TLD and the authoritative server.'
+ejemplo:
+  es: 'La raíz contesta al servidor local: no lo sé, pregunta a los servidores de .example.'
+  en: 'The root answers the local server: I do not know, ask the .example servers.'
+alias:
+  es:
+  - referencia
+  en:
+  - referral
+relacionados:
+- consulta-recursiva
+- servidor-dns-local
+- jerarquia-dns

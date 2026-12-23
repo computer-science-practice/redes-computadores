@@ -1,0 +1,19 @@
+tipo: mensajes
+descripcion: "Una consulta DNS sin nada en caché, con cinco líneas: el portátil, el servidor local, un servidor raíz, el servidor de .example y el autoritativo de universidad.example. El portátil pregunta al local la dirección de www.universidad.example. El local pregunta a la raíz, que le contesta que pregunte a .example; pregunta a .example, que le contesta que pregunte a universidad.example; pregunta al autoritativo, que le da 203.0.113.10. El local se la da al portátil. Ocho mensajes: la primera consulta es recursiva y las otras tres, iterativas.|A DNS query with nothing cached, with five lines: the laptop, the local server, a root server, the .example server and the universidad.example authoritative server. The laptop asks the local server for the address of www.universidad.example. The local server asks the root, which answers to ask .example; it asks .example, which answers to ask universidad.example; it asks the authoritative server, which gives 203.0.113.10. The local server gives it to the laptop. Eight messages: the first query is recursive and the other three, iterative."
+separacion: 110
+escala: 36
+equipos:
+  p: Portátil|Laptop
+  l: Local
+  r: Raíz|Root
+  t: ".example"
+  a: Autoritativo|Authoritative
+mensajes:
+  - { de: p, a: l, sale: 0, llega: 0.6, texto: "¿www?|www?" }
+  - { de: l, a: r, sale: 1, llega: 1.6, texto: "¿www?|www?" }
+  - { de: r, a: l, sale: 2.2, llega: 2.8, texto: "Ve a .example|Go to .example" }
+  - { de: l, a: t, sale: 3.2, llega: 3.9, texto: "¿www?|www?" }
+  - { de: t, a: l, sale: 4.4, llega: 5.1, texto: "Ve a universidad|Go to universidad" }
+  - { de: l, a: a, sale: 5.5, llega: 6.3, texto: "¿www?|www?" }
+  - { de: a, a: l, sale: 6.8, llega: 7.6, texto: "203.0.113.10" }
+  - { de: l, a: p, sale: 8, llega: 8.6, texto: "203.0.113.10" }

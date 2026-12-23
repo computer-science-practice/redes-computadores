@@ -1,0 +1,23 @@
+nombre:
+  es: Registro CNAME
+  en: CNAME record
+tipo: definicion
+definicion:
+  es: Dice que un nombre es un alias de otro, el nombre canónico. Quien lo recibe sigue buscando con el canónico hasta llegar a un registro A.
+  en: It says a name is an alias of another, the canonical name. Whoever receives it carries on searching with the canonical name until reaching an A record.
+ejemplo:
+  es: campus.universidad.example CNAME www.universidad.example; luego, www.universidad.example A 203.0.113.10.
+  en: campus.universidad.example CNAME www.universidad.example; then, www.universidad.example A 203.0.113.10.
+alias:
+  es:
+  - alias
+  - nombre canónico
+  en:
+  - alias
+  - canonical name
+relacionados:
+- registro-a
+- registro-dns
+errores:
+- es: 'Pensar que un CNAME da una dirección: da otro nombre, y hay que seguir buscando su A.'
+  en: 'Thinking a CNAME gives an address: it gives another name, and its A must still be looked up.'

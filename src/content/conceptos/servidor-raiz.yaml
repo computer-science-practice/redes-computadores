@@ -1,0 +1,18 @@
+nombre:
+  es: Servidor raíz
+  en: Root server
+tipo: definicion
+definicion:
+  es: 'Servidor DNS en lo alto del árbol: sabe qué servidores llevan cada dominio de primer nivel. Hay 13 nombres de servidor raíz, con más de mil copias por el mundo.'
+  en: 'A DNS server at the top of the tree: it knows which servers handle each top-level domain. There are 13 root server names, with more than a thousand copies around the world.'
+ejemplo:
+  es: 'A la pregunta por www.universidad.example, la raíz contesta: pregunta a los servidores de .example.'
+  en: 'To the question about www.universidad.example, the root answers: ask the .example servers.'
+alias:
+  es:
+  - servidores raíz
+  en:
+  - root servers
+relacionados:
+- jerarquia-dns
+- servidor-tld

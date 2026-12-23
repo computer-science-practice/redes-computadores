@@ -1,0 +1,22 @@
+nombre:
+  es: Servidor DNS local
+  en: Local DNS server
+tipo: definicion
+definicion:
+  es: Servidor DNS cercano a cada red (el de la universidad, el del proveedor), que pregunta en nombre de sus equipos. No es parte del árbol. Cada equipo lo conoce por DHCP.
+  en: A DNS server close to each network (the university's, the provider's), which asks on behalf of its hosts. It is not part of the tree. Each host learns it through DHCP.
+ejemplo:
+  es: El portátil pregunta al servidor local de la universidad, y este recorre la raíz, .example y el autoritativo.
+  en: The laptop asks the university's local server, which goes through the root, .example and the authoritative server.
+alias:
+  es:
+  - resolutor
+  - servidor local
+  en:
+  - resolver
+  - local server
+relacionados:
+- consulta-recursiva
+- consulta-iterativa
+- dhcp
+- cache-dns

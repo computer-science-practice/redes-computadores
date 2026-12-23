@@ -1,0 +1,290 @@
+---
+title: 'Tema 12. DNS'
+description: Cómo se pasa de un nombre a una dirección. Los nombres de dominio, la jerarquía de servidores DNS, el servidor local, las consultas recursivas e iterativas, la caché y el TTL, los registros (A, AAAA, NS, CNAME, MX, PTR), los mensajes DNS y cómo se da de alta un dominio.
+sidebar:
+  label: '12. DNS'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Los routers solo entienden de direcciones IP, pero las personas escriben nombres:
+`www.universidad.example`, `amiga@correo.example`. Antes de abrir una conexión, el navegador o el servidor
+de correo tienen que averiguar qué dirección hay detrás del nombre. De eso se encarga DNS, y lo hace sin
+que nadie lo vea, varias veces por cada página que se abre.
+
+En los ejemplos, `.example` hace de dominio de primer nivel cualquiera, como `.com` o `.es`: es un nombre
+reservado para ejemplos, que no existe de verdad.
+
+## Nombres y servidores
+
+<Explica concepto="nombre-de-dominio">
+
+Un **nombre de dominio** es una lista de etiquetas separadas por puntos, que se lee **de derecha a
+izquierda**, de lo más general a lo más concreto. En `www.universidad.example`:
+
+- `example` es el **dominio de primer nivel** (TLD, *top-level domain*). Los hay genéricos (`.com`,
+  `.org`, `.net`…) y de país (`.es`, `.fr`, `.mx`…).
+- `universidad.example` es el dominio de la universidad, dentro de `.example`.
+- `www` es un equipo (o un servicio) dentro del dominio de la universidad.
+
+Cada dominio decide sus nombres de dentro sin preguntar a nadie: la universidad puede crear
+`campus.universidad.example` o `correo.universidad.example` cuando quiera.
+
+</Explica>
+
+<Explica concepto="dns">
+
+**DNS** (*Domain Name System*) es una **base de datos repartida** entre miles de servidores, y el
+protocolo de aplicación con el que se consulta. Va sobre **UDP, en el puerto 53**: una pregunta y una
+respuesta cortas, sin abrir conexión (si la respuesta no cabe, se repite por TCP). Su trabajo principal es
+traducir nombres a direcciones IP, pero también dice cuál es el servidor de correo de un dominio o qué
+nombre tiene una dirección.
+
+DNS no está en un solo servidor central porque:
+
+- Si ese servidor fallara, se pararía Internet entera.
+- Tendría que contestar todas las consultas del mundo.
+- Estaría lejos de casi todos, y cada consulta tardaría.
+- Cada cambio de cualquier dominio pasaría por él.
+
+El usuario no ve DNS: lo usan por debajo HTTP, SMTP y casi todas las demás aplicaciones.
+
+</Explica>
+
+<Explica concepto="jerarquia-dns">
+
+Los servidores DNS se organizan en un árbol, igual que los nombres. Cada nivel no sabe las respuestas
+finales: sabe **a quién preguntar** en el nivel de abajo.
+
+</Explica>
+
+<Diagrama nombre="tema-12/jerarquia" />
+
+<Explica concepto="servidor-raiz">
+
+Los **servidores raíz** están en lo alto del árbol. Saben qué servidores llevan cada dominio de primer
+nivel. Hay 13 nombres de servidor raíz, pero entre todos tienen más de mil copias repartidas por el
+mundo, y una consulta llega a la copia más cercana.
+
+</Explica>
+
+<Explica concepto="servidor-tld">
+
+Los **servidores de dominio de primer nivel** (servidores TLD) llevan cada uno un dominio de primer nivel
+(`.com`, `.es`, `.example`…) y saben qué servidores llevan cada dominio de dentro: los de
+`universidad.example`, los de `correo.example`.
+
+</Explica>
+
+<Explica concepto="servidor-autoritativo">
+
+El **servidor autoritativo** de un dominio es el que tiene sus datos de verdad: qué dirección tiene
+`www.universidad.example`, cuál es su servidor de correo. Lo mantiene la propia organización o una
+empresa contratada, y suele haber al menos dos, por si uno falla. Su respuesta es la buena: la de
+cualquier otro servidor es una copia.
+
+</Explica>
+
+<Explica concepto="servidor-dns-local">
+
+El **servidor DNS local** (o resolutor) no forma parte del árbol: es el que tiene cerca cada red (el de
+la universidad, el del proveedor de casa) y el que hace las preguntas en nombre de sus equipos. Cada
+equipo sabe cuál es el suyo porque se lo da DHCP (tema 6), junto con su dirección y su puerta de enlace.
+
+</Explica>
+
+## Una consulta paso a paso
+
+La estudiante, en su portátil, escribe `www.universidad.example` en el navegador. El portátil no conoce
+la dirección, y su servidor local, recién encendido, tampoco tiene nada guardado:
+
+1. El portátil pregunta al servidor local: "¿Qué dirección tiene `www.universidad.example`?".
+2. El local pregunta a un servidor raíz. La raíz no lo sabe, pero contesta: "Pregunta a los servidores de
+   `.example`; están en tal dirección".
+3. El local pregunta al servidor TLD de `.example`, que contesta: "Pregunta a los de
+   `universidad.example`; están en tal dirección".
+4. El local pregunta al servidor autoritativo de `universidad.example`, que contesta con la dirección:
+   203.0.113.10.
+5. El local le da la respuesta al portátil, que ya puede abrir la conexión TCP con el servidor web.
+
+En total, **8 mensajes**: cuatro preguntas y cuatro respuestas.
+
+<Diagrama nombre="tema-12/consulta" />
+
+<Explica concepto="consulta-recursiva">
+
+En una **consulta recursiva**, el que pregunta pide la respuesta final: el servidor que la recibe se
+encarga de buscarla, preguntando a otros si hace falta. Es la que hace el portátil a su servidor local
+(paso 1).
+
+</Explica>
+
+<Explica concepto="consulta-iterativa">
+
+En una **consulta iterativa**, el servidor que la recibe contesta con lo que sabe: la respuesta, si la
+tiene, o a quién preguntar después (una **referencia**). Es la que hace el servidor local a la raíz, al
+TLD y al autoritativo (pasos 2 a 4): él va dando los pasos.
+
+Se podría hacer todo recursivo (la raíz preguntaría al TLD, y este al autoritativo), pero los servidores
+raíz y TLD tendrían que guardar el estado de millones de consultas a medias. Por eso solo contestan
+consultas iterativas, y el trabajo lo hace el servidor local, que solo atiende a su red.
+
+</Explica>
+
+**Ejemplo.** Del portátil al servidor local hay 2 ms de ida y vuelta (RTT), y del local a cada uno de los
+otros tres, 30 ms. Sin nada guardado, la respuesta tarda 2 + 3 × 30 = 92 ms. Por eso importa tanto la
+caché.
+
+## La caché
+
+<Explica concepto="cache-dns">
+
+Cada servidor DNS (y cada equipo) guarda en una **caché** las respuestas que recibe, para no volver a
+preguntar. Cada dato lleva un **TTL** (*time to live*): los segundos que se puede guardar. Pasado el TTL,
+se borra, y la próxima vez se pregunta de nuevo.
+
+- Si otro equipo de la universidad pide `www.universidad.example` al poco rato, el local contesta al
+  momento, sin preguntar a nadie: 2 mensajes.
+- Si alguien pide `biblioteca.universidad.example`, el local ya sabe quiénes son los servidores de
+  `universidad.example` y pregunta directamente a ellos: 4 mensajes.
+- Los servidores de los dominios de primer nivel cambian poco y su TTL es largo (días), así que el local
+  casi nunca pregunta a la raíz.
+
+El precio es que los cambios tardan en verse: si la universidad cambia la dirección de su web, los
+servidores que tenían guardada la antigua la siguen dando hasta que se acaba su TTL.
+
+</Explica>
+
+**Ejemplo.** El autoritativo da la dirección de `www.universidad.example` con un TTL de 3600 s (una hora).
+El local la guarda a las 10:00. A las 10:40 la universidad la cambia. Hasta las 11:00, el local sigue
+dando la antigua; a partir de ahí, pregunta otra vez y recibe la nueva.
+
+## Los registros
+
+<Explica concepto="registro-dns">
+
+Los datos de DNS se guardan en **registros de recurso**, con cuatro campos:
+
+- **Nombre**: el nombre de dominio al que se refiere.
+- **Tipo**: qué clase de dato es.
+- **Valor**: el dato.
+- **TTL**: cuánto tiempo se puede guardar en caché.
+
+</Explica>
+
+Los tipos más usados:
+
+| Tipo | Valor | Ejemplo |
+|---|---|---|
+| A | Una dirección IPv4 | `www.universidad.example` → 203.0.113.10 |
+| AAAA | Una dirección IPv6 | `www.universidad.example` → 2001:db8::10 |
+| NS | El servidor autoritativo de un dominio | `universidad.example` → `ns1.universidad.example` |
+| CNAME | El nombre verdadero de un alias | `campus.universidad.example` → `www.universidad.example` |
+| MX | El servidor de correo de un dominio, con su preferencia | `correo.example` → 10 `mx.correo.example` |
+| PTR | El nombre que corresponde a una dirección | 10.113.0.203.in-addr.arpa → `www.universidad.example` |
+
+<Explica concepto="registro-a">
+
+Un registro **A** da la dirección **IPv4** de un nombre, y uno **AAAA**, la **IPv6**, cuatro veces más
+larga. Un nombre puede tener varios: si un servicio tiene varios servidores, el autoritativo da todas
+las direcciones y cambia su orden en cada respuesta, y así cada cliente empieza por uno distinto y la carga
+se reparte.
+
+</Explica>
+
+<Explica concepto="registro-ns">
+
+Un registro **NS** dice qué servidor es autoritativo para un dominio. Son los que guardan los servidores
+TLD (los NS de cada dominio de dentro) y los raíz (los NS de cada TLD): con ellos dan las referencias.
+Como el valor es un nombre, la referencia va acompañada de un registro A con su dirección; si no, para
+encontrar `ns1.universidad.example` habría que preguntar primero… a `ns1.universidad.example`.
+
+</Explica>
+
+<Explica concepto="registro-cname">
+
+Un registro **CNAME** dice que un nombre es un **alias** de otro, el nombre **canónico** (el verdadero).
+Quien lo recibe sigue buscando con el canónico hasta llegar a un registro A. Así, varios nombres apuntan a
+un mismo servidor, y si este cambia de dirección solo hay que cambiar un registro A.
+
+</Explica>
+
+<Explica concepto="registro-mx">
+
+Un registro **MX** dice cuál es el **servidor de correo** de un dominio. Es lo que busca un servidor SMTP
+antes de enviar (tema 11): para entregar a `amiga@correo.example`, pide el MX de `correo.example`, y luego
+el registro A del nombre que le den. Cada MX lleva un número de **preferencia**: se intenta primero el
+**más bajo**, y los demás son de reserva.
+
+El dominio del correo y el nombre del servidor no tienen por qué parecerse: gracias al MX, la dirección de
+correo de alguien no cambia aunque su organización cambie de servidor.
+
+</Explica>
+
+<Explica concepto="registro-ptr">
+
+Un registro **PTR** sirve para la **búsqueda inversa**: de una dirección a su nombre. Como los nombres se
+leen de derecha a izquierda y las direcciones de izquierda a derecha, la dirección se escribe **al revés**
+dentro del dominio especial `in-addr.arpa`: 203.0.113.10 se busca como `10.113.0.203.in-addr.arpa`. Lo
+usan, por ejemplo, los servidores de correo para comprobar quién les escribe.
+
+</Explica>
+
+## Los mensajes DNS
+
+<Explica concepto="mensaje-dns">
+
+Las preguntas y las respuestas tienen el mismo formato:
+
+- Una **cabecera** con un **identificador** de 16 bits, que la respuesta copia para que el que pregunta
+  sepa a qué pregunta corresponde, y unas marcas: si es pregunta o respuesta, si se pide recursión y si la
+  respuesta es autoritativa.
+- La **pregunta**: el nombre y el tipo que se buscan.
+- Las **respuestas**: los registros que contestan a la pregunta.
+- La **autoridad**: registros NS de los servidores a los que preguntar (las referencias).
+- Lo **adicional**: otros registros útiles, como el A de esos servidores.
+
+</Explica>
+
+**Ejemplo.** La respuesta del servidor TLD de `.example` en el paso 3, como la enseñan las herramientas de
+consulta (el TTL va detrás del nombre, y una respuesta vacía significa que no es la respuesta final):
+
+```text
+;; QUESTION
+www.universidad.example.         IN  A
+
+;; ANSWER
+(vacía)
+
+;; AUTHORITY
+universidad.example.     172800  IN  NS  ns1.universidad.example.
+universidad.example.     172800  IN  NS  ns2.universidad.example.
+
+;; ADDITIONAL
+ns1.universidad.example. 172800  IN  A   198.51.100.53
+ns2.universidad.example. 172800  IN  A   192.0.2.53
+```
+
+`IN` quiere decir Internet; el punto del final de cada nombre es la raíz del árbol.
+
+<Explica concepto="alta-de-dominio">
+
+Para tener un dominio propio, se contrata con un **registrador**, una empresa autorizada para un dominio de
+primer nivel. La organización le da los nombres y las direcciones de sus servidores autoritativos, y el
+registrador pide que se añadan al servidor TLD los registros NS del dominio y los A de esos servidores.
+Desde ese momento, el TLD sabe a quién mandar las consultas del dominio. Los registros de dentro (A, MX,
+CNAME…) los pone la organización en sus propios servidores autoritativos.
+
+</Explica>
+
+## Para practicar
+
+1. ¿Qué etiqueta de `biblioteca.universidad.example` es el dominio de primer nivel?
+2. Sin nada guardado en ninguna caché, ¿cuántos mensajes DNS hacen falta para que un equipo sepa la
+   dirección de `www.correo.example`? ¿Y si el servidor local ya conoce los servidores de `correo.example`?
+3. ¿Qué consulta es recursiva y cuáles son iterativas en el ejemplo del tema?
+4. Un registro tiene un TTL de 300 s. ¿Cuánto tarda, como mucho, en notarse un cambio?
+5. ¿Qué registros hay que consultar para enviar un correo a `amiga@correo.example`?
+6. ¿Con qué nombre se busca el PTR de 198.51.100.53?

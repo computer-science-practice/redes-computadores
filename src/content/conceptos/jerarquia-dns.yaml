@@ -1,0 +1,14 @@
+nombre:
+  es: Jerarquía DNS
+  en: DNS hierarchy
+tipo: definicion
+definicion:
+  es: 'Los servidores DNS forman un árbol, como los nombres: raíz, dominio de primer nivel y autoritativos. Cada nivel no sabe la respuesta final, sino a quién preguntar en el nivel de abajo.'
+  en: 'DNS servers form a tree, like names: root, top-level domain and authoritative. Each level does not know the final answer, but whom to ask in the level below.'
+ejemplo:
+  es: La raíz sabe quién lleva .example; .example sabe quién lleva universidad.example.
+  en: The root knows who handles .example; .example knows who handles universidad.example.
+relacionados:
+- servidor-raiz
+- servidor-tld
+- servidor-autoritativo

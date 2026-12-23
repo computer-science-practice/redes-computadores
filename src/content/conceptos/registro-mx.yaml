@@ -1,0 +1,22 @@
+nombre:
+  es: Registro MX
+  en: MX record
+tipo: definicion
+definicion:
+  es: 'Dice cuál es el servidor de correo de un dominio, con un número de preferencia: se intenta primero el más bajo. Lo busca el servidor SMTP antes de enviar, y luego el A del nombre que le dan.'
+  en: 'It says which is a domain''s mail server, with a preference number: the lowest is tried first. The SMTP server looks it up before sending, and then the A of the name it gets.'
+ejemplo:
+  es: 'correo.example MX 10 mx.correo.example y MX 20 reserva.correo.example: primero se intenta mx.'
+  en: 'correo.example MX 10 mx.correo.example and MX 20 reserva.correo.example: mx is tried first.'
+alias:
+  es:
+  - preferencia
+  en:
+  - preference
+relacionados:
+- smtp
+- registro-a
+- registro-dns
+errores:
+- es: 'Intentar primero el MX con el número más alto: la preferencia buena es la más baja.'
+  en: 'Trying the MX with the highest number first: the best preference is the lowest.'

@@ -27,7 +27,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican uno a
 9. [Aplicaciones en red](tema-9/)
 10. [La web y HTTP](tema-10/)
 11. [Correo electrónico](tema-11/)
-12. DNS
+12. [DNS](tema-12/)
 13. P2P y vídeo por Internet
 
 ## Programas en red y nube

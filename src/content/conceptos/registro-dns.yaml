@@ -1,0 +1,21 @@
+nombre:
+  es: Registro DNS
+  en: DNS record
+tipo: definicion
+definicion:
+  es: 'Registro de recurso: el dato que guarda DNS, con cuatro campos: nombre, tipo, valor y TTL.'
+  en: 'Resource record: the data DNS stores, with four fields: name, type, value and TTL.'
+ejemplo:
+  es: (www.universidad.example, A, 203.0.113.10, 3600).
+  en: (www.universidad.example, A, 203.0.113.10, 3600).
+alias:
+  es:
+  - registro de recurso
+  en:
+  - resource record
+relacionados:
+- registro-a
+- registro-ns
+- registro-cname
+- registro-mx
+- registro-ptr

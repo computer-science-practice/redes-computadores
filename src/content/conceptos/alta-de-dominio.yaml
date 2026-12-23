@@ -1,0 +1,19 @@
+nombre:
+  es: Alta de un dominio
+  en: Registering a domain
+tipo: definicion
+definicion:
+  es: Se contrata con un registrador autorizado para el dominio de primer nivel, que añade al servidor TLD los registros NS del dominio y los A de sus servidores autoritativos. Los registros de dentro los pone la organización en sus autoritativos.
+  en: You sign up with a registrar authorised for the top-level domain, which adds the domain's NS records and its authoritative servers' A records to the TLD server. The records inside are set by the organisation on its authoritative servers.
+ejemplo:
+  es: Para tener tienda.example, se dan al registrador ns1 y ns2 con sus direcciones, y el servidor de .example los apunta.
+  en: To have tienda.example, ns1 and ns2 with their addresses are given to the registrar, and the .example server records them.
+alias:
+  es:
+  - registrador
+  en:
+  - registrar
+relacionados:
+- servidor-tld
+- registro-ns
+- servidor-autoritativo

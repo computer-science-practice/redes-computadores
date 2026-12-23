@@ -50,7 +50,7 @@ order.
 9. [Networked applications](temario/tema-9/) · [summary](resumen/tema-9/) · [exercises](ejercicios/tema-9/) · [exam](ejercicios/tema-9/examen/)
 10. [The web and HTTP](temario/tema-10/) · [summary](resumen/tema-10/) · [exercises](ejercicios/tema-10/) · [exam](ejercicios/tema-10/examen/)
 11. [Email](temario/tema-11/) · [summary](resumen/tema-11/) · [exercises](ejercicios/tema-11/) · [exam](ejercicios/tema-11/examen/)
-12. DNS
+12. [DNS](temario/tema-12/) · [summary](resumen/tema-12/)
 13. P2P and video over the Internet
 
 ### Networked programs and the cloud

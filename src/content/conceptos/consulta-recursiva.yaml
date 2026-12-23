@@ -1,0 +1,16 @@
+nombre:
+  es: Consulta recursiva
+  en: Recursive query
+tipo: definicion
+definicion:
+  es: 'Consulta DNS en la que se pide la respuesta final: el servidor que la recibe la busca, preguntando a otros si hace falta. Es la del equipo a su servidor local.'
+  en: 'A DNS query asking for the final answer: the server receiving it searches for it, asking others if needed. It is the one from a host to its local server.'
+ejemplo:
+  es: El portátil pide a su servidor local la dirección de www.universidad.example y espera la respuesta.
+  en: The laptop asks its local server for the address of www.universidad.example and waits for the answer.
+relacionados:
+- consulta-iterativa
+- servidor-dns-local
+errores:
+- es: 'Pensar que la raíz hace consultas recursivas: solo contesta iterativas, para no guardar el estado de millones de consultas.'
+  en: 'Thinking the root makes recursive queries: it only answers iterative ones, so as not to keep the state of millions of queries.'

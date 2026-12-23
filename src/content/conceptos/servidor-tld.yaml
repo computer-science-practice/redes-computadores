@@ -1,0 +1,19 @@
+nombre:
+  es: Servidor de dominio de primer nivel
+  en: Top-level domain server
+tipo: definicion
+definicion:
+  es: Servidor DNS que lleva un dominio de primer nivel (.com, .es…) y sabe qué servidores autoritativos tiene cada dominio de dentro.
+  en: A DNS server handling a top-level domain (.com, .es…) that knows which authoritative servers each domain inside has.
+ejemplo:
+  es: El servidor de .example sabe que universidad.example está en ns1.universidad.example y ns2.universidad.example.
+  en: The .example server knows universidad.example is on ns1.universidad.example and ns2.universidad.example.
+alias:
+  es:
+  - servidor TLD
+  en:
+  - TLD server
+relacionados:
+- jerarquia-dns
+- servidor-raiz
+- servidor-autoritativo

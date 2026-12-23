@@ -1,0 +1,24 @@
+nombre:
+  es: DNS
+  en: DNS
+tipo: definicion
+definicion:
+  es: 'Domain Name System: base de datos repartida entre miles de servidores, y el protocolo con que se consulta. Va sobre UDP, en el puerto 53. Traduce nombres a direcciones, y dice también el servidor de correo de un dominio o el nombre de una dirección.'
+  en: 'Domain Name System: a database spread over thousands of servers, and the protocol used to query it. It runs over UDP, on port 53. It translates names into addresses, and also says a domain''s mail server or an address''s name.'
+ejemplo:
+  es: Antes de abrir la conexión con www.universidad.example, el navegador pide su dirección por DNS.
+  en: Before opening the connection to www.universidad.example, the browser asks for its address via DNS.
+alias:
+  es:
+  - sistema de nombres de dominio
+  - puerto 53
+  en:
+  - Domain Name System
+  - port 53
+relacionados:
+- nombre-de-dominio
+- jerarquia-dns
+- registro-dns
+errores:
+- es: 'Pensar que DNS está en un servidor central: está repartido, para no tener un punto único de fallo ni toda la carga en un sitio.'
+  en: 'Thinking DNS is on a central server: it is spread out, to avoid a single point of failure and all the load in one place.'

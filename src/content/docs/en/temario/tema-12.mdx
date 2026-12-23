@@ -1,0 +1,289 @@
+---
+title: 'Topic 12. DNS'
+description: How to get from a name to an address. Domain names, the hierarchy of DNS servers, the local server, recursive and iterative queries, the cache and TTL, records (A, AAAA, NS, CNAME, MX, PTR), DNS messages and how a domain is registered.
+sidebar:
+  label: '12. DNS'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Routers only understand IP addresses, but people type names: `www.universidad.example`,
+`amiga@correo.example`. Before opening a connection, the browser or the mail server has to find out which
+address is behind the name. DNS takes care of that, and it does so without anyone seeing it, several times
+for every page that is opened.
+
+In the examples, `.example` plays the part of any top-level domain, like `.com` or `.es`: it is a name
+reserved for examples, which does not really exist.
+
+## Names and servers
+
+<Explica concepto="nombre-de-dominio">
+
+A **domain name** is a list of labels separated by dots, read **from right to left**, from the most
+general to the most specific. In `www.universidad.example`:
+
+- `example` is the **top-level domain** (TLD). There are generic ones (`.com`, `.org`, `.net`…) and
+  country ones (`.es`, `.fr`, `.mx`…).
+- `universidad.example` is the university's domain, inside `.example`.
+- `www` is a host (or a service) inside the university's domain.
+
+Each domain decides the names inside it without asking anyone: the university can create
+`campus.universidad.example` or `correo.universidad.example` whenever it wants.
+
+</Explica>
+
+<Explica concepto="dns">
+
+**DNS** (*Domain Name System*) is a **database spread** over thousands of servers, and the application
+protocol used to query it. It runs over **UDP, on port 53**: a short question and a short answer, without
+opening a connection (if the answer does not fit, it is repeated over TCP). Its main job is to translate
+names into IP addresses, but it also says which is a domain's mail server or what name an address has.
+
+DNS is not on a single central server because:
+
+- If that server failed, the whole Internet would stop.
+- It would have to answer every query in the world.
+- It would be far from almost everyone, and each query would take long.
+- Every change to any domain would go through it.
+
+The user does not see DNS: HTTP, SMTP and almost all the other applications use it underneath.
+
+</Explica>
+
+<Explica concepto="jerarquia-dns">
+
+DNS servers are organised in a tree, just like names. Each level does not know the final answers: it knows
+**whom to ask** in the level below.
+
+</Explica>
+
+<Diagrama nombre="tema-12/jerarquia" />
+
+<Explica concepto="servidor-raiz">
+
+The **root servers** are at the top of the tree. They know which servers handle each top-level domain.
+There are 13 root server names, but between them they have more than a thousand copies spread around the
+world, and a query reaches the nearest copy.
+
+</Explica>
+
+<Explica concepto="servidor-tld">
+
+The **top-level domain servers** (TLD servers) each handle one top-level domain (`.com`, `.es`,
+`.example`…) and know which servers handle each domain inside it: those of `universidad.example`, those of
+`correo.example`.
+
+</Explica>
+
+<Explica concepto="servidor-autoritativo">
+
+A domain's **authoritative server** is the one holding its real data: which address
+`www.universidad.example` has, which is its mail server. It is run by the organisation itself or by a hired
+company, and there are usually at least two, in case one fails. Its answer is the good one: any other
+server's is a copy.
+
+</Explica>
+
+<Explica concepto="servidor-dns-local">
+
+The **local DNS server** (or resolver) is not part of the tree: it is the one each network has nearby (the
+university's, the home provider's) and the one that asks the questions on behalf of its hosts. Each host
+knows which one is its own because DHCP gives it (topic 6), along with its address and its gateway.
+
+</Explica>
+
+## A query step by step
+
+The student, on her laptop, types `www.universidad.example` in the browser. The laptop does not know the
+address, and its local server, just switched on, has nothing stored either:
+
+1. The laptop asks the local server: "Which address does `www.universidad.example` have?".
+2. The local server asks a root server. The root does not know, but answers: "Ask the `.example` servers;
+   they are at such an address".
+3. The local server asks the `.example` TLD server, which answers: "Ask the `universidad.example` ones; they
+   are at such an address".
+4. The local server asks the `universidad.example` authoritative server, which answers with the address:
+   203.0.113.10.
+5. The local server gives the answer to the laptop, which can now open the TCP connection with the web
+   server.
+
+In total, **8 messages**: four questions and four answers.
+
+<Diagrama nombre="tema-12/consulta" />
+
+<Explica concepto="consulta-recursiva">
+
+In a **recursive query**, the asker requests the final answer: the server receiving it takes care of
+finding it, asking others if needed. It is the one the laptop makes to its local server (step 1).
+
+</Explica>
+
+<Explica concepto="consulta-iterativa">
+
+In an **iterative query**, the server receiving it answers with what it knows: the answer, if it has it, or
+whom to ask next (a **referral**). It is the one the local server makes to the root, the TLD and the
+authoritative server (steps 2 to 4): it takes the steps itself.
+
+Everything could be recursive (the root would ask the TLD, and the TLD the authoritative server), but the
+root and TLD servers would have to keep the state of millions of half-finished queries. That is why they
+only answer iterative queries, and the work is done by the local server, which only serves its own network.
+
+</Explica>
+
+**Example.** From the laptop to the local server there are 2 ms round trip (RTT), and from the local server
+to each of the other three, 30 ms. With nothing stored, the answer takes 2 + 3 × 30 = 92 ms. That is why the
+cache matters so much.
+
+## The cache
+
+<Explica concepto="cache-dns">
+
+Every DNS server (and every host) keeps the answers it receives in a **cache**, so as not to ask again. Each
+piece of data carries a **TTL** (*time to live*): the seconds it can be kept. When the TTL is over, it is
+deleted, and next time the question is asked again.
+
+- If another university host asks for `www.universidad.example` shortly afterwards, the local server
+  answers at once, without asking anyone: 2 messages.
+- If someone asks for `biblioteca.universidad.example`, the local server already knows which are the
+  `universidad.example` servers and asks them directly: 4 messages.
+- The top-level domain servers change little and their TTL is long (days), so the local server almost
+  never asks the root.
+
+The price is that changes take time to show: if the university changes its website's address, the servers
+that had the old one stored keep giving it until their TTL runs out.
+
+</Explica>
+
+**Example.** The authoritative server gives the address of `www.universidad.example` with a TTL of 3600 s
+(one hour). The local server stores it at 10:00. At 10:40 the university changes it. Until 11:00, the local
+server keeps giving the old one; from then on, it asks again and gets the new one.
+
+## Records
+
+<Explica concepto="registro-dns">
+
+DNS data is stored in **resource records**, with four fields:
+
+- **Name**: the domain name it refers to.
+- **Type**: what kind of data it is.
+- **Value**: the data.
+- **TTL**: how long it can be kept in a cache.
+
+</Explica>
+
+The most used types:
+
+| Type | Value | Example |
+|---|---|---|
+| A | An IPv4 address | `www.universidad.example` → 203.0.113.10 |
+| AAAA | An IPv6 address | `www.universidad.example` → 2001:db8::10 |
+| NS | A domain's authoritative server | `universidad.example` → `ns1.universidad.example` |
+| CNAME | An alias's real name | `campus.universidad.example` → `www.universidad.example` |
+| MX | A domain's mail server, with its preference | `correo.example` → 10 `mx.correo.example` |
+| PTR | The name that matches an address | 10.113.0.203.in-addr.arpa → `www.universidad.example` |
+
+<Explica concepto="registro-a">
+
+An **A** record gives the **IPv4** address of a name, and an **AAAA** one, the **IPv6** one, four times
+longer. A name can have several: if a service has several servers, the authoritative server gives all the
+addresses and changes their order in each answer, so each client starts with a different one and the load
+is spread.
+
+</Explica>
+
+<Explica concepto="registro-ns">
+
+An **NS** record says which server is authoritative for a domain. They are what the TLD servers keep (the
+NS of each domain inside) and the root servers too (the NS of each TLD): they give referrals with them. As
+the value is a name, the referral comes with an A record with its address; otherwise, to find
+`ns1.universidad.example` you would first have to ask… `ns1.universidad.example`.
+
+</Explica>
+
+<Explica concepto="registro-cname">
+
+A **CNAME** record says that a name is an **alias** of another, the **canonical** (real) name. Whoever
+receives it carries on searching with the canonical name until reaching an A record. That way, several
+names point to the same server, and if it changes address only one A record has to change.
+
+</Explica>
+
+<Explica concepto="registro-mx">
+
+An **MX** record says which is a domain's **mail server**. It is what an SMTP server looks up before
+sending (topic 11): to deliver to `amiga@correo.example`, it asks for the MX of `correo.example`, and then
+for the A record of the name it gets. Each MX carries a **preference** number: the **lowest** is tried
+first, and the others are backups.
+
+The email domain and the server's name need not look alike: thanks to MX, someone's email address does not
+change even if their organisation changes servers.
+
+</Explica>
+
+<Explica concepto="registro-ptr">
+
+A **PTR** record is for **reverse lookup**: from an address to its name. As names are read from right to
+left and addresses from left to right, the address is written **backwards** inside the special domain
+`in-addr.arpa`: 203.0.113.10 is looked up as `10.113.0.203.in-addr.arpa`. Mail servers, for example, use it
+to check who is writing to them.
+
+</Explica>
+
+## DNS messages
+
+<Explica concepto="mensaje-dns">
+
+Questions and answers have the same format:
+
+- A **header** with a 16-bit **identifier**, which the answer copies so the asker knows which question it
+  belongs to, and some flags: whether it is a question or an answer, whether recursion is requested and
+  whether the answer is authoritative.
+- The **question**: the name and type being looked up.
+- The **answers**: the records that answer the question.
+- The **authority**: NS records of the servers to ask (the referrals).
+- The **additional** part: other useful records, such as those servers' A records.
+
+</Explica>
+
+**Example.** The `.example` TLD server's answer in step 3, as query tools show it (the TTL goes after the
+name, and an empty answer means it is not the final answer):
+
+```text
+;; QUESTION
+www.universidad.example.         IN  A
+
+;; ANSWER
+(empty)
+
+;; AUTHORITY
+universidad.example.     172800  IN  NS  ns1.universidad.example.
+universidad.example.     172800  IN  NS  ns2.universidad.example.
+
+;; ADDITIONAL
+ns1.universidad.example. 172800  IN  A   198.51.100.53
+ns2.universidad.example. 172800  IN  A   192.0.2.53
+```
+
+`IN` means Internet; the dot at the end of each name is the root of the tree.
+
+<Explica concepto="alta-de-dominio">
+
+To have a domain of your own, you sign up with a **registrar**, a company authorised for a top-level
+domain. The organisation gives it the names and addresses of its authoritative servers, and the registrar
+has the domain's NS records and those servers' A records added to the TLD server. From that moment, the TLD
+knows where to send the domain's queries. The records inside (A, MX, CNAME…) are set by the organisation on
+its own authoritative servers.
+
+</Explica>
+
+## Practice
+
+1. Which label of `biblioteca.universidad.example` is the top-level domain?
+2. With nothing stored in any cache, how many DNS messages are needed for a host to learn the address of
+   `www.correo.example`? And if the local server already knows the `correo.example` servers?
+3. Which query is recursive and which are iterative in the topic's example?
+4. A record has a TTL of 300 s. At most, how long does a change take to show?
+5. Which records must be looked up to send an email to `amiga@correo.example`?
+6. Which name is used to look up the PTR of 198.51.100.53?

@@ -1,0 +1,25 @@
+nombre:
+  es: Nombre de dominio
+  en: Domain name
+tipo: definicion
+definicion:
+  es: Lista de etiquetas separadas por puntos que se lee de derecha a izquierda, de lo más general a lo más concreto. La última es el dominio de primer nivel (genérico, como .com, o de país, como .es). Cada dominio decide los nombres de dentro.
+  en: A list of labels separated by dots, read from right to left, from the most general to the most specific. The last one is the top-level domain (generic, like .com, or a country one, like .es). Each domain decides the names inside it.
+ejemplo:
+  es: En www.universidad.example, example es el dominio de primer nivel, universidad.example el de la universidad y www un equipo de dentro.
+  en: In www.universidad.example, example is the top-level domain, universidad.example the university's and www a host inside it.
+alias:
+  es:
+  - dominio
+  - dominio de primer nivel
+  - TLD
+  en:
+  - domain
+  - top-level domain
+  - TLD
+relacionados:
+- dns
+- jerarquia-dns
+errores:
+- es: 'Leer el nombre de izquierda a derecha: lo general está a la derecha.'
+  en: 'Reading the name from left to right: the general part is on the right.'

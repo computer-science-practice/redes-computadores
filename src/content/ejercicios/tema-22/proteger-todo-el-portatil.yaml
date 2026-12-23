@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- seguridad-en-cada-capa
+- vpn
+enunciado:
+  es: 'Desde la Wi-Fi de un hotel, un investigador quiere proteger de golpe todo el tráfico de su portátil
+    hacia la universidad: correo, consultas DNS, programas propios. ¿Qué le conviene?'
+  en: 'From a hotel Wi-Fi, a researcher wants to protect all of their laptop''s traffic to the university
+    at once: email, DNS queries, custom programs. What suits him?'
+opciones:
+- texto:
+    es: Una VPN hasta la universidad
+    en: A VPN to the university
+  correcta: true
+  porque:
+    es: Protege todo lo que va sobre IP.
+    en: It protects everything over IP.
+- texto:
+    es: HTTPS en el navegador
+    en: HTTPS in the browser
+  porque:
+    es: Solo protege la web.
+    en: It only protects the web.
+- texto:
+    es: PGP en el correo
+    en: PGP on email
+  porque:
+    es: Solo protege el correo.
+    en: It only protects email.
+- texto:
+    es: Un MAC en cada mensaje
+    en: A MAC on each message
+  porque:
+    es: Habría que cambiar cada programa.
+    en: Each program would have to change.
+pistas:
+- es: ¿Qué capa protege todas las aplicaciones a la vez?
+  en: Which layer protects all applications at once?
+explicacion:
+  es: 'Una [[vpn|VPN]] trabaja en la red: protege todos los datagramas, sea cual sea la aplicación. Es
+    la ventaja de bajar de capa: [[seguridad-en-cada-capa|seguridad en cada capa]].'
+  en: 'A [[vpn|VPN]] works at the network: it protects all datagrams, whatever the application. It is
+    the advantage of going down a layer: [[seguridad-en-cada-capa|security at each layer]].'

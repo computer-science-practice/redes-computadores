@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- handshake-tls
+enunciado:
+  es: Una página necesita recursos de 4 servidores HTTPS distintos, que el navegador pide uno detrás de
+    otro, cada uno con su conexión nueva. El RTT a todos es de 100 ms. Sin contar transmisión ni el tiempo
+    de los servidores, ¿cuántos ms tarda en tenerlo todo, con TLS 1.3?
+  en: A page needs resources from 4 different HTTPS servers, which the browser requests one after another,
+    each with its own new connection. The RTT to all is 100 ms. Not counting transmission or server time,
+    how many ms does it take to have everything, with TLS 1.3?
+respuestas:
+  es:
+  - '1200'
+  - 1200 ms
+  en:
+  - '1200'
+  - 1200 ms
+pistas:
+- es: 'Cada conexión: TCP, TLS y la petición.'
+  en: 'Each connection: TCP, TLS and the request.'
+explicacion:
+  es: Cada conexión cuesta 3 RTT = 300 ms; 4 seguidas, 1200 ms. La [[handshake-tls|negociación de TLS]]
+    añade un RTT a cada conexión nueva, y por eso se reutilizan las conexiones.
+  en: Each connection costs 3 RTTs = 300 ms; 4 in a row, 1200 ms. The [[handshake-tls|TLS handshake]]
+    adds one RTT to each new connection, which is why connections are reused.

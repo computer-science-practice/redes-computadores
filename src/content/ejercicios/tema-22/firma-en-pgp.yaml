@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pgp
+- firma-digital
+enunciado:
+  es: En PGP, ¿con qué clave firma Ana el mensaje?
+  en: In PGP, with which key does Ana sign the message?
+opciones:
+- texto:
+    es: Con la clave pública de Bruno
+    en: With Bruno's public key
+  porque:
+    es: Esa cifra la clave de sesión.
+    en: That one encrypts the session key.
+- texto:
+    es: Con su clave privada
+    en: With her private key
+  correcta: true
+  porque:
+    es: Bruno la comprueba con la pública.
+    en: Bruno checks it with the public one.
+- texto:
+    es: Con su clave pública
+    en: With her public key
+  porque:
+    es: Cualquiera podría firmar.
+    en: Anyone could sign.
+- texto:
+    es: Con la clave de sesión
+    en: With the session key
+  porque:
+    es: Esa cifra el mensaje.
+    en: That one encrypts the message.
+pistas:
+- es: Una firma usa lo que solo tiene el firmante.
+  en: A signature uses what only the signer has.
+explicacion:
+  es: Como toda [[firma-digital|firma digital]], la de [[pgp|PGP]] cifra el resumen con la clave privada
+    de quien firma.
+  en: Like every [[firma-digital|digital signature]], [[pgp|PGP]]'s encrypts the digest with the signer's
+    private key.

@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- ipsec
+enunciado:
+  es: Dos pasarelas se comunican con IPsec en los dos sentidos. ¿Cuántas asociaciones de seguridad (SA)
+    hacen falta?
+  en: Two gateways communicate with IPsec in both directions. How many security associations (SA) are
+    needed?
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: Una SA va en un solo sentido.
+  en: An SA goes in one direction only.
+explicacion:
+  es: 'En [[ipsec|IPsec]] cada SA es de un sentido: una de A a B y otra de B a A, cada una con sus claves.'
+  en: 'In [[ipsec|IPsec]] each SA is one-way: one from A to B and another from B to A, each with its keys.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pgp
+- clave-de-sesion
+enunciado:
+  es: En PGP, ¿con qué clave se cifra la clave de sesión?
+  en: In PGP, which key is the session key encrypted with?
+opciones:
+- texto:
+    es: Con la clave privada del emisor
+    en: With the sender's private key
+  porque:
+    es: Esa sirve para firmar.
+    en: That one is for signing.
+- texto:
+    es: Con la clave de la CA
+    en: With the CA's key
+  porque:
+    es: PGP no necesita CA.
+    en: PGP needs no CA.
+- texto:
+    es: Con la clave pública del receptor
+    en: With the receiver's public key
+  correcta: true
+  porque:
+    es: Solo él la descifra.
+    en: Only they decrypt it.
+- texto:
+    es: Con la propia clave de sesión
+    en: With the session key itself
+  porque:
+    es: El receptor aún no la tiene.
+    en: The receiver does not have it yet.
+pistas:
+- es: Solo Bruno tiene que poder sacarla.
+  en: Only Bruno must be able to get it out.
+explicacion:
+  es: '[[pgp|PGP]] cifra la [[clave-de-sesion|clave de sesión]] con la clave pública del receptor, y con
+    ella el mensaje y la firma.'
+  en: '[[pgp|PGP]] encrypts the [[clave-de-sesion|session key]] with the receiver''s public key, and with
+    it the message and the signature.'

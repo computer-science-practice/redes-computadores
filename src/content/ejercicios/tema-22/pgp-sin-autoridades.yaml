@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- red-de-confianza
+enunciado:
+  es: ¿Cómo sabe un usuario de PGP de quién es una clave pública, sin autoridades de certificación?
+  en: How does a PGP user know whose a public key is, without certification authorities?
+opciones:
+- texto:
+    es: Por la red de confianza
+    en: Through the web of trust
+  correcta: true
+  porque:
+    es: Otros usuarios firman las claves.
+    en: Other users sign the keys.
+- texto:
+    es: Con el registro MX
+    en: With the MX record
+  porque:
+    es: Dice qué servidor recibe el correo.
+    en: It says which server receives mail.
+- texto:
+    es: Por la dirección IP del emisor
+    en: By the sender's IP address
+  porque:
+    es: Se puede falsificar.
+    en: It can be forged.
+- texto:
+    es: Con un nonce
+    en: With a nonce
+  porque:
+    es: Sirve contra repeticiones.
+    en: It is for replays.
+pistas:
+- es: Los usuarios se avalan unos a otros.
+  en: Users vouch for one another.
+explicacion:
+  es: En la [[red-de-confianza|red de confianza]], los usuarios firman las claves públicas que han comprobado,
+    y se aceptan las firmadas por alguien de confianza.
+  en: In the [[red-de-confianza|web of trust]], users sign the public keys they have checked, and keys
+    signed by someone trusted are accepted.

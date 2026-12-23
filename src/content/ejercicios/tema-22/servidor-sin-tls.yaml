@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- pgp
+- seguridad-en-cada-capa
+enunciado:
+  es: Un correo cifrado con PGP pasa por un servidor de correo que no usa TLS. ¿Puede leerlo alguien que
+    escuche entre ese servidor y el siguiente?
+  en: An email encrypted with PGP passes through a mail server that does not use TLS. Can someone listening
+    between that server and the next read it?
+opciones:
+- texto:
+    es: No, porque el servidor lo bloquea
+    en: No, because the server blocks it
+  porque:
+    es: El servidor lo reenvía.
+    en: The server forwards it.
+- texto:
+    es: 'No: el mensaje sigue cifrado con PGP'
+    en: 'No: the message is still encrypted with PGP'
+  correcta: true
+  porque:
+    es: De punta a punta.
+    en: End to end.
+- texto:
+    es: 'Sí: sin TLS va en claro'
+    en: 'Yes: without TLS it is in the clear'
+  porque:
+    es: El cuerpo va cifrado por PGP.
+    en: The body is encrypted by PGP.
+- texto:
+    es: Sí, si conoce la clave pública del receptor
+    en: Yes, if they know the receiver's public key
+  porque:
+    es: Con la pública no se descifra.
+    en: The public key does not decrypt.
+pistas:
+- es: ¿Dónde se cifra con PGP?
+  en: Where is PGP encryption done?
+explicacion:
+  es: '[[pgp|PGP]] cifra en la aplicación de Ana y descifra en la de Bruno: lo de en medio no importa.
+    Es la ventaja de la [[seguridad-en-cada-capa|seguridad en la capa de aplicación]].'
+  en: '[[pgp|PGP]] encrypts in Ana''s application and decrypts in Bruno''s: what lies between does not
+    matter. It is the advantage of [[seguridad-en-cada-capa|security at the application layer]].'

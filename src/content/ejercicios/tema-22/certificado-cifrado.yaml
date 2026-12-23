@@ -1,0 +1,31 @@
+tipo: test
+dificultad: baja
+conceptos:
+- handshake-tls
+enunciado:
+  es: ¿Verdadero o falso? En TLS 1.3, el certificado del servidor ya viaja cifrado.
+  en: True or false? In TLS 1.3, the server's certificate already travels encrypted.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Qué se puede calcular tras recibir el ServerHello?
+  en: What can be computed after receiving the ServerHello?
+explicacion:
+  es: Con las dos partes de Diffie-Hellman, los dos tienen el secreto común desde el ServerHello, y lo
+    que sigue (certificado, firma, Finished) va cifrado. Así es la [[handshake-tls|negociación de TLS
+    1.3]].
+  en: With both Diffie-Hellman shares, both have the common secret from the ServerHello on, and what follows
+    (certificate, signature, Finished) is encrypted. That is how the [[handshake-tls|TLS 1.3 handshake]]
+    works.

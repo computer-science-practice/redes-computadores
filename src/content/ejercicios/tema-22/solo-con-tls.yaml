@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- seguridad-en-cada-capa
+enunciado:
+  es: Ana envía un correo sin PGP, y todos los servidores por los que pasa usan TLS entre ellos. ¿Quién
+    puede leerlo?
+  en: Ana sends an email without PGP, and every server it passes through uses TLS between them. Who can
+    read it?
+opciones:
+- texto:
+    es: Cada servidor de correo por el que pasa
+    en: Each mail server it passes through
+  correcta: true
+  porque:
+    es: TLS protege cada tramo, no el mensaje.
+    en: TLS protects each hop, not the message.
+- texto:
+    es: Solo Bruno
+    en: Only Bruno
+  porque:
+    es: Eso sería con PGP.
+    en: That would be with PGP.
+- texto:
+    es: Cualquiera que escuche en Internet
+    en: Anyone listening on the Internet
+  porque:
+    es: Los tramos van cifrados.
+    en: The hops are encrypted.
+- texto:
+    es: Nadie, ni Bruno
+    en: Nobody, not even Bruno
+  porque:
+    es: Bruno lo lee.
+    en: Bruno reads it.
+pistas:
+- es: TLS protege una conexión entre dos programas.
+  en: TLS protects a connection between two programs.
+explicacion:
+  es: 'TLS cifra cada conexión, pero en cada servidor el correo se descifra, se guarda y se vuelve a enviar.
+    Para protegerlo de punta a punta hace falta subir de capa: [[seguridad-en-cada-capa|seguridad en cada
+    capa]].'
+  en: 'TLS encrypts each connection, but at each server the email is decrypted, stored and sent on. To
+    protect it end to end one must go up a layer: [[seguridad-en-cada-capa|security at each layer]].'

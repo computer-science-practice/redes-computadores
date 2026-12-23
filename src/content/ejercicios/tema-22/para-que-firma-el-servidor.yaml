@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- handshake-tls
+- certificado
+enunciado:
+  es: En la negociación de TLS, el servidor envía su certificado y además una firma sobre lo negociado.
+    ¿Para qué sirve la firma?
+  en: In the TLS handshake, the server sends its certificate and also a signature over the negotiation.
+    What is the signature for?
+opciones:
+- texto:
+    es: Sustituye al certificado en otras conexiones
+    en: It replaces the certificate in other connections
+  porque:
+    es: Van los dos.
+    en: Both are sent.
+- texto:
+    es: Prueba que tiene la clave privada del certificado
+    en: It proves it holds the certificate's private key
+  correcta: true
+  porque:
+    es: Un certificado lo puede copiar cualquiera.
+    en: Anyone can copy a certificate.
+- texto:
+    es: Cifra los datos que van tras la negociación
+    en: It encrypts the data sent after the handshake
+  porque:
+    es: Eso lo hace AES con la clave de sesión.
+    en: AES does that with the session key.
+- texto:
+    es: Acelera la negociación y ahorra un RTT
+    en: It speeds up the handshake and saves an RTT
+  porque:
+    es: Es un cálculo más.
+    en: It is one more calculation.
+pistas:
+- es: Un certificado es público.
+  en: A certificate is public.
+explicacion:
+  es: 'El [[certificado|certificado]] es público: un intermediario podría reenviarlo. La firma, hecha
+    con la clave privada sobre esta negociación, solo la puede hacer el servidor de verdad. Es parte de
+    la [[handshake-tls|negociación de TLS]].'
+  en: 'The [[certificado|certificate]] is public: a man in the middle could forward it. The signature,
+    made with the private key over this handshake, can only be made by the real server. It is part of
+    the [[handshake-tls|TLS handshake]].'

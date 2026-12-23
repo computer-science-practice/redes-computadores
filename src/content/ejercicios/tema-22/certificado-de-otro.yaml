@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- handshake-tls
+- intermediario
+enunciado:
+  es: Un intruso en medio contesta al navegador, que quería conectarse a `aulas.universidad.example`,
+    con un certificado válido, pero para `tienda.example`, un dominio suyo. ¿Qué hace el navegador?
+  en: An intruder in the middle answers the browser, which wanted to connect to `aulas.universidad.example`,
+    with a valid certificate, but for `tienda.example`, a domain of theirs. What does the browser do?
+opciones:
+- texto:
+    es: Lo acepta si la firma del servidor es buena
+    en: It accepts it if the server's signature is good
+  porque:
+    es: Es buena, pero de otro.
+    en: It is good, but someone else's.
+- texto:
+    es: Pide otro certificado a la CA
+    en: It asks the CA for another certificate
+  porque:
+    es: No habla con la CA.
+    en: It does not talk to the CA.
+- texto:
+    es: Lo acepta, porque lo firma una CA
+    en: It accepts it, because a CA signs it
+  porque:
+    es: Para otro nombre.
+    en: For another name.
+- texto:
+    es: 'Lo rechaza: el nombre no es el pedido'
+    en: 'It rejects it: the name is not the one asked for'
+  correcta: true
+  porque:
+    es: Comprueba el titular.
+    en: It checks the subject.
+pistas:
+- es: Además de la cadena, ¿qué se mira en el certificado?
+  en: Besides the chain, what is checked in the certificate?
+explicacion:
+  es: En la [[handshake-tls|negociación de TLS]], el cliente comprueba también que el certificado es del
+    nombre al que quería conectarse. Uno válido para otro dominio no sirve, y el [[intermediario|intermediario]]
+    queda al descubierto.
+  en: In the [[handshake-tls|TLS handshake]], the client also checks that the certificate is for the name
+    it wanted to connect to. A valid one for another domain is no use, and the [[intermediario|man in
+    the middle]] is exposed.

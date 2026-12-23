@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ipsec
+- vpn
+enunciado:
+  es: En modo túnel, ¿qué direcciones ven los routers de Internet en los datagramas?
+  en: In tunnel mode, which addresses do the Internet's routers see in the datagrams?
+opciones:
+- texto:
+    es: Las del proveedor de Internet
+    en: The Internet provider's
+  porque:
+    es: El proveedor no cambia nada.
+    en: The provider changes nothing.
+- texto:
+    es: Las de las dos pasarelas
+    en: Those of the two gateways
+  correcta: true
+  porque:
+    es: El datagrama original va cifrado dentro.
+    en: The original datagram goes encrypted inside.
+- texto:
+    es: 'Ninguna: van sin cabecera IP'
+    en: 'None: they go with no IP header'
+  porque:
+    es: Llevan la cabecera nueva.
+    en: They carry the new header.
+- texto:
+    es: Las de los equipos de origen y destino
+    en: Those of the source and destination machines
+  porque:
+    es: Van cifradas.
+    en: They are encrypted.
+pistas:
+- es: El datagrama entero va dentro de otro nuevo.
+  en: The whole datagram goes inside a new one.
+explicacion:
+  es: 'En modo túnel, [[ipsec|IPsec]] cifra el datagrama entero y lo mete en uno nuevo entre las pasarelas:
+    es lo que hace una [[vpn|VPN]] de sitio a sitio.'
+  en: 'In tunnel mode, [[ipsec|IPsec]] encrypts the whole datagram and puts it in a new one between the
+    gateways: it is what a site-to-site [[vpn|VPN]] does.'

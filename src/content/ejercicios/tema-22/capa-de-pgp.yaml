@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pgp
+- seguridad-en-cada-capa
+enunciado:
+  es: ¿En qué capa trabaja PGP?
+  en: At which layer does PGP work?
+opciones:
+- texto:
+    es: Transporte
+    en: Transport
+  porque:
+    es: Ahí está TLS.
+    en: TLS is there.
+- texto:
+    es: Enlace
+    en: Link
+  porque:
+    es: Ninguno de los tres trabaja ahí.
+    en: None of the three works there.
+- texto:
+    es: Red
+    en: Network
+  porque:
+    es: Ahí está IPsec.
+    en: IPsec is there.
+- texto:
+    es: Aplicación
+    en: Application
+  correcta: true
+  porque:
+    es: Protege el mensaje de correo.
+    en: It protects the email message.
+pistas:
+- es: Protege un mensaje concreto.
+  en: It protects a specific message.
+explicacion:
+  es: '[[pgp|PGP]] trabaja en la aplicación: protege cada mensaje de correo, pase por donde pase. Es una
+    de las opciones de [[seguridad-en-cada-capa|seguridad en cada capa]].'
+  en: '[[pgp|PGP]] works at the application: it protects each email message, wherever it passes. It is
+    one of the options of [[seguridad-en-cada-capa|security at each layer]].'

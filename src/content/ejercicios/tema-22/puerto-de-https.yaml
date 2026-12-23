@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- handshake-tls
+enunciado:
+  es: ¿A qué puerto se conecta el navegador para una página HTTPS?
+  en: Which port does the browser connect to for an HTTPS page?
+respuestas:
+  es:
+  - '443'
+  en:
+  - '443'
+pistas:
+- es: El de HTTP es el 80.
+  en: HTTP's is 80.
+explicacion:
+  es: HTTPS es HTTP sobre TLS, en el puerto 443. La conexión empieza con la [[handshake-tls|negociación
+    de TLS]].
+  en: HTTPS is HTTP over TLS, on port 443. The connection starts with the [[handshake-tls|TLS handshake]].

@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- handshake-tls
+- mac
+enunciado:
+  es: ¿Qué comprueba el mensaje Finished de TLS?
+  en: What does the TLS Finished message check?
+opciones:
+- texto:
+    es: Que el servidor ha terminado de enviar la página
+    en: That the server has finished sending the page
+  porque:
+    es: Va al principio.
+    en: It goes at the start.
+- texto:
+    es: Que nadie ha cambiado la negociación
+    en: That nobody has changed the handshake
+  correcta: true
+  porque:
+    es: Es un MAC de todo lo enviado.
+    en: It is a MAC of everything sent.
+- texto:
+    es: Que la conexión TCP se ha cerrado
+    en: That the TCP connection has closed
+  porque:
+    es: Va antes de los datos.
+    en: It goes before the data.
+- texto:
+    es: Que el certificado no ha caducado
+    en: That the certificate has not expired
+  porque:
+    es: Eso se mira en sus fechas.
+    en: That is checked in its dates.
+pistas:
+- es: Es un MAC. ¿De qué?
+  en: It is a MAC. Of what?
+explicacion:
+  es: 'El Finished es un [[mac|MAC]] de toda la negociación con la clave recién acordada: si el intruso
+    cambió algo (por ejemplo, la lista de algoritmos), no cuadra. Es el cierre de la [[handshake-tls|negociación
+    de TLS]].'
+  en: 'The Finished is a [[mac|MAC]] of the whole handshake with the newly agreed key: if the intruder
+    changed anything (for example, the list of algorithms), it does not match. It closes the [[handshake-tls|TLS
+    handshake]].'

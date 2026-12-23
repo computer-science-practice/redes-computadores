@@ -1,0 +1,105 @@
+tipo: test
+dificultad: media
+conceptos:
+- vpn
+enunciado:
+  es: En la figura, ¿qué tramo del camino va sin cifrar?
+  en: In the figure, which part of the path goes unencrypted?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: Una VPN de acceso remoto. Un portátil en casa, con la dirección privada 192.168.1.10,
+      sale por el router de casa, 203.0.113.5, y cruza Internet hasta la pasarela VPN de la universidad,
+      198.51.100.1. Entre el portátil y la pasarela, todo viaja cifrado con IPsec. Detrás de la pasarela,
+      que hace de frontera, está la red interna de la universidad, con el servidor de expedientes, 10.1.2.3,
+      que no se ve desde Internet.|A remote-access VPN. A laptop at home, with the private address 192.168.1.10,
+      goes out through the home router, 203.0.113.5, and crosses the Internet to the university's VPN
+      gateway, 198.51.100.1. Between the laptop and the gateway, everything travels encrypted with IPsec.
+      Behind the gateway, which acts as the border, is the university's internal network, with the student
+      records server, 10.1.2.3, which cannot be seen from the Internet.
+    equipos:
+      p:
+        tipo: portatil
+        nombre: Portátil|Laptop
+        en:
+        - 0
+        - 0
+        nota: 192.168.1.10
+      casa:
+        tipo: router
+        nombre: Router de casa|Home router
+        en:
+        - 0.65
+        - 0
+        nota: 203.0.113.5
+      internet:
+        tipo: nube
+        nombre: Internet
+        en:
+        - 1.3
+        - 0
+      gw:
+        tipo: router
+        nombre: Pasarela VPN|VPN gateway
+        en:
+        - 2.05
+        - 0
+        nota: 198.51.100.1
+      srv:
+        tipo: servidor
+        nombre: Expedientes|Records
+        en:
+        - 2.8
+        - 0
+        nota: 10.1.2.3
+    enlaces:
+    - de: p
+      a: casa
+      inalambrico: true
+      texto: Cifrado|Encrypted
+    - de: casa
+      a: internet
+      texto: Cifrado|Encrypted
+    - de: internet
+      a: gw
+      texto: Cifrado|Encrypted
+    - de: gw
+      a: srv
+    zonas:
+    - nombre: Red interna|Internal network
+      equipos:
+      - srv
+opciones:
+- texto:
+    es: El que cruza Internet
+    en: The one crossing the Internet
+  porque:
+    es: Es lo que protege la VPN.
+    en: It is what the VPN protects.
+- texto:
+    es: De la pasarela VPN al servidor de expedientes
+    en: From the VPN gateway to the records server
+  correcta: true
+  porque:
+    es: Dentro de la red interna.
+    en: Inside the internal network.
+- texto:
+    es: Del portátil al router de casa
+    en: From the laptop to the home router
+  porque:
+    es: El túnel empieza en el portátil.
+    en: The tunnel starts at the laptop.
+- texto:
+    es: 'Ninguno: va cifrado hasta el servidor'
+    en: 'None: it is encrypted up to the server'
+  porque:
+    es: El túnel acaba en la pasarela.
+    en: The tunnel ends at the gateway.
+pistas:
+- es: ¿Dónde acaba el túnel?
+  en: Where does the tunnel end?
+explicacion:
+  es: El túnel de la [[vpn|VPN]] va del portátil a la pasarela; de ahí al servidor, el tráfico va por
+    la red interna sin el cifrado de la VPN.
+  en: The [[vpn|VPN]] tunnel goes from the laptop to the gateway; from there to the server, traffic goes
+    over the internal network without the VPN's encryption.

@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- handshake-tls
+enunciado:
+  es: Un intruso en medio quita del ClientHello los algoritmos más seguros, para que el servidor elija
+    uno débil. ¿Qué lo descubre?
+  en: An intruder in the middle removes the strongest algorithms from the ClientHello, so the server chooses
+    a weak one. What exposes it?
+opciones:
+- texto:
+    es: 'Los Finished: no coinciden'
+    en: 'The Finished messages: they do not match'
+  correcta: true
+  porque:
+    es: Cada lado vio algo distinto.
+    en: Each side saw something different.
+- texto:
+    es: El certificado del servidor
+    en: The server's certificate
+  porque:
+    es: No cambia.
+    en: It does not change.
+- texto:
+    es: 'Nada: el ClientHello va sin cifrar'
+    en: 'Nothing: the ClientHello is unencrypted'
+  porque:
+    es: Por eso se comprueba después.
+    en: That is why it is checked afterwards.
+- texto:
+    es: El número de secuencia de TCP
+    en: The TCP sequence number
+  porque:
+    es: El intruso lo ajusta.
+    en: The intruder adjusts it.
+pistas:
+- es: ¿Qué mensaje resume toda la negociación?
+  en: Which message sums up the whole handshake?
+explicacion:
+  es: 'Los Finished son un MAC de todo lo negociado, y la firma del servidor también lo cubre: el cliente
+    envió una lista y el servidor vio otra, así que no cuadran. Lo protege la [[handshake-tls|negociación
+    de TLS]].'
+  en: 'The Finished messages are a MAC of everything negotiated, and the server''s signature covers it
+    too: the client sent one list and the server saw another, so they do not match. The [[handshake-tls|TLS
+    handshake]] protects it.'

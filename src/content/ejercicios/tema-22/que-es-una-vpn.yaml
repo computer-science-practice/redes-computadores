@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vpn
+enunciado:
+  es: ¿Qué es una VPN?
+  en: What is a VPN?
+opciones:
+- texto:
+    es: Un servidor que guarda páginas en caché
+    en: A server that caches pages
+  porque:
+    es: Eso es una caché web.
+    en: That is a web cache.
+- texto:
+    es: Un túnel cifrado que une redes por Internet
+    en: An encrypted tunnel joining networks over the Internet
+  correcta: true
+  porque:
+    es: Como si fueran una red privada.
+    en: As if they were one private network.
+- texto:
+    es: Una lista de certificados revocados
+    en: A list of revoked certificates
+  porque:
+    es: Eso lo publica una CA.
+    en: A CA publishes that.
+- texto:
+    es: Una red Wi-Fi sin contraseña
+    en: A Wi-Fi network with no password
+  porque:
+    es: No tiene que ver.
+    en: It is unrelated.
+pistas:
+- es: Virtual Private Network.
+  en: Virtual Private Network.
+explicacion:
+  es: Una [[vpn|VPN]] une equipos o redes por Internet con un túnel cifrado, como si estuvieran en la
+    misma red privada.
+  en: A [[vpn|VPN]] joins machines or networks over the Internet with an encrypted tunnel, as if they
+    were on the same private network.

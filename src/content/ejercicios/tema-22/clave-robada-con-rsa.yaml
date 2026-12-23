@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- secreto-hacia-adelante
+- clave-de-sesion
+enunciado:
+  es: Un servidor antiguo recibía cada clave de sesión cifrada con su clave pública RSA. Alguien grabó
+    sus conexiones y ahora roba la clave privada. ¿Qué puede hacer?
+  en: An old server received each session key encrypted with its RSA public key. Someone recorded its
+    connections and now steals the private key. What can they do?
+opciones:
+- texto:
+    es: Solo falsificar el certificado
+    en: Only forge the certificate
+  porque:
+    es: Puede mucho más.
+    en: They can do much more.
+- texto:
+    es: 'Nada: las claves de sesión se borraron'
+    en: 'Nothing: the session keys were deleted'
+  porque:
+    es: Siguen en lo grabado, cifradas con RSA.
+    en: They are still in the recording, encrypted with RSA.
+- texto:
+    es: Solo descifrar las conexiones futuras
+    en: Only decrypt future connections
+  porque:
+    es: También las pasadas.
+    en: The past ones too.
+- texto:
+    es: Descifrar todas las conexiones grabadas
+    en: Decrypt every recorded connection
+  correcta: true
+  porque:
+    es: Cada clave de sesión cae.
+    en: Each session key falls.
+pistas:
+- es: Las claves de sesión viajaron cifradas con esa clave.
+  en: The session keys travelled encrypted with that key.
+explicacion:
+  es: 'Cada [[clave-de-sesion|clave de sesión]] viajó cifrada con la pública del servidor: con la privada
+    robada se descifran todas, y con ellas cada conexión. Es lo que evita el [[secreto-hacia-adelante|secreto
+    hacia adelante]].'
+  en: 'Each [[clave-de-sesion|session key]] travelled encrypted with the server''s public key: with the
+    stolen private key they are all decrypted, and with them each connection. It is what [[secreto-hacia-adelante|forward
+    secrecy]] prevents.'

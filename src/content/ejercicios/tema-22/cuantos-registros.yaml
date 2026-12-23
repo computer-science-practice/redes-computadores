@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- registros-tls
+enunciado:
+  es: Un servidor envía una página de 100 KB por TLS, en registros lo más grandes posible. ¿Cuántos registros
+    hacen falta?
+  en: A server sends a 100 KB page over TLS, in records as large as possible. How many records are needed?
+respuestas:
+  es:
+  - '7'
+  en:
+  - '7'
+pistas:
+- es: Cada registro lleva como mucho 16 KB.
+  en: Each record carries at most 16 KB.
+explicacion:
+  es: '100 / 16 = 6,25: 6 registros llenos y uno más con el resto, 7. Así viajan los datos en los [[registros-tls|registros
+    de TLS]].'
+  en: '100 / 16 = 6.25: 6 full records and one more with the rest, 7. That is how data travels in [[registros-tls|TLS
+    records]].'

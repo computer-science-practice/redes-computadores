@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- secreto-hacia-adelante
+enunciado:
+  es: Alguien grabó todas las conexiones TLS 1.3 de un servidor durante un año, y ahora roba su clave
+    privada. ¿Puede descifrar lo grabado?
+  en: Someone recorded all of a server's TLS 1.3 connections for a year, and now steals its private key.
+    Can they decrypt what was recorded?
+opciones:
+- texto:
+    es: Sí, todas, con la clave privada robada
+    en: Yes, all of them, with the stolen private key
+  porque:
+    es: La privada no cifraba las claves.
+    en: The private key did not encrypt the keys.
+- texto:
+    es: Solo las del último mes, aún guardadas
+    en: Only last month's, still stored
+  porque:
+    es: El tiempo no cambia nada.
+    en: Time changes nothing.
+- texto:
+    es: 'No: las claves salían de Diffie-Hellman y se borraron'
+    en: 'No: the keys came from Diffie-Hellman and were deleted'
+  correcta: true
+  porque:
+    es: La privada solo firmaba.
+    en: The private key only signed.
+- texto:
+    es: Sí, si también roba el certificado del servidor
+    en: Yes, if they also steal the server's certificate
+  porque:
+    es: El certificado es público.
+    en: The certificate is public.
+pistas:
+- es: ¿Para qué usaba TLS 1.3 la clave privada?
+  en: What did TLS 1.3 use the private key for?
+explicacion:
+  es: Con [[secreto-hacia-adelante|secreto hacia adelante]], cada clave de sesión salió de un Diffie-Hellman
+    con números borrados; la clave privada solo firmaba. Robarla ahora no descubre nada del pasado.
+  en: With [[secreto-hacia-adelante|forward secrecy]], each session key came from a Diffie-Hellman with
+    deleted numbers; the private key only signed. Stealing it now uncovers nothing from the past.

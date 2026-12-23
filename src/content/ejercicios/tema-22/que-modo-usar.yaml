@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ipsec
+- vpn
+enunciado:
+  es: Dos sedes de la universidad quieren unir sus redes con IPsec entre sus dos routers, sin tocar los
+    cientos de equipos de cada sede. ¿Qué modo usan?
+  en: Two university sites want to join their networks with IPsec between their two routers, without touching
+    the hundreds of machines at each site. Which mode do they use?
+opciones:
+- texto:
+    es: Túnel, entre las dos pasarelas
+    en: Tunnel, between the two gateways
+  correcta: true
+  porque:
+    es: Es una VPN de sitio a sitio.
+    en: It is a site-to-site VPN.
+- texto:
+    es: Transporte, entre las dos pasarelas
+    en: Transport, between the two gateways
+  porque:
+    es: Solo protege lo que va a las pasarelas.
+    en: It only protects what goes to the gateways.
+- texto:
+    es: 'Ninguno: IPsec solo une dos equipos'
+    en: 'Neither: IPsec only joins two machines'
+  porque:
+    es: El modo túnel une redes.
+    en: Tunnel mode joins networks.
+- texto:
+    es: Transporte, en cada equipo
+    en: Transport, on each machine
+  porque:
+    es: Habría que tocar todos.
+    en: All would have to be touched.
+pistas:
+- es: Los datagramas de cualquier equipo tienen que viajar dentro de otros.
+  en: Any machine's datagrams must travel inside others.
+explicacion:
+  es: 'El modo túnel de [[ipsec|IPsec]] mete cada datagrama de una sede en uno nuevo entre las pasarelas:
+    una [[vpn|VPN]] de sitio a sitio, invisible para los equipos.'
+  en: '[[ipsec|IPsec]]''s tunnel mode puts each datagram of one site in a new one between the gateways:
+    a site-to-site [[vpn|VPN]], invisible to the machines.'

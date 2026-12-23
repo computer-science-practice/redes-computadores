@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- registros-tls
+- ataque-de-repeticion
+enunciado:
+  es: Un intruso graba un registro de TLS y lo vuelve a meter en la conexión. ¿Qué pasa?
+  en: An intruder records a TLS record and injects it again into the connection. What happens?
+opciones:
+- texto:
+    es: El servidor le pide la clave al intruso
+    en: The server asks the intruder for the key
+  porque:
+    es: No hay tal cosa.
+    en: There is no such thing.
+- texto:
+    es: Falla su comprobación, por el número de secuencia
+    en: Its check fails, because of the sequence number
+  correcta: true
+  porque:
+    es: Ya no le toca ese número.
+    en: That number is no longer due.
+- texto:
+    es: Se acepta, porque está bien cifrado
+    en: It is accepted, because it is properly encrypted
+  porque:
+    es: Cifrado para otro número.
+    en: Encrypted for another number.
+- texto:
+    es: Se acepta, porque TCP lo ordena
+    en: It is accepted, because TCP orders it
+  porque:
+    es: TLS comprueba por su cuenta.
+    en: TLS checks on its own.
+pistas:
+- es: Cada registro entra en la cuenta con su número.
+  en: Each record goes into the calculation with its number.
+explicacion:
+  es: 'Los [[registros-tls|registros de TLS]] llevan un número de secuencia en la cuenta del cifrado:
+    uno repetido no cuadra con el número que toca, y el [[ataque-de-repeticion|ataque de repetición]]
+    se detecta.'
+  en: '[[registros-tls|TLS records]] have a sequence number in the encryption calculation: a repeated
+    one does not match the number due, and the [[ataque-de-repeticion|replay attack]] is detected.'

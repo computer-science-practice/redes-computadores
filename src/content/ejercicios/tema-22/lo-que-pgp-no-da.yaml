@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- pgp
+- propiedades-de-seguridad
+enunciado:
+  es: Ana envía a Bruno un correo firmado y cifrado con PGP. ¿Qué propiedad no consigue?
+  en: Ana sends Bruno an email signed and encrypted with PGP. Which property does she not achieve?
+opciones:
+- texto:
+    es: Disponibilidad
+    en: Availability
+  correcta: true
+  porque:
+    es: Si el servidor cae, no llega.
+    en: If the server is down, it does not arrive.
+- texto:
+    es: Autenticación
+    en: Authentication
+  porque:
+    es: La firma es de Ana.
+    en: The signature is Ana's.
+- texto:
+    es: Confidencialidad
+    en: Confidentiality
+  porque:
+    es: Va cifrado con la clave de sesión.
+    en: It is encrypted with the session key.
+- texto:
+    es: Integridad
+    en: Integrity
+  porque:
+    es: La firma detecta cambios.
+    en: The signature detects changes.
+pistas:
+- es: El cifrado y la firma no hacen que el correo llegue.
+  en: Encryption and signature do not make the email arrive.
+explicacion:
+  es: '[[pgp|PGP]] da confidencialidad, integridad, autenticación y no repudio, pero no la disponibilidad:
+    si un servidor de correo cae o lo bloquean, el mensaje no llega. Son las [[propiedades-de-seguridad|propiedades
+    de una comunicación segura]].'
+  en: '[[pgp|PGP]] gives confidentiality, integrity, authentication and non-repudiation, but not availability:
+    if a mail server is down or blocked, the message does not arrive. They are the [[propiedades-de-seguridad|properties
+    of a secure communication]].'

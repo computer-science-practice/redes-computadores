@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ipsec
+enunciado:
+  es: ¿Qué hace ESP en IPsec?
+  en: What does ESP do in IPsec?
+opciones:
+- texto:
+    es: Firma los certificados de cada lado
+    en: It signs each side's certificates
+  porque:
+    es: Eso lo hace una CA.
+    en: A CA does that.
+- texto:
+    es: Acuerda las claves entre los dos
+    en: It agrees on the keys between both
+  porque:
+    es: Eso lo hace IKE.
+    en: IKE does that.
+- texto:
+    es: Asigna direcciones IP a los equipos
+    en: It assigns IP addresses to machines
+  porque:
+    es: Eso lo hace DHCP.
+    en: DHCP does that.
+- texto:
+    es: Cifra y protege la integridad
+    en: It encrypts and protects integrity
+  correcta: true
+  porque:
+    es: De lo que lleva el datagrama.
+    en: Of what the datagram carries.
+pistas:
+- es: Encapsulating Security Payload.
+  en: Encapsulating Security Payload.
+explicacion:
+  es: En [[ipsec|IPsec]], IKE acuerda las claves y ESP cifra y protege la integridad de los datagramas,
+    con un número de secuencia contra las repeticiones.
+  en: In [[ipsec|IPsec]], IKE agrees on the keys and ESP encrypts and protects the datagrams' integrity,
+    with a sequence number against replays.

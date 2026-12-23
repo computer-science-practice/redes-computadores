@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- registros-tls
+enunciado:
+  es: Un intruso corta una conexión TLS a la mitad de una descarga, cerrando la conexión TCP con un segmento
+    falso. ¿Cómo sabe el cliente que no ha terminado?
+  en: An intruder cuts a TLS connection halfway through a download, closing the TCP connection with a
+    fake segment. How does the client know it is not finished?
+opciones:
+- texto:
+    es: No llegó el aviso de cierre de TLS
+    en: The TLS closing alert never arrived
+  correcta: true
+  porque:
+    es: El intruso no puede falsificarlo.
+    en: The intruder cannot forge it.
+- texto:
+    es: Por la firma del certificado
+    en: By the certificate's signature
+  porque:
+    es: Es de la negociación.
+    en: It belongs to the handshake.
+- texto:
+    es: Porque TCP lo avisa
+    en: Because TCP warns it
+  porque:
+    es: Para TCP es un cierre normal.
+    en: For TCP it is a normal close.
+- texto:
+    es: No lo sabe
+    en: It does not know
+  porque:
+    es: Para eso está el aviso de TLS.
+    en: That is what TLS's alert is for.
+pistas:
+- es: TLS tiene su propio cierre, cifrado.
+  en: TLS has its own close, encrypted.
+explicacion:
+  es: Los [[registros-tls|registros de TLS]] acaban con un aviso de cierre cifrado y protegido. Si la
+    conexión se corta sin él, el cliente sabe que los datos pueden estar incompletos.
+  en: '[[registros-tls|TLS records]] end with an encrypted, protected closing alert. If the connection
+    is cut without it, the client knows the data may be incomplete.'

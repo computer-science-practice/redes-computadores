@@ -1,0 +1,109 @@
+tipo: test
+dificultad: alta
+conceptos:
+- vpn
+- ipsec
+enunciado:
+  es: En la figura, el portátil envía un datagrama al servidor de expedientes por la VPN, en modo túnel.
+    ¿Qué dirección de destino ven los routers de Internet?
+  en: In the figure, the laptop sends a datagram to the records server through the VPN, in tunnel mode.
+    Which destination address do the Internet's routers see?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: Una VPN de acceso remoto. Un portátil en casa, con la dirección privada 192.168.1.10,
+      sale por el router de casa, 203.0.113.5, y cruza Internet hasta la pasarela VPN de la universidad,
+      198.51.100.1. Entre el portátil y la pasarela, todo viaja cifrado con IPsec. Detrás de la pasarela,
+      que hace de frontera, está la red interna de la universidad, con el servidor de expedientes, 10.1.2.3,
+      que no se ve desde Internet.|A remote-access VPN. A laptop at home, with the private address 192.168.1.10,
+      goes out through the home router, 203.0.113.5, and crosses the Internet to the university's VPN
+      gateway, 198.51.100.1. Between the laptop and the gateway, everything travels encrypted with IPsec.
+      Behind the gateway, which acts as the border, is the university's internal network, with the student
+      records server, 10.1.2.3, which cannot be seen from the Internet.
+    equipos:
+      p:
+        tipo: portatil
+        nombre: Portátil|Laptop
+        en:
+        - 0
+        - 0
+        nota: 192.168.1.10
+      casa:
+        tipo: router
+        nombre: Router de casa|Home router
+        en:
+        - 0.65
+        - 0
+        nota: 203.0.113.5
+      internet:
+        tipo: nube
+        nombre: Internet
+        en:
+        - 1.3
+        - 0
+      gw:
+        tipo: router
+        nombre: Pasarela VPN|VPN gateway
+        en:
+        - 2.05
+        - 0
+        nota: 198.51.100.1
+      srv:
+        tipo: servidor
+        nombre: Expedientes|Records
+        en:
+        - 2.8
+        - 0
+        nota: 10.1.2.3
+    enlaces:
+    - de: p
+      a: casa
+      inalambrico: true
+      texto: Cifrado|Encrypted
+    - de: casa
+      a: internet
+      texto: Cifrado|Encrypted
+    - de: internet
+      a: gw
+      texto: Cifrado|Encrypted
+    - de: gw
+      a: srv
+    zonas:
+    - nombre: Red interna|Internal network
+      equipos:
+      - srv
+opciones:
+- texto:
+    es: 192.168.1.10
+    en: 192.168.1.10
+  porque:
+    es: Es el portátil.
+    en: It is the laptop.
+- texto:
+    es: 203.0.113.5
+    en: 203.0.113.5
+  porque:
+    es: Es el router de casa.
+    en: It is the home router.
+- texto:
+    es: 10.1.2.3
+    en: 10.1.2.3
+  porque:
+    es: Va cifrada dentro.
+    en: It is encrypted inside.
+- texto:
+    es: 198.51.100.1
+    en: 198.51.100.1
+  correcta: true
+  porque:
+    es: La de la pasarela.
+    en: The gateway's.
+pistas:
+- es: El datagrama de verdad va dentro de otro dirigido al final del túnel.
+  en: The real datagram goes inside another addressed to the tunnel's end.
+explicacion:
+  es: En modo túnel, el datagrama para 10.1.2.3 va cifrado dentro de uno dirigido a la pasarela, 198.51.100.1,
+    que lo saca y lo entrega en la red interna. Así funciona la [[vpn|VPN]] con [[ipsec|IPsec]].
+  en: In tunnel mode, the datagram for 10.1.2.3 travels encrypted inside one addressed to the gateway,
+    198.51.100.1, which takes it out and delivers it on the internal network. That is how the [[vpn|VPN]]
+    works with [[ipsec|IPsec]].

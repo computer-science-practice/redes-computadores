@@ -1,0 +1,91 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- handshake-tls
+enunciado:
+  es: En la figura, ¿cuántos RTT pasan desde que el navegador envía el SYN hasta que envía la primera
+    petición cifrada?
+  en: In the figure, how many RTTs pass from when the browser sends the SYN until it sends the first encrypted
+    request?
+figura:
+  diagrama:
+    tipo: mensajes
+    descripcion: 'Una conexión HTTPS con TLS 1.3. Primero, el establecimiento de TCP: SYN y SYN-ACK. Con
+      el ACK, el navegador envía el ClientHello, con los cifrados que admite, su parte de Diffie-Hellman
+      y un número al azar. El servidor contesta en un solo mensaje con el ServerHello (el cifrado elegido
+      y su parte de Diffie-Hellman), su certificado, su firma sobre la negociación y su Finished. El navegador
+      comprueba el certificado y la firma, y envía su Finished junto con la primera petición, ya cifrada.
+      El servidor contesta cifrado. TCP gasta un RTT, y TLS otro.|An HTTPS connection with TLS 1.3. First,
+      the TCP setup: SYN and SYN-ACK. With the ACK, the browser sends the ClientHello, with the ciphers
+      it supports, its Diffie-Hellman share and a random number. The server answers in a single message
+      with the ServerHello (the chosen cipher and its Diffie-Hellman share), its certificate, its signature
+      over the negotiation and its Finished. The browser checks the certificate and the signature, and
+      sends its Finished together with the first request, already encrypted. The server answers encrypted.
+      TCP takes one RTT, and TLS another.'
+    separacion: 340
+    escala: 38
+    equipos:
+      c: Navegador|Browser
+      s: Servidor|Server
+    mensajes:
+    - de: c
+      a: s
+      sale: 0
+      llega: 1
+      texto: SYN
+    - de: s
+      a: c
+      sale: 1.3
+      llega: 2.3
+      texto: SYN-ACK
+    - de: c
+      a: s
+      sale: 2.6
+      llega: 3.6
+      texto: ACK · ClientHello
+    - de: s
+      a: c
+      sale: 3.9
+      llega: 4.9
+      texto: ServerHello · certificado · firma · Finished|ServerHello · certificate · signature · Finished
+    - de: c
+      a: s
+      sale: 5.3
+      llega: 6.3
+      texto: Finished · GET / (cifrado)|Finished · GET / (encrypted)
+    - de: s
+      a: c
+      sale: 6.6
+      llega: 7.6
+      texto: 200 OK (cifrado)|200 OK (encrypted)
+    marcas:
+    - equipo: c
+      en: 5.1
+      texto: Comprueba|Checks
+      lado: izquierda
+    - equipo: s
+      en: 3.75
+      texto: Calcula la clave|Computes the key
+      lado: derecha
+    intervalos:
+    - equipo: c
+      desde: 0
+      hasta: 2.3
+      texto: TCP
+    - equipo: c
+      desde: 2.6
+      hasta: 4.9
+      texto: TLS
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: Uno para TCP y otro para TLS.
+  en: One for TCP and another for TLS.
+explicacion:
+  es: 'Un RTT para el establecimiento de TCP (SYN, SYN-ACK) y otro para la [[handshake-tls|negociación
+    de TLS 1.3]] (ClientHello, ServerHello…): la petición sale con el Finished, tras 2 RTT.'
+  en: 'One RTT for the TCP setup (SYN, SYN-ACK) and another for the [[handshake-tls|TLS 1.3 handshake]]
+    (ClientHello, ServerHello…): the request goes out with the Finished, after 2 RTTs.'

@@ -15,10 +15,13 @@ Web: https://computer-science-practice.github.io/redes-computadores/
 | Temario | Explicación completa de cada tema, con ejemplos propios. |
 | Conceptos | Una ficha por concepto: definiciones, protocolos, técnicas… |
 | Resumen | Versión condensada de cada tema, para repasar. |
+| Ejercicios | Práctica interactiva con pistas y explicación, casi toda de tipo test, y un examen por tema. |
+| Práctica rápida | Ejercicios al azar de uno en uno, de los temas y niveles que elijas. |
+| Examen final | Diez preguntas al azar de los temas que elijas. |
+| Recursos | Libros abiertos, documentación y herramientas para ver paquetes, hacer peticiones HTTP, consultar DNS y probar cifrados. |
 | Referencias | De dónde sale el material, con la bibliografía de la asignatura. |
 
-Todo está en español y en inglés. El español es la versión de referencia. Los temas se publican uno a
-uno.
+Todo está en español y en inglés. El español es la versión de referencia.
 
 ## Temario
 
@@ -26,40 +29,40 @@ Veintidós temas en cinco bloques:
 
 **Redes e Internet**
 
-1. Qué es Internet
-2. El núcleo de la red
-3. Retardos y pérdidas
-4. Capas y encapsulado
+1. [Qué es Internet](https://computer-science-practice.github.io/redes-computadores/temario/tema-1/)
+2. [El núcleo de la red](https://computer-science-practice.github.io/redes-computadores/temario/tema-2/)
+3. [Retardos y pérdidas](https://computer-science-practice.github.io/redes-computadores/temario/tema-3/)
+4. [Capas y encapsulado](https://computer-science-practice.github.io/redes-computadores/temario/tema-4/)
 
 **Red y transporte**
 
-5. La capa de red y el router
-6. Direcciones IPv4
-7. NAT e IPv6
-8. La capa de transporte: UDP y TCP
+5. [La capa de red y el router](https://computer-science-practice.github.io/redes-computadores/temario/tema-5/)
+6. [Direcciones IPv4](https://computer-science-practice.github.io/redes-computadores/temario/tema-6/)
+7. [NAT e IPv6](https://computer-science-practice.github.io/redes-computadores/temario/tema-7/)
+8. [La capa de transporte](https://computer-science-practice.github.io/redes-computadores/temario/tema-8/)
 
 **Aplicaciones de Internet**
 
-9. Aplicaciones en red
-10. La web y HTTP
-11. Correo electrónico
-12. DNS
-13. P2P y vídeo por Internet
+9. [Aplicaciones en red](https://computer-science-practice.github.io/redes-computadores/temario/tema-9/)
+10. [La web y HTTP](https://computer-science-practice.github.io/redes-computadores/temario/tema-10/)
+11. [Correo electrónico](https://computer-science-practice.github.io/redes-computadores/temario/tema-11/)
+12. [DNS](https://computer-science-practice.github.io/redes-computadores/temario/tema-12/)
+13. [P2P y vídeo](https://computer-science-practice.github.io/redes-computadores/temario/tema-13/)
 
 **Programas en red y nube**
 
-14. Paradigmas de comunicación y codificación de datos
-15. Sockets en Java
-16. Invocación remota: RPC y REST
-17. Servicios REST en Java
-18. Cloud computing
+14. [Paradigmas de comunicación y codificación de datos](https://computer-science-practice.github.io/redes-computadores/temario/tema-14/)
+15. [Sockets en Java](https://computer-science-practice.github.io/redes-computadores/temario/tema-15/)
+16. [Invocación remota](https://computer-science-practice.github.io/redes-computadores/temario/tema-16/)
+17. [Servicios REST en Java](https://computer-science-practice.github.io/redes-computadores/temario/tema-17/)
+18. [Cloud computing](https://computer-science-practice.github.io/redes-computadores/temario/tema-18/)
 
 **Seguridad**
 
-19. Amenazas y cifrado
-20. Criptografía de clave pública
-21. Integridad y autenticación
-22. Protocolos seguros: PGP, TLS e IPsec
+19. [Amenazas y cifrado](https://computer-science-practice.github.io/redes-computadores/temario/tema-19/)
+20. [Criptografía de clave pública](https://computer-science-practice.github.io/redes-computadores/temario/tema-20/)
+21. [Integridad y autenticación](https://computer-science-practice.github.io/redes-computadores/temario/tema-21/)
+22. [Protocolos seguros: PGP, TLS e IPsec](https://computer-science-practice.github.io/redes-computadores/temario/tema-22/)
 
 ## Estructura
 

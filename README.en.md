@@ -14,10 +14,13 @@ Website: https://computer-science-practice.github.io/redes-computadores/en/
 | Lessons | A full explanation of each topic, with original examples. |
 | Concepts | One card per concept: definitions, protocols, techniques… |
 | Summary | A condensed version of each topic, for revision. |
+| Exercises | Interactive practice with hints and explanations, almost all multiple-choice, and one exam per topic. |
+| Quick practice | Random exercises one at a time, from the topics and levels you choose. |
+| Final exam | Ten random questions from the topics you choose. |
+| Resources | Open books, documentation and tools to watch packets, make HTTP requests, query DNS and try ciphers. |
 | References | Where the material comes from, with the subject bibliography. |
 
-Everything is in Spanish and English. Spanish is the reference version. Topics are published one at a
-time.
+Everything is in Spanish and English. Spanish is the reference version.
 
 ## Syllabus
 
@@ -25,40 +28,40 @@ Twenty-two topics in five blocks:
 
 **Networks and the Internet**
 
-1. What the Internet is
-2. The network core
-3. Delay and loss
-4. Layers and encapsulation
+1. [What the Internet is](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-1/)
+2. [The network core](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-2/)
+3. [Delay and loss](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-3/)
+4. [Layers and encapsulation](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-4/)
 
 **Network and transport**
 
-5. The network layer and the router
-6. IPv4 addresses
-7. NAT and IPv6
-8. The transport layer: UDP and TCP
+5. [The network layer and the router](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-5/)
+6. [IPv4 addresses](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-6/)
+7. [NAT and IPv6](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-7/)
+8. [The transport layer](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-8/)
 
 **Internet applications**
 
-9. Networked applications
-10. The web and HTTP
-11. Email
-12. DNS
-13. P2P and video over the Internet
+9. [Network applications](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-9/)
+10. [The web and HTTP](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-10/)
+11. [Email](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-11/)
+12. [DNS](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-12/)
+13. [P2P and video](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-13/)
 
 **Networked programs and the cloud**
 
-14. Communication paradigms and data encoding
-15. Sockets in Java
-16. Remote invocation: RPC and REST
-17. REST services in Java
-18. Cloud computing
+14. [Communication paradigms and data encoding](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-14/)
+15. [Sockets in Java](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-15/)
+16. [Remote invocation](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-16/)
+17. [REST services in Java](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-17/)
+18. [Cloud computing](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-18/)
 
 **Security**
 
-19. Threats and encryption
-20. Public-key cryptography
-21. Integrity and authentication
-22. Secure protocols: PGP, TLS and IPsec
+19. [Threats and encryption](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-19/)
+20. [Public-key cryptography](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-20/)
+21. [Integrity and authentication](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-21/)
+22. [Secure protocols: PGP, TLS and IPsec](https://computer-science-practice.github.io/redes-computadores/en/temario/tema-22/)
 
 ## Structure
 

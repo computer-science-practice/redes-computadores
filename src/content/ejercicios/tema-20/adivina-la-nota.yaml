@@ -1,0 +1,25 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- rsa
+- ataques-al-cifrado
+enunciado:
+  es: Una profesora envía a Bruno una nota del 0 al 10 cifrada con su clave pública, (143, 7). Un intruso
+    captura *c* = 57. Sin la clave privada, ¿qué nota era?
+  en: A teacher sends Bruno a mark from 0 to 10 encrypted with his public key, (143, 7). An intruder captures
+    *c* = 57. Without the private key, which mark was it?
+respuestas:
+  es:
+  - '8'
+  en:
+  - '8'
+pistas:
+- es: 'El intruso también tiene la clave pública: puede cifrar las 11 notas posibles.'
+  en: 'The intruder also has the public key: they can encrypt the 11 possible marks.'
+explicacion:
+  es: 'Cifrando 0, 1… 10 con (143, 7), solo 8 da 57 (8⁷ mod 143 = 57). Si los mensajes posibles son pocos,
+    se prueban todos con la clave pública: un ataque con texto en claro elegido, uno de los [[ataques-al-cifrado|ataques
+    al cifrado]]. Por eso [[rsa|RSA]] se usa con relleno al azar.'
+  en: 'Encrypting 0, 1… 10 with (143, 7), only 8 gives 57 (8⁷ mod 143 = 57). If there are few possible
+    messages, they are all tried with the public key: a chosen-plaintext attack, one of the [[ataques-al-cifrado|attacks
+    on encryption]]. That is why [[rsa|RSA]] is used with random padding.'

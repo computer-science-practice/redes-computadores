@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- criptografia-de-clave-publica
+enunciado:
+  es: Ana quiere enviar a Bruno un mensaje que solo él pueda leer. ¿Con qué clave lo cifra?
+  en: Ana wants to send Bruno a message only he can read. With which key does she encrypt it?
+opciones:
+- texto:
+    es: Con la clave pública de Ana
+    en: With Ana's public key
+  porque:
+    es: Solo Ana podría descifrarlo.
+    en: Only Ana could decrypt it.
+- texto:
+    es: Con la clave pública de Bruno
+    en: With Bruno's public key
+  correcta: true
+  porque:
+    es: Solo la privada de Bruno la deshace.
+    en: Only Bruno's private key undoes it.
+- texto:
+    es: Con la clave privada de Bruno
+    en: With Bruno's private key
+  porque:
+    es: Ana no la tiene.
+    en: Ana does not have it.
+- texto:
+    es: Con la clave privada de Ana
+    en: With Ana's private key
+  porque:
+    es: Cualquiera lo descifraría con la pública de Ana.
+    en: Anyone would decrypt it with Ana's public key.
+pistas:
+- es: ¿Quién tiene que poder descifrar?
+  en: Who has to be able to decrypt?
+explicacion:
+  es: En la [[criptografia-de-clave-publica|criptografía de clave pública]], se cifra con la clave pública
+    del receptor, y solo su clave privada descifra.
+  en: In [[criptografia-de-clave-publica|public-key cryptography]], one encrypts with the receiver's public
+    key, and only their private key decrypts.

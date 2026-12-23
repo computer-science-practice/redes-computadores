@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- seguridad-de-rsa
+- criptografia-de-clave-publica
+enunciado:
+  es: Ana cifra un mensaje con su propia clave privada y lo publica. ¿Qué consigue?
+  en: Ana encrypts a message with her own private key and publishes it. What does she achieve?
+opciones:
+- texto:
+    es: Prueba que es suyo; no es secreto
+    en: Proves it is hers; not secret
+  correcta: true
+  porque:
+    es: Cualquiera lo descifra con su pública.
+    en: Anyone decrypts it with her public key.
+- texto:
+    es: Que nadie pueda leerlo
+    en: Nobody can read it
+  porque:
+    es: Su clave pública es de todos.
+    en: Her public key belongs to everyone.
+- texto:
+    es: Que solo Bruno pueda leerlo
+    en: Only Bruno can read it
+  porque:
+    es: Para eso usaría la pública de Bruno.
+    en: For that she would use Bruno's public key.
+- texto:
+    es: 'Nada: la privada no sirve para cifrar'
+    en: 'Nothing: the private key cannot encrypt'
+  porque:
+    es: En RSA sirve en los dos órdenes.
+    en: In RSA it works both ways.
+pistas:
+- es: ¿Quién puede deshacerlo? ¿Quién pudo hacerlo?
+  en: Who can undo it? Who could have done it?
+explicacion:
+  es: 'Con [[seguridad-de-rsa|RSA]], lo cifrado con la privada lo descifra cualquiera con la pública:
+    no es secreto, pero solo Ana pudo hacerlo. En la [[criptografia-de-clave-publica|criptografía de clave
+    pública]], eso es una firma (tema 21).'
+  en: 'With [[seguridad-de-rsa|RSA]], what is encrypted with the private key is decrypted by anyone with
+    the public one: it is not secret, but only Ana could have done it. In [[criptografia-de-clave-publica|public-key
+    cryptography]], that is a signature (topic 21).'

@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- seguridad-de-rsa
+enunciado:
+  es: Un intruso ve la clave pública (77, 7). Como *n* es pequeño, lo factoriza. ¿Qué *d* obtiene?
+  en: An intruder sees the public key (77, 7). As *n* is small, they factorise it. Which *d* do they get?
+respuestas:
+  es:
+  - '43'
+  en:
+  - '43'
+pistas:
+- es: 77 = 7 · 11. Calcula *z* y luego *d*.
+  en: 77 = 7 · 11. Compute *z* and then *d*.
+explicacion:
+  es: '77 = 7 · 11; *z* = 6 · 10 = 60; 7 · 43 = 301 = 5 · 60 + 1, así que *d* = 43. Con *n* pequeño, factorizar
+    es inmediato: la [[seguridad-de-rsa|seguridad de RSA]] depende de que *n* sea enorme.'
+  en: '77 = 7 · 11; *z* = 6 · 10 = 60; 7 · 43 = 301 = 5 · 60 + 1, so *d* = 43. With a small *n*, factorising
+    is immediate: [[seguridad-de-rsa|RSA security]] depends on *n* being huge.'

@@ -1,0 +1,32 @@
+tipo: test
+dificultad: media
+conceptos:
+- seguridad-de-rsa
+enunciado:
+  es: ¿Verdadero o falso? Lo que Bruno cifra con su clave privada de RSA lo puede descifrar cualquiera
+    que tenga su clave pública.
+  en: True or false? What Bruno encrypts with his RSA private key can be decrypted by anyone who has his
+    public key.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: En RSA, las claves funcionan en los dos órdenes.
+  en: In RSA, the keys work in both orders.
+explicacion:
+  es: '(*m*ᵈ)ᵉ mod *n* = *m*: no da confidencialidad, pero prueba que lo hizo quien tiene la privada.
+    Es la base de las firmas (tema 21), una consecuencia de la [[seguridad-de-rsa|forma de RSA]].'
+  en: '(*m*ᵈ)ᵉ mod *n* = *m*: it gives no confidentiality, but proves it was done by whoever holds the
+    private key. It is the basis of signatures (topic 21), a consequence of [[seguridad-de-rsa|how RSA
+    works]].'

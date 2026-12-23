@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- rsa
+enunciado:
+  es: Para preparar RSA, Bruno elige *p* = 7 y *q* = 17. ¿Cuánto vale *n*?
+  en: To set up RSA, Bruno chooses *p* = 7 and *q* = 17. What is *n*?
+respuestas:
+  es:
+  - '119'
+  en:
+  - '119'
+pistas:
+- es: '*n* = *p* · *q*.'
+  en: '*n* = *p* · *q*.'
+explicacion:
+  es: '*n* = 7 · 17 = 119. Va en las dos claves de [[rsa|RSA]].'
+  en: '*n* = 7 · 17 = 119. It goes in both [[rsa|RSA]] keys.'

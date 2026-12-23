@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- criptografia-de-clave-publica
+enunciado:
+  es: ¿Por qué a la criptografía de clave pública se le llama asimétrica?
+  en: Why is public-key cryptography called asymmetric?
+opciones:
+- texto:
+    es: Porque las claves tienen tamaños distintos
+    en: Because the keys have different sizes
+  porque:
+    es: En RSA las dos llevan el mismo n.
+    en: In RSA both carry the same n.
+- texto:
+    es: Cifra con una clave y descifra con otra
+    en: It encrypts with one key and decrypts with another
+  correcta: true
+  porque:
+    es: La pública y la privada.
+    en: The public and the private.
+- texto:
+    es: Porque el mensaje cifrado es más largo
+    en: Because the encrypted message is longer
+  porque:
+    es: No tiene que ver con la longitud.
+    en: It has nothing to do with length.
+- texto:
+    es: Porque solo cifra en un sentido de la red
+    en: Because it only encrypts in one direction
+  porque:
+    es: Se usa en los dos sentidos.
+    en: It is used both ways.
+pistas:
+- es: En el simétrico, la clave es la misma en los dos extremos.
+  en: In symmetric encryption, the key is the same at both ends.
+explicacion:
+  es: 'En la [[criptografia-de-clave-publica|criptografía de clave pública]] se cifra con la pública y
+    se descifra con la privada: dos claves distintas.'
+  en: 'In [[criptografia-de-clave-publica|public-key cryptography]] one encrypts with the public key and
+    decrypts with the private one: two different keys.'

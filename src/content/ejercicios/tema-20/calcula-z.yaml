@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- rsa
+enunciado:
+  es: Con *p* = 7 y *q* = 17, ¿cuánto vale *z*?
+  en: With *p* = 7 and *q* = 17, what is *z*?
+respuestas:
+  es:
+  - '96'
+  en:
+  - '96'
+pistas:
+- es: '*z* = (*p* − 1)(*q* − 1).'
+  en: '*z* = (*p* − 1)(*q* − 1).'
+explicacion:
+  es: '*z* = 6 · 16 = 96. Con él se eligen *e* y *d* en [[rsa|RSA]], y luego se olvida.'
+  en: '*z* = 6 · 16 = 96. It is used to choose *e* and *d* in [[rsa|RSA]], and then forgotten.'

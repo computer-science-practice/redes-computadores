@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clave-de-sesion
+enunciado:
+  es: ¿Por qué se usa una clave de sesión nueva en cada conversación, en vez de la misma siempre?
+  en: Why is a new session key used for each conversation, instead of always the same one?
+opciones:
+- texto:
+    es: Porque la clave se gasta al cifrar
+    en: Because the key wears out when encrypting
+  porque:
+    es: Las claves no se gastan.
+    en: Keys do not wear out.
+- texto:
+    es: Si una se descubre, solo cae esa conversación
+    en: If one is found out, only that conversation falls
+  correcta: true
+  porque:
+    es: Las demás siguen seguras.
+    en: The others stay safe.
+- texto:
+    es: Para que RSA vaya más rápido
+    en: To make RSA faster
+  porque:
+    es: No cambia lo que tarda RSA.
+    en: It does not change RSA's time.
+- texto:
+    es: Porque AES solo acepta cada clave una vez
+    en: Because AES only accepts each key once
+  porque:
+    es: AES no lleva la cuenta.
+    en: AES keeps no count.
+pistas:
+- es: ¿Qué pierde el intruso que roba una de ellas?
+  en: What does the intruder who steals one of them get?
+explicacion:
+  es: 'Cada [[clave-de-sesion|clave de sesión]] protege solo su conversación: si se filtra, las anteriores
+    y las siguientes siguen a salvo.'
+  en: 'Each [[clave-de-sesion|session key]] protects only its conversation: if it leaks, the earlier and
+    later ones remain safe.'

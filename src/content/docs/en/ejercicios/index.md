@@ -42,3 +42,4 @@ checked instantly. Many are about a short case, a calculation or a message.
 ## Security
 
 19. [Threats and encryption](tema-19/) · [exam](tema-19/examen/)
+20. [Public-key cryptography](tema-20/) · [exam](tema-20/examen/)

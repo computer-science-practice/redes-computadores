@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- rsa
+- aritmetica-modular
+enunciado:
+  es: La clave pública de Bruno es (143, 7). Ana cifra *m* = 3. ¿Qué número envía?
+  en: Bruno's public key is (143, 7). Ana encrypts *m* = 3. Which number does she send?
+respuestas:
+  es:
+  - '42'
+  en:
+  - '42'
+pistas:
+- es: '*c* = 3⁷ mod 143, reduciendo en cada paso.'
+  en: '*c* = 3⁷ mod 143, reducing at each step.'
+explicacion:
+  es: '3⁷ mod 143, paso a paso: 3, 9, 27, 81, 100, 14, 42. Envía 42. Es el cifrado de [[rsa|RSA]], con
+    [[aritmetica-modular|aritmética modular]].'
+  en: '3⁷ mod 143, step by step: 3, 9, 27, 81, 100, 14, 42. She sends 42. It is [[rsa|RSA]] encryption,
+    with [[aritmetica-modular|modular arithmetic]].'

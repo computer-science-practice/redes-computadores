@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- criptografia-de-clave-publica
+- cifrado-simetrico
+enunciado:
+  es: ¿Por qué la criptografía de clave pública resuelve el reparto de claves del cifrado simétrico?
+  en: Why does public-key cryptography solve the key distribution of symmetric encryption?
+opciones:
+- texto:
+    es: Porque no usa claves
+    en: Because it uses no keys
+  porque:
+    es: Usa dos por persona.
+    en: It uses two per person.
+- texto:
+    es: Porque cifra dos veces cada mensaje
+    en: Because it encrypts each message twice
+  porque:
+    es: Cifra una vez con la pública.
+    en: It encrypts once with the public key.
+- texto:
+    es: Lo que se reparte no es secreto
+    en: What is distributed is not secret
+  correcta: true
+  porque:
+    es: Lo secreto no viaja.
+    en: The secret does not travel.
+- texto:
+    es: Porque es más rápida que AES
+    en: Because it is faster than AES
+  porque:
+    es: Es mucho más lenta.
+    en: It is much slower.
+pistas:
+- es: ¿Qué pasa si el intruso ve la clave pública?
+  en: What happens if the intruder sees the public key?
+explicacion:
+  es: Con la [[criptografia-de-clave-publica|criptografía de clave pública]], lo que se reparte es la
+    clave pública, que puede verla todo el mundo; la privada no sale del equipo. En el [[cifrado-simetrico|cifrado
+    simétrico]], la clave repartida es secreta.
+  en: With [[criptografia-de-clave-publica|public-key cryptography]], what is distributed is the public
+    key, which everyone may see; the private key never leaves the machine. In [[cifrado-simetrico|symmetric
+    encryption]], the distributed key is secret.

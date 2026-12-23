@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- clave-de-sesion
+- criptografia-de-clave-publica
+enunciado:
+  es: Ana genera una clave de sesión para hablar con Bruno. ¿Con qué la cifra antes de enviarla?
+  en: Ana generates a session key to talk to Bruno. What does she encrypt it with before sending it?
+opciones:
+- texto:
+    es: Con la propia clave de sesión
+    en: With the session key itself
+  porque:
+    es: Bruno aún no la tiene.
+    en: Bruno does not have it yet.
+- texto:
+    es: Con AES y una clave fija
+    en: With AES and a fixed key
+  porque:
+    es: Habría que repartir esa clave.
+    en: That key would have to be distributed.
+- texto:
+    es: 'No se cifra: no es secreta'
+    en: 'It is not encrypted: it is not secret'
+  porque:
+    es: Es lo más secreto de la sesión.
+    en: It is the most secret thing in the session.
+- texto:
+    es: Con la clave pública de Bruno
+    en: With Bruno's public key
+  correcta: true
+  porque:
+    es: Solo Bruno la descifra.
+    en: Only Bruno decrypts it.
+pistas:
+- es: Bruno tiene que poder descifrarla, y nadie más.
+  en: Bruno must be able to decrypt it, and nobody else.
+explicacion:
+  es: 'La [[clave-de-sesion|clave de sesión]] viaja cifrada con la clave pública de Bruno: es la [[criptografia-de-clave-publica|criptografía
+    de clave pública]] resolviendo el reparto.'
+  en: 'The [[clave-de-sesion|session key]] travels encrypted with Bruno''s public key: it is [[criptografia-de-clave-publica|public-key
+    cryptography]] solving distribution.'

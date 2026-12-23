@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- diffie-hellman
+- aritmetica-modular
+enunciado:
+  es: En un intercambio de Diffie-Hellman con *p* = 29 y *g* = 2, Ana elige *a* = 3. ¿Qué número envía?
+  en: In a Diffie-Hellman exchange with *p* = 29 and *g* = 2, Ana chooses *a* = 3. Which number does she
+    send?
+respuestas:
+  es:
+  - '8'
+  en:
+  - '8'
+pistas:
+- es: '*A* = *g*ᵃ mod *p*.'
+  en: '*A* = *g*ᵃ mod *p*.'
+explicacion:
+  es: '*A* = 2³ mod 29 = 8 mod 29 = 8. Es el primer paso de [[diffie-hellman|Diffie-Hellman]].'
+  en: '*A* = 2³ mod 29 = 8 mod 29 = 8. It is the first step of [[diffie-hellman|Diffie-Hellman]].'

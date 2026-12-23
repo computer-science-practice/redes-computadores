@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- criptografia-de-clave-publica
+enunciado:
+  es: 30 personas quieren poder enviarse mensajes secretos con criptografía de clave pública. ¿Cuántos
+    pares de claves hacen falta?
+  en: 30 people want to be able to send each other secret messages with public-key cryptography. How many
+    key pairs are needed?
+respuestas:
+  es:
+  - '30'
+  en:
+  - '30'
+pistas:
+- es: Uno por persona.
+  en: One per person.
+explicacion:
+  es: 'Un par por persona: 30. Con cifrado simétrico harían falta 30 × 29 / 2 = 435 claves. Es la ventaja
+    de la [[criptografia-de-clave-publica|criptografía de clave pública]].'
+  en: 'One pair per person: 30. With symmetric encryption, 30 × 29 / 2 = 435 keys would be needed. It
+    is the advantage of [[criptografia-de-clave-publica|public-key cryptography]].'

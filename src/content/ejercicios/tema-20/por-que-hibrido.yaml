@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clave-de-sesion
+- seguridad-de-rsa
+enunciado:
+  es: Para enviar un vídeo de 2 GB en secreto, ¿por qué se cifra con AES y una clave de sesión, y no todo
+    con RSA?
+  en: To send a 2 GB video in secret, why is it encrypted with AES and a session key, and not all with
+    RSA?
+opciones:
+- texto:
+    es: RSA es mucho más lento
+    en: RSA is much slower
+  correcta: true
+  porque:
+    es: Unos bytes con RSA; el resto, con AES.
+    en: A few bytes with RSA; the rest, with AES.
+- texto:
+    es: Porque AES es más seguro que RSA
+    en: Because AES is more secure than RSA
+  porque:
+    es: Los dos son seguros bien usados.
+    en: Both are secure when used well.
+- texto:
+    es: Con AES no hace falta clave
+    en: With AES no key is needed
+  porque:
+    es: Necesita la de sesión.
+    en: It needs the session key.
+- texto:
+    es: RSA no puede cifrar vídeo
+    en: RSA cannot encrypt video
+  porque:
+    es: Puede, en trozos, pero tarda mucho.
+    en: It can, in pieces, but it takes very long.
+pistas:
+- es: ¿Cuánto tarda cada uno?
+  en: How long does each one take?
+explicacion:
+  es: '[[seguridad-de-rsa|RSA es lento]]; AES, rápido. Con una [[clave-de-sesion|clave de sesión]], RSA
+    cifra solo unos bytes, y AES el vídeo.'
+  en: '[[seguridad-de-rsa|RSA is slow]]; AES, fast. With a [[clave-de-sesion|session key]], RSA encrypts
+    only a few bytes, and AES the video.'

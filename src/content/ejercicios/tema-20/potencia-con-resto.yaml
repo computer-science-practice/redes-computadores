@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- aritmetica-modular
+enunciado:
+  es: Calcula 4⁵ mod 13.
+  en: Compute 4⁵ mod 13.
+respuestas:
+  es:
+  - '10'
+  en:
+  - '10'
+pistas:
+- es: Multiplica por 4 y quédate con el resto cada vez.
+  en: Multiply by 4 and keep the remainder each time.
+explicacion:
+  es: 'Paso a paso: 4, 3, 12, 9, 10. Sale 10, sin calcular 1024. Es la [[aritmetica-modular|aritmética
+    modular]].'
+  en: 'Step by step: 4, 3, 12, 9, 10. It comes to 10, without computing 1024. It is [[aritmetica-modular|modular
+    arithmetic]].'

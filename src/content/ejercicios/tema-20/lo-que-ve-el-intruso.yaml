@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- diffie-hellman
+enunciado:
+  es: En un intercambio de Diffie-Hellman, ¿qué puede ver un intruso que escucha la red?
+  en: In a Diffie-Hellman exchange, what can an intruder listening to the network see?
+opciones:
+- texto:
+    es: La clave común
+    en: The common key
+  porque:
+    es: No se envía nunca.
+    en: It is never sent.
+- texto:
+    es: p, g, A y B
+    en: p, g, A and B
+  correcta: true
+  porque:
+    es: Todo lo que se envía.
+    en: Everything that is sent.
+- texto:
+    es: Los secretos a y b
+    en: The secrets a and b
+  porque:
+    es: a y b no salen de cada equipo.
+    en: a and b never leave each machine.
+- texto:
+    es: 'Nada: todo va cifrado'
+    en: 'Nothing: everything is encrypted'
+  porque:
+    es: En el intercambio aún no hay clave.
+    en: In the exchange there is no key yet.
+pistas:
+- es: ¿Qué números se envían por la red?
+  en: Which numbers are sent over the network?
+explicacion:
+  es: En [[diffie-hellman|Diffie-Hellman]] viajan *p*, *g*, *A* y *B*. Para llegar a la clave haría falta
+    *a* o *b*, que nunca se envían.
+  en: In [[diffie-hellman|Diffie-Hellman]], *p*, *g*, *A* and *B* travel. Reaching the key would need
+    *a* or *b*, which are never sent.

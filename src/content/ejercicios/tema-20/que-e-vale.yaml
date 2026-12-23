@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- rsa
+enunciado:
+  es: Con *p* = 5 y *q* = 11, ¿cuál de estos valores sirve como *e*?
+  en: With *p* = 5 and *q* = 11, which of these values works as *e*?
+opciones:
+- texto:
+    es: '5'
+    en: '5'
+  porque:
+    es: Divide a 40.
+    en: It divides 40.
+- texto:
+    es: '10'
+    en: '10'
+  porque:
+    es: Divide a 40.
+    en: It divides 40.
+- texto:
+    es: '3'
+    en: '3'
+  correcta: true
+  porque:
+    es: No tiene divisores comunes con 40.
+    en: It has no common divisors with 40.
+- texto:
+    es: '8'
+    en: '8'
+  porque:
+    es: Comparte el 2 y el 4 con 40.
+    en: It shares 2 and 4 with 40.
+pistas:
+- es: Calcula *z* y busca el que no comparta divisores con él.
+  en: Compute *z* and find the one sharing no divisors with it.
+explicacion:
+  es: '*z* = 4 · 10 = 40 = 2³ · 5. El 3 no tiene divisores comunes con 40; los demás, sí. En [[rsa|RSA]],
+    si *e* comparte divisores con *z*, no existe *d*.'
+  en: '*z* = 4 · 10 = 40 = 2³ · 5. 3 has no common divisors with 40; the others do. In [[rsa|RSA]], if
+    *e* shares divisors with *z*, there is no *d*.'

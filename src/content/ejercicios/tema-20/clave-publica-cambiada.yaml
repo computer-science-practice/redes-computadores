@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- criptografia-de-clave-publica
+- intermediario
+enunciado:
+  es: Ana pide a Bruno su clave pública por la red, pero un intruso en medio le da la suya propia diciendo
+    que es la de Bruno. ¿Qué pasa después?
+  en: Ana asks Bruno for his public key over the network, but an intruder in the middle gives her their
+    own, saying it is Bruno's. What happens next?
+opciones:
+- texto:
+    es: El intruso lee y reenvía a Bruno
+    en: The intruder reads and forwards to Bruno
+  correcta: true
+  porque:
+    es: Ninguno lo nota.
+    en: Neither notices.
+- texto:
+    es: Bruno no puede descifrar y avisa a Ana
+    en: Bruno cannot decrypt and warns Ana
+  porque:
+    es: El intruso le reenvía con su clave buena.
+    en: The intruder forwards with his real key.
+- texto:
+    es: 'El intruso no lee nada: va cifrado'
+    en: 'The intruder reads nothing: it is encrypted'
+  porque:
+    es: Va cifrado para el intruso.
+    en: It is encrypted for the intruder.
+- texto:
+    es: RSA detecta que la clave no es de Bruno
+    en: RSA detects the key is not Bruno's
+  porque:
+    es: RSA no sabe de quién es una clave.
+    en: RSA does not know whose a key is.
+pistas:
+- es: ¿Para quién cifra Ana en realidad?
+  en: Who is Ana really encrypting for?
+explicacion:
+  es: 'Ana cifra para el intruso, que descifra, lee y vuelve a cifrar con la clave de Bruno: un ataque
+    de [[intermediario|intermediario]]. La [[criptografia-de-clave-publica|clave pública]] no dice de
+    quién es: hacen falta certificados (tema 21).'
+  en: 'Ana encrypts for the intruder, who decrypts, reads and re-encrypts with Bruno''s key: a [[intermediario|man-in-the-middle]]
+    attack. A [[criptografia-de-clave-publica|public key]] does not say whose it is: certificates are
+    needed (topic 21).'

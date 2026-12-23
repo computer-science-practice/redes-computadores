@@ -42,3 +42,4 @@ corta, con corrección al momento. Muchas tratan de un caso corto, de un cálcul
 ## Seguridad
 
 19. [Amenazas y cifrado](tema-19/) · [examen](tema-19/examen/)
+20. [Criptografía de clave pública](tema-20/) · [examen](tema-20/examen/)

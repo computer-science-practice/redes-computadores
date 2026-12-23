@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- rsa
+enunciado:
+  es: Con *p* = 5, *q* = 11 y *e* = 3, ¿cuánto vale *d*?
+  en: With *p* = 5, *q* = 11 and *e* = 3, what is *d*?
+respuestas:
+  es:
+  - '27'
+  en:
+  - '27'
+pistas:
+- es: Busca el *d* con (3 · *d*) mod 40 = 1.
+  en: Find the *d* with (3 · *d*) mod 40 = 1.
+explicacion:
+  es: '*z* = 40, y 3 · 27 = 81 = 2 · 40 + 1. La clave privada de [[rsa|RSA]] es (55, 27).'
+  en: '*z* = 40, and 3 · 27 = 81 = 2 · 40 + 1. The [[rsa|RSA]] private key is (55, 27).'

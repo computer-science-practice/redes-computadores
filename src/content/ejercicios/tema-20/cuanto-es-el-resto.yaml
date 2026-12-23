@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- aritmetica-modular
+enunciado:
+  es: ¿Cuánto es 47 mod 9?
+  en: What is 47 mod 9?
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: 47 = 5 · 9 + ?
+  en: 47 = 5 · 9 + ?
+explicacion:
+  es: '47 = 5 · 9 + 2: el resto es 2. Es la [[aritmetica-modular|aritmética modular]].'
+  en: '47 = 5 · 9 + 2: the remainder is 2. It is [[aritmetica-modular|modular arithmetic]].'

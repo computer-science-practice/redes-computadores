@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- diffie-hellman
+- intermediario
+enunciado:
+  es: Un intruso en medio hace un Diffie-Hellman con Ana y otro con Bruno. ¿Qué le falta al intercambio
+    para evitarlo?
+  en: An intruder in the middle does one Diffie-Hellman with Ana and another with Bruno. What does the
+    exchange lack to prevent it?
+opciones:
+- texto:
+    es: Comprobar con quién se habla
+    en: Checking who one is talking to
+  correcta: true
+  porque:
+    es: Hace falta autenticar.
+    en: Authentication is needed.
+- texto:
+    es: Usar RSA en lugar de Diffie-Hellman
+    en: Using RSA instead of Diffie-Hellman
+  porque:
+    es: RSA tampoco dice de quién es una clave.
+    en: RSA does not say whose a key is either.
+- texto:
+    es: Cifrar A y B con AES
+    en: Encrypting A and B with AES
+  porque:
+    es: Aún no hay clave para hacerlo.
+    en: There is no key to do it yet.
+- texto:
+    es: Un primo p más grande
+    en: A larger prime p
+  porque:
+    es: El intruso no necesita romper nada.
+    en: The intruder does not need to break anything.
+pistas:
+- es: 'El intruso no rompe nada: se hace pasar por el otro.'
+  en: 'The intruder breaks nothing: they pass as the other.'
+explicacion:
+  es: '[[diffie-hellman|Diffie-Hellman]] acuerda una clave, pero no dice con quién: es vulnerable a un
+    [[intermediario|intermediario]]. Hace falta autenticar a los extremos, con certificados (tema 21).'
+  en: '[[diffie-hellman|Diffie-Hellman]] agrees on a key, but does not say with whom: it is vulnerable
+    to a [[intermediario|man in the middle]]. The ends must be authenticated, with certificates (topic
+    21).'

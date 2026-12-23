@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- diffie-hellman
+- aritmetica-modular
+enunciado:
+  es: Diffie-Hellman con *p* = 29 y *g* = 2. Ana elige *a* = 3 y Bruno *b* = 4. ¿Cuál es la clave común?
+  en: Diffie-Hellman with *p* = 29 and *g* = 2. Ana chooses *a* = 3 and Bruno *b* = 4. What is the common
+    key?
+respuestas:
+  es:
+  - '7'
+  en:
+  - '7'
+pistas:
+- es: Calcula *A* y *B*, y luego *B*ᵃ mod 29.
+  en: Compute *A* and *B*, and then *B*ᵃ mod 29.
+explicacion:
+  es: '*A* = 2³ mod 29 = 8; *B* = 2⁴ mod 29 = 16. Ana: 16³ mod 29 = 7; Bruno: 8⁴ mod 29 = 7. Es el [[diffie-hellman|intercambio
+    de Diffie-Hellman]], con [[aritmetica-modular|aritmética modular]].'
+  en: '*A* = 2³ mod 29 = 8; *B* = 2⁴ mod 29 = 16. Ana: 16³ mod 29 = 7; Bruno: 8⁴ mod 29 = 7. It is the
+    [[diffie-hellman|Diffie-Hellman exchange]], with [[aritmetica-modular|modular arithmetic]].'

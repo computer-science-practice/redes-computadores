@@ -1,0 +1,30 @@
+tipo: test
+dificultad: baja
+conceptos:
+- diffie-hellman
+enunciado:
+  es: ¿Verdadero o falso? En el intercambio de Diffie-Hellman, la clave común viaja por la red, aunque
+    cifrada.
+  en: True or false? In the Diffie-Hellman exchange, the common key travels over the network, albeit encrypted.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué números se envían?
+  en: Which numbers are sent?
+explicacion:
+  es: En [[diffie-hellman|Diffie-Hellman]] solo viajan *A* y *B*; la clave la calcula cada uno por su
+    lado y no se envía nunca.
+  en: In [[diffie-hellman|Diffie-Hellman]] only *A* and *B* travel; each side computes the key separately
+    and it is never sent.

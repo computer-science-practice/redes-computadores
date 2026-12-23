@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- rsa
+enunciado:
+  es: En RSA, ¿qué publica Bruno como clave pública?
+  en: In RSA, what does Bruno publish as his public key?
+opciones:
+- texto:
+    es: (n, d)
+    en: (n, d)
+  porque:
+    es: Es la privada.
+    en: It is the private one.
+- texto:
+    es: (p, q)
+    en: (p, q)
+  porque:
+    es: Con ellos se saca d.
+    en: d is derived from them.
+- texto:
+    es: (n, e)
+    en: (n, e)
+  correcta: true
+  porque:
+    es: Con eso se cifra.
+    en: That is what encrypts.
+- texto:
+    es: (z, e)
+    en: (z, e)
+  porque:
+    es: 'z se olvida: daría d enseguida.'
+    en: 'z is forgotten: it would give d at once.'
+pistas:
+- es: 'Lo que hace falta para cifrar: c = mᵉ mod n.'
+  en: 'What is needed to encrypt: c = mᵉ mod n.'
+explicacion:
+  es: La clave pública de [[rsa|RSA]] es (*n*, *e*); la privada, (*n*, *d*). *p*, *q* y *z* no se publican
+    nunca.
+  en: The [[rsa|RSA]] public key is (*n*, *e*); the private one, (*n*, *d*). *p*, *q* and *z* are never
+    published.

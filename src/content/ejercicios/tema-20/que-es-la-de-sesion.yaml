@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clave-de-sesion
+enunciado:
+  es: ¿Qué es una clave de sesión?
+  en: What is a session key?
+opciones:
+- texto:
+    es: La clave privada de RSA del servidor
+    en: The server's RSA private key
+  porque:
+    es: Esa dura años.
+    en: That one lasts years.
+- texto:
+    es: El número primo p de Diffie-Hellman
+    en: Diffie-Hellman's prime p
+  porque:
+    es: Es público.
+    en: It is public.
+- texto:
+    es: La contraseña del usuario
+    en: The user's password
+  porque:
+    es: No es una clave de cifrado.
+    en: It is not an encryption key.
+- texto:
+    es: Una clave al azar para una conversación
+    en: A random key for one conversation
+  correcta: true
+  porque:
+    es: Se tira al acabar.
+    en: It is thrown away at the end.
+pistas:
+- es: Dura lo que dura la conversación.
+  en: It lasts as long as the conversation.
+explicacion:
+  es: La [[clave-de-sesion|clave de sesión]] se genera al azar, se acuerda con clave pública y cifra la
+    conversación con AES.
+  en: The [[clave-de-sesion|session key]] is generated at random, agreed with public keys and encrypts
+    the conversation with AES.

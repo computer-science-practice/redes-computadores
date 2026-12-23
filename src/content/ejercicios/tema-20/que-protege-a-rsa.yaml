@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- seguridad-de-rsa
+enunciado:
+  es: ¿Qué tendría que hacer un intruso con la clave pública (n, e) para conseguir la privada?
+  en: What would an intruder have to do with the public key (n, e) to get the private one?
+opciones:
+- texto:
+    es: Factorizar n en p y q
+    en: Factorise n into p and q
+  correcta: true
+  porque:
+    es: Con ellos saca z y d.
+    en: With them they get z and d.
+- texto:
+    es: Calcular la raíz cuadrada de e
+    en: Compute the square root of e
+  porque:
+    es: e no esconde nada.
+    en: e hides nothing.
+- texto:
+    es: Probar todos los mensajes posibles
+    en: Try every possible message
+  porque:
+    es: Eso no da la clave.
+    en: That does not give the key.
+- texto:
+    es: 'Nada: la privada se deduce directamente'
+    en: 'Nothing: the private one follows directly'
+  porque:
+    es: Entonces RSA no serviría.
+    en: Then RSA would be useless.
+pistas:
+- es: ¿Qué hace falta para calcular *d*?
+  en: What is needed to compute *d*?
+explicacion:
+  es: 'Para *d* hace falta *z*, y para *z*, *p* y *q*. Factorizar números de 2048 bits no se sabe hacer
+    deprisa: es la [[seguridad-de-rsa|seguridad de RSA]].'
+  en: '*d* needs *z*, and *z* needs *p* and *q*. Nobody knows how to factorise 2048-bit numbers quickly:
+    it is [[seguridad-de-rsa|RSA security]].'

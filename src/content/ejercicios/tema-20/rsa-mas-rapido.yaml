@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- seguridad-de-rsa
+enunciado:
+  es: ¿Verdadero o falso? RSA es más rápido que AES, y por eso se usa para cifrar archivos grandes.
+  en: True or false? RSA is faster than AES, which is why it is used to encrypt large files.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: Piensa en las potencias con números de 2048 bits.
+  en: Think of the powers with 2048-bit numbers.
+explicacion:
+  es: RSA es mucho más lento que AES; se usa solo para cifrar claves cortas, y el resto va con AES. Es
+    uno de los rasgos de la [[seguridad-de-rsa|seguridad de RSA]].
+  en: RSA is much slower than AES; it is only used to encrypt short keys, and the rest goes with AES.
+    It is one of the traits covered under [[seguridad-de-rsa|RSA security]].

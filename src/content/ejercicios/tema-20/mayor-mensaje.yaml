@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- rsa
+enunciado:
+  es: Con la clave pública (143, 7), ¿cuál es el mayor número *m* que se puede cifrar de una vez?
+  en: With the public key (143, 7), what is the largest number *m* that can be encrypted in one go?
+respuestas:
+  es:
+  - '142'
+  en:
+  - '142'
+pistas:
+- es: '*m* tiene que ser menor que *n*.'
+  en: '*m* must be less than *n*.'
+explicacion:
+  es: 'Los restos van de 0 a 142, así que *m* tiene que ser menor que 143: como mucho, 142. Un texto más
+    largo se parte en trozos. Es una condición de [[rsa|RSA]].'
+  en: 'Remainders go from 0 to 142, so *m* must be less than 143: at most, 142. A longer text is split
+    into pieces. It is a condition of [[rsa|RSA]].'

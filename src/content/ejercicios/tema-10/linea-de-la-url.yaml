@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- peticion-http
+- url
+enunciado:
+  es: ¿Qué línea de petición envía el navegador para `https://www.universidad.example/notas?curso=2`?
+  en: Which request line does the browser send for `https://www.universidad.example/notas?curso=2`?
+opciones:
+- texto:
+    es: POST /notas HTTP/1.1
+    en: POST /notas HTTP/1.1
+  porque:
+    es: Pedir una página con datos en la URL es un GET.
+    en: Requesting a page with data in the URL is a GET.
+- texto:
+    es: GET /notas HTTP/1.1
+    en: GET /notas HTTP/1.1
+  porque:
+    es: Faltan los datos `?curso=2`, que van con la ruta.
+    en: The `?curso=2` data is missing, which goes with the path.
+- texto:
+    es: GET /notas?curso=2 HTTP/1.1
+    en: GET /notas?curso=2 HTTP/1.1
+  correcta: true
+  porque:
+    es: Ruta con los datos de la URL; el servidor va en Host.
+    en: Path with the URL's data; the server goes in Host.
+- texto:
+    es: GET https://www.universidad.example/notas?curso=2 HTTP/1.1
+    en: GET https://www.universidad.example/notas?curso=2 HTTP/1.1
+  porque:
+    es: A un servidor se le envía la ruta, no la URL entera.
+    en: A server is sent the path, not the whole URL.
+pistas:
+- es: La línea es método, ruta y versión.
+  en: The line is method, path and version.
+explicacion:
+  es: La [[peticion-http|línea de petición]] lleva la ruta de la [[url|URL]] con sus datos; el esquema
+    y el servidor no van ahí.
+  en: The [[peticion-http|request line]] carries the [[url|URL]]'s path with its data; the scheme and
+    the server do not go there.

@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- metodos-http
+- url
+enunciado:
+  es: 'Un formulario de acceso mal hecho envía la contraseña con GET, en la URL: `/entrar?usuario=ana&clave=…`.
+    Aunque vaya por HTTPS, ¿qué problema tiene?'
+  en: 'A badly made login form sends the password with GET, in the URL: `/entrar?usuario=ana&clave=…`.
+    Even over HTTPS, what problem does it have?'
+opciones:
+- texto:
+    es: GET no puede llevar datos
+    en: GET cannot carry data
+  porque:
+    es: Puede, en la URL.
+    en: It can, in the URL.
+- texto:
+    es: La URL queda guardada en el historial
+    en: The URL stays stored in the history
+  correcta: true
+  porque:
+    es: Con POST, la contraseña iría en el cuerpo.
+    en: With POST, the password would go in the body.
+- texto:
+    es: Por la red viaja sin cifrar
+    en: It travels unencrypted over the network
+  porque:
+    es: Con HTTPS, la URL también va cifrada.
+    en: With HTTPS, the URL is encrypted too.
+- texto:
+    es: El servidor no puede leer los datos de la URL
+    en: The server cannot read the URL's data
+  porque:
+    es: 'Sí puede: así funcionan los buscadores.'
+    en: 'It can: that is how search engines work.'
+pistas:
+- es: ¿Dónde se queda apuntada una URL?
+  en: Where does a URL get written down?
+explicacion:
+  es: Con `GET`, los datos van en la [[url|URL]], que se guarda en muchos sitios. Para datos privados
+    se usa `POST`, uno de los [[metodos-http|métodos]], con los datos en el cuerpo.
+  en: With `GET`, the data goes in the [[url|URL]], which is stored in many places. For private data `POST`,
+    one of the [[metodos-http|methods]], is used, with the data in the body.

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cookie
+enunciado:
+  es: Muchas webs distintas incluyen una imagen pequeña del mismo servidor de anuncios. ¿Cómo puede ese
+    servidor saber que el mismo usuario ha visitado todas?
+  en: Many different websites include a small image from the same ad server. How can that server know
+    the same user has visited them all?
+opciones:
+- texto:
+    es: Por la dirección MAC del portátil
+    en: By the laptop's MAC address
+  porque:
+    es: La MAC no sale del enlace.
+    en: The MAC does not leave the link.
+- texto:
+    es: Las webs le pasan las cookies de sus usuarios
+    en: The websites pass it their users' cookies
+  porque:
+    es: Cada cookie solo se envía a su servidor.
+    en: Each cookie is only sent to its own server.
+- texto:
+    es: Recibe la misma cookie desde cada web
+    en: It gets the same cookie from each website
+  correcta: true
+  porque:
+    es: La cookie va con el servidor, no con la web.
+    en: The cookie goes with the server, not the website.
+- texto:
+    es: HTTP guarda el historial del usuario
+    en: HTTP keeps the user's history
+  porque:
+    es: HTTP no tiene estado.
+    en: HTTP is stateless.
+pistas:
+- es: ¿A qué servidor se envía cada cookie?
+  en: Which server is each cookie sent to?
+explicacion:
+  es: 'El navegador envía la [[cookie|cookie]] del servidor de anuncios cada vez que le pide algo, venga
+    de la web que venga: así puede seguir al usuario.'
+  en: 'The browser sends the ad server''s [[cookie|cookie]] every time it requests something from it,
+    whichever website it comes from: that is how it can track the user.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodos-http
+enunciado:
+  es: Un programa quiere saber cuánto mide un vídeo de un servidor antes de decidir si lo descarga. ¿Qué
+    método le conviene?
+  en: A program wants to know how large a video on a server is before deciding whether to download it.
+    Which method suits it?
+opciones:
+- texto:
+    es: POST
+    en: POST
+  porque:
+    es: Sirve para enviar datos.
+    en: It is for sending data.
+- texto:
+    es: HEAD
+    en: HEAD
+  correcta: true
+  porque:
+    es: Trae las cabeceras, con `Content-Length`, sin el vídeo.
+    en: It brings the headers, with `Content-Length`, without the video.
+- texto:
+    es: GET
+    en: GET
+  porque:
+    es: Bajaría el vídeo entero.
+    en: It would download the whole video.
+- texto:
+    es: PUT
+    en: PUT
+  porque:
+    es: Sirve para subir un objeto.
+    en: It is for uploading an object.
+pistas:
+- es: Solo necesita las cabeceras.
+  en: It only needs the headers.
+explicacion:
+  es: De los [[metodos-http|métodos]], `HEAD` da las mismas cabeceras que `GET` pero sin cuerpo.
+  en: Of the [[metodos-http|methods]], `HEAD` gives the same headers as `GET` but with no body.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- http2
+enunciado:
+  es: ¿Qué cambia HTTP/2 respecto a HTTP/1.1?
+  en: What does HTTP/2 change from HTTP/1.1?
+opciones:
+- texto:
+    es: Pasa a ir sobre UDP
+    en: It moves to UDP
+  porque:
+    es: Eso es HTTP/3, con QUIC.
+    en: That is HTTP/3, with QUIC.
+- texto:
+    es: Deja de usar cabeceras
+    en: It stops using headers
+  porque:
+    es: Las comprime, pero las sigue usando.
+    en: It compresses them, but still uses them.
+- texto:
+    es: Muchas peticiones a la vez por una conexión
+    en: Many requests at once over one connection
+  correcta: true
+  porque:
+    es: Con tramas binarias intercaladas.
+    en: With interleaved binary frames.
+- texto:
+    es: Los métodos y los códigos de estado
+    en: The methods and status codes
+  porque:
+    es: Son los mismos.
+    en: They are the same.
+pistas:
+- es: Mantiene el significado de los mensajes; cambia cómo viajan.
+  en: It keeps the meaning of messages; it changes how they travel.
+explicacion:
+  es: '[[http2|HTTP/2]] parte los mensajes en tramas y los intercala por flujos en una conexión TCP.'
+  en: '[[http2|HTTP/2]] splits messages into frames and interleaves them by streams over one TCP connection.'

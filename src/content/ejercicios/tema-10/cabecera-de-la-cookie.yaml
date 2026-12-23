@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cookie
+enunciado:
+  es: 'Un servidor envió antes `Set-Cookie: id=7f3a2c`. ¿Con qué cabecera devuelve el navegador la cookie
+    en la siguiente petición?'
+  en: 'A server earlier sent `Set-Cookie: id=7f3a2c`. Which header does the browser send the cookie back
+    with on the next request?'
+opciones:
+- texto:
+    es: 'Set-Cookie: id=7f3a2c'
+    en: 'Set-Cookie: id=7f3a2c'
+  porque:
+    es: Esa la envía el servidor.
+    en: The server sends that one.
+- texto:
+    es: 'Host: id=7f3a2c'
+    en: 'Host: id=7f3a2c'
+  porque:
+    es: Host dice el servidor.
+    en: Host gives the server.
+- texto:
+    es: 'Cookie: id=7f3a2c'
+    en: 'Cookie: id=7f3a2c'
+  correcta: true
+  porque:
+    es: Así la recibe el servidor.
+    en: That is how the server gets it.
+- texto:
+    es: 'Ninguna: la cookie se queda en el navegador'
+    en: 'None: the cookie stays in the browser'
+  porque:
+    es: Se envía en cada petición a ese servidor.
+    en: It is sent on each request to that server.
+pistas:
+- es: Una cabecera la pone el servidor; la otra, el navegador.
+  en: One header is set by the server; the other, by the browser.
+explicacion:
+  es: La [[cookie|cookie]] llega con `Set-Cookie` y vuelve con `Cookie` en cada petición al mismo servidor.
+  en: The [[cookie|cookie]] arrives with `Set-Cookie` and returns with `Cookie` on each request to the
+    same server.

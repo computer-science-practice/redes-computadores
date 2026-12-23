@@ -1,0 +1,61 @@
+tipo: test
+dificultad: alta
+conceptos:
+- get-condicional
+- respuesta-http
+enunciado:
+  es: 'Una caché envía esta petición. En el servidor, el objeto tiene `Last-Modified: Mon, 14 Dec 2026
+    09:00:00 GMT`. ¿Qué contesta?'
+  en: 'A cache sends this request. On the server, the object has `Last-Modified: Mon, 14 Dec 2026 09:00:00
+    GMT`. What does it answer?'
+figura:
+  codigo:
+    es: 'GET /logo.png HTTP/1.1
+
+      Host: www.universidad.example
+
+      If-Modified-Since: Sun, 20 Dec 2026 08:00:00 GMT
+
+      '
+    en: 'GET /logo.png HTTP/1.1
+
+      Host: www.universidad.example
+
+      If-Modified-Since: Sun, 20 Dec 2026 08:00:00 GMT
+
+      '
+opciones:
+- texto:
+    es: 200 OK con el objeto
+    en: 200 OK with the object
+  porque:
+    es: Solo si hubiera cambiado después del 20.
+    en: Only if it had changed after the 20th.
+- texto:
+    es: 400 Bad Request
+    en: 400 Bad Request
+  porque:
+    es: La petición es correcta.
+    en: The request is correct.
+- texto:
+    es: 404 Not Found
+    en: 404 Not Found
+  porque:
+    es: El objeto existe.
+    en: The object exists.
+- texto:
+    es: 304 Not Modified
+    en: 304 Not Modified
+  correcta: true
+  porque:
+    es: 'No ha cambiado desde el 20: cambió el 14.'
+    en: 'It has not changed since the 20th: it changed on the 14th.'
+pistas:
+- es: Compara la fecha de la copia con la del último cambio.
+  en: Compare the copy's date with that of the last change.
+explicacion:
+  es: 'La copia es del 20 de diciembre, y el objeto cambió por última vez el 14: sigue valiendo. El [[get-condicional|GET
+    condicional]] recibe `304`; `Last-Modified` es la cabecera de la [[respuesta-http|respuesta]] que
+    lo decide.'
+  en: 'The copy is from 20 December, and the object last changed on the 14th: it is still good. The [[get-condicional|conditional
+    GET]] gets `304`; `Last-Modified` is the [[respuesta-http|response]] header that decides it.'

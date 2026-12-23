@@ -1,0 +1,78 @@
+tipo: test
+dificultad: media
+conceptos:
+- get-condicional
+enunciado:
+  es: En la figura, el objeto no ha cambiado en el servidor desde la fecha de la copia. ¿Qué contesta
+    el servidor en el mensaje marcado?
+  en: In the figure, the object has not changed on the server since the copy's date. What does the server
+    answer in the marked message?
+figura:
+  diagrama:
+    tipo: mensajes
+    descripcion: Un GET condicional. El navegador pide un objeto a la caché, que envía al servidor un
+      GET con If-Modified-Since. El servidor contesta con un mensaje marcado con una interrogación, que
+      no trae el objeto, y la caché devuelve su copia al navegador con 200 OK.|A conditional GET. The
+      browser asks the cache for an object, which sends the server a GET with If-Modified-Since. The server
+      answers with a message marked with a question mark, which does not carry the object, and the cache
+      returns its copy to the browser with 200 OK.
+    separacion: 205
+    escala: 40
+    equipos:
+      navegador: Navegador|Browser
+      cache: Caché|Cache
+      servidor: Servidor|Server
+    mensajes:
+    - de: navegador
+      a: cache
+      sale: 0
+      llega: 0.6
+      texto: GET
+    - de: cache
+      a: servidor
+      sale: 0.8
+      llega: 2
+      texto: GET, If-Modified-Since
+    - de: servidor
+      a: cache
+      sale: 2.2
+      llega: 3.4
+      texto: '?'
+    - de: cache
+      a: navegador
+      sale: 3.6
+      llega: 4.2
+      texto: 200 OK + copia|200 OK + copy
+opciones:
+- texto:
+    es: 304 Not Modified
+    en: 304 Not Modified
+  correcta: true
+  porque:
+    es: 'Sin cuerpo: la caché usa su copia.'
+    en: 'With no body: the cache uses its copy.'
+- texto:
+    es: 200 OK con el objeto
+    en: 200 OK with the object
+  porque:
+    es: Eso sería si hubiera cambiado.
+    en: That would be if it had changed.
+- texto:
+    es: 404 Not Found
+    en: 404 Not Found
+  porque:
+    es: El objeto existe.
+    en: The object exists.
+- texto:
+    es: 301 Moved Permanently
+    en: 301 Moved Permanently
+  porque:
+    es: El objeto no se ha movido.
+    en: The object has not moved.
+pistas:
+- es: El mensaje marcado no trae el objeto.
+  en: The marked message does not carry the object.
+explicacion:
+  es: En el [[get-condicional|GET condicional]], si no hay cambios, el servidor contesta `304` sin cuerpo.
+  en: In the [[get-condicional|conditional GET]], if there are no changes, the server answers `304` with
+    no body.

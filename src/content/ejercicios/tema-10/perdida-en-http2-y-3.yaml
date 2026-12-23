@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- http2
+- http3
+enunciado:
+  es: Una página se descarga con diez imágenes a la vez por una sola conexión, y se pierde un trozo de
+    la imagen 1. ¿Qué pasa con las otras nueve, con HTTP/2 y con HTTP/3?
+  en: A page downloads ten images at once over a single connection, and a piece of image 1 is lost. What
+    happens to the other nine, with HTTP/2 and with HTTP/3?
+opciones:
+- texto:
+    es: Con HTTP/3 se pierde la imagen 1 para siempre
+    en: With HTTP/3 image 1 is lost for good
+  porque:
+    es: QUIC también recupera las pérdidas.
+    en: QUIC also recovers losses.
+- texto:
+    es: Con HTTP/2 esperan todas; con HTTP/3 siguen llegando
+    en: With HTTP/2 they all wait; with HTTP/3 they keep arriving
+  correcta: true
+  porque:
+    es: TCP no entrega nada tras el hueco; QUIC recupera por flujo.
+    en: TCP delivers nothing after the gap; QUIC recovers per stream.
+- texto:
+    es: Con las dos esperan todas
+    en: With both they all wait
+  porque:
+    es: QUIC solo hace esperar al flujo afectado.
+    en: QUIC only makes the affected stream wait.
+- texto:
+    es: Con las dos siguen llegando
+    en: With both they keep arriving
+  porque:
+    es: Con HTTP/2, TCP retiene lo de detrás.
+    en: With HTTP/2, TCP holds back what is behind.
+pistas:
+- es: ¿Quién recupera la pérdida en cada caso, y por qué hace esperar a los demás?
+  en: Who recovers the loss in each case, and why does it make the others wait?
+explicacion:
+  es: 'Es el bloqueo en cabeza de cola de [[http2|HTTP/2]]: TCP solo ve un flujo de bytes. [[http3|HTTP/3]],
+    con QUIC, sabe de qué flujo es cada trozo y solo hace esperar a ese.'
+  en: 'It is [[http2|HTTP/2]]''s head-of-line blocking: TCP only sees one byte stream. [[http3|HTTP/3]],
+    with QUIC, knows which stream each piece belongs to and only makes that one wait.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- codigos-de-estado
+enunciado:
+  es: ¿De quién es el error de una respuesta `503 Service Unavailable`?
+  en: Whose error is a `503 Service Unavailable` response?
+opciones:
+- texto:
+    es: Del servidor
+    en: The server's
+  correcta: true
+  porque:
+    es: La clase 5xx son errores del servidor.
+    en: Class 5xx is server errors.
+- texto:
+    es: Del cliente
+    en: The client's
+  porque:
+    es: Esos son 4xx.
+    en: Those are 4xx.
+- texto:
+    es: De la caché del navegador
+    en: The browser's cache
+  porque:
+    es: La caché no da códigos 5xx propios.
+    en: The cache does not give 5xx codes of its own.
+- texto:
+    es: 'De ninguno: es una redirección'
+    en: 'Nobody''s: it is a redirection'
+  porque:
+    es: Las redirecciones son 3xx.
+    en: Redirections are 3xx.
+pistas:
+- es: Mira la primera cifra.
+  en: Look at the first digit.
+explicacion:
+  es: 'La primera cifra, 5, dice la clase: los [[codigos-de-estado|códigos]] 5xx son errores del servidor.'
+  en: 'The first digit, 5, gives the class: 5xx [[codigos-de-estado|codes]] are server errors.'

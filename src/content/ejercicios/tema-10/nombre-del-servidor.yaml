@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- url
+enunciado:
+  es: En la URL `https://campus.universidad.example/asignaturas/redes.html`, ¿cuál es el nombre del servidor?
+  en: In the URL `https://campus.universidad.example/asignaturas/redes.html`, what is the server name?
+opciones:
+- texto:
+    es: campus.universidad.example
+    en: campus.universidad.example
+  correcta: true
+  porque:
+    es: Va entre `//` y la primera `/`.
+    en: It goes between `//` and the first `/`.
+- texto:
+    es: /asignaturas/redes.html
+    en: /asignaturas/redes.html
+  porque:
+    es: Es la ruta.
+    en: It is the path.
+- texto:
+    es: https
+    en: https
+  porque:
+    es: Es el esquema.
+    en: It is the scheme.
+- texto:
+    es: redes.html
+    en: redes.html
+  porque:
+    es: Es el nombre del archivo, al final de la ruta.
+    en: It is the file name, at the end of the path.
+pistas:
+- es: Una URL es esquema, servidor y ruta.
+  en: A URL is scheme, server and path.
+explicacion:
+  es: En la [[url|URL]], tras `https://` va el servidor, `campus.universidad.example`, y luego la ruta.
+  en: In the [[url|URL]], after `https://` comes the server, `campus.universidad.example`, and then the
+    path.

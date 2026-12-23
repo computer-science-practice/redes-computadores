@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- url
+- puertos-conocidos
+enunciado:
+  es: ¿A qué puerto se conecta el navegador con la URL `http://www.universidad.example/`?
+  en: Which port does the browser connect to with the URL `http://www.universidad.example/`?
+respuestas:
+  es:
+  - '80'
+  en:
+  - '80'
+pistas:
+- es: Sin puerto en la URL, se usa el del esquema.
+  en: With no port in the URL, the scheme's is used.
+explicacion:
+  es: El esquema es `http`, sin cifrar, y su [[puertos-conocidos|puerto conocido]] es el 80 (el de `https`,
+    el 443). Así lo dice la [[url|URL]].
+  en: The scheme is `http`, unencrypted, and its [[puertos-conocidos|well-known port]] is 80 (`https`'s
+    is 443). That is what the [[url|URL]] says.

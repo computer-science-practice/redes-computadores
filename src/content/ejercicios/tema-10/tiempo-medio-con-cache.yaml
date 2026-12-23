@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- cache-web
+enunciado:
+  es: Una caché web responde en 4 ms, y lo que pide al servidor de origen tarda 150 ms. Con una tasa de
+    acierto del 60 %, ¿cuál es el tiempo medio de respuesta, en milisegundos?
+  en: A web cache answers in 4 ms, and what it requests from the origin server takes 150 ms. With a hit
+    rate of 60%, what is the average response time, in milliseconds?
+respuestas:
+  es:
+  - 62,4
+  - '62.4'
+  - 62,4 ms
+  - 62,4 milisegundos
+  - 62.4 ms
+  - 62.4 milisegundos
+  en:
+  - 62,4
+  - '62.4'
+  - 62,4 ms
+  - 62,4 milliseconds
+  - 62.4 ms
+  - 62.4 milliseconds
+pistas:
+- es: 'Media ponderada: aciertos por un tiempo y fallos por el otro.'
+  en: 'Weighted average: hits times one time and misses times the other.'
+explicacion:
+  es: 0,6 × 4 + 0,4 × 150 = 2,4 + 60 = 62,4 ms, frente a 150 sin [[cache-web|caché]].
+  en: 0.6 × 4 + 0.4 × 150 = 2.4 + 60.0 = 62.4 ms, against 150 without a [[cache-web|cache]].

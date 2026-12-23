@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- conexion-persistente
+enunciado:
+  es: Una página tiene un HTML y 10 imágenes del mismo servidor, a 40 ms de RTT. Con una conexión persistente,
+    el navegador envía todas las peticiones de imágenes seguidas, sin esperar respuestas. Sin contar la
+    transmisión, ¿cuántos milisegundos tarda todo?
+  en: A page has one HTML and 10 images from the same server, 40 ms of RTT away. With a persistent connection,
+    the browser sends all the image requests back to back, without waiting for responses. Not counting
+    transmission, how many milliseconds does it all take?
+respuestas:
+  es:
+  - '120'
+  - 120 ms
+  - 120 milisegundos
+  en:
+  - '120'
+  - 120 ms
+  - 120 milliseconds
+pistas:
+- es: El número de imágenes ya no importa.
+  en: The number of images no longer matters.
+explicacion:
+  es: 'HTML: 2 RTT; las 10 imágenes, todas en 1 RTT más: 3 × 40 = 120 ms. De una en una serían 480 ms,
+    y sin [[conexion-persistente|conexión persistente]], 880.'
+  en: 'HTML: 2 RTT; the 10 images, all in 1 more RTT: 3 × 40 = 120 ms. One at a time it would be 480 ms,
+    and without a [[conexion-persistente|persistent connection]], 880.'

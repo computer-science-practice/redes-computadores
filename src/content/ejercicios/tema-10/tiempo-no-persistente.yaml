@@ -1,0 +1,27 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- conexion-persistente
+enunciado:
+  es: Una página tiene un HTML y 4 imágenes, todo del mismo servidor, a 25 ms de RTT. Con conexiones no
+    persistentes, de una en una y sin contar la transmisión, ¿cuántos milisegundos tarda en llegar todo?
+  en: A page has one HTML and 4 images, all from the same server, 25 ms of RTT away. With non-persistent
+    connections, one at a time and not counting transmission, how many milliseconds does it take for everything
+    to arrive?
+respuestas:
+  es:
+  - '250'
+  - 250 ms
+  - 250 milisegundos
+  en:
+  - '250'
+  - 250 ms
+  - 250 milliseconds
+pistas:
+- es: 'Cada objeto: 2 RTT.'
+  en: 'Each object: 2 RTT.'
+explicacion:
+  es: 5 objetos × 2 RTT = 10 RTT = 250 ms. Sin [[conexion-persistente|conexión persistente]], cada uno
+    paga el establecimiento.
+  en: 5 objects × 2 RTT = 10 RTT = 250 ms. Without a [[conexion-persistente|persistent connection]], each
+    one pays for the handshake.

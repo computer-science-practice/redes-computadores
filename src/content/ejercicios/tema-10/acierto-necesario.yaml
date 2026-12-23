@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- cache-web
+enunciado:
+  es: Una caché responde en 10 ms y el servidor de origen en 210 ms. ¿Qué tasa de acierto, en porcentaje,
+    hace falta para que el tiempo medio sea de 110 ms?
+  en: A cache answers in 10 ms and the origin server in 210 ms. What hit rate, as a percentage, is needed
+    for the average time to be 110 ms?
+respuestas:
+  es:
+  - '50'
+  - 50 %
+  - 50%
+  - 0,5
+  - '0.5'
+  en:
+  - '50'
+  - 50 %
+  - 50%
+  - '0.5'
+  - 0,5
+pistas:
+- es: Plantea h × 10 + (1 − h) × 210 = 110.
+  en: Set up h × 10 + (1 − h) × 210 = 110.
+explicacion:
+  es: 'h × 10 + (1 − h) × 210 = 110 → 210 − 200h = 110 → h = 100 / 200 = 0,5: un 50 % de aciertos en la
+    [[cache-web|caché]].'
+  en: 'h × 10 + (1 − h) × 210 = 110 → 210 − 200h = 110 → h = 100 / 200 = 0.5: a 50% hit rate in the [[cache-web|cache]].'

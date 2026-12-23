@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- conexion-persistente
+enunciado:
+  es: El HTML de una página viene del servidor A, y sus 4 imágenes, del servidor B; los dos a 20 ms de
+    RTT. Con conexiones persistentes, pidiendo de una en una y sin contar la transmisión, ¿cuántos milisegundos
+    tarda todo?
+  en: A page's HTML comes from server A, and its 4 images from server B; both 20 ms of RTT away. With
+    persistent connections, requesting one at a time and not counting transmission, how many milliseconds
+    does it all take?
+respuestas:
+  es:
+  - '140'
+  - 140 ms
+  - 140 milisegundos
+  en:
+  - '140'
+  - 140 ms
+  - 140 milliseconds
+pistas:
+- es: 'La conexión con A no sirve para B: hay que abrir otra.'
+  en: 'The connection to A is no use for B: another must be opened.'
+explicacion:
+  es: 'HTML: 2 RTT con A. Primera imagen: 2 RTT, conexión nueva con B. Las otras 3: 1 RTT cada una. (2
+    + 2 + 3) × 20 = 140 ms. Una [[conexion-persistente|conexión persistente]] solo sirve para su servidor.'
+  en: 'HTML: 2 RTT with A. First image: 2 RTT, new connection to B. The other 3: 1 RTT each. (2 + 2 +
+    3) × 20 = 140 ms. A [[conexion-persistente|persistent connection]] only serves its own server.'

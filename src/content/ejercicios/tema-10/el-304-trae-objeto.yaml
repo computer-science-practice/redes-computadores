@@ -1,0 +1,32 @@
+tipo: test
+dificultad: baja
+conceptos:
+- get-condicional
+- codigos-de-estado
+enunciado:
+  es: ¿Verdadero o falso? Una respuesta `304 Not Modified` trae el objeto en el cuerpo.
+  en: True or false? A `304 Not Modified` response carries the object in the body.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Para qué sirve el GET condicional?
+  en: What is the conditional GET for?
+explicacion:
+  es: 'Con `304`, el servidor dice que la copia vale, sin cuerpo: así el [[get-condicional|GET condicional]]
+    ahorra la transmisión del objeto. Es una de las redirecciones de los [[codigos-de-estado|códigos de
+    estado]].'
+  en: 'With `304`, the server says the copy is still good, with no body: that way the [[get-condicional|conditional
+    GET]] saves the object''s transmission. It is one of the redirections among the [[codigos-de-estado|status
+    codes]].'

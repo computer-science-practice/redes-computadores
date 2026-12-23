@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cache-web
+enunciado:
+  es: ¿Para qué pone una universidad una caché web en su red?
+  en: Why does a university put a web cache on its network?
+opciones:
+- texto:
+    es: Para dar direcciones IP a los equipos
+    en: To give devices IP addresses
+  porque:
+    es: Eso lo hace DHCP.
+    en: DHCP does that.
+- texto:
+    es: Para guardar las cookies de los usuarios
+    en: To store users' cookies
+  porque:
+    es: Las cookies las guarda el navegador.
+    en: The browser stores cookies.
+- texto:
+    es: Para responder antes y ahorrar enlace
+    en: To answer sooner and save link capacity
+  correcta: true
+  porque:
+    es: Lo que tiene no sale fuera.
+    en: What it holds does not go outside.
+- texto:
+    es: Para cifrar las páginas
+    en: To encrypt the pages
+  porque:
+    es: Eso lo hace TLS.
+    en: TLS does that.
+pistas:
+- es: Está más cerca de los usuarios que los servidores de origen.
+  en: It is closer to users than the origin servers.
+explicacion:
+  es: 'Una [[cache-web|caché web]] sirve copias cerca del usuario: más rápido y sin ocupar el enlace de
+    salida.'
+  en: 'A [[cache-web|web cache]] serves copies near the user: faster and without using the outbound link.'

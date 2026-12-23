@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- http
+enunciado:
+  es: HTTP es "sin estado". ¿Qué quiere decir?
+  en: HTTP is "stateless". What does it mean?
+opciones:
+- texto:
+    es: No usa conexiones TCP
+    en: It does not use TCP connections
+  porque:
+    es: HTTP/1.1 y HTTP/2 van sobre TCP.
+    en: HTTP/1.1 and HTTP/2 run over TCP.
+- texto:
+    es: El servidor no guarda ningún archivo
+    en: The server stores no files
+  porque:
+    es: Guarda las páginas; lo que no guarda es el historial del cliente.
+    en: It stores pages; what it does not store is the client's history.
+- texto:
+    es: El servidor no recuerda peticiones anteriores
+    en: The server does not remember earlier requests
+  correcta: true
+  porque:
+    es: Cada una se atiende como la primera.
+    en: Each one is handled as the first.
+- texto:
+    es: Las respuestas no llevan código de estado
+    en: Responses carry no status code
+  porque:
+    es: Siempre lo llevan.
+    en: They always do.
+pistas:
+- es: ¿Qué sabe el servidor de la petición anterior del mismo navegador?
+  en: What does the server know of the same browser's previous request?
+explicacion:
+  es: '[[http|HTTP]] no tiene estado: para recordar al usuario hacen falta cookies.'
+  en: '[[http|HTTP]] is stateless: remembering the user needs cookies.'

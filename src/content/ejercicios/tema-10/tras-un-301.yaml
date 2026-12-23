@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- codigos-de-estado
+enunciado:
+  es: 'Un navegador pide una página y recibe `301 Moved Permanently` con la cabecera `Location: https://nueva.universidad.example/redes`.
+    ¿Qué hace?'
+  en: 'A browser requests a page and receives `301 Moved Permanently` with the header `Location: https://nueva.universidad.example/redes`.
+    What does it do?'
+opciones:
+- texto:
+    es: Repite la misma petición
+    en: It repeats the same request
+  porque:
+    es: Obtendría el mismo 301.
+    en: It would get the same 301.
+- texto:
+    es: Pide la página a la URL nueva
+    en: It requests the page from the new URL
+  correcta: true
+  porque:
+    es: El objeto se ha movido allí.
+    en: The object has moved there.
+- texto:
+    es: Usa la copia de su caché
+    en: It uses its cached copy
+  porque:
+    es: Eso sería con un 304.
+    en: That would be with a 304.
+- texto:
+    es: Muestra un error al usuario
+    en: It shows the user an error
+  porque:
+    es: 'No es un error: es una redirección.'
+    en: 'It is not an error: it is a redirection.'
+pistas:
+- es: 3xx es redirección.
+  en: 3xx is redirection.
+explicacion:
+  es: 'Un `301` es una redirección de los [[codigos-de-estado|códigos de estado]]: `Location` dice adónde
+    ir.'
+  en: 'A `301` is a redirection among the [[codigos-de-estado|status codes]]: `Location` says where to
+    go.'

@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- codigos-de-estado
+enunciado:
+  es: Un navegador pide una ruta en la que el servidor no tiene nada. ¿Qué código de estado recibe?
+  en: A browser requests a path where the server has nothing. Which status code does it receive?
+respuestas:
+  es:
+  - '404'
+  - 404 not found
+  en:
+  - '404'
+  - 404 not found
+pistas:
+- es: 'Es un error del cliente: ha pedido algo que no existe.'
+  en: 'It is a client error: it asked for something that does not exist.'
+explicacion:
+  es: '`404 Not Found`, de la clase 4xx de los [[codigos-de-estado|códigos de estado]]: errores del cliente.'
+  en: '`404 Not Found`, from the 4xx class of [[codigos-de-estado|status codes]]: client errors.'

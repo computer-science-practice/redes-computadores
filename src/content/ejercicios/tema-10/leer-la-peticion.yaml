@@ -1,0 +1,63 @@
+tipo: test
+dificultad: media
+conceptos:
+- peticion-http
+enunciado:
+  es: Esta es una petición HTTP. ¿A qué servidor va?
+  en: This is an HTTP request. Which server is it for?
+figura:
+  codigo:
+    es: 'GET /asignaturas/redes/notas.html HTTP/1.1
+
+      Host: campus.universidad.example
+
+      User-Agent: Navegador/1.0
+
+      Accept-Language: es
+
+      Connection: keep-alive
+
+      '
+    en: 'GET /asignaturas/redes/notas.html HTTP/1.1
+
+      Host: campus.universidad.example
+
+      User-Agent: Navegador/1.0
+
+      Accept-Language: es
+
+      Connection: keep-alive
+
+      '
+opciones:
+- texto:
+    es: Navegador/1.0
+    en: Navegador/1.0
+  porque:
+    es: Es el navegador que pide.
+    en: It is the requesting browser.
+- texto:
+    es: 'No se sabe: solo lo dice la IP'
+    en: 'It cannot be known: only the IP says'
+  porque:
+    es: La cabecera `Host` lo dice, y un servidor puede tener varias webs.
+    en: The `Host` header says, and a server can host several websites.
+- texto:
+    es: /asignaturas/redes/notas.html
+    en: /asignaturas/redes/notas.html
+  porque:
+    es: Es la ruta del objeto.
+    en: It is the object's path.
+- texto:
+    es: campus.universidad.example
+    en: campus.universidad.example
+  correcta: true
+  porque:
+    es: Lo dice la cabecera `Host`.
+    en: The `Host` header says so.
+pistas:
+- es: Busca la cabecera que nombra al servidor.
+  en: Look for the header that names the server.
+explicacion:
+  es: En la [[peticion-http|petición]], la línea de petición lleva la ruta y `Host` el servidor.
+  en: In the [[peticion-http|request]], the request line carries the path and `Host` the server.

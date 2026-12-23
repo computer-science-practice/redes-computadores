@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- conexion-persistente
+enunciado:
+  es: La misma página, un HTML y 4 imágenes a 25 ms de RTT, con una conexión persistente y pidiendo las
+    imágenes de una en una. ¿Cuántos milisegundos tarda?
+  en: The same page, one HTML and 4 images 25 ms of RTT away, with a persistent connection and requesting
+    the images one at a time. How many milliseconds does it take?
+respuestas:
+  es:
+  - '150'
+  - 150 ms
+  - 150 milisegundos
+  en:
+  - '150'
+  - 150 ms
+  - 150 milliseconds
+pistas:
+- es: Solo el HTML paga el establecimiento.
+  en: Only the HTML pays for the handshake.
+explicacion:
+  es: 'HTML: 2 RTT; cada imagen: 1 RTT. (2 + 4) × 25 = 150 ms, frente a 250 sin [[conexion-persistente|conexión
+    persistente]].'
+  en: 'HTML: 2 RTT; each image: 1 RTT. (2 + 4) × 25 = 150 ms, against 250 without a [[conexion-persistente|persistent
+    connection]].'

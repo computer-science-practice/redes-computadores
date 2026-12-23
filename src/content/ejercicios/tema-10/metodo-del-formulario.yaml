@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- metodos-http
+enunciado:
+  es: Un formulario envía al servidor el nombre y el correo de un usuario, en el cuerpo de la petición.
+    ¿Qué método usa?
+  en: A form sends a user's name and email to the server, in the request body. Which method does it use?
+opciones:
+- texto:
+    es: POST
+    en: POST
+  correcta: true
+  porque:
+    es: Envía datos en el cuerpo.
+    en: It sends data in the body.
+- texto:
+    es: GET
+    en: GET
+  porque:
+    es: Su cuerpo va vacío; los datos irían en la URL.
+    en: Its body is empty; the data would go in the URL.
+- texto:
+    es: DELETE
+    en: DELETE
+  porque:
+    es: Borra un objeto.
+    en: It deletes an object.
+- texto:
+    es: HEAD
+    en: HEAD
+  porque:
+    es: Pide solo cabeceras.
+    en: It asks for headers only.
+pistas:
+- es: Los datos van en el cuerpo.
+  en: The data goes in the body.
+explicacion:
+  es: De los [[metodos-http|métodos HTTP]], `POST` es el que envía datos en el cuerpo.
+  en: Of the [[metodos-http|HTTP methods]], `POST` is the one that sends data in the body.

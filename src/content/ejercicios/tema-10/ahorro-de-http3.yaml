@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- http3
+- establecimiento-en-tres-pasos
+- tls
+enunciado:
+  es: A un servidor nuevo, a 40 ms de RTT. Con HTTP/2, el establecimiento TCP cuesta un RTT, TLS otro
+    y la petición otro. Con HTTP/3, QUIC junta conexión y cifrado en uno. ¿Cuántos milisegundos antes
+    llega la respuesta con HTTP/3?
+  en: To a new server, 40 ms of RTT away. With HTTP/2, the TCP handshake costs one RTT, TLS another and
+    the request another. With HTTP/3, QUIC combines connection and encryption into one. How many milliseconds
+    sooner does the response arrive with HTTP/3?
+respuestas:
+  es:
+  - '40'
+  - 40 ms
+  - 40 milisegundos
+  en:
+  - '40'
+  - 40 ms
+  - 40 milliseconds
+pistas:
+- es: Cuenta los RTT de cada uno.
+  en: Count the RTTs of each.
+explicacion:
+  es: 'HTTP/2: 3 RTT = 120 ms. [[http3|HTTP/3]]: 2 RTT = 80 ms. Se ahorra un RTT, 40 ms, porque el [[establecimiento-en-tres-pasos|establecimiento]]
+    y [[tls|TLS]] van juntos.'
+  en: 'HTTP/2: 3 RTT = 120 ms. [[http3|HTTP/3]]: 2 RTT = 80 ms. One RTT, 40 ms, is saved because the [[establecimiento-en-tres-pasos|handshake]]
+    and [[tls|TLS]] go together.'

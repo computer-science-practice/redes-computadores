@@ -26,3 +26,4 @@ checked instantly. Many are about a short case, a calculation or a message.
 ## Internet applications
 
 9. [Network applications](tema-9/) · [exam](tema-9/examen/)
+10. [The web and HTTP](tema-10/) · [exam](tema-10/examen/)

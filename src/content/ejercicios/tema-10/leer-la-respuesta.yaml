@@ -1,0 +1,56 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- respuesta-http
+enunciado:
+  es: Esta es una respuesta HTTP. ¿Cuántos bytes mide el objeto que trae?
+  en: This is an HTTP response. How many bytes is the object it carries?
+figura:
+  codigo:
+    es: 'HTTP/1.1 200 OK
+
+      Date: Wed, 23 Dec 2026 10:15:00 GMT
+
+      Server: Servidor/2.4
+
+      Last-Modified: Mon, 14 Dec 2026 09:00:00 GMT
+
+      Content-Length: 18432
+
+      Content-Type: image/png
+
+
+      (el objeto)
+
+      '
+    en: 'HTTP/1.1 200 OK
+
+      Date: Wed, 23 Dec 2026 10:15:00 GMT
+
+      Server: Servidor/2.4
+
+      Last-Modified: Mon, 14 Dec 2026 09:00:00 GMT
+
+      Content-Length: 18432
+
+      Content-Type: image/png
+
+
+      (the object)'
+respuestas:
+  es:
+  - '18432'
+  - 18432 bytes
+  - 18432 B
+  en:
+  - '18432'
+  - 18432 bytes
+  - 18432 B
+pistas:
+- es: Una cabecera dice la longitud del cuerpo.
+  en: One header gives the body's length.
+explicacion:
+  es: '`Content-Length: 18432`: el cuerpo, el objeto, mide 18 432 bytes; es una imagen PNG, según `Content-Type`.
+    Así se lee una [[respuesta-http|respuesta]].'
+  en: '`Content-Length: 18432`: the body, the object, is 18,432 bytes; it is a PNG image, according to
+    `Content-Type`. That is how a [[respuesta-http|response]] is read.'

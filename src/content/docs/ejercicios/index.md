@@ -26,3 +26,4 @@ corta, con corrección al momento. Muchas tratan de un caso corto, de un cálcul
 ## Aplicaciones de Internet
 
 9. [Aplicaciones en red](tema-9/) · [examen](tema-9/examen/)
+10. [La web y HTTP](tema-10/) · [examen](tema-10/examen/)

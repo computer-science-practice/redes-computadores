@@ -1,0 +1,33 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- respuesta-http
+- tasa-de-transferencia
+enunciado:
+  es: 'Una respuesta lleva `Content-Length: 2000000`, y la tasa de transferencia es de 50 Mbit/s. ¿Cuántos
+    segundos tarda en llegar el cuerpo entero?'
+  en: 'A response carries `Content-Length: 2000000`, and the throughput is 50 Mbit/s. How many seconds
+    does the whole body take to arrive?'
+respuestas:
+  es:
+  - 0,32
+  - '0.32'
+  - 0,32 s
+  - 0,32 segundos
+  - 0.32 s
+  - 0.32 segundos
+  en:
+  - 0,32
+  - '0.32'
+  - 0,32 s
+  - 0,32 seconds
+  - 0.32 s
+  - 0.32 seconds
+pistas:
+- es: '`Content-Length` va en bytes.'
+  en: '`Content-Length` is in bytes.'
+explicacion:
+  es: 2000000 bytes × 8 = 16000000 bits; / 50000000 = 0,32 s. La longitud de la [[respuesta-http|respuesta]]
+    entre la [[tasa-de-transferencia|tasa de transferencia]].
+  en: 2000000 bytes × 8 = 16000000 bits; / 50000000 = 0,32 s. The [[respuesta-http|response]]'s length
+    divided by the [[tasa-de-transferencia|throughput]].

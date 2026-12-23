@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- url
+enunciado:
+  es: Una página web tiene un HTML, una hoja de estilo y tres imágenes. ¿Cuántos objetos pide el navegador?
+  en: A web page has one HTML, one style sheet and three images. How many objects does the browser request?
+respuestas:
+  es:
+  - '5'
+  - 5 objetos
+  en:
+  - '5'
+  - 5 objects
+pistas:
+- es: El HTML también es un objeto.
+  en: The HTML is an object too.
+explicacion:
+  es: 1 HTML + 1 hoja de estilo + 3 imágenes = 5 objetos, cada uno con su [[url|URL]].
+  en: 1 HTML + 1 style sheet + 3 images = 5 objects, each with its own [[url|URL]].

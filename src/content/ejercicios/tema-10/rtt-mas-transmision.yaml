@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- conexion-persistente
+- tasa-de-transferencia
+enunciado:
+  es: Con una conexión no persistente, un navegador pide un objeto de 500 kB a un servidor a 20 ms de
+    RTT, por un camino de 100 Mbit/s. ¿Cuántos milisegundos pasan desde el SYN hasta que llega el objeto
+    entero?
+  en: With a non-persistent connection, a browser requests a 500 kB object from a server 20 ms of RTT
+    away, over a 100 Mbit/s path. How many milliseconds pass from the SYN until the whole object has arrived?
+respuestas:
+  es:
+  - '80'
+  - 80 ms
+  - 80 milisegundos
+  en:
+  - '80'
+  - 80 ms
+  - 80 milliseconds
+pistas:
+- es: 2 RTT hasta que empieza a llegar, más lo que tarda en pasar.
+  en: 2 RTT until it starts arriving, plus how long it takes to get through.
+explicacion:
+  es: 2 × 20 = 40 ms de [[conexion-persistente|conexión]] y petición; 500 kB = 4000000 bits, que a 100
+    Mbit/s tardan 40 ms por la [[tasa-de-transferencia|tasa de transferencia]]. En total, 80 ms.
+  en: 2 × 20 = 40 ms of [[conexion-persistente|connection]] and request; 500 kB = 4000000 bits, which
+    at 100 Mbit/s take 40 ms by the [[tasa-de-transferencia|throughput]]. In total, 80 ms.

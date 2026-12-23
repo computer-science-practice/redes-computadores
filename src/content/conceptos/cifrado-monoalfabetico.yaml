@@ -3,8 +3,8 @@ nombre:
   en: Monoalphabetic cipher
 tipo: definicion
 definicion:
-  es: Cambia cada letra por otra según una tabla fija, cualquier reordenación del alfabeto. Hay 26! ≈ 4 × 10^26 tablas, pero cada letra se cifra siempre igual, y el análisis de frecuencias lo rompe.
-  en: Replaces each letter with another according to a fixed table, any reordering of the alphabet. There are 26! ≈ 4 × 10^26 tables, but each letter is always encrypted the same way, and frequency analysis breaks it.
+  es: Cambia cada letra por otra según una tabla fija, cualquier reordenación del alfabeto. Hay 26! ≈ 4 × 10²⁶ tablas, pero cada letra se cifra siempre igual, y el análisis de frecuencias lo rompe.
+  en: Replaces each letter with another according to a fixed table, any reordering of the alphabet. There are 26! ≈ 4 × 10²⁶ tables, but each letter is always encrypted the same way, and frequency analysis breaks it.
 ejemplo:
   es: 'Con la tabla QWERTY…, RESERVA da KTLTKCQ: las dos E dan T.'
   en: 'With the QWERTY… table, RESERVA gives KTLTKCQ: both Es give T.'

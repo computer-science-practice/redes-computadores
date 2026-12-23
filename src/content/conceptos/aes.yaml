@@ -6,8 +6,8 @@ definicion:
   es: 'DES (1977): bloques de 64 bits y clave de 56, hoy rota por fuerza bruta; 3DES lo aplica tres veces. AES (2001): el estándar actual, con bloques de 128 bits y claves de 128, 192 o 256. Cada bit de clave más duplica la fuerza bruta.'
   en: 'DES (1977): 64-bit blocks and a 56-bit key, broken today by brute force; 3DES applies it three times. AES (2001): the current standard, with 128-bit blocks and 128, 192 or 256-bit keys. Each extra key bit doubles brute force.'
 ejemplo:
-  es: A 10^12 claves por segundo, DES cae en unas 20 horas; AES-128, en unos 10^19 años.
-  en: At 10^12 keys per second, DES falls in about 20 hours; AES-128, in about 10^19 years.
+  es: A 10¹² claves por segundo, DES cae en unas 20 horas; AES-128, en unos 10¹⁹ años.
+  en: At 10¹² keys per second, DES falls in about 20 hours; AES-128, in about 10¹⁹ years.
 alias:
   es:
   - AES

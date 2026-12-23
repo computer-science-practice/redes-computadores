@@ -3,8 +3,8 @@ nombre:
   en: Attacks on encryption
 tipo: definicion
 definicion:
-  es: 'Según lo que tenga el atacante: solo texto cifrado, texto en claro conocido o texto en claro elegido. La fuerza bruta, probar todas las claves, siempre es posible: con claves de n bits hay 2^n, y de media se prueban la mitad.'
-  en: 'Depending on what the attacker has: ciphertext only, known plaintext or chosen plaintext. Brute force, trying every key, is always possible: with n-bit keys there are 2^n, and on average half are tried.'
+  es: 'Según lo que tenga el atacante: solo texto cifrado, texto en claro conocido o texto en claro elegido. La fuerza bruta, probar todas las claves, siempre es posible: con claves de n bits hay 2ⁿ, y de media se prueban la mitad.'
+  en: 'Depending on what the attacker has: ciphertext only, known plaintext or chosen plaintext. Brute force, trying every key, is always possible: with n-bit keys there are 2ⁿ, and on average half are tried.'
 ejemplo:
   es: Saber que todos los mensajes empiezan por GET / es un ataque con texto en claro conocido.
   en: Knowing every message starts with GET / is a known-plaintext attack.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dash
+enunciado:
+  es: ¿Qué dice el manifiesto de un vídeo con DASH?
+  en: What does a DASH video's manifest say?
+opciones:
+- texto:
+    es: Cuántas veces se ha visto el vídeo
+    en: How many times the video has been watched
+  porque:
+    es: No lleva estadísticas.
+    en: It carries no statistics.
+- texto:
+    es: Qué vecinos tienen cada trozo
+    en: Which neighbours have each chunk
+  porque:
+    es: Eso es del P2P.
+    en: That belongs to P2P.
+- texto:
+    es: Qué versiones hay y dónde está cada segmento
+    en: Which versions exist and where each segment is
+  correcta: true
+  porque:
+    es: El reproductor lo pide primero.
+    en: The player asks for it first.
+- texto:
+    es: Qué calidad le toca a cada usuario
+    en: Which quality each user gets
+  porque:
+    es: Lo decide cada reproductor.
+    en: Each player decides that.
+pistas:
+- es: Es lo primero que descarga el reproductor.
+  en: It is the first thing the player downloads.
+explicacion:
+  es: El manifiesto de [[dash|DASH]] describe las versiones (tasas) y los segmentos de cada una.
+  en: The [[dash|DASH]] manifest describes the versions (rates) and the segments of each.

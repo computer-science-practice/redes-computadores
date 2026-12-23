@@ -1,0 +1,106 @@
+tipo: test
+dificultad: media
+conceptos:
+- dash
+- video-por-http
+enunciado:
+  es: En la figura, ¿por qué pide el reproductor el segmento 3 en la versión de 1 Mbit/s?
+  en: In the figure, why does the player ask for segment 3 in the 1 Mbit/s version?
+figura:
+  diagrama:
+    tipo: mensajes
+    descripcion: Un reproductor con DASH y un servidor web. El reproductor pide el manifiesto y lo recibe.
+      Luego pide el segmento 1 en la versión de 2,5 Mbit/s; como llega deprisa, pide el segmento 2 en
+      la de 5 Mbit/s; la red empeora, y pide el segmento 3 en la de 1 Mbit/s.|A DASH player and a web
+      server. The player asks for the manifest and receives it. Then it asks for segment 1 in the 2.5
+      Mbit/s version; as it arrives quickly, it asks for segment 2 in the 5 Mbit/s one; the network gets
+      worse, and it asks for segment 3 in the 1 Mbit/s one.
+    separacion: 320
+    escala: 30
+    equipos:
+      r: Reproductor|Player
+      s: Servidor web|Web server
+    mensajes:
+    - de: r
+      a: s
+      sale: 0
+      llega: 0.6
+      texto: GET manifiesto|GET manifest
+    - de: s
+      a: r
+      sale: 0.9
+      llega: 1.5
+      texto: 'Versiones: 1, 2,5 y 5 Mbit/s|Versions: 1, 2.5 and 5 Mbit/s'
+    - de: r
+      a: s
+      sale: 2.1
+      llega: 2.7
+      texto: GET segmento 1, 2,5 Mbit/s|GET segment 1, 2.5 Mbit/s
+    - de: s
+      a: r
+      sale: 3
+      llega: 3.8
+      texto: Segmento 1|Segment 1
+    - de: r
+      a: s
+      sale: 4.4
+      llega: 5
+      texto: GET segmento 2, 5 Mbit/s|GET segment 2, 5 Mbit/s
+    - de: s
+      a: r
+      sale: 5.3
+      llega: 6.3
+      texto: Segmento 2|Segment 2
+    - de: r
+      a: s
+      sale: 6.9
+      llega: 7.5
+      texto: GET segmento 3, 1 Mbit/s|GET segment 3, 1 Mbit/s
+    - de: s
+      a: r
+      sale: 7.8
+      llega: 8.4
+      texto: Segmento 3|Segment 3
+    marcas:
+    - equipo: r
+      en: 3.8
+      texto: Llega deprisa|Arrives fast
+      lado: izquierda
+    - equipo: r
+      en: 6.3
+      texto: Llega despacio|Arrives slowly
+      lado: izquierda
+opciones:
+- texto:
+    es: Porque el manifiesto obliga a alternar versiones
+    en: Because the manifest forces alternating versions
+  porque:
+    es: El manifiesto solo dice qué hay.
+    en: The manifest only says what is available.
+- texto:
+    es: Porque el segmento 2 le llegó despacio
+    en: Because segment 2 arrived slowly
+  correcta: true
+  porque:
+    es: Mide y baja la calidad.
+    en: It measures and lowers the quality.
+- texto:
+    es: Porque el segmento 3 es más corto
+    en: Because segment 3 is shorter
+  porque:
+    es: Los segmentos duran lo mismo.
+    en: Segments last the same.
+- texto:
+    es: Porque el servidor se lo manda así
+    en: Because the server tells it to
+  porque:
+    es: El servidor no decide.
+    en: The server does not decide.
+pistas:
+- es: Mira las marcas del reproductor.
+  en: Look at the player's marks.
+explicacion:
+  es: 'Con [[dash|DASH]], el reproductor elige cada segmento según lo que mide: el 2 llegó despacio, y
+    para que el [[video-por-http|búfer]] no se vacíe pide uno más pequeño.'
+  en: 'With [[dash|DASH]], the player chooses each segment according to what it measures: segment 2 arrived
+    slowly, and so that the [[video-por-http|buffer]] does not empty it asks for a smaller one.'

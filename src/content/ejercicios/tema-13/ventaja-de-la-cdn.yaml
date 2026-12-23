@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cdn
+enunciado:
+  es: ¿Por qué el vídeo llega mejor desde una CDN que desde el servidor de origen?
+  en: Why does video arrive better from a CDN than from the origin server?
+opciones:
+- texto:
+    es: Porque viene de un servidor cercano
+    en: Because it comes from a nearby server
+  correcta: true
+  porque:
+    es: Y el origen no recibe a todos.
+    en: And the origin does not receive everyone.
+- texto:
+    es: Porque la CDN no necesita DNS
+    en: Because the CDN needs no DNS
+  porque:
+    es: Usa DNS para mandar a cada cliente a su servidor.
+    en: It uses DNS to send each client to its server.
+- texto:
+    es: Porque la CDN usa UDP en vez de TCP
+    en: Because the CDN uses UDP instead of TCP
+  porque:
+    es: El vídeo sigue yendo por HTTP.
+    en: Video still goes over HTTP.
+- texto:
+    es: Porque la CDN comprime más el vídeo
+    en: Because the CDN compresses the video more
+  porque:
+    es: Las copias son iguales.
+    en: The copies are identical.
+pistas:
+- es: ¿Dónde están los servidores de la CDN?
+  en: Where are the CDN servers?
+explicacion:
+  es: 'La [[cdn|CDN]] tiene copias cerca de los clientes: menos distancia, menos cortes y menos carga
+    en el origen.'
+  en: 'The [[cdn|CDN]] has copies close to the clients: less distance, fewer stalls and less load on the
+    origin.'

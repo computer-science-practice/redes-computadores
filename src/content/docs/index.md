@@ -52,7 +52,7 @@ orden.
 10. [La web y HTTP](temario/tema-10/) · [resumen](resumen/tema-10/) · [ejercicios](ejercicios/tema-10/) · [examen](ejercicios/tema-10/examen/)
 11. [Correo electrónico](temario/tema-11/) · [resumen](resumen/tema-11/) · [ejercicios](ejercicios/tema-11/) · [examen](ejercicios/tema-11/examen/)
 12. [DNS](temario/tema-12/) · [resumen](resumen/tema-12/) · [ejercicios](ejercicios/tema-12/) · [examen](ejercicios/tema-12/examen/)
-13. [P2P y vídeo por Internet](temario/tema-13/) · [resumen](resumen/tema-13/)
+13. [P2P y vídeo por Internet](temario/tema-13/) · [resumen](resumen/tema-13/) · [ejercicios](ejercicios/tema-13/) · [examen](ejercicios/tema-13/examen/)
 
 ### Programas en red y nube
 

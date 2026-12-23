@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- redireccion-dns
+- cache-dns
+enunciado:
+  es: El autoritativo de la CDN da sus respuestas con un TTL de 20 s, en lugar de horas. ¿Por qué?
+  en: The CDN's authoritative server gives its answers with a 20 s TTL, instead of hours. Why?
+opciones:
+- texto:
+    es: Porque los servidores de la CDN cambian de nombre cada 20 s
+    en: Because CDN servers change name every 20 s
+  porque:
+    es: Los nombres no cambian.
+    en: Names do not change.
+- texto:
+    es: Para que la raíz no guarde la respuesta
+    en: So the root does not keep the answer
+  porque:
+    es: La raíz no guarda respuestas de otros.
+    en: The root does not keep others' answers.
+- texto:
+    es: Para que el vídeo llegue más deprisa
+    en: So the video arrives faster
+  porque:
+    es: El TTL no cambia la velocidad del vídeo.
+    en: The TTL does not change the video's speed.
+- texto:
+    es: Para poder mandar a los clientes a otro servidor pronto
+    en: To be able to send clients to another server soon
+  correcta: true
+  porque:
+    es: Si uno se llena o falla.
+    en: If one gets full or fails.
+pistas:
+- es: ¿Qué pasa si un servidor de la CDN falla y la respuesta dura horas en las cachés?
+  en: What happens if a CDN server fails and the answer lasts hours in the caches?
+explicacion:
+  es: Con un TTL corto, las [[cache-dns|cachés]] vuelven a preguntar enseguida, y la [[redireccion-dns|redirección
+    por DNS]] puede cambiar de servidor si uno se llena o falla.
+  en: With a short TTL, [[cache-dns|caches]] ask again soon, and [[redireccion-dns|DNS redirection]] can
+    change server if one gets full or fails.

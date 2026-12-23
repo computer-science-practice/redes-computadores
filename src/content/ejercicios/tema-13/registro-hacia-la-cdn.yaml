@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- redireccion-dns
+- registro-cname
+enunciado:
+  es: ¿Qué registro pone la universidad en su autoritativo para que `video.universidad.example` lleve
+    a la CDN?
+  en: Which record does the university put on its authoritative server so that `video.universidad.example`
+    leads to the CDN?
+opciones:
+- texto:
+    es: Un A con todas las direcciones de la CDN
+    en: An A with all the CDN's addresses
+  porque:
+    es: No sabría cuál es la cercana.
+    en: It would not know which is the nearest.
+- texto:
+    es: Un MX a un nombre de la CDN
+    en: An MX to a CDN name
+  porque:
+    es: El MX es del correo.
+    en: MX is for email.
+- texto:
+    es: Un CNAME a un nombre de la CDN
+    en: A CNAME to a CDN name
+  correcta: true
+  porque:
+    es: Luego contesta el autoritativo de la CDN.
+    en: Then the CDN's authoritative server answers.
+- texto:
+    es: Un PTR con la dirección de la CDN
+    en: A PTR with the CDN's address
+  porque:
+    es: El PTR va de dirección a nombre.
+    en: PTR goes from address to name.
+pistas:
+- es: Es un alias.
+  en: It is an alias.
+explicacion:
+  es: La [[redireccion-dns|redirección por DNS]] empieza con un [[registro-cname|CNAME]] al nombre de
+    la CDN.
+  en: '[[redireccion-dns|DNS redirection]] starts with a [[registro-cname|CNAME]] to the CDN''s name.'

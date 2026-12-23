@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- emision-en-directo
+enunciado:
+  es: En un directo, los segmentos duran 4 s y el reproductor guarda 3 en el búfer antes de empezar. Sin
+    contar la red, ¿cuántos segundos de retraso hay, como mínimo, solo por el búfer?
+  en: In a live stream, segments last 4 s and the player keeps 3 in the buffer before starting. Not counting
+    the network, how many seconds of lag are there, at least, just because of the buffer?
+respuestas:
+  es:
+  - '12'
+  - 12 s
+  - 12 segundos
+  en:
+  - '12'
+  - 12 s
+  - 12 seconds
+pistas:
+- es: Cada segmento del búfer son segundos que aún no se han visto.
+  en: Each segment in the buffer is seconds not yet seen.
+explicacion:
+  es: 3 segmentos × 4 s = 12 s, y algo más por esperar a que cada segmento se cierre. Es el retraso propio
+    de la [[emision-en-directo|emisión en directo]] por HTTP.
+  en: 3 segments × 4 s = 12 s, and a bit more for waiting until each segment closes. It is the lag of
+    [[emision-en-directo|live streaming]] over HTTP.

@@ -1,0 +1,103 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- enjambre
+- rastreador
+enunciado:
+  es: En la figura, ¿con cuántos pares intercambia trozos el par nuevo?
+  en: In the figure, how many peers does the new peer swap chunks with?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: 'Un enjambre. Arriba, el rastreador, con la lista de pares. Un par nuevo le pregunta
+      quién hay y recibe una lista de vecinos. Abajo, el enjambre: el par nuevo y otros cinco pares, unidos
+      entre sí por conexiones TCP por las que se pasan trozos.|A swarm. At the top, the tracker, with
+      the peer list. A new peer asks it who is there and receives a list of neighbours. Below, the swarm:
+      the new peer and five other peers, joined to each other by TCP connections over which chunks are
+      passed.'
+    equipos:
+      rastreador:
+        tipo: servidor
+        nombre: Rastreador|Tracker
+        en:
+        - 1.4
+        - 0
+        nota: Lista de pares|Peer list
+      nuevo:
+        tipo: portatil
+        nombre: Par nuevo|New peer
+        en:
+        - 0.2
+        - 1
+      p1:
+        tipo: ordenador
+        nombre: Par|Peer
+        en:
+        - 1.4
+        - 1
+      p2:
+        tipo: ordenador
+        nombre: Par|Peer
+        en:
+        - 2.6
+        - 1
+      p3:
+        tipo: portatil
+        nombre: Par|Peer
+        en:
+        - 0.2
+        - 2
+      p4:
+        tipo: ordenador
+        nombre: Par|Peer
+        en:
+        - 1.4
+        - 2
+      p5:
+        tipo: portatil
+        nombre: Par|Peer
+        en:
+        - 2.6
+        - 2
+    enlaces:
+    - de: nuevo
+      a: rastreador
+      texto: ¿Quién hay?|Who is there?
+    - de: nuevo
+      a: p1
+    - de: nuevo
+      a: p3
+    - de: p1
+      a: p2
+    - de: p1
+      a: p4
+    - de: p3
+      a: p4
+    - de: p4
+      a: p5
+    - de: p2
+      a: p5
+    zonas:
+    - nombre: Enjambre|Swarm
+      equipos:
+      - nuevo
+      - p1
+      - p2
+      - p3
+      - p4
+      - p5
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: 'El rastreador no cuenta: no pasa trozos.'
+  en: 'The tracker does not count: it passes no chunks.'
+explicacion:
+  es: El par nuevo está unido a dos pares del [[enjambre|enjambre]]; la línea al [[rastreador|rastreador]]
+    solo sirve para pedir la lista.
+  en: The new peer is joined to two peers of the [[enjambre|swarm]]; the line to the [[rastreador|tracker]]
+    is only for asking for the list.

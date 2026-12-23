@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dash
+enunciado:
+  es: Los segmentos duran 2 s y la red da 6 Mbit/s. Hay versiones de 1, 3, 5 y 8 Mbit/s. ¿Cuál es la mejor
+    cuyo segmento llega en menos de 2 s?
+  en: Segments last 2 s and the network gives 6 Mbit/s. There are versions of 1, 3, 5 and 8 Mbit/s. Which
+    is the best one whose segment arrives in under 2 s?
+opciones:
+- texto:
+    es: La de 5 Mbit/s
+    en: The 5 Mbit/s one
+  correcta: true
+  porque:
+    es: 10 Mbit en 1,667 s.
+    en: 10 Mbit in 1.667 s.
+- texto:
+    es: 'Ninguna: los segmentos son demasiado cortos'
+    en: 'None: segments are too short'
+  porque:
+    es: Lo que cuenta es la tasa frente a la red.
+    en: What counts is the rate versus the network.
+- texto:
+    es: La de 8 Mbit/s
+    en: The 8 Mbit/s one
+  porque:
+    es: '16 Mbit tardan 2,667 s: más que el segmento.'
+    en: '16 Mbit take 2.667 s: longer than the segment.'
+- texto:
+    es: La de 3 Mbit/s
+    en: The 3 Mbit/s one
+  porque:
+    es: Llega, pero hay otra mejor que también llega.
+    en: It arrives, but there is a better one that also does.
+pistas:
+- es: Llega a tiempo si su tasa no pasa de la de la red.
+  en: It arrives in time if its rate does not exceed the network's.
+explicacion:
+  es: 'Un segmento de 2 s a una tasa t tiene 2·t Mbit y tarda 2·t / 6 s: llega a tiempo si t < 6. La mejor,
+    5 Mbit/s, como elige [[dash|DASH]].'
+  en: 'A 2 s segment at rate t has 2·t Mbit and takes 2·t / 6 s: it arrives in time if t < 6. The best,
+    5 Mbit/s, as [[dash|DASH]] chooses.'

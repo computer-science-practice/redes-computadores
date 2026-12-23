@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- redireccion-dns
+- servidor-dns-local
+enunciado:
+  es: ¿Cómo sabe el autoritativo de la CDN dónde está el cliente que quiere el vídeo?
+  en: How does the CDN's authoritative server know where the client wanting the video is?
+opciones:
+- texto:
+    es: Por la dirección del servidor local que le pregunta
+    en: By the address of the local server asking it
+  correcta: true
+  porque:
+    es: El cliente no le pregunta directamente.
+    en: The client does not ask it directly.
+- texto:
+    es: Se lo dice el servidor raíz
+    en: The root server tells it
+  porque:
+    es: La raíz no sabe de clientes.
+    en: The root knows nothing about clients.
+- texto:
+    es: Por la cabecera User-Agent
+    en: By the User-Agent header
+  porque:
+    es: DNS no lleva cabeceras HTTP.
+    en: DNS carries no HTTP headers.
+- texto:
+    es: Por la dirección del cliente, que va en la pregunta
+    en: By the client's address, which goes in the question
+  porque:
+    es: La pregunta la hace el local.
+    en: The local server asks.
+pistas:
+- es: ¿Quién hace la consulta iterativa?
+  en: Who makes the iterative query?
+explicacion:
+  es: En la [[redireccion-dns|redirección por DNS]], quien pregunta es el [[servidor-dns-local|servidor
+    local]] del cliente, y por él se deduce la zona.
+  en: In [[redireccion-dns|DNS redirection]], it is the client's [[servidor-dns-local|local server]] that
+    asks, and the area is worked out from it.

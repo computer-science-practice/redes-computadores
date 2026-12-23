@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- tasa-de-bits-de-video
+enunciado:
+  es: Una película de 60 minutos ocupa 1,8 GB. ¿Cuál es su tasa de bits media, en Mbit/s? (1 GB = 1000
+    MB y 1 MB = 8 Mbit.)
+  en: A 60-minute film takes 1.8 GB. What is its average bit rate, in Mbit/s? (1 GB = 1000 MB and 1 MB
+    = 8 Mbit.)
+respuestas:
+  es:
+  - '4'
+  - 4 Mbit/s
+  en:
+  - '4'
+  - 4 Mbit/s
+pistas:
+- es: Pasa todo a Mbit y a segundos.
+  en: Turn everything into Mbit and seconds.
+explicacion:
+  es: 1,8 GB = 1800 MB = 14400 Mbit; entre 3600 s, 4 Mbit/s de [[tasa-de-bits-de-video|tasa de bits]].
+  en: 1.8 GB = 1800 MB = 14400 Mbit; divided by 3600 s, 4 Mbit/s of [[tasa-de-bits-de-video|bit rate]].

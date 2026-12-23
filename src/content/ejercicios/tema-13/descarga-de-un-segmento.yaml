@@ -1,0 +1,33 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- dash
+- video-por-http
+enunciado:
+  es: Los segmentos duran 4 s y el reproductor pide la versión de 5 Mbit/s. La red da 8 Mbit/s. ¿Cuántos
+    segundos tarda en llegar cada segmento?
+  en: Segments last 4 s and the player asks for the 5 Mbit/s version. The network gives 8 Mbit/s. How
+    many seconds does each segment take to arrive?
+respuestas:
+  es:
+  - 2,5
+  - '2.5'
+  - 2,5 s
+  - 2,5 segundos
+  - 2.5 s
+  - 2.5 segundos
+  en:
+  - 2,5
+  - '2.5'
+  - 2,5 s
+  - 2,5 seconds
+  - 2.5 s
+  - 2.5 seconds
+pistas:
+- es: Primero, cuántos Mbit tiene un segmento.
+  en: First, how many Mbit a segment has.
+explicacion:
+  es: 'Un segmento tiene 4 × 5 = 20 Mbit; a 8 Mbit/s, 2,5 s. Como es menos que los 4 s que dura, el [[video-por-http|búfer]]
+    crece: [[dash|DASH]] podría probar una versión mejor.'
+  en: 'A segment has 4 × 5 = 20 Mbit; at 8 Mbit/s, 2.5 s. As that is less than the 4 s it lasts, the [[video-por-http|buffer]]
+    grows: [[dash|DASH]] could try a better version.'

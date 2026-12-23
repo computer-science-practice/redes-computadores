@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- rastreador
+enunciado:
+  es: ¿Qué hace el rastreador de un enjambre?
+  en: What does a swarm's tracker do?
+opciones:
+- texto:
+    es: Decide qué trozo pide cada par
+    en: It decides which chunk each peer asks for
+  porque:
+    es: Eso lo decide cada par.
+    en: Each peer decides that.
+- texto:
+    es: Da a cada par que llega una lista de otros pares
+    en: It gives each arriving peer a list of other peers
+  correcta: true
+  porque:
+    es: Solo presenta a unos con otros.
+    en: It only introduces them to each other.
+- texto:
+    es: Guarda una copia entera del archivo
+    en: It keeps a whole copy of the file
+  porque:
+    es: No tiene el archivo.
+    en: It does not have the file.
+- texto:
+    es: Envía los trozos del archivo a cada par
+    en: It sends the file's chunks to each peer
+  porque:
+    es: Los trozos se los pasan los pares entre sí.
+    en: Peers pass chunks to each other.
+pistas:
+- es: No tiene el archivo.
+  en: It does not have the file.
+explicacion:
+  es: El [[rastreador|rastreador]] lleva la lista de pares y da unos 50 vecinos al que llega; los trozos
+    van de par a par.
+  en: The [[rastreador|tracker]] keeps the peer list and gives about 50 neighbours to a newcomer; chunks
+    go from peer to peer.

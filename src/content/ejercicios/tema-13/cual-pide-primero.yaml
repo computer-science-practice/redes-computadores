@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- el-mas-raro-primero
+enunciado:
+  es: 'A un par le faltan dos trozos: el 4, que tienen 9 de sus vecinos, y el 11, que tiene solo 1. ¿Cuál
+    pide primero?'
+  en: 'A peer is missing two chunks: 4, which 9 of its neighbours have, and 11, which only 1 has. Which
+    does it ask for first?'
+opciones:
+- texto:
+    es: El 11
+    en: Number 11
+  correcta: true
+  porque:
+    es: El más raro.
+    en: The rarest.
+- texto:
+    es: El de número más bajo
+    en: The lowest-numbered
+  porque:
+    es: El orden no importa.
+    en: Order does not matter.
+- texto:
+    es: Los dos a la vez, al mismo vecino
+    en: Both at once, from the same neighbour
+  porque:
+    es: Solo un vecino tiene el 11.
+    en: Only one neighbour has 11.
+- texto:
+    es: El 4
+    en: Number 4
+  porque:
+    es: 'Es el más común: puede esperar.'
+    en: 'It is the most common: it can wait.'
+pistas:
+- es: Si el único que lo tiene se va…
+  en: If the only one who has it leaves…
+explicacion:
+  es: '[[el-mas-raro-primero|El más raro primero]]: el 11 podría perderse si se va su único vecino.'
+  en: '[[el-mas-raro-primero|Rarest first]]: 11 could be lost if its only neighbour leaves.'

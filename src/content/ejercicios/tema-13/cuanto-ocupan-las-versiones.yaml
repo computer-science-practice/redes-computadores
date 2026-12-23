@@ -1,0 +1,25 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- dash
+- tasa-de-bits-de-video
+enunciado:
+  es: Una clase de 60 minutos se guarda para DASH en versiones de 1, 2,5 y 5 Mbit/s. ¿Cuántos MB ocupan
+    entre todas en el servidor? (1 MB = 8 Mbit.)
+  en: A 60-minute lecture is stored for DASH in versions of 1, 2.5 and 5 Mbit/s. How many MB do they take
+    altogether on the server? (1 MB = 8 Mbit.)
+respuestas:
+  es:
+  - '3825'
+  - 3825 MB
+  en:
+  - '3825'
+  - 3825 MB
+pistas:
+- es: Cada versión es el vídeo entero a su tasa.
+  en: Each version is the whole video at its rate.
+explicacion:
+  es: (1 + 2,5 + 5) × 3600 / 8 = 8,5 × 3600 / 8 = 3825 MB. [[dash|DASH]] guarda el vídeo entero en cada
+    [[tasa-de-bits-de-video|tasa]].
+  en: (1 + 2.5 + 5) × 3600 / 8 = 8.5 × 3600 / 8 = 3825 MB. [[dash|DASH]] stores the whole video at each
+    [[tasa-de-bits-de-video|rate]].

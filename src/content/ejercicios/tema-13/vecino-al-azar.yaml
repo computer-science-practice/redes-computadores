@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reciprocidad
+enunciado:
+  es: Cada 30 segundos, un par sube también a un vecino elegido al azar. ¿Para qué?
+  en: Every 30 seconds, a peer also uploads to a randomly chosen neighbour. What for?
+opciones:
+- texto:
+    es: Para avisar al rastreador de que sigue vivo
+    en: To tell the tracker it is still alive
+  porque:
+    es: El rastreador no tiene que ver.
+    en: The tracker has nothing to do with it.
+- texto:
+    es: Para que los nuevos empiecen y encontrar vecinos mejores
+    en: So new peers can start and to find better neighbours
+  correcta: true
+  porque:
+    es: Los nuevos no tienen nada que dar.
+    en: New peers have nothing to give.
+- texto:
+    es: Para repartir el trozo más común
+    en: To spread the most common chunk
+  porque:
+    es: No elige el trozo, sino el vecino.
+    en: It does not choose the chunk, but the neighbour.
+- texto:
+    es: Para comprobar que el vecino no ha cambiado el trozo
+    en: To check the neighbour has not changed the chunk
+  porque:
+    es: Eso se comprueba con el resumen de cada trozo.
+    en: That is checked with each chunk's digest.
+pistas:
+- es: ¿Quién no recibiría nada si solo se subiera a quien da?
+  en: Who would receive nothing if one only uploaded to givers?
+explicacion:
+  es: El vecino al azar de la [[reciprocidad|reciprocidad]] da a los pares nuevos sus primeros trozos,
+    y deja probar vecinos distintos.
+  en: The random neighbour of [[reciprocidad|tit-for-tat]] gives new peers their first chunks, and lets
+    peers try different neighbours.

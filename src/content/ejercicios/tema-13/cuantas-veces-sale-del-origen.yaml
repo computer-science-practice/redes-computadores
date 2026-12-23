@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- cdn
+enunciado:
+  es: El vídeo de una clase no está todavía en la CDN. 10 estudiantes de Sevilla y 5 de Bilbao lo piden,
+    cada uno a su servidor de la CDN. ¿Cuántas veces envía el vídeo el servidor de origen?
+  en: A lecture's video is not in the CDN yet. 10 students in Sevilla and 5 in Bilbao ask for it, each
+    from their CDN server. How many times does the origin server send the video?
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Cada servidor de la CDN funciona como una caché.
+  en: Each CDN server works like a cache.
+explicacion:
+  es: 'Cada servidor de la [[cdn|CDN]] lo pide al origen la primera vez y se queda una copia: una vez
+    para Sevilla y otra para Bilbao. Los otros 13 lo reciben de la copia.'
+  en: 'Each [[cdn|CDN]] server asks the origin for it the first time and keeps a copy: once for Sevilla
+    and once for Bilbao. The other 13 receive it from the copy.'

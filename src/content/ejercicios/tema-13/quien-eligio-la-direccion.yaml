@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- redireccion-dns
+- cdn
+- registro-cname
+enunciado:
+  es: Un estudiante de Bilbao recibe esta respuesta. ¿Quién ha decidido que le toca 198.51.100.7?
+  en: A student in Bilbao receives this answer. Who decided they get 198.51.100.7?
+figura:
+  codigo:
+    es: "Pregunta:\n  video.universidad.example.  IN  A\nRespuesta:\n  video.universidad.example.  3600\
+      \  IN  CNAME  u123.cdn.example.\n  u123.cdn.example.           20    IN  A      198.51.100.7\n"
+    en: "Question:\n  video.universidad.example.  IN  A\nAnswer:\n  video.universidad.example.  3600 \
+      \ IN  CNAME  u123.cdn.example.\n  u123.cdn.example.           20    IN  A      198.51.100.7"
+opciones:
+- texto:
+    es: El autoritativo de universidad.example
+    en: The universidad.example authoritative server
+  porque:
+    es: Solo da el CNAME.
+    en: It only gives the CNAME.
+- texto:
+    es: El navegador del estudiante
+    en: The student's browser
+  porque:
+    es: Usa la dirección que le dan.
+    en: It uses the address it is given.
+- texto:
+    es: El autoritativo de cdn.example
+    en: The cdn.example authoritative server
+  correcta: true
+  porque:
+    es: Da el A según quién pregunta.
+    en: It gives the A according to who asks.
+- texto:
+    es: El servidor de origen del vídeo
+    en: The video's origin server
+  porque:
+    es: No interviene en DNS.
+    en: It takes no part in DNS.
+pistas:
+- es: Mira quién da cada registro.
+  en: Look at who gives each record.
+explicacion:
+  es: 'La universidad da el [[registro-cname|CNAME]]; el A de `u123.cdn.example`, con TTL corto, lo elige
+    el autoritativo de la [[cdn|CDN]]: es la [[redireccion-dns|redirección por DNS]].'
+  en: 'The university gives the [[registro-cname|CNAME]]; the A of `u123.cdn.example`, with a short TTL,
+    is chosen by the [[cdn|CDN]]''s authoritative server: that is [[redireccion-dns|DNS redirection]].'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- escalabilidad-p2p
+enunciado:
+  es: ¿Por qué el P2P escala mejor que cliente-servidor al repartir un archivo a mucha gente?
+  en: Why does P2P scale better than client-server when delivering a file to many people?
+opciones:
+- texto:
+    es: Porque el archivo ocupa menos en P2P
+    en: Because the file takes less space in P2P
+  porque:
+    es: El archivo es el mismo.
+    en: The file is the same.
+- texto:
+    es: Porque cada par que descarga también sube a otros
+    en: Because each peer that downloads also uploads to others
+  correcta: true
+  porque:
+    es: Con más pares, más capacidad de subida.
+    en: With more peers, more upload capacity.
+- texto:
+    es: Porque el rastreador reparte la carga
+    en: Because the tracker spreads the load
+  porque:
+    es: El rastreador no pasa trozos.
+    en: The tracker does not pass chunks.
+- texto:
+    es: Porque los pares tienen conexiones más rápidas
+    en: Because peers have faster connections
+  porque:
+    es: Suelen subir menos que un servidor.
+    en: They usually upload less than a server.
+pistas:
+- es: ¿Quién sube en cada modelo?
+  en: Who uploads in each model?
+explicacion:
+  es: En cliente-servidor solo sube el servidor; en P2P suben todos, y por eso la [[escalabilidad-p2p|capacidad
+    crece con los pares]].
+  en: In client-server only the server uploads; in P2P everyone uploads, and that is why [[escalabilidad-p2p|capacity
+    grows with the peers]].

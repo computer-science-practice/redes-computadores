@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dash
+enunciado:
+  es: ¿Verdadero o falso? Con DASH, el servidor web decide en qué calidad envía cada segmento.
+  en: True or false? With DASH, the web server decides which quality to send each segment in.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Quién mide la velocidad?
+  en: Who measures the speed?
+explicacion:
+  es: 'En [[dash|DASH]] elige el reproductor: mide lo que le llega y pide la versión que cabe; el servidor
+    es un servidor web normal.'
+  en: 'In [[dash|DASH]] the player chooses: it measures what it receives and asks for the version that
+    fits; the server is a normal web server.'

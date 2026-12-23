@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- video-por-http
+enunciado:
+  es: Un vídeo de 2 Mbit/s llega a 3 Mbit/s, y el reproductor empieza a reproducir enseguida, con el búfer
+    vacío. ¿Cuántos segundos de vídeo hay en el búfer 10 s después?
+  en: A 2 Mbit/s video arrives at 3 Mbit/s, and the player starts playing at once, with an empty buffer.
+    How many seconds of video are in the buffer 10 s later?
+respuestas:
+  es:
+  - '5'
+  - 5 s
+  - 5 segundos
+  en:
+  - '5'
+  - 5 s
+  - 5 seconds
+pistas:
+- es: Cada segundo entran 1,5 s de vídeo y sale 1.
+  en: Every second 1.5 s of video come in and 1 goes out.
+explicacion:
+  es: 'Entran 3 / 2 = 1,5 s de vídeo por segundo y se gasta 1: el búfer crece 0,5 s por segundo. En 10
+    s, 5 s. Así funciona el búfer del [[video-por-http|vídeo por HTTP]].'
+  en: '3 / 2 = 1.5 s of video come in per second and 1 is used: the buffer grows 0.5 s per second. In
+    10 s, 5 s. That is how the [[video-por-http|video over HTTP]] buffer works.'

@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- video-por-http
+enunciado:
+  es: El búfer tiene 6 s de un vídeo de 4 Mbit/s, y la red baja a 3 Mbit/s. ¿Cuántos segundos pasan hasta
+    que la imagen se para?
+  en: The buffer holds 6 s of a 4 Mbit/s video, and the network drops to 3 Mbit/s. How many seconds pass
+    until the picture freezes?
+respuestas:
+  es:
+  - '24'
+  - 24 s
+  - 24 segundos
+  en:
+  - '24'
+  - 24 s
+  - 24 seconds
+pistas:
+- es: ¿Cuánto vídeo entra y cuánto sale cada segundo?
+  en: How much video comes in and how much goes out each second?
+explicacion:
+  es: 'Entran 3 / 4 = 0,75 s de vídeo por segundo y sale 1: se pierden 0,25 s por segundo. 6 / 0,25 =
+    24 s hasta vaciar el búfer del [[video-por-http|vídeo por HTTP]].'
+  en: '3 / 4 = 0.75 s of video come in per second and 1 goes out: 0.25 s are lost per second. 6 / 0.25
+    = 24 s to empty the [[video-por-http|video over HTTP]] buffer.'

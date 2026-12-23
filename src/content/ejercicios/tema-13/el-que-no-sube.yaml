@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reciprocidad
+enunciado:
+  es: 'Un par descarga, pero tiene la subida cortada: no sube nada a nadie. ¿Qué le pasa?'
+  en: 'A peer downloads, but has its upload cut off: it uploads nothing to anyone. What happens to it?'
+opciones:
+- texto:
+    es: 'Recibe poco: solo como vecino al azar'
+    en: 'It receives little: only as a random neighbour'
+  correcta: true
+  porque:
+    es: Nadie lo tiene entre sus mejores.
+    en: Nobody has it among their best.
+- texto:
+    es: Recibe lo mismo que los demás
+    en: It receives the same as the others
+  porque:
+    es: Cada par prima a quien le da.
+    en: Each peer favours those giving to it.
+- texto:
+    es: No recibe nada en absoluto
+    en: It receives nothing at all
+  porque:
+    es: El vecino al azar le da algo.
+    en: The random neighbour gives it something.
+- texto:
+    es: El rastreador lo expulsa del enjambre
+    en: The tracker expels it from the swarm
+  porque:
+    es: El rastreador no mira lo que sube cada uno.
+    en: The tracker does not check what each uploads.
+pistas:
+- es: ¿A quién sube cada vecino suyo?
+  en: Whom does each of its neighbours upload to?
+explicacion:
+  es: Con la [[reciprocidad|reciprocidad]], los vecinos suben a quien más les da; al que no sube solo
+    le llega algo por el vecino elegido al azar.
+  en: With [[reciprocidad|tit-for-tat]], neighbours upload to whoever gives them most; the non-uploader
+    only gets something through the randomly chosen neighbour.

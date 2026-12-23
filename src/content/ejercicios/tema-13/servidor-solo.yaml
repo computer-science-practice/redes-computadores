@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- escalabilidad-p2p
+enunciado:
+  es: Un servidor sube a 100 Mbit/s y tiene que dar una copia de un archivo de 500 MB a cada uno de 30
+    clientes, que bajan más deprisa de lo que él sube. ¿Cuántos minutos tarda, como mínimo?
+  en: A server uploads at 100 Mbit/s and must give a copy of a 500 MB file to each of 30 clients, who
+    download faster than it uploads. How many minutes does it take, at least?
+respuestas:
+  es:
+  - '20'
+  - 20 min
+  - 20 minutos
+  en:
+  - '20'
+  - 20 min
+  - 20 minutes
+pistas:
+- es: Tiene que subir 30 copias enteras.
+  en: It must upload 30 whole copies.
+explicacion:
+  es: '30 × 500 MB × 8 = 120000 Mbit; entre 100 Mbit/s, 1200 s = 20 min. Con el doble de clientes, el
+    doble. En P2P los clientes también suben: [[escalabilidad-p2p|escala]].'
+  en: '30 × 500 MB × 8 = 120000 Mbit; divided by 100 Mbit/s, 1200 s = 20 min. With twice the clients,
+    twice as long. In P2P the clients also upload: it [[escalabilidad-p2p|scales]].'

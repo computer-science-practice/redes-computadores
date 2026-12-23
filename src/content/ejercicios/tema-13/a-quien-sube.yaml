@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reciprocidad
+enunciado:
+  es: Normalmente, ¿a qué vecinos sube trozos un par?
+  en: Normally, which neighbours does a peer upload chunks to?
+opciones:
+- texto:
+    es: Solo al rastreador, que lo reparte
+    en: Only to the tracker, which shares it out
+  porque:
+    es: El rastreador no recibe trozos.
+    en: The tracker receives no chunks.
+- texto:
+    es: A todos sus vecinos por igual, por turnos
+    en: To all its neighbours equally, in turns
+  porque:
+    es: Prima a los que le dan.
+    en: It favours those giving to it.
+- texto:
+    es: A los que menos trozos tienen
+    en: To those with fewest chunks
+  porque:
+    es: Eso solo con el vecino al azar.
+    en: Only with the random neighbour.
+- texto:
+    es: A los pocos que más rápido le dan a él
+    en: To the few giving to it fastest
+  correcta: true
+  porque:
+    es: A quien da, se le da.
+    en: Those who give, get.
+pistas:
+- es: ¿Qué gana cada par?
+  en: What does each peer gain?
+explicacion:
+  es: Con la [[reciprocidad|reciprocidad]], cada par sube a los que más rápido le dan, y además a uno
+    al azar.
+  en: With [[reciprocidad|tit-for-tat]], each peer uploads to those giving to it fastest, plus one at
+    random.

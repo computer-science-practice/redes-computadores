@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- dash
+enunciado:
+  es: El reproductor mide que le llegan 4,2 Mbit/s, y hay versiones de 1, 2,5, 4 y 6 Mbit/s. ¿Cuál pide
+    para el siguiente segmento?
+  en: The player measures 4.2 Mbit/s arriving, and there are versions at 1, 2.5, 4 and 6 Mbit/s. Which
+    does it ask for for the next segment?
+opciones:
+- texto:
+    es: La de 1 Mbit/s
+    en: The 1 Mbit/s one
+  porque:
+    es: Es la peor, y sobra red.
+    en: It is the worst, and there is network to spare.
+- texto:
+    es: La de 6 Mbit/s
+    en: The 6 Mbit/s one
+  porque:
+    es: 'No cabe: el búfer se iría vaciando.'
+    en: 'It does not fit: the buffer would drain.'
+- texto:
+    es: La de 2,5 Mbit/s
+    en: The 2.5 Mbit/s one
+  porque:
+    es: Cabe, pero hay otra mejor que también cabe.
+    en: It fits, but there is a better one that also fits.
+- texto:
+    es: La de 4 Mbit/s
+    en: The 4 Mbit/s one
+  correcta: true
+  porque:
+    es: La mejor que cabe.
+    en: The best that fits.
+pistas:
+- es: La más alta que no pasa de lo que llega.
+  en: The highest that does not exceed what arrives.
+explicacion:
+  es: 'Con [[dash|DASH]], el reproductor pide la mejor versión que no pasa de 4,2 Mbit/s: 4.'
+  en: 'With [[dash|DASH]], the player asks for the best version not exceeding 4.2 Mbit/s: 4.'

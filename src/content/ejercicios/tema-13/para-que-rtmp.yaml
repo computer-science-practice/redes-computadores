@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- emision-en-directo
+enunciado:
+  es: En una emisión en directo, ¿para qué se usa normalmente RTMP?
+  en: In a live stream, what is RTMP normally used for?
+opciones:
+- texto:
+    es: Para comprimir el vídeo
+    en: To compress the video
+  porque:
+    es: Es un protocolo de transporte del vídeo, no un compresor.
+    en: It is a protocol to carry the video, not a compressor.
+- texto:
+    es: Para enviar el vídeo a cada espectador
+    en: To send the video to each viewer
+  porque:
+    es: Eso va por HTTP, con HLS o DASH.
+    en: That goes over HTTP, with HLS or DASH.
+- texto:
+    es: Para buscar el servidor de la CDN más cercano
+    en: To find the nearest CDN server
+  porque:
+    es: Eso lo hace DNS.
+    en: DNS does that.
+- texto:
+    es: Para enviar el vídeo de la cámara al servidor de emisión
+    en: To send the video from the camera to the streaming server
+  correcta: true
+  porque:
+    es: Los espectadores lo reciben por HTTP.
+    en: Viewers receive it over HTTP.
+pistas:
+- es: Es el primer tramo.
+  en: It is the first stretch.
+explicacion:
+  es: En la [[emision-en-directo|emisión en directo]], RTMP lleva el vídeo hasta el servidor; de ahí a
+    los espectadores, HTTP.
+  en: In [[emision-en-directo|live streaming]], RTMP carries the video to the server; from there to viewers,
+    HTTP.

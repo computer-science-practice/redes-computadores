@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- tasa-de-bits-de-video
+enunciado:
+  es: Una clase grabada dura 40 minutos y su tasa de bits es de 3 Mbit/s. ¿Cuántos MB ocupa? (1 MB = 8
+    Mbit.)
+  en: A recorded lecture lasts 40 minutes and its bit rate is 3 Mbit/s. How many MB does it take? (1 MB
+    = 8 Mbit.)
+respuestas:
+  es:
+  - '900'
+  - 900 MB
+  en:
+  - '900'
+  - 900 MB
+pistas:
+- es: Pasa los minutos a segundos y los bits a bytes.
+  en: Turn minutes into seconds and bits into bytes.
+explicacion:
+  es: '3 × 2400 = 7200 Mbit, y entre 8, 900 MB: tamaño = [[tasa-de-bits-de-video|tasa de bits]] × duración.'
+  en: '3 × 2400 = 7200 Mbit, and divided by 8, 900 MB: size = [[tasa-de-bits-de-video|bit rate]] × duration.'

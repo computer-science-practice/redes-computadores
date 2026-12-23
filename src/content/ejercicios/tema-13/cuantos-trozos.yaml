@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- enjambre
+enunciado:
+  es: Un archivo de 1 GB se reparte en trozos de 512 kB. ¿Cuántos trozos tiene? (1 GB = 1024 MB y 1 MB
+    = 1024 kB.)
+  en: A 1 GB file is shared in 512 kB chunks. How many chunks does it have? (1 GB = 1024 MB and 1 MB =
+    1024 kB.)
+respuestas:
+  es:
+  - '2048'
+  - '2.048'
+  en:
+  - '2048'
+  - 2,048
+pistas:
+- es: Pasa el archivo a kB.
+  en: Turn the file into kB.
+explicacion:
+  es: 1 GB = 1024 × 1024 = 1 048 576 kB, y entre 512, 2048 trozos del [[enjambre|enjambre]].
+  en: 1 GB = 1024 × 1024 = 1,048,576 kB, and divided by 512, 2048 chunks of the [[enjambre|swarm]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- hls
+enunciado:
+  es: ¿Qué es el manifiesto en HLS?
+  en: What is the manifest in HLS?
+opciones:
+- texto:
+    es: Una lista de los pares que lo ven
+    en: A list of the peers watching it
+  porque:
+    es: Eso es el rastreador del P2P.
+    en: That is the P2P tracker.
+- texto:
+    es: Un archivo de vídeo entero
+    en: A whole video file
+  porque:
+    es: El vídeo va en segmentos aparte.
+    en: The video goes in separate segments.
+- texto:
+    es: Una lista de reproducción de texto, .m3u8
+    en: A text playlist, .m3u8
+  correcta: true
+  porque:
+    es: Una por calidad.
+    en: One per quality.
+- texto:
+    es: Un registro DNS con la dirección
+    en: A DNS record with the address
+  porque:
+    es: No tiene que ver con DNS.
+    en: It has nothing to do with DNS.
+pistas:
+- es: Es de texto.
+  en: It is text.
+explicacion:
+  es: En [[hls|HLS]], el manifiesto es una lista `.m3u8` de segmentos.
+  en: In [[hls|HLS]], the manifest is an `.m3u8` list of segments.

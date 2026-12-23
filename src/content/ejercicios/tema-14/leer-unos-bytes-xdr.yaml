@@ -1,0 +1,62 @@
+tipo: test
+dificultad: alta
+conceptos:
+- xdr
+- serializacion
+enunciado:
+  es: 'Un programa recibe estos bytes en XDR, con la estructura (plazas: entero, nombre: texto, libre:
+    booleano). ¿Qué dicen?'
+  en: 'A program receives these bytes in XDR, with the structure (plazas: integer, nombre: text, libre:
+    boolean). What do they say?'
+figura:
+  codigo:
+    es: '00 00 00 05
+
+      00 00 00 04
+
+      41 75 6C 61
+
+      00 00 00 00
+
+      '
+    en: '00 00 00 05
+
+      00 00 00 04
+
+      41 75 6C 61
+
+      00 00 00 00'
+opciones:
+- texto:
+    es: 5 plazas, nombre "Aula", libre
+    en: 5 places, name "Aula", free
+  porque:
+    es: Verdadero sería 00 00 00 01.
+    en: True would be 00 00 00 01.
+- texto:
+    es: 5 plazas, nombre "Aula", no libre
+    en: 5 places, name "Aula", not free
+  correcta: true
+  porque:
+    es: 00 00 00 00 es falso.
+    en: 00 00 00 00 is false.
+- texto:
+    es: 5 plazas, nombre "AulaA", no libre
+    en: 5 places, name "AulaA", not free
+  porque:
+    es: La longitud dice 4 caracteres.
+    en: The length says 4 characters.
+- texto:
+    es: 4 plazas, nombre "Aula", no libre
+    en: 4 places, name "Aula", not free
+  porque:
+    es: El 4 es la longitud del texto.
+    en: 4 is the text's length.
+pistas:
+- es: Cada grupo son 4 bytes. 41 es A, 75 u, 6C l, 61 a.
+  en: Each group is 4 bytes. 41 is A, 75 u, 6C l, 61 a.
+explicacion:
+  es: '`00 00 00 05` = 5 plazas; `00 00 00 04` = longitud 4; `41 75 6C 61` = "Aula"; `00 00 00 00` = falso.
+    Para deserializar [[xdr|XDR]] hay que conocer la estructura: los bytes no la dicen ([[serializacion|serialización]]).'
+  en: '`00 00 00 05` = 5 places; `00 00 00 04` = length 4; `41 75 6C 61` = "Aula"; `00 00 00 00` = false.
+    To deserialise [[xdr|XDR]] you must know the structure: the bytes do not say it ([[serializacion|serialisation]]).'

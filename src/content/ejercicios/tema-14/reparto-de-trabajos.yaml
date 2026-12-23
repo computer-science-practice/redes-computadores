@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- cola-de-mensajes
+- acoplamiento
+enunciado:
+  es: La universidad tiene trabajos de impresión que deben hacerse una sola vez cada uno, repartidos entre
+    tres impresoras que a veces están apagadas. ¿Qué paradigma conviene?
+  en: The university has print jobs that must each be done exactly once, shared among three printers that
+    are sometimes off. Which paradigm fits?
+opciones:
+- texto:
+    es: Paso de mensajes directo a una impresora
+    en: Direct message passing to one printer
+  porque:
+    es: Si está apagada, se pierde.
+    en: If it is off, it is lost.
+- texto:
+    es: Comunicación por eventos
+    en: Event-based communication
+  porque:
+    es: Todos los interesados reaccionan al mismo evento.
+    en: All interested parties react to the same event.
+- texto:
+    es: Una cola de mensajes
+    en: A message queue
+  correcta: true
+  porque:
+    es: Cada trabajo lo saca una sola impresora, y espera si están apagadas.
+    en: Each job is taken by one printer only, and waits if they are off.
+- texto:
+    es: Publicación-suscripción
+    en: Publish-subscribe
+  porque:
+    es: Las tres recibirían cada trabajo.
+    en: All three would receive each job.
+pistas:
+- es: Cada mensaje, a un solo receptor, aunque no esté.
+  en: Each message, to a single receiver, even if it is not there.
+explicacion:
+  es: 'La [[cola-de-mensajes|cola de mensajes]] da cada mensaje a un solo receptor y lo guarda si no hay
+    nadie: está desacoplada en el tiempo ([[acoplamiento|acoplamiento]]).'
+  en: 'The [[cola-de-mensajes|message queue]] gives each message to a single receiver and keeps it if
+    nobody is there: it is uncoupled in time ([[acoplamiento|coupling]]).'

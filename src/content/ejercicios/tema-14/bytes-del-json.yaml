@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- json
+- serializacion
+enunciado:
+  es: ¿Cuántos bytes ocupa este JSON, escrito en ASCII y sin espacios? `{"id":7,"ok":false}`
+  en: How many bytes does this JSON take, written in ASCII without spaces? `{"id":7,"ok":false}`
+respuestas:
+  es:
+  - '19'
+  - 19 bytes
+  en:
+  - '19'
+  - 19 bytes
+pistas:
+- es: Cuenta también llaves, comillas, dos puntos y comas.
+  en: Count braces, quotes, colons and commas too.
+explicacion:
+  es: 'Cada carácter es un byte: 19. Los nombres viajan en cada mensaje: en un formato binario sin nombres,
+    como XDR, serían 8 bytes. Lo decide la [[serializacion|serialización]] de [[json|JSON]].'
+  en: 'Each character is one byte: 19. The names travel in every message: in a binary format without names,
+    like XDR, it would be 8 bytes. That is decided by [[json|JSON]]''s [[serializacion|serialisation]].'

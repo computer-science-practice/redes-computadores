@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- orden-de-bytes
+enunciado:
+  es: Un programa en un procesador little-endian envía el número de 2 bytes 258 copiando los bytes de
+    su memoria, sin convertir. El otro lado lo lee en orden de red. ¿Qué número lee?
+  en: A program on a little-endian processor sends the 2-byte number 258 by copying the bytes from its
+    memory, without converting. The other side reads it in network order. Which number does it read?
+respuestas:
+  es:
+  - '513'
+  en:
+  - '513'
+pistas:
+- es: 258 es `01 02`. ¿Cómo está en su memoria?
+  en: 258 is `01 02`. How is it in its memory?
+explicacion:
+  es: 258 = `01 02`; en memoria little-endian, `02 01`. Leído como big-endian, `0x0201` = 513. Por eso
+    hay que convertir al [[orden-de-bytes|orden de red]].
+  en: 258 = `01 02`; in little-endian memory, `02 01`. Read as big-endian, `0x0201` = 513. That is why
+    it must be converted to [[orden-de-bytes|network order]].

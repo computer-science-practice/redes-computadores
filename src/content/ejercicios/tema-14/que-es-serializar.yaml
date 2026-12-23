@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- serializacion
+enunciado:
+  es: ¿Qué es serializar unos datos?
+  en: What is serialising some data?
+opciones:
+- texto:
+    es: Ordenarlos de menor a mayor valor
+    en: Sorting them by value, smallest first
+  porque:
+    es: No tiene que ver con ordenar.
+    en: It has nothing to do with sorting.
+- texto:
+    es: Pasarlos a bytes con un formato acordado
+    en: Turning them into bytes in an agreed format
+  correcta: true
+  porque:
+    es: Para enviarlos o guardarlos.
+    en: To send or store them.
+- texto:
+    es: Cifrarlos antes de enviarlos
+    en: Encrypting them before sending
+  porque:
+    es: Eso es otra cosa (temas 19 a 22).
+    en: That is something else (topics 19 to 22).
+- texto:
+    es: Numerar los mensajes en serie
+    en: Numbering the messages in series
+  porque:
+    es: Eso sería un número de secuencia.
+    en: That would be a sequence number.
+pistas:
+- es: Lo contrario es reconstruirlos a partir de los bytes.
+  en: The opposite is rebuilding them from the bytes.
+explicacion:
+  es: La [[serializacion|serialización]] pasa los datos de un programa a bytes; deserializar los reconstruye
+    en el otro lado.
+  en: '[[serializacion|Serialisation]] turns a program''s data into bytes; deserialising rebuilds it on
+    the other side.'

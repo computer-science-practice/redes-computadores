@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asn1
+enunciado:
+  es: En la codificación BER de ASN.1, ¿qué dice el primer byte de cada dato?
+  en: In ASN.1's BER encoding, what does the first byte of each item say?
+opciones:
+- texto:
+    es: El orden de bytes
+    en: The byte order
+  porque:
+    es: 'No hace falta: está fijado.'
+    en: 'Not needed: it is fixed.'
+- texto:
+    es: Su longitud
+    en: Its length
+  porque:
+    es: Va en segundo lugar.
+    en: It goes second.
+- texto:
+    es: Su nombre
+    en: Its name
+  porque:
+    es: BER no lleva nombres.
+    en: BER carries no names.
+- texto:
+    es: Su tipo
+    en: Its type
+  correcta: true
+  porque:
+    es: Luego van la longitud y el valor.
+    en: Then come the length and the value.
+pistas:
+- es: TLV.
+  en: TLV.
+explicacion:
+  es: '[[asn1|ASN.1]] con BER codifica tipo, longitud y valor: `02` es entero, `01` booleano…'
+  en: '[[asn1|ASN.1]] with BER encodes type, length and value: `02` is integer, `01` boolean…'

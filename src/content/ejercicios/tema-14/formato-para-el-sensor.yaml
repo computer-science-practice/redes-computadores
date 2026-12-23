@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- xdr
+- json
+- serializacion
+enunciado:
+  es: Un sensor con poca batería envía cada minuto la misma estructura (aula, plazas, libre) por un enlace
+    de radio muy lento. El servidor conoce la estructura. ¿Qué formato conviene?
+  en: A low-battery sensor sends the same structure (aula, plazas, libre) every minute over a very slow
+    radio link. The server knows the structure. Which format fits?
+opciones:
+- texto:
+    es: 'Da igual: todos ocupan lo mismo'
+    en: 'It does not matter: they all take the same'
+  porque:
+    es: 16 bytes frente a 39 o 60.
+    en: 16 bytes versus 39 or 60.
+- texto:
+    es: XML, porque se puede validar con un esquema
+    en: XML, because it can be validated with a schema
+  porque:
+    es: Es el más largo de todos.
+    en: It is the longest of all.
+- texto:
+    es: Uno binario sin nombres, como XDR
+    en: A binary one without names, like XDR
+  correcta: true
+  porque:
+    es: Solo viajan los valores.
+    en: Only the values travel.
+- texto:
+    es: JSON, porque es el más usado en la web
+    en: JSON, because it is the most used on the web
+  porque:
+    es: Repite los nombres en cada mensaje.
+    en: It repeats the names in every message.
+pistas:
+- es: ¿Hace falta enviar los nombres si el otro ya los sabe?
+  en: Is it necessary to send the names if the other side already knows them?
+explicacion:
+  es: Si los dos lados conocen la estructura, un formato binario como [[xdr|XDR]] envía solo los valores;
+    [[json|JSON]] es más cómodo de leer, pero más largo. Es una decisión de [[serializacion|serialización]].
+  en: If both sides know the structure, a binary format like [[xdr|XDR]] sends only the values; [[json|JSON]]
+    is easier to read, but longer. It is a [[serializacion|serialisation]] decision.

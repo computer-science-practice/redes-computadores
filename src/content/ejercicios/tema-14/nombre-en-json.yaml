@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- json
+enunciado:
+  es: ¿Cuál de estos objetos JSON está bien escrito?
+  en: Which of these JSON objects is correctly written?
+opciones:
+- texto:
+    es: '`{"plazas" = 40}`'
+    en: '`{"plazas" = 40}`'
+  porque:
+    es: Se separa con dos puntos.
+    en: It is separated with a colon.
+- texto:
+    es: '`{plazas: 40}`'
+    en: '`{plazas: 40}`'
+  porque:
+    es: El nombre necesita comillas.
+    en: The name needs quotes.
+- texto:
+    es: '`{''plazas'': 40}`'
+    en: '`{''plazas'': 40}`'
+  porque:
+    es: JSON no admite comillas simples.
+    en: JSON does not allow single quotes.
+- texto:
+    es: '`{"plazas": 40}`'
+    en: '`{"plazas": 40}`'
+  correcta: true
+  porque:
+    es: Nombre entre comillas dobles.
+    en: Name in double quotes.
+pistas:
+- es: Mira las comillas y lo que separa nombre y valor.
+  en: Look at the quotes and what separates name and value.
+explicacion:
+  es: 'En [[json|JSON]], cada par es `"nombre": valor`, con el nombre entre comillas dobles.'
+  en: 'In [[json|JSON]], each pair is `"name": value`, with the name in double quotes.'

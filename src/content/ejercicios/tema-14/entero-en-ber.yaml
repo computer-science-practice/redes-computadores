@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- asn1
+enunciado:
+  es: ¿Cómo se codifica en BER el entero 100? Escribe los bytes en hexadecimal.
+  en: How is the integer 100 encoded in BER? Write the bytes in hexadecimal.
+respuestas:
+  es:
+  - 02 01 64
+  - '020164'
+  en:
+  - 02 01 64
+  - '020164'
+pistas:
+- es: 100 en hexadecimal es 64, y cabe en un byte.
+  en: 100 in hexadecimal is 64, and it fits in one byte.
+explicacion:
+  es: 'Tipo entero (`02`), longitud 1 (`01`) y valor `64`: `02 01 64`. Es el TLV de [[asn1|ASN.1]].'
+  en: 'Integer type (`02`), length 1 (`01`) and value `64`: `02 01 64`. It is [[asn1|ASN.1]]''s TLV.'

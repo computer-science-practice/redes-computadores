@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- xdr
+enunciado:
+  es: 'Una estructura tiene, en este orden: un entero, el texto `"Biblioteca"`, un booleano y un entero
+    largo. ¿Cuántos bytes ocupa en XDR?'
+  en: 'A structure has, in this order: an integer, the text `"Biblioteca"`, a boolean and a long integer.
+    How many bytes does it take in XDR?'
+respuestas:
+  es:
+  - '32'
+  - 32 bytes
+  en:
+  - '32'
+  - 32 bytes
+pistas:
+- es: El booleano también ocupa 4; el largo, 8.
+  en: The boolean also takes 4; the long one, 8.
+explicacion:
+  es: 4 + (4 + 10 + 2 de relleno) + 4 + 8 = 32 bytes en [[xdr|XDR]].
+  en: 4 + (4 + 10 + 2 padding) + 4 + 8 = 32 bytes in [[xdr|XDR]].

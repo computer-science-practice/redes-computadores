@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- json
+enunciado:
+  es: ¿Cuál de estos textos es JSON válido?
+  en: Which of these texts is valid JSON?
+opciones:
+- texto:
+    es: '`{"sensores": [21.5, 22.0,], "aula": null}`'
+    en: '`{"sensores": [21.5, 22.0,], "aula": null}`'
+  porque:
+    es: Coma sobrante dentro de la lista.
+    en: A trailing comma inside the list.
+- texto:
+    es: '`{"sensores": [21.5, 22.0] // grados}`'
+    en: '`{"sensores": [21.5, 22.0] // grados}`'
+  porque:
+    es: JSON no admite comentarios.
+    en: JSON allows no comments.
+- texto:
+    es: '`{"sensores": [21.5, 22.0], "aula": null}`'
+    en: '`{"sensores": [21.5, 22.0], "aula": null}`'
+  correcta: true
+  porque:
+    es: 'Lista, número y null: todo válido.'
+    en: 'List, number and null: all valid.'
+- texto:
+    es: '`{"sensores": [21.5, 22.0], "aula": None}`'
+    en: '`{"sensores": [21.5, 22.0], "aula": None}`'
+  porque:
+    es: El valor vacío es null, en minúsculas.
+    en: The empty value is null, in lower case.
+pistas:
+- es: Fíjate en comas, comentarios y palabras reservadas.
+  en: Watch commas, comments and reserved words.
+explicacion:
+  es: '[[json|JSON]] solo admite `true`, `false` y `null` como palabras, y no admite comas finales ni
+    comentarios.'
+  en: '[[json|JSON]] only allows `true`, `false` and `null` as words, and allows no trailing commas or
+    comments.'

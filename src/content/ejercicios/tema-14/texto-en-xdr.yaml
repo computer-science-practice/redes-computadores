@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- xdr
+enunciado:
+  es: ¿Cuántos bytes ocupa el texto `"Despacho"` en XDR, contando su longitud?
+  en: How many bytes does the text `"Despacho"` take in XDR, counting its length?
+respuestas:
+  es:
+  - '12'
+  - 12 bytes
+  en:
+  - '12'
+  - 12 bytes
+pistas:
+- es: 4 bytes de longitud, los caracteres y relleno hasta múltiplo de 4.
+  en: 4 length bytes, the characters and padding up to a multiple of 4.
+explicacion:
+  es: 4 (longitud) + 8 caracteres + 0 de relleno = 12 bytes en [[xdr|XDR]].
+  en: 4 (length) + 8 characters + 0 padding = 12 bytes in [[xdr|XDR]].

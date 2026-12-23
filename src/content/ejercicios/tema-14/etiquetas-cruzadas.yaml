@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- xml
+enunciado:
+  es: ¿Por qué no está bien formado este XML? `<aula><nombre>A12<plazas>40</nombre></plazas></aula>`
+  en: Why is this XML not well-formed? `<aula><nombre>A12<plazas>40</nombre></plazas></aula>`
+opciones:
+- texto:
+    es: Falta cerrar aula
+    en: aula is not closed
+  porque:
+    es: Se cierra al final.
+    en: It closes at the end.
+- texto:
+    es: Los números no pueden ir dentro de etiquetas
+    en: Numbers cannot go inside tags
+  porque:
+    es: 'Pueden: es texto.'
+    en: 'They can: it is text.'
+- texto:
+    es: Tiene dos elementos raíz
+    en: It has two root elements
+  porque:
+    es: La raíz es solo aula.
+    en: The root is only aula.
+- texto:
+    es: Las etiquetas nombre y plazas se cruzan
+    en: The nombre and plazas tags cross
+  correcta: true
+  porque:
+    es: plazas se abre después y tiene que cerrarse antes.
+    en: plazas opens later and must close first.
+pistas:
+- es: Mira el orden de los cierres.
+  en: Look at the order of the closings.
+explicacion:
+  es: 'En [[xml|XML]], la última etiqueta abierta es la primera que se cierra: `</plazas>` tendría que
+    ir antes de `</nombre>`.'
+  en: 'In [[xml|XML]], the last tag opened is the first to close: `</plazas>` should come before `</nombre>`.'

@@ -30,3 +30,7 @@ corta, con corrección al momento. Muchas tratan de un caso corto, de un cálcul
 11. [Correo electrónico](tema-11/) · [examen](tema-11/examen/)
 12. [DNS](tema-12/) · [examen](tema-12/examen/)
 13. [P2P y vídeo](tema-13/) · [examen](tema-13/examen/)
+
+## Programas en red y nube
+
+14. [Paradigmas de comunicación y codificación de datos](tema-14/) · [examen](tema-14/examen/)

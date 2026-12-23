@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- orden-de-bytes
+enunciado:
+  es: ¿Cuál es el orden de bytes de red de Internet?
+  en: What is the Internet's network byte order?
+opciones:
+- texto:
+    es: No hay ninguno fijo
+    en: There is no fixed one
+  porque:
+    es: Lo hay, para las cabeceras.
+    en: There is, for the headers.
+- texto:
+    es: 'Little-endian: el menos significativo primero'
+    en: 'Little-endian: the least significant first'
+  porque:
+    es: Es el de muchos procesadores, no el de red.
+    en: It is many processors' order, not the network's.
+- texto:
+    es: El del procesador que envía
+    en: The sending processor's
+  porque:
+    es: Entonces el receptor no sabría leerlo.
+    en: Then the receiver could not read it.
+- texto:
+    es: 'Big-endian: el byte más significativo primero'
+    en: 'Big-endian: the most significant byte first'
+  correcta: true
+  porque:
+    es: Como se escribe a mano.
+    en: As written by hand.
+pistas:
+- es: Es el de las cabeceras TCP e IP.
+  en: It is the TCP and IP headers' order.
+explicacion:
+  es: El [[orden-de-bytes|orden de red]] es big-endian; cada programa convierte al enviar y al recibir.
+  en: The [[orden-de-bytes|network order]] is big-endian; each program converts when sending and receiving.

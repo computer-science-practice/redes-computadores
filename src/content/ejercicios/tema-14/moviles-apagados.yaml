@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- acoplamiento
+- publicacion-suscripcion
+- cola-de-mensajes
+enunciado:
+  es: Con publicación-suscripción, el intermediario solo reenvía a quien está conectado. Por la noche,
+    los móviles se desconectan, y la universidad quiere que por la mañana reciban los cambios de la noche.
+    ¿Qué hace falta?
+  en: With publish-subscribe, the broker only forwards to whoever is connected. At night, phones disconnect,
+    and the university wants them to receive the night's changes in the morning. What is needed?
+opciones:
+- texto:
+    es: Que los móviles usen XDR en vez de JSON
+    en: The phones using XDR instead of JSON
+  porque:
+    es: El formato no guarda nada.
+    en: The format keeps nothing.
+- texto:
+    es: Que el intermediario guarde lo de cada uno
+    en: The broker storing each one's messages
+  correcta: true
+  porque:
+    es: Como una cola por suscriptor.
+    en: Like one queue per subscriber.
+- texto:
+    es: Que el sensor publique cada cambio dos veces
+    en: The sensor publishing each change twice
+  porque:
+    es: Si nadie está conectado, se pierden las dos.
+    en: If nobody is connected, both are lost.
+- texto:
+    es: Que el sensor envíe directamente a cada móvil
+    en: The sensor sending directly to each phone
+  porque:
+    es: Seguirían apagados.
+    en: They would still be off.
+pistas:
+- es: Hay que desacoplar en el tiempo.
+  en: Time must be uncoupled.
+explicacion:
+  es: Sin guardar, la [[publicacion-suscripcion|publicación-suscripción]] está acoplada en el tiempo.
+    Guardando lo de cada suscriptor, como una [[cola-de-mensajes|cola]], deja de estarlo ([[acoplamiento|acoplamiento]]).
+  en: Without storing, [[publicacion-suscripcion|publish-subscribe]] is coupled in time. Storing each
+    subscriber's messages, like a [[cola-de-mensajes|queue]], makes it uncoupled ([[acoplamiento|coupling]]).

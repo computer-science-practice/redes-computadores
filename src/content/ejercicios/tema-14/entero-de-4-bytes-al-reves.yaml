@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- orden-de-bytes
+enunciado:
+  es: Un programa envía el entero de 4 bytes 256 tal como está en la memoria de su procesador little-endian.
+    El receptor lo lee en orden de red. ¿Qué número lee?
+  en: A program sends the 4-byte integer 256 as it is in its little-endian processor's memory. The receiver
+    reads it in network order. Which number does it read?
+respuestas:
+  es:
+  - '65536'
+  en:
+  - '65536'
+pistas:
+- es: 256 es `00 00 01 00`.
+  en: 256 is `00 00 01 00`.
+explicacion:
+  es: 'En memoria: `00 01 00 00`. Leído como big-endian: `0x00010000` = 65 536. Un error de [[orden-de-bytes|orden
+    de bytes]] no da un número cercano: lo cambia por completo.'
+  en: 'In memory: `00 01 00 00`. Read as big-endian: `0x00010000` = 65,536. A [[orden-de-bytes|byte order]]
+    mistake does not give a nearby number: it changes it completely.'

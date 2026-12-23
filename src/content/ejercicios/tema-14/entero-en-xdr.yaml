@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- xdr
+enunciado:
+  es: ¿Cuántos bytes ocupa un entero en XDR?
+  en: How many bytes does an integer take in XDR?
+respuestas:
+  es:
+  - '4'
+  - cuatro
+  - 4 bytes
+  en:
+  - '4'
+  - four
+  - 4 bytes
+pistas:
+- es: Todo es múltiplo de 4.
+  en: Everything is a multiple of 4.
+explicacion:
+  es: En [[xdr|XDR]], un entero ocupa 4 bytes, en big-endian; uno largo, 8.
+  en: In [[xdr|XDR]], an integer takes 4 bytes, in big-endian; a long one, 8.

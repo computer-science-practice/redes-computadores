@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- json
+enunciado:
+  es: '¿Qué falla en este JSON? `{"aula": "A12", "plazas": 40, "libre": true,}`'
+  en: 'What is wrong with this JSON? `{"aula": "A12", "plazas": 40, "libre": true,}`'
+opciones:
+- texto:
+    es: 40 tendría que ir entre comillas
+    en: 40 should be in quotes
+  porque:
+    es: Los números van sin comillas.
+    en: Numbers go without quotes.
+- texto:
+    es: La coma después del último valor
+    en: The comma after the last value
+  correcta: true
+  porque:
+    es: JSON no admite comas finales.
+    en: JSON allows no trailing commas.
+- texto:
+    es: Los nombres no pueden llevar comillas
+    en: Names cannot have quotes
+  porque:
+    es: Las necesitan, dobles.
+    en: They need them, double.
+- texto:
+    es: true tendría que ir entre comillas
+    en: true should be in quotes
+  porque:
+    es: Es un valor booleano, sin comillas.
+    en: It is a boolean value, without quotes.
+pistas:
+- es: Mira el final.
+  en: Look at the end.
+explicacion:
+  es: En [[json|JSON]], tras el último par no va coma.
+  en: In [[json|JSON]], no comma goes after the last pair.

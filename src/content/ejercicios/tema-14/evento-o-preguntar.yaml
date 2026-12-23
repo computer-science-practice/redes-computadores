@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- eventos
+enunciado:
+  es: La aplicación de aulas usa eventos en lugar de preguntar al servidor cada 10 segundos. ¿Qué gana?
+  en: The classroom app uses events instead of asking the server every 10 seconds. What does it gain?
+opciones:
+- texto:
+    es: Ya no necesita la red
+    en: It no longer needs the network
+  porque:
+    es: El aviso viaja por la red.
+    en: The notice travels over the network.
+- texto:
+    es: Los datos ocupan menos bytes
+    en: The data takes fewer bytes
+  porque:
+    es: El formato no cambia.
+    en: The format does not change.
+- texto:
+    es: El servidor no necesita saber nada
+    en: The server needs to know nothing
+  porque:
+    es: Alguien tiene que avisar.
+    en: Someone has to notify.
+- texto:
+    es: Solo recibe un mensaje cuando algo cambia
+    en: It only receives a message when something changes
+  correcta: true
+  porque:
+    es: Sin preguntas inútiles.
+    en: With no useless questions.
+pistas:
+- es: ¿Cuántas veces de cada diez no ha cambiado nada?
+  en: How many times out of ten has nothing changed?
+explicacion:
+  es: Con [[eventos|eventos]], el aviso llega solo cuando hay un cambio, sin preguntar cada poco.
+  en: With [[eventos|events]], the notice only comes when there is a change, without asking every so often.

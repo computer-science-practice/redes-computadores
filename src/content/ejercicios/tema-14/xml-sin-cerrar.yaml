@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- xml
+enunciado:
+  es: ¿Cuál de estos fragmentos XML está bien formado?
+  en: Which of these XML fragments is well-formed?
+opciones:
+- texto:
+    es: '`<aula><plazas>40</plazas></aula>`'
+    en: '`<aula><plazas>40</plazas></aula>`'
+  correcta: true
+  porque:
+    es: Cada etiqueta se cierra en orden.
+    en: Each tag closes in order.
+- texto:
+    es: '`<aula plazas>40</aula>`'
+    en: '`<aula plazas>40</aula>`'
+  porque:
+    es: Un atributo necesita valor.
+    en: An attribute needs a value.
+- texto:
+    es: '`<aula><plazas>40</aula>`'
+    en: '`<aula><plazas>40</aula>`'
+  porque:
+    es: Falta cerrar plazas.
+    en: plazas is not closed.
+- texto:
+    es: '`<aula><plazas>40<plazas></aula>`'
+    en: '`<aula><plazas>40<plazas></aula>`'
+  porque:
+    es: El cierre lleva barra.
+    en: The closing tag has a slash.
+pistas:
+- es: Toda etiqueta abierta se cierra con `</…>`.
+  en: Every open tag closes with `</…>`.
+explicacion:
+  es: Un documento [[xml|XML]] bien formado cierra cada etiqueta, y en orden inverso al de apertura.
+  en: A well-formed [[xml|XML]] document closes every tag, in the reverse order of opening.

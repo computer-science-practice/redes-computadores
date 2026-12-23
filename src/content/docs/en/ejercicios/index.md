@@ -30,3 +30,7 @@ checked instantly. Many are about a short case, a calculation or a message.
 11. [Email](tema-11/) · [exam](tema-11/examen/)
 12. [DNS](tema-12/) · [exam](tema-12/examen/)
 13. [P2P and video](tema-13/) · [exam](tema-13/examen/)
+
+## Networked programs and the cloud
+
+14. [Communication paradigms and data encoding](tema-14/) · [exam](tema-14/examen/)

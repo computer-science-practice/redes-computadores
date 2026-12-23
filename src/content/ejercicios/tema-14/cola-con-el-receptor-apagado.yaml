@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cola-de-mensajes
+enunciado:
+  es: Un sensor deja lecturas en una cola de mensajes mientras el servidor que las procesa está apagado.
+    ¿Qué pasa con ellas?
+  en: A sensor leaves readings in a message queue while the server that processes them is off. What happens
+    to them?
+opciones:
+- texto:
+    es: Se pierden, porque nadie las recibe
+    en: They are lost, because nobody receives them
+  porque:
+    es: La cola existe para que no se pierdan.
+    en: The queue exists so they are not lost.
+- texto:
+    es: Se envían a otro sensor cercano
+    en: They are sent to another nearby sensor
+  porque:
+    es: Los sensores no las reciben.
+    en: Sensors do not receive them.
+- texto:
+    es: Vuelven al sensor con un error
+    en: They return to the sensor with an error
+  porque:
+    es: El sensor no sabe si el servidor está.
+    en: The sensor does not know whether the server is there.
+- texto:
+    es: Esperan en la cola a que las saque
+    en: They wait in the queue for it to take them
+  correcta: true
+  porque:
+    es: La cola las guarda.
+    en: The queue keeps them.
+pistas:
+- es: Como el correo en el buzón.
+  en: Like email in the mailbox.
+explicacion:
+  es: 'La [[cola-de-mensajes|cola de mensajes]] desacopla en el tiempo: el receptor no tiene que estar
+    en marcha.'
+  en: 'The [[cola-de-mensajes|message queue]] uncouples in time: the receiver does not need to be running.'

@@ -1,0 +1,25 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- asn1
+enunciado:
+  es: En BER, el aula es una secuencia con el entero 40, el texto `"A12"` y el booleano verdadero. Cada
+    dato lleva 1 byte de tipo y 1 de longitud, y la secuencia también. ¿Cuántos bytes ocupa en total?
+  en: In BER, the classroom is a sequence with the integer 40, the text `"A12"` and the boolean true.
+    Each item carries 1 type byte and 1 length byte, and so does the sequence. How many bytes does it
+    take in total?
+respuestas:
+  es:
+  - '13'
+  - 13 bytes
+  en:
+  - '13'
+  - 13 bytes
+pistas:
+- es: Entero 3, texto 5, booleano 3, y 2 de la secuencia.
+  en: Integer 3, text 5, boolean 3, and 2 for the sequence.
+explicacion:
+  es: '`30 0B 02 01 28 0C 03 41 31 32 01 01 FF`: 2 (secuencia) + 3 + 5 + 3 = 13 bytes. En XDR, sin tipos,
+    eran 16, por el relleno y los 4 bytes de cada dato: [[asn1|ASN.1]] no rellena.'
+  en: '`30 0B 02 01 28 0C 03 41 31 32 01 01 FF`: 2 (sequence) + 3 + 5 + 3 = 13 bytes. In XDR, without
+    types, it was 16, because of the padding and the 4 bytes per item: [[asn1|ASN.1]] does not pad.'

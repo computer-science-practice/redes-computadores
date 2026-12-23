@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- memoria-compartida
+enunciado:
+  es: En un espacio de tuplas hay una sola tupla `("trabajo", 17)`. Dos programas piden a la vez sacar
+    una tupla que empiece por `"trabajo"`. ¿Qué pasa?
+  en: In a tuple space there is a single tuple `("trabajo", 17)`. Two programs ask at once to take a tuple
+    starting with `"trabajo"`. What happens?
+opciones:
+- texto:
+    es: Los dos reciben la misma tupla
+    en: Both receive the same tuple
+  porque:
+    es: Eso pasaría si la leyeran sin sacarla.
+    en: That would happen if they read it without taking it.
+- texto:
+    es: El espacio la duplica para los dos
+    en: The space duplicates it for both
+  porque:
+    es: El espacio no inventa tuplas.
+    en: The space does not invent tuples.
+- texto:
+    es: Uno se la lleva y el otro espera
+    en: One takes it and the other waits
+  correcta: true
+  porque:
+    es: Sacar la quita del espacio.
+    en: Taking removes it from the space.
+- texto:
+    es: Ninguno la recibe, por el conflicto
+    en: Neither receives it, because of the clash
+  porque:
+    es: Uno de los dos la recibe.
+    en: One of the two receives it.
+pistas:
+- es: Sacar no es lo mismo que leer.
+  en: Taking is not the same as reading.
+explicacion:
+  es: 'En la [[memoria-compartida|memoria compartida]] con tuplas, sacar quita la tupla: solo uno la consigue,
+    y así se reparte el trabajo.'
+  en: 'In [[memoria-compartida|shared memory]] with tuples, taking removes the tuple: only one gets it,
+    and that is how work is shared out.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- acoplamiento
+- invocacion-remota
+enunciado:
+  es: ¿En cuál de estos paradigmas tienen que estar en marcha a la vez los dos programas?
+  en: In which of these paradigms must both programs be running at the same time?
+opciones:
+- texto:
+    es: Invocación remota
+    en: Remote invocation
+  correcta: true
+  porque:
+    es: La llamada espera la respuesta.
+    en: The call waits for the reply.
+- texto:
+    es: Memoria compartida
+    en: Shared memory
+  porque:
+    es: Los datos siguen ahí aunque uno se apague.
+    en: The data stays there even if one switches off.
+- texto:
+    es: Espacio de tuplas
+    en: Tuple space
+  porque:
+    es: Las tuplas se quedan en el espacio.
+    en: Tuples stay in the space.
+- texto:
+    es: Cola de mensajes
+    en: Message queue
+  porque:
+    es: Los mensajes esperan en la cola.
+    en: Messages wait in the queue.
+pistas:
+- es: ¿Dónde no hay nada que guarde los mensajes?
+  en: Where is there nothing to keep the messages?
+explicacion:
+  es: 'La [[invocacion-remota|invocación remota]] está acoplada en el tiempo: si el servidor no está,
+    la llamada falla ([[acoplamiento|acoplamiento]]).'
+  en: '[[invocacion-remota|Remote invocation]] is coupled in time: if the server is not there, the call
+    fails ([[acoplamiento|coupling]]).'

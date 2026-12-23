@@ -56,7 +56,7 @@ orden.
 
 ### Programas en red y nube
 
-14. [Paradigmas de comunicación y codificación de datos](temario/tema-14/) · [resumen](resumen/tema-14/)
+14. [Paradigmas de comunicación y codificación de datos](temario/tema-14/) · [resumen](resumen/tema-14/) · [ejercicios](ejercicios/tema-14/) · [examen](ejercicios/tema-14/examen/)
 15. Sockets en Java
 16. Invocación remota: RPC y REST
 17. Servicios REST en Java

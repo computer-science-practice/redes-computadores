@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- orden-de-bytes
+enunciado:
+  es: 'El número 300 ocupa 2 bytes: `01 2C` en hexadecimal. ¿Cómo se guarda en little-endian? Escribe
+    los dos bytes en hexadecimal.'
+  en: 'The number 300 takes 2 bytes: `01 2C` in hexadecimal. How is it stored in little-endian? Write
+    the two bytes in hexadecimal.'
+respuestas:
+  es:
+  - 2C 01
+  - 2c 01
+  - 2C01
+  - 2c01
+  en:
+  - 2C 01
+  - 2c 01
+  - 2C01
+  - 2c01
+pistas:
+- es: Primero el menos significativo.
+  en: The least significant first.
+explicacion:
+  es: 'En little-endian va primero el byte menos significativo: `2C 01`. En orden de red, `01 2C`. Es
+    el [[orden-de-bytes|orden de bytes]].'
+  en: 'In little-endian the least significant byte comes first: `2C 01`. In network order, `01 2C`. That
+    is [[orden-de-bytes|byte order]].'

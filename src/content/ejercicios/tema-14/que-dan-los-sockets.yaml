@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- paso-de-mensajes
+- socket
+enunciado:
+  es: ¿Qué paradigma de comunicación dan los sockets?
+  en: Which communication paradigm do sockets give?
+opciones:
+- texto:
+    es: Publicación-suscripción
+    en: Publish-subscribe
+  porque:
+    es: No hay temas ni intermediario.
+    en: There are no topics or broker.
+- texto:
+    es: Invocación remota
+    en: Remote invocation
+  porque:
+    es: Se construye encima, ocultando los mensajes.
+    en: It is built on top, hiding the messages.
+- texto:
+    es: Paso de mensajes
+    en: Message passing
+  correcta: true
+  porque:
+    es: Enviar y recibir.
+    en: Send and receive.
+- texto:
+    es: Memoria compartida
+    en: Shared memory
+  porque:
+    es: Con sockets nadie escribe en un espacio común.
+    en: With sockets nobody writes in a common space.
+pistas:
+- es: Las dos operaciones son enviar y recibir.
+  en: The two operations are send and receive.
+explicacion:
+  es: 'Un [[socket|socket]] da [[paso-de-mensajes|paso de mensajes]]: el programa decide qué envía y en
+    qué formato.'
+  en: 'A [[socket|socket]] gives [[paso-de-mensajes|message passing]]: the program decides what it sends
+    and in which format.'

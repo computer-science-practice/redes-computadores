@@ -1,0 +1,46 @@
+---
+title: Resumen
+description: Resúmenes de Redes de Computadores para repasar.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Versión condensada de cada tema, pensada para repasar.
+
+## Redes e Internet
+
+1. Qué es Internet
+2. El núcleo de la red
+3. Retardos y pérdidas
+4. Capas y encapsulado
+
+## Red y transporte
+
+5. La capa de red y el router
+6. Direcciones IPv4
+7. NAT e IPv6
+8. La capa de transporte: UDP y TCP
+
+## Aplicaciones de Internet
+
+9. Aplicaciones en red
+10. La web y HTTP
+11. Correo electrónico
+12. DNS
+13. P2P y vídeo por Internet
+
+## Programas en red y nube
+
+14. Paradigmas de comunicación y codificación de datos
+15. Sockets en Java
+16. Invocación remota: RPC y REST
+17. Servicios REST en Java
+18. Cloud computing
+
+## Seguridad
+
+19. Amenazas y cifrado
+20. Criptografía de clave pública
+21. Integridad y autenticación
+22. Protocolos seguros: PGP, TLS e IPsec

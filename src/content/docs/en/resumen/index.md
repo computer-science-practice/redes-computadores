@@ -1,0 +1,46 @@
+---
+title: Summary
+description: Computer Networks summaries for revision.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+A condensed version of each topic, for revision.
+
+## Networks and the Internet
+
+1. What the Internet is
+2. The network core
+3. Delay and loss
+4. Layers and encapsulation
+
+## Network and transport
+
+5. The network layer and the router
+6. IPv4 addresses
+7. NAT and IPv6
+8. The transport layer: UDP and TCP
+
+## Internet applications
+
+9. Networked applications
+10. The web and HTTP
+11. Email
+12. DNS
+13. P2P and video over the Internet
+
+## Networked programs and the cloud
+
+14. Communication paradigms and data encoding
+15. Sockets in Java
+16. Remote invocation: RPC and REST
+17. REST services in Java
+18. Cloud computing
+
+## Security
+
+19. Threats and encryption
+20. Public-key cryptography
+21. Integrity and authentication
+22. Secure protocols: PGP, TLS and IPsec

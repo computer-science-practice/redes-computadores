@@ -1,0 +1,67 @@
+---
+title: Redes de Computadores
+description: Material de refuerzo para entender cómo funcionan las redes e Internet (capas, direcciones IP, transporte, la web, el correo y DNS, programas en red con sockets y REST, la nube y la seguridad), para el Grado en Ingeniería Informática.
+tableOfContents: false
+---
+
+Cada vez que abres una página web, tu ordenador habla con equipos que están al otro lado del mundo, y la
+respuesta llega en una fracción de segundo. Esta asignatura explica cómo es posible: cómo viajan los
+datos por enlaces y routers, cómo se reparten las direcciones, cómo se entienden los programas de los
+dos extremos y cómo se protege lo que se envía.
+
+Los temas de programas en red usan Java, que se explica en
+[Diseño y Programación Orientada a Objetos](https://computer-science-practice.github.io/programacion-orientada-objetos/).
+El resto no necesita saber programar.
+
+Según la universidad, esta materia tiene otros nombres, como "Redes de Ordenadores" o "Fundamentos de
+Redes". El contenido también puede variar: compáralo con la guía docente de tu asignatura.
+
+## Qué vas a encontrar
+
+- **Temario**: la explicación completa de cada tema, con ejemplos propios.
+- **Conceptos**: una ficha por definición, protocolo o técnica. Los términos enlazados del texto abren
+  una ventanita con la definición, sin salir de la página.
+- **Resumen**: cada tema en una página, para repasar.
+- **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
+
+Los temas se publican uno a uno. Cada uno se apoya en los anteriores, así que lo mejor es seguir el
+orden.
+
+## Los temas
+
+### Redes e Internet
+
+1. Qué es Internet
+2. El núcleo de la red
+3. Retardos y pérdidas
+4. Capas y encapsulado
+
+### Red y transporte
+
+5. La capa de red y el router
+6. Direcciones IPv4
+7. NAT e IPv6
+8. La capa de transporte: UDP y TCP
+
+### Aplicaciones de Internet
+
+9. Aplicaciones en red
+10. La web y HTTP
+11. Correo electrónico
+12. DNS
+13. P2P y vídeo por Internet
+
+### Programas en red y nube
+
+14. Paradigmas de comunicación y codificación de datos
+15. Sockets en Java
+16. Invocación remota: RPC y REST
+17. Servicios REST en Java
+18. Cloud computing
+
+### Seguridad
+
+19. Amenazas y cifrado
+20. Criptografía de clave pública
+21. Integridad y autenticación
+22. Protocolos seguros: PGP, TLS e IPsec

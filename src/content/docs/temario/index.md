@@ -6,7 +6,7 @@ sidebar:
 tableOfContents: false
 ---
 
-Explicación completa de cada tema de la asignatura. Los temas se publican uno a uno.
+Explicación completa de cada tema de la asignatura.
 
 ## Redes e Internet
 

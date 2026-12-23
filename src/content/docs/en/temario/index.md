@@ -6,7 +6,7 @@ sidebar:
 tableOfContents: false
 ---
 
-A full explanation of each topic in the subject. Topics are published one at a time.
+A full explanation of each topic in the subject.
 
 ## Networks and the Internet
 

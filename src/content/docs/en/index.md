@@ -24,10 +24,13 @@ de Redes" in Spanish. The content may also vary: compare it with the syllabus of
 - **Summary**: each topic on one page, for revision.
 - **Exercises**: easy, medium and hard, with hints and instant checking: almost all multiple-choice,
   many about a short case or a calculation. Each topic also has an exam, drawn from the exercise bank.
+- **[Quick practice](practica-rapida/)**: random exercises one at a time, for a spare moment. You
+  choose the topics and the level, and stop whenever you like.
+- **[Final exam](examen-final/)**: ten medium and hard questions from the topics you choose,
+  without knowing which topic each one is from.
 - **[References](referencias/)**: where the material comes from, with the subject's bibliography.
 
-Topics are published one at a time. Each one builds on the previous ones, so it is best to follow the
-order.
+Each topic builds on the previous ones, so it is best to follow the order.
 
 ## The topics
 

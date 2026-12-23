@@ -25,10 +25,13 @@ Redes". El contenido también puede variar: compáralo con la guía docente de t
 - **Ejercicios**: de nivel fácil, medio y difícil, con pistas y corrección al momento: casi todos de
   tipo test, muchos sobre un caso corto o un cálculo. Cada tema tiene además un examen, sorteado del
   banco de ejercicios.
+- **[Práctica rápida](practica-rapida/)**: ejercicios al azar de uno en uno, para un rato suelto.
+  Eliges los temas y el nivel, y lo dejas cuando quieras.
+- **[Examen final](examen-final/)**: diez preguntas de nivel medio y difícil de los temas que
+  elijas, sin saber de cuál es cada una.
 - **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
 
-Los temas se publican uno a uno. Cada uno se apoya en los anteriores, así que lo mejor es seguir el
-orden.
+Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 ## Los temas
 

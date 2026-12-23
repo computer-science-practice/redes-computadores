@@ -1,0 +1,37 @@
+nombre:
+  es: Jerarquía de proveedores
+  en: Provider hierarchy
+tipo: definicion
+definicion:
+  es: 'Cómo se conectan los proveedores para formar Internet: los de acceso son clientes de los regionales, y estos de los de primer nivel, que no pagan a nadie. El cliente paga al proveedor por llevar su tráfico; con multiconexión se usan varios proveedores a la vez.'
+  en: 'How providers connect to make up the Internet: access providers are customers of regional ones, and these of tier-1 ones, which pay nobody. The customer pays the provider to carry its traffic; with multi-homing several providers are used at once.'
+ejemplo:
+  es: El operador de fibra de un piso es cliente de un proveedor de primer nivel, que lleva sus paquetes al otro lado del océano.
+  en: A flat's fibre operator is a customer of a tier-1 provider, which carries its packets across the ocean.
+alias:
+  es:
+  - red de redes
+  - tier 1
+  - proveedor de primer nivel
+  - proveedor regional
+  - multiconexión
+  - multi-homing
+  - punto de presencia
+  - PoP
+  - tránsito
+  en:
+  - network of networks
+  - tier 1
+  - tier-1 provider
+  - regional provider
+  - multi-homing
+  - point of presence
+  - PoP
+  - transit
+relacionados:
+- punto-de-intercambio
+- proveedor-de-internet
+- nucleo-de-la-red
+errores:
+- es: 'Pensar que hay un proveedor central que lleva todo Internet: hay varios de primer nivel, unidos entre sí, y muchas redes que se saltan la jerarquía.'
+  en: 'Thinking there is one central provider carrying the whole Internet: there are several tier-1 ones, joined to one another, and many networks that skip the hierarchy.'

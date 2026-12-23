@@ -1,0 +1,31 @@
+nombre:
+  es: Conmutación de paquetes
+  en: Packet switching
+tipo: definicion
+definicion:
+  es: Forma de cruzar el núcleo en la que los datos se parten en paquetes y cada uno viaja por su cuenta, de router en router, sin reservar nada antes. Cada paquete usa el enlace a su velocidad completa; si está ocupado, espera en una cola, y si la cola está llena, se pierde.
+  en: A way of crossing the core in which data is split into packets and each travels on its own, from router to router, with nothing reserved beforehand. Each packet uses the link at its full rate; if it is busy, it waits in a queue, and if the queue is full, it is lost.
+ejemplo:
+  es: Los paquetes de una videollamada comparten los enlaces con los de millones de personas más.
+  en: A video call's packets share the links with those of millions of other people.
+alias:
+  es:
+  - cola
+  - buffer
+  - pérdida de paquetes
+  - tabla de reenvío
+  - descartar un paquete
+  en:
+  - queue
+  - buffer
+  - packet loss
+  - forwarding table
+  - packet drop
+relacionados:
+- almacenamiento-y-reenvio
+- multiplexacion-estadistica
+- conmutacion-de-circuitos
+- paquete
+errores:
+- es: 'Pensar que en la conmutación de paquetes cada comunicación tiene su parte del enlace: no hay reserva; cada paquete usa el enlace entero cuando le toca.'
+  en: 'Thinking each communication has its share of the link in packet switching: there is no reservation; each packet uses the whole link when its turn comes.'

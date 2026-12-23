@@ -1,0 +1,20 @@
+nombre:
+  es: Multiplexación por división de frecuencia
+  en: Frequency-division multiplexing
+tipo: definicion
+definicion:
+  es: Reparto de un enlace entre circuitos en el que el espectro de frecuencias se divide en bandas y cada circuito tiene la suya todo el tiempo.
+  en: A way of sharing a link among circuits in which the frequency spectrum is split into bands and each circuit has its own all the time.
+ejemplo:
+  es: Las emisoras de radio emiten a la vez, cada una en su frecuencia.
+  en: Radio stations broadcast at once, each on its frequency.
+alias:
+  es:
+  - FDM
+  - bandas de frecuencia
+  en:
+  - FDM
+  - frequency bands
+relacionados:
+- multiplexacion-por-tiempo
+- conmutacion-de-circuitos

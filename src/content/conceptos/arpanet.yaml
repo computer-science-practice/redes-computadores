@@ -17,6 +17,7 @@ alias:
 relacionados:
 - internet
 - protocolo
+- conmutacion-de-paquetes
 errores:
 - es: 'Pensar que Internet nació con la web: la web llegó en los años noventa, más de veinte años después de ARPANET.'
   en: 'Thinking the Internet was born with the web: the web came in the nineties, more than twenty years after ARPANET.'

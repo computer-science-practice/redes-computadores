@@ -1,0 +1,28 @@
+nombre:
+  es: Multiplexación por división de tiempo
+  en: Time-division multiplexing
+tipo: definicion
+definicion:
+  es: Reparto de un enlace entre circuitos en el que el tiempo se divide en tramas y cada trama en ranuras; cada circuito usa el enlace entero durante su ranura de cada trama. Con n ranuras, cada circuito tiene R / n bit/s.
+  en: A way of sharing a link among circuits in which time is divided into frames and each frame into slots; each circuit uses the whole link during its slot in every frame. With n slots, each circuit gets R / n bit/s.
+ejemplo:
+  es: 'Un enlace de 2 Mbit/s con 8 ranuras da 250 kbit/s a cada circuito: un archivo de 250 kB tarda 8 s, más el establecimiento.'
+  en: 'A 2 Mbit/s link with 8 slots gives each circuit 250 kbit/s: a 250 kB file takes 8 s, plus the setup.'
+alias:
+  es:
+  - TDM
+  - trama
+  - ranura
+  en:
+  - TDM
+  - frame
+  - slot
+relacionados:
+- multiplexacion-por-frecuencia
+- conmutacion-de-circuitos
+- velocidad-de-transmision
+errores:
+- es: 'Pensar que un circuito puede usar las ranuras de otros que están callados: cada uno tiene la suya, y las demás no las toca.'
+  en: 'Thinking a circuit can use the slots of others that are silent: each has its own, and does not touch the rest.'
+- es: Olvidar el tiempo de establecer el circuito al calcular lo que tarda un envío.
+  en: Forgetting the circuit setup time when working out how long a transfer takes.

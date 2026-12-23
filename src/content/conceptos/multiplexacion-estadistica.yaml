@@ -1,0 +1,23 @@
+nombre:
+  es: Multiplexación estadística
+  en: Statistical multiplexing
+tipo: definicion
+definicion:
+  es: 'El reparto bajo demanda de un enlace en la conmutación de paquetes: cada uno lo usa cuando envía, sin reservas fijas. Como casi nadie envía todo el tiempo, un enlace da servicio a muchos más usuarios que con circuitos.'
+  en: 'The on-demand sharing of a link in packet switching: each user uses it when sending, with no fixed reservations. As hardly anyone sends all the time, a link serves many more users than with circuits.'
+ejemplo:
+  es: En un enlace de 10 Mbit/s con usuarios de 1 Mbit/s activos un 5 % del tiempo, caben 10 con circuitos; con paquetes, 50 casi nunca lo saturan.
+  en: On a 10 Mbit/s link with 1 Mbit/s users active 5 % of the time, 10 fit with circuits; with packets, 50 almost never saturate it.
+alias:
+  es:
+  - reparto bajo demanda
+  - paquetes frente a circuitos
+  en:
+  - on-demand sharing
+  - packets versus circuits
+relacionados:
+- conmutacion-de-paquetes
+- conmutacion-de-circuitos
+errores:
+- es: 'Pensar que la conmutación de paquetes garantiza la velocidad: si muchos envían a la vez, las colas crecen y se pierden paquetes.'
+  en: 'Thinking packet switching guarantees the rate: if many send at once, queues grow and packets are lost.'

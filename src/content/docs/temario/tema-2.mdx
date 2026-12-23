@@ -1,0 +1,209 @@
+---
+title: 'Tema 2. El núcleo de la red'
+description: Cómo atraviesan los datos el centro de Internet. Conmutación de paquetes con almacenamiento y reenvío, conmutación de circuitos con multiplexación por frecuencia y por tiempo, por qué Internet eligió los paquetes y cómo se organizan los proveedores en una red de redes.
+sidebar:
+  label: '2. El núcleo de la red'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En el piso del tema 1, una de las estudiantes habla por videollamada con su familia, que vive en Lima.
+Hace unos años, su abuela habría llamado a la misma familia desde un teléfono fijo, por la red
+telefónica clásica. Las dos conversaciones cruzan el océano, pero de formas muy distintas. La
+videollamada viaja partida en [[paquete|paquetes]] que comparten los enlaces con los de millones de personas más. La
+red telefónica clásica, en cambio, reservaba un camino entero para cada llamada.
+
+Este tema explica las dos formas de cruzar el núcleo de la red, por qué Internet usa la primera y cómo
+se unen las redes de miles de proveedores para que el paquete llegue a Lima.
+
+## El núcleo
+
+<Explica concepto="nucleo-de-la-red">
+
+El **núcleo de la red** es la malla de routers y enlaces que une las [[red-de-acceso|redes de acceso]] entre sí, dentro de
+cada [[proveedor-de-internet|proveedor]] y entre proveedores. Un paquete que sale del piso entra en el núcleo en el router de
+acceso de su proveedor y sale de él en el router de acceso del destino. Por el camino puede cruzar las
+redes de varios proveedores.
+
+Para que los datos atraviesen esa malla hay dos maneras: repartirlos en paquetes que se reenvían uno a
+uno (**conmutación de paquetes**) o reservar un camino de principio a fin antes de empezar (**conmutación
+de circuitos**).
+
+</Explica>
+
+## Conmutación de paquetes
+
+<Explica concepto="conmutacion-de-paquetes">
+
+En la **conmutación de paquetes**, el equipo de origen parte los datos en paquetes y cada paquete viaja
+por su cuenta, de router en router. Nadie reserva nada antes: cada enlace se usa cuando llega un paquete,
+y entre paquete y paquete lo pueden usar los de otras comunicaciones.
+
+- Cada paquete se envía por un enlace a la **velocidad completa** del enlace.
+- Si un paquete llega a un router y el enlace por el que tiene que salir está ocupado enviando otro, el
+  router lo guarda en una **cola** (en inglés, *buffer*) y lo envía cuando le toca. Esperar en la cola
+  añade tiempo.
+- La cola tiene un tamaño. Si llega un paquete y está llena, el router lo **descarta**: el paquete se
+  pierde.
+
+Para saber por qué enlace sigue cada paquete, el router mira la dirección de destino de la cabecera y
+la busca en su **tabla de reenvío**. Cómo se llenan esas tablas lo explica el tema 5.
+
+</Explica>
+
+<Explica concepto="almacenamiento-y-reenvio">
+
+Los routers trabajan con **almacenamiento y reenvío**: no empiezan a enviar un paquete por el enlace de
+salida hasta haberlo recibido entero por el de entrada. Así pueden leer la cabecera completa y comprobar
+que el paquete ha llegado bien.
+
+Esto tiene un coste. Enviar un paquete de L bits por un enlace de R bit/s cuesta L / R segundos (es la
+cuenta de la [[velocidad-de-transmision|velocidad de transmisión]] del tema 1, con un paquete en lugar de un archivo). Si entre el origen y el destino hay N
+enlaces, el paquete se envía N veces, una en cada enlace, y tarda N · L / R segundos en llegar, sin
+contar otras esperas.
+
+</Explica>
+
+**Ejemplo.** El portátil envía un paquete de 1500 bytes al servidor de la universidad. Por el camino
+hay tres enlaces, todos de 100 Mbit/s, y dos routers.
+
+1. El paquete en bits: 1500 × 8 = 12 000 bits.
+2. Enviarlo por un enlace: 12 000 / 100 000 000 = 0,00012 s, es decir, 0,12 ms.
+3. Se envía tres veces, una por enlace: 3 × 0,12 = 0,36 ms.
+
+Si el primer router reenviara cada bit en cuanto le llega, el paquete tardaría menos. Pero no lo hace:
+espera a tenerlo entero.
+
+## Conmutación de circuitos
+
+<Explica concepto="conmutacion-de-circuitos">
+
+En la **conmutación de circuitos**, antes de enviar nada se **establece un circuito**: se reserva en
+cada enlace del camino una parte de su capacidad, solo para esa comunicación, desde que empieza hasta que
+termina. Es como la red telefónica clásica: al marcar, las centrales reservan una línea hasta el otro
+teléfono, y mientras dura la llamada nadie más la usa.
+
+- La velocidad está **garantizada**: el circuito tiene su parte del enlace, haya el tráfico que haya. No
+  hay colas ni pérdidas por falta de sitio.
+- Hay que **esperar a que se establezca** el circuito antes de empezar.
+- La reserva se mantiene aunque **no se envíe nada**: en los silencios de una llamada, esa parte del
+  enlace queda sin usar, aunque otros la necesiten.
+- Si todo el enlace está reservado, la comunicación nueva **no se puede establecer**: la llamada da
+  señal de ocupado.
+
+</Explica>
+
+Un enlace se puede repartir entre varios circuitos de dos maneras.
+
+<Explica concepto="multiplexacion-por-frecuencia">
+
+En la **multiplexación por división de frecuencia** (FDM, *Frequency-Division Multiplexing*), el
+espectro de frecuencias del enlace se reparte en bandas, y cada circuito tiene la suya **todo el
+tiempo**. Es lo que hacen las emisoras de radio: cada una emite en su frecuencia, y todas a la vez.
+
+</Explica>
+
+<Explica concepto="multiplexacion-por-tiempo">
+
+En la **multiplexación por división de tiempo** (TDM, *Time-Division Multiplexing*), el tiempo se divide
+en **tramas** de duración fija, y cada trama en **ranuras**. Cada circuito tiene una ranura en cada
+trama: usa **todo el enlace**, pero solo durante su ranura. Si el enlace va a R bit/s y cada trama tiene
+n ranuras, cada circuito tiene R / n bit/s.
+
+</Explica>
+
+**Ejemplo.** Un enlace de 2 Mbit/s usa TDM con 8 ranuras por trama. ¿Cuánto tarda en enviarse un
+archivo de 250 kB por uno de sus circuitos, si establecer el circuito cuesta 0,5 s?
+
+1. Velocidad del circuito: 2 000 000 / 8 = 250 000 bit/s.
+2. El archivo en bits: 250 000 × 8 = 2 000 000 bits.
+3. Envío: 2 000 000 / 250 000 = 8 s.
+4. Con el establecimiento: 0,5 + 8 = 8,5 s.
+
+Aunque los otros siete circuitos estén callados, este no puede usar sus ranuras: sigue a 250 kbit/s.
+
+## Paquetes frente a circuitos
+
+<Explica concepto="multiplexacion-estadistica">
+
+Con la conmutación de paquetes, el enlace se reparte según lo que cada uno necesite en cada momento, no
+con una reserva fija. A este reparto bajo demanda se le llama **multiplexación estadística**. Funciona
+porque casi nadie envía datos todo el tiempo: quien lee una página está callado hasta que pide la
+siguiente.
+
+**Ejemplo.** Un enlace de 10 Mbit/s lo comparten usuarios que, cuando están activos, envían a 1 Mbit/s,
+y que solo están activos un 5 % del tiempo.
+
+- **Con circuitos**, cada usuario necesita su reserva de 1 Mbit/s siempre, esté activo o no: caben **10
+  usuarios**.
+- **Con paquetes**, el enlace solo se satura si hay más de diez activos a la vez. Con **50 usuarios**, la
+  probabilidad de que pase es menor que 3 entre 100 000 (se calcula con la distribución binomial). Casi
+  siempre, todos van a la velocidad que piden.
+
+El mismo enlace da servicio a cinco veces más usuarios. Y si solo uno está activo, con paquetes puede
+usar el enlace entero; con circuitos seguiría limitado a su parte.
+
+</Explica>
+
+Por eso Internet se construyó con conmutación de paquetes: aprovecha mucho mejor los enlaces, es más
+sencilla (no hay que establecer ni deshacer circuitos) y, si un router falla, los paquetes pueden ir por
+otro camino. El precio es que no hay nada garantizado: si muchos envían a la vez, las colas crecen, los
+paquetes tardan más y algunos se pierden. Para una descarga, eso solo la hace más lenta. Para una
+videollamada, que necesita que los datos lleguen a ritmo constante, es un problema, y el tema 13 explica
+cómo se resuelve.
+
+## Una red de redes
+
+<Explica concepto="jerarquia-de-proveedores">
+
+Ningún proveedor llega a todas partes. Para que cualquier equipo pueda llegar a cualquier otro, los
+proveedores se conectan entre sí, en una jerarquía aproximada:
+
+- Los **proveedores de acceso** son los que conectan, por el [[borde-de-la-red|borde de la red]], a hogares y empresas: el operador de fibra del piso.
+- Se conectan a **proveedores regionales**, que cubren un país o una región, y estos a los **proveedores
+  de primer nivel** (*tier 1*), unos pocos con redes que cruzan continentes y océanos.
+- Entre un nivel y el siguiente hay una relación de **cliente y proveedor**: el de abajo paga al de arriba
+  por llevar su tráfico al resto de Internet. Los de primer nivel no pagan a nadie por eso: se conectan
+  entre sí.
+- Un proveedor que quiere no depender de uno solo se conecta a dos o más proveedores de arriba. Se llama
+  **multiconexión** (*multi-homing*): si uno falla, el tráfico sigue por el otro.
+- Los clientes se conectan al proveedor en un **punto de presencia** (PoP): un lugar de la red del
+  proveedor, con sus routers, donde pueden enchufar sus enlaces.
+
+Además, las grandes empresas de contenidos, como las de vídeo o buscadores, tienen sus **propias redes**,
+que llegan directamente a los proveedores de acceso. Así se ahorran pagar a los de arriba y sus datos
+llegan antes.
+
+</Explica>
+
+<Explica concepto="punto-de-intercambio">
+
+Dos proveedores del mismo nivel que se intercambian mucho tráfico suelen conectar sus redes
+directamente, sin pagarse: es un acuerdo entre iguales o **peering**. El tráfico que va de uno a otro ya
+no sube al proveedor de arriba, que cobraría por él.
+
+Para no tender un enlace con cada uno, muchos proveedores se conectan en un **punto de intercambio de
+Internet** (IXP, *Internet Exchange Point*): un edificio con switches donde decenas o cientos de redes
+enchufan sus routers y se pasan tráfico. En España, uno de los más conocidos es ESpanix, en Madrid.
+
+</Explica>
+
+**Ejemplo.** El paquete de la videollamada sale del piso por la fibra y entra en la red del proveedor
+de acceso. Ese proveedor no llega a Perú, así que lo pasa a un proveedor de primer nivel del que es
+cliente. El proveedor de primer nivel lo lleva al otro lado del océano por un cable submarino y lo
+entrega al proveedor de la familia, que a lo mejor no es cliente suyo, sino de otro con el que tiene
+peering. Del proveedor de la familia, el paquete llega por su red de acceso hasta el móvil de Lima.
+
+## Para practicar
+
+1. En la conmutación de paquetes, ¿qué le pasa a un paquete que llega a un router con la cola llena? ¿Y
+   en la conmutación de circuitos?
+2. Un paquete de 1000 bytes cruza cuatro enlaces de 50 Mbit/s. ¿Cuánto tarda, contando solo el envío en
+   cada enlace?
+3. Un enlace de 1,5 Mbit/s se reparte con TDM en 6 ranuras. ¿Qué velocidad tiene cada circuito? ¿Cuánto
+   tarda en enviarse un archivo de 75 kB si el circuito tarda 1 s en establecerse?
+4. Una videollamada y la llamada desde un teléfono fijo clásico cruzan el mismo océano. ¿Cuál de las dos
+   tiene la velocidad garantizada? ¿Cuál aprovecha mejor los silencios?
+5. Dos proveedores regionales de la misma ciudad se intercambian mucho tráfico. ¿Por qué les conviene
+   conectarse en un punto de intercambio en lugar de enviarlo a través de su proveedor de primer nivel?

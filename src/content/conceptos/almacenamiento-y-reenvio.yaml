@@ -1,0 +1,25 @@
+nombre:
+  es: Almacenamiento y reenvío
+  en: Store-and-forward
+tipo: regla
+definicion:
+  es: Un router no empieza a enviar un paquete por el enlace de salida hasta haberlo recibido entero. Por eso un paquete de L bits que cruza N enlaces de R bit/s tarda N · L / R segundos solo en envíos.
+  en: A router does not start sending a packet on the outgoing link until it has received all of it. That is why a packet of L bits crossing N links of R bit/s takes N · L / R seconds in sending alone.
+ejemplo:
+  es: 'Un paquete de 1500 bytes por tres enlaces de 100 Mbit/s: 3 × 12 000 / 100 000 000 s = 0,36 ms.'
+  en: 'A 1500-byte packet over three 100 Mbit/s links: 3 × 12 000 / 100 000 000 s = 0,36 ms.'
+alias:
+  es:
+  - store and forward
+  - retardo de almacenamiento
+  en:
+  - store and forward
+  - store-and-forward delay
+relacionados:
+- conmutacion-de-paquetes
+- velocidad-de-transmision
+errores:
+- es: 'Contar el envío una sola vez para todo el camino: se repite en cada enlace.'
+  en: 'Counting the sending only once for the whole path: it is repeated on each link.'
+- es: 'Contar routers en lugar de enlaces: con dos routers entre origen y destino hay tres enlaces.'
+  en: 'Counting routers instead of links: with two routers between source and destination there are three links.'

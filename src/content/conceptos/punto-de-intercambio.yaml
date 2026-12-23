@@ -1,0 +1,24 @@
+nombre:
+  es: Punto de intercambio de Internet
+  en: Internet exchange point
+tipo: definicion
+definicion:
+  es: 'Un edificio con switches donde muchas redes enchufan sus routers para pasarse tráfico directamente. Lo que se intercambian así, sin pagarse, es peering: un acuerdo entre iguales que evita pagar al proveedor de arriba.'
+  en: 'A building with switches where many networks plug in their routers to pass traffic to one another directly. What they exchange that way, without paying each other, is peering: an agreement between equals that avoids paying the provider above.'
+ejemplo:
+  es: ESpanix, en Madrid, es uno de los puntos de intercambio más conocidos de España.
+  en: ESpanix, in Madrid, is one of the best-known exchange points in Spain.
+alias:
+  es:
+  - IXP
+  - peering
+  - punto neutro
+  en:
+  - IXP
+  - peering
+  - exchange
+relacionados:
+- jerarquia-de-proveedores
+errores:
+- es: 'Pensar que en un punto de intercambio un proveedor paga a otro por el tráfico: el peering es sin pagos; se paga al proveedor de arriba, no entre iguales.'
+  en: 'Thinking a provider pays another for traffic at an exchange point: peering is free of payment; you pay the provider above, not your equals.'

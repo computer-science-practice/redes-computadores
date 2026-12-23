@@ -1,0 +1,26 @@
+nombre:
+  es: Conmutación de circuitos
+  en: Circuit switching
+tipo: definicion
+definicion:
+  es: 'Forma de cruzar el núcleo en la que, antes de enviar nada, se establece un circuito: en cada enlace del camino se reserva una parte de su capacidad para esa comunicación mientras dure. La velocidad está garantizada, pero la reserva se mantiene aunque no se envíe nada.'
+  en: 'A way of crossing the core in which, before anything is sent, a circuit is established: on each link of the path a share of its capacity is reserved for that communication while it lasts. The rate is guaranteed, but the reservation is kept even when nothing is sent.'
+ejemplo:
+  es: En la red telefónica clásica, al marcar se reserva una línea hasta el otro teléfono; si todo está reservado, da señal de ocupado.
+  en: In the classic telephone network, dialling reserves a line to the other phone; if everything is reserved, it gives a busy signal.
+alias:
+  es:
+  - circuito
+  - red telefónica
+  - establecimiento del circuito
+  en:
+  - circuit
+  - telephone network
+  - circuit setup
+relacionados:
+- multiplexacion-por-frecuencia
+- multiplexacion-por-tiempo
+- conmutacion-de-paquetes
+errores:
+- es: 'Pensar que un circuito libera su parte en los silencios: la reserva dura toda la comunicación, se use o no.'
+  en: 'Thinking a circuit releases its share in the silences: the reservation lasts the whole communication, used or not.'

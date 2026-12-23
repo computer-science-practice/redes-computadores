@@ -1,0 +1,204 @@
+---
+title: 'Topic 2. The network core'
+description: How data crosses the centre of the Internet. Packet switching with store-and-forward, circuit switching with frequency- and time-division multiplexing, why the Internet chose packets and how providers are organised into a network of networks.
+sidebar:
+  label: '2. The network core'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+In the flat from topic 1, one of the students is on a video call with her family, who live in Lima. A
+few years ago, her grandmother would have called the same family from a landline, over the classic
+telephone network. Both conversations cross the ocean, but in very different ways. The video call
+travels split into [[paquete|packets]] that share the links with those of millions of other people. The
+classic telephone network, in contrast, reserved a whole path for each call.
+
+This topic explains the two ways of crossing the network core, why the Internet uses the first one and
+how the networks of thousands of providers join so that the packet reaches Lima.
+
+## The core
+
+<Explica concepto="nucleo-de-la-red">
+
+The **network core** is the mesh of routers and links that joins [[red-de-acceso|access networks]]
+together, within each [[proveedor-de-internet|provider]] and between providers. A packet leaving the
+flat enters the core at its provider's edge router and leaves it at the destination's edge router. On the
+way it may cross the networks of several providers.
+
+There are two ways for data to cross that mesh: splitting it into packets that are forwarded one by one
+(**packet switching**) or reserving a path from end to end before starting (**circuit switching**).
+
+</Explica>
+
+## Packet switching
+
+<Explica concepto="conmutacion-de-paquetes">
+
+In **packet switching**, the source device splits the data into packets and each packet travels on its
+own, from router to router. Nobody reserves anything beforehand: each link is used when a packet arrives,
+and between one packet and the next it can be used by packets of other communications.
+
+- Each packet is sent over a link at the link's **full rate**.
+- If a packet reaches a router and the link it has to leave by is busy sending another one, the router
+  keeps it in a **queue** (a *buffer*) and sends it when its turn comes. Waiting in the queue adds time.
+- The queue has a size. If a packet arrives and it is full, the router **drops** it: the packet is lost.
+
+To know which link each packet goes on, the router looks at the destination address in the header and
+looks it up in its **forwarding table**. How those tables are filled is explained in topic 5.
+
+</Explica>
+
+<Explica concepto="almacenamiento-y-reenvio">
+
+Routers work with **store-and-forward**: they do not start sending a packet on the outgoing link until
+they have received all of it on the incoming one. That way they can read the whole header and check that
+the packet arrived intact.
+
+This has a cost. Sending a packet of L bits over a link of R bit/s takes L / R seconds (the
+[[velocidad-de-transmision|transmission rate]] calculation from topic 1, with a packet instead of a
+file). If there are N links between source and destination, the packet is sent N times, once on each
+link, and takes N · L / R seconds to arrive, not counting other waits.
+
+</Explica>
+
+**Example.** The laptop sends a 1500-byte packet to the university server. On the way there are three
+links, all of 100 Mbit/s, and two routers.
+
+1. The packet in bits: 1500 × 8 = 12 000 bits.
+2. Sending it over one link: 12 000 / 100 000 000 = 0,00012 s, that is, 0,12 ms.
+3. It is sent three times, once per link: 3 × 0,12 = 0,36 ms.
+
+If the first router forwarded each bit as soon as it arrived, the packet would take less time. But it
+does not: it waits until it has the whole packet.
+
+## Circuit switching
+
+<Explica concepto="conmutacion-de-circuitos">
+
+In **circuit switching**, before anything is sent a **circuit is established**: on each link of the path
+a share of its capacity is reserved, only for that communication, from when it starts until it ends. It
+is like the classic telephone network: when you dial, the exchanges reserve a line to the other phone,
+and while the call lasts nobody else uses it.
+
+- The rate is **guaranteed**: the circuit has its share of the link, whatever the traffic. There are no
+  queues and no losses for lack of room.
+- You have to **wait for the circuit to be established** before starting.
+- The reservation is kept even when **nothing is sent**: in the silences of a call, that share of the
+  link goes unused, even if others need it.
+- If the whole link is reserved, a new communication **cannot be established**: the call gets a busy
+  signal.
+
+</Explica>
+
+A link can be shared among several circuits in two ways.
+
+<Explica concepto="multiplexacion-por-frecuencia">
+
+In **frequency-division multiplexing** (FDM), the link's frequency spectrum is split into bands, and each
+circuit has its own **all the time**. It is what radio stations do: each broadcasts on its frequency, and
+all at once.
+
+</Explica>
+
+<Explica concepto="multiplexacion-por-tiempo">
+
+In **time-division multiplexing** (TDM), time is divided into **frames** of fixed length, and each frame
+into **slots**. Each circuit has one slot in every frame: it uses **the whole link**, but only during its
+slot. If the link runs at R bit/s and each frame has n slots, each circuit gets R / n bit/s.
+
+</Explica>
+
+**Example.** A 2 Mbit/s link uses TDM with 8 slots per frame. How long does it take to send a 250 kB
+file over one of its circuits, if establishing the circuit takes 0,5 s?
+
+1. Circuit rate: 2 000 000 / 8 = 250 000 bit/s.
+2. The file in bits: 250 000 × 8 = 2 000 000 bits.
+3. Sending: 2 000 000 / 250 000 = 8 s.
+4. With establishment: 0,5 + 8 = 8,5 s.
+
+Even if the other seven circuits are silent, this one cannot use their slots: it stays at 250 kbit/s.
+
+## Packets versus circuits
+
+<Explica concepto="multiplexacion-estadistica">
+
+With packet switching, the link is shared according to what each user needs at each moment, not with a
+fixed reservation. This sharing on demand is called **statistical multiplexing**. It works because
+hardly anyone sends data all the time: someone reading a page is silent until they ask for the next one.
+
+**Example.** A 10 Mbit/s link is shared by users who, when active, send at 1 Mbit/s, and who are only
+active 5 % of the time.
+
+- **With circuits**, each user needs their 1 Mbit/s reservation all the time, active or not: **10 users**
+  fit.
+- **With packets**, the link only becomes saturated if more than ten are active at once. With **50
+  users**, the probability of that happening is less than 3 in 100 000 (it is worked out with the binomial
+  distribution). Almost always, everyone gets the rate they ask for.
+
+The same link serves five times as many users. And if only one is active, with packets they can use the
+whole link; with circuits they would still be limited to their share.
+
+</Explica>
+
+That is why the Internet was built on packet switching: it makes much better use of links, it is simpler
+(there are no circuits to establish and tear down) and, if a router fails, packets can take another
+path. The price is that nothing is guaranteed: if many send at once, queues grow, packets take longer and
+some are lost. For a download, that only makes it slower. For a video call, which needs data to arrive at
+a steady pace, it is a problem, and topic 13 explains how it is handled.
+
+## A network of networks
+
+<Explica concepto="jerarquia-de-proveedores">
+
+No provider reaches everywhere. For any device to reach any other, providers connect to one another, in
+a rough hierarchy:
+
+- **Access providers** are the ones that connect homes and companies, at the
+  [[borde-de-la-red|network edge]]: the flat's fibre operator.
+- They connect to **regional providers**, which cover a country or a region, and these to **tier-1
+  providers**, a few with networks that cross continents and oceans.
+- Between one level and the next there is a **customer–provider** relationship: the one below pays the
+  one above to carry its traffic to the rest of the Internet. Tier-1 providers pay nobody for that: they
+  connect to one another.
+- A provider that does not want to depend on just one connects to two or more providers above it. This is
+  called **multi-homing**: if one fails, traffic goes on through the other.
+- Customers connect to the provider at a **point of presence** (PoP): a place in the provider's network,
+  with its routers, where they can plug in their links.
+
+In addition, large content companies, such as video or search companies, have their **own networks**,
+which reach access providers directly. That way they avoid paying the providers above and their data
+arrives sooner.
+
+</Explica>
+
+<Explica concepto="punto-de-intercambio">
+
+Two providers of the same level that exchange a lot of traffic usually connect their networks directly,
+without paying each other: an agreement between equals, or **peering**. Traffic going from one to the
+other no longer goes up to the provider above, which would charge for it.
+
+So as not to lay a link to each one, many providers connect at an **Internet exchange point** (IXP): a
+building with switches where dozens or hundreds of networks plug in their routers and pass traffic to one
+another. In Spain, one of the best known is ESpanix, in Madrid.
+
+</Explica>
+
+**Example.** The video call packet leaves the flat over the fibre and enters the access provider's
+network. That provider does not reach Peru, so it passes the packet to a tier-1 provider it is a customer
+of. The tier-1 provider carries it across the ocean over an undersea cable and hands it to the family's
+provider, which may not be its customer, but the customer of another one it peers with. From the family's
+provider, the packet reaches the phone in Lima over its access network.
+
+## Practice
+
+1. In packet switching, what happens to a packet that reaches a router with a full queue? And in circuit
+   switching?
+2. A 1000-byte packet crosses four 50 Mbit/s links. How long does it take, counting only the sending on
+   each link?
+3. A 1,5 Mbit/s link is shared with TDM into 6 slots. What rate does each circuit have? How long does it
+   take to send a 75 kB file if the circuit takes 1 s to establish?
+4. A video call and a call from a classic landline cross the same ocean. Which of the two has a
+   guaranteed rate? Which makes better use of the silences?
+5. Two regional providers in the same city exchange a lot of traffic. Why does it suit them to connect
+   at an exchange point instead of sending it through their tier-1 provider?

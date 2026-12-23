@@ -1,0 +1,22 @@
+nombre:
+  es: Núcleo de la red
+  en: Network core
+tipo: definicion
+definicion:
+  es: La malla de routers y enlaces que une las redes de acceso entre sí, dentro de cada proveedor y entre proveedores. Los datos lo cruzan con conmutación de paquetes o de circuitos.
+  en: The mesh of routers and links that joins access networks together, within each provider and between providers. Data crosses it with packet or circuit switching.
+ejemplo:
+  es: Un paquete del piso a Lima entra en el núcleo en el router de acceso de su proveedor y sale en el de la familia, tras cruzar varias redes.
+  en: A packet from the flat to Lima enters the core at its provider's edge router and leaves at the family's, after crossing several networks.
+alias:
+  es:
+  - núcleo
+  - centro de la red
+  - red troncal
+  en:
+  - core
+  - backbone
+relacionados:
+- borde-de-la-red
+- conmutacion-de-paquetes
+- conmutacion-de-circuitos

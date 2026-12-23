@@ -1,0 +1,24 @@
+nombre:
+  es: Reenvío
+  en: Forwarding
+tipo: definicion
+definicion:
+  es: 'Lo que hace un router con cada datagrama: buscar su destino en la tabla de reenvío y sacarlo por el enlace que toca. Es local y muy rápido, de nanosegundos.'
+  en: 'What a router does with each datagram: look up its destination in the forwarding table and send it out on the right link. It is local and very fast, in nanoseconds.'
+ejemplo:
+  es: Llega un datagrama para 10.20.5.9; la tabla dice enlace 3, y sale por el 3.
+  en: A datagram for 10.20.5.9 arrives; the table says link 3, and it leaves on link 3.
+alias:
+  es:
+  - reenviar
+  - plano de datos
+  en:
+  - forward
+  - data plane
+relacionados:
+- encaminamiento
+- tabla-de-reenvio
+- plano-de-datos
+errores:
+- es: 'Confundirlo con el encaminamiento: el reenvío aplica la tabla a cada datagrama; el encaminamiento calcula las tablas.'
+  en: 'Mixing it up with routing: forwarding applies the table to each datagram; routing computes the tables.'

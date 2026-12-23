@@ -1,0 +1,25 @@
+nombre:
+  es: Prefijo más largo
+  en: Longest prefix match
+tipo: definicion
+definicion:
+  es: 'La regla con la que se elige fila cuando un destino encaja en varios prefijos de la tabla: gana el que encaja con más bits, el más concreto. El orden de las filas no importa.'
+  en: 'The rule used to pick a row when a destination matches several prefixes in the table: the one matching more bits wins, the most specific. The order of the rows does not matter.'
+ejemplo:
+  es: '10.20.5.9 encaja en 10.0.0.0/8, 10.20.0.0/16 y 10.20.5.0/24: gana /24.'
+  en: '10.20.5.9 matches 10.0.0.0/8, 10.20.0.0/16 and 10.20.5.0/24: /24 wins.'
+alias:
+  es:
+  - coincidencia más larga
+  - longest prefix match
+  en:
+  - longest match
+  - longest prefix
+relacionados:
+- tabla-de-reenvio
+- prefijo
+errores:
+- es: 'Quedarse con la primera fila que encaja: gana la más larga, esté donde esté.'
+  en: 'Taking the first row that matches: the longest wins, wherever it is.'
+- es: 'Elegir la ruta por defecto porque encaja siempre: es la más corta, /0, y solo gana si no encaja otra.'
+  en: 'Choosing the default route because it always matches: it is the shortest, /0, and only wins if nothing else matches.'

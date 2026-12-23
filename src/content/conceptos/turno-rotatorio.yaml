@@ -1,0 +1,23 @@
+nombre:
+  es: Turno rotatorio
+  en: Round robin
+tipo: definicion
+definicion:
+  es: 'Planificación por clases que se turnan: sale uno de una clase, después uno de la siguiente, en círculo. Si a una clase le toca y no tiene nada, se pasa a la siguiente sin esperar.'
+  en: 'Scheduling by classes that take turns: one leaves from one class, then one from the next, in a circle. If it is a class''s turn and it has nothing, the next one goes without waiting.'
+ejemplo:
+  es: 'Con dos clases, V y C, con datos las dos: C, V, C, V…'
+  en: 'With two classes, V and C, both with data: C, V, C, V…'
+alias:
+  es:
+  - round robin
+  - por turnos
+  en:
+  - round robin
+  - taking turns
+relacionados:
+- planificacion-de-colas
+- cola-equitativa-ponderada
+errores:
+- es: 'Pensar que se espera a una clase vacía cuando le toca: se salta y sale la siguiente, para no dejar el enlace parado.'
+  en: 'Thinking it waits for an empty class when its turn comes: it is skipped and the next one goes, so as not to leave the link idle.'

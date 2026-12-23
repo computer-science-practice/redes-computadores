@@ -1,0 +1,27 @@
+nombre:
+  es: Tabla de reenvío
+  en: Forwarding table
+tipo: definicion
+definicion:
+  es: 'La tabla con la que un router decide por qué enlace sale cada datagrama: una fila por prefijo de destino, con su enlace. La fila 0.0.0.0/0 es la ruta por defecto.'
+  en: 'The table a router uses to decide which link each datagram leaves on: one row per destination prefix, with its link. The 0.0.0.0/0 row is the default route.'
+ejemplo:
+  es: 10.0.0.0/8 → enlace 1; 10.20.0.0/16 → enlace 2; 0.0.0.0/0 → enlace 4.
+  en: 10.0.0.0/8 → link 1; 10.20.0.0/16 → link 2; 0.0.0.0/0 → link 4.
+alias:
+  es:
+  - ruta por defecto
+  - 0.0.0.0/0
+  - tabla de encaminamiento
+  en:
+  - default route
+  - 0.0.0.0/0
+  - routing table
+relacionados:
+- prefijo
+- prefijo-mas-largo
+- reenvio
+- encaminamiento
+errores:
+- es: 'Pensar que tiene una fila por dirección: tiene una por prefijo, que agrupa muchas.'
+  en: 'Thinking it has a row per address: it has one per prefix, which groups many.'

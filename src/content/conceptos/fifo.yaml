@@ -1,0 +1,20 @@
+nombre:
+  es: FIFO
+  en: FIFO
+tipo: definicion
+definicion:
+  es: 'Planificación sin clases: los datagramas salen en el orden en que llegaron. Si la cola está llena, el que llega se descarta.'
+  en: 'Scheduling without classes: datagrams leave in the order they arrived. If the queue is full, the one arriving is dropped.'
+ejemplo:
+  es: 'Llegan C1, C2, V1: salen C1, C2, V1.'
+  en: 'C1, C2, V1 arrive: C1, C2, V1 leave.'
+alias:
+  es:
+  - primero en entrar, primero en salir
+  - first in first out
+  en:
+  - first in first out
+  - first come first served
+relacionados:
+- planificacion-de-colas
+- cola-de-prioridad

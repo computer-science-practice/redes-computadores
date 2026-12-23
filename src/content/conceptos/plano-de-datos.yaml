@@ -1,0 +1,17 @@
+nombre:
+  es: Plano de datos
+  en: Data plane
+tipo: definicion
+definicion:
+  es: 'La parte del router que hace el reenvío, datagrama a datagrama: recibe, busca en la tabla y saca por el enlace.'
+  en: 'The part of the router that does the forwarding, datagram by datagram: it receives, looks up the table and sends out on the link.'
+ejemplo:
+  es: Los puertos de entrada, el entramado de conmutación y los puertos de salida son el plano de datos.
+  en: The input ports, the switching fabric and the output ports are the data plane.
+relacionados:
+- plano-de-control
+- reenvio
+- partes-del-router
+errores:
+- es: 'Pensar que el plano de datos calcula los caminos: solo usa la tabla que le da el plano de control.'
+  en: 'Thinking the data plane computes paths: it only uses the table the control plane gives it.'

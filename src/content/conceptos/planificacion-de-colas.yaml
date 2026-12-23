@@ -1,0 +1,27 @@
+nombre:
+  es: Planificación de colas
+  en: Queue scheduling
+tipo: definicion
+definicion:
+  es: La regla con la que un puerto de salida elige el siguiente datagrama que envía, de entre los que esperan. El que se está enviando no se interrumpe. Algunas reglas separan el tráfico en clases.
+  en: The rule an output port uses to choose the next datagram it sends, among those waiting. The one being sent is not interrupted. Some rules split the traffic into classes.
+ejemplo:
+  es: FIFO, cola de prioridad, turno rotatorio y cola equitativa ponderada.
+  en: FIFO, priority queue, round robin and weighted fair queuing.
+alias:
+  es:
+  - planificación
+  - clase de tráfico
+  - scheduling
+  en:
+  - scheduling
+  - traffic class
+relacionados:
+- fifo
+- cola-de-prioridad
+- turno-rotatorio
+- cola-equitativa-ponderada
+- partes-del-router
+errores:
+- es: 'Pensar que un datagrama prioritario interrumpe al que se está enviando: espera a que el enlace quede libre.'
+  en: 'Thinking a priority datagram interrupts the one being sent: it waits until the link is free.'

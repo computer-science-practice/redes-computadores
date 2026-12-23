@@ -1,0 +1,25 @@
+nombre:
+  es: Cola equitativa ponderada
+  en: Weighted fair queuing
+tipo: definicion
+definicion:
+  es: 'Planificación por clases que se turnan con pesos: cada clase con tráfico se lleva una parte del enlace proporcional a su peso. La parte de una clase vacía se reparte entre las demás.'
+  en: 'Scheduling by classes that take turns with weights: each class with traffic gets a share of the link proportional to its weight. An empty class''s share is split among the others.'
+formula: $R_i = R \cdot \dfrac{w_i}{\sum_j w_j}$
+ejemplo:
+  es: '20 Mbit/s con pesos 1 y 3: 5 y 15 Mbit/s; si la primera se calla, la segunda se lleva los 20.'
+  en: '20 Mbit/s with weights 1 and 3: 5 and 15 Mbit/s; if the first goes quiet, the second gets all 20.'
+alias:
+  es:
+  - WFQ
+  - peso
+  - weighted fair queuing
+  en:
+  - WFQ
+  - weight
+relacionados:
+- planificacion-de-colas
+- turno-rotatorio
+errores:
+- es: 'Sumar en el denominador el peso de una clase que no tiene tráfico: solo cuentan las que tienen algo que enviar.'
+  en: 'Adding to the denominator the weight of a class with no traffic: only those with something to send count.'

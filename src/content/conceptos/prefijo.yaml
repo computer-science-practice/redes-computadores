@@ -1,0 +1,27 @@
+nombre:
+  es: Prefijo
+  en: Prefix
+tipo: definicion
+definicion:
+  es: 'Un grupo de direcciones IP que empiezan por los mismos bits. Se escribe con una dirección y, tras una barra, cuántos bits iniciales cuentan: 10.20.0.0/16 son las que empiezan por 10.20.'
+  en: 'A group of IP addresses that start with the same bits. It is written as an address and, after a slash, how many initial bits count: 10.20.0.0/16 is those starting with 10.20.'
+ejemplo:
+  es: 10.20.5.0/24 son las 256 direcciones de 10.20.5.0 a 10.20.5.255; 0.0.0.0/0, todas.
+  en: 10.20.5.0/24 is the 256 addresses from 10.20.5.0 to 10.20.5.255; 0.0.0.0/0, all of them.
+alias:
+  es:
+  - /8
+  - /16
+  - /24
+  - dirección IPv4
+  en:
+  - /8
+  - /16
+  - /24
+  - IPv4 address
+relacionados:
+- tabla-de-reenvio
+- prefijo-mas-largo
+errores:
+- es: 'Pensar que un prefijo más largo abarca más direcciones: es al revés; cuantos más bits cuentan, menos direcciones.'
+  en: 'Thinking a longer prefix covers more addresses: it is the other way round; the more bits count, the fewer addresses.'

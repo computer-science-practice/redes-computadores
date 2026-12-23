@@ -1,0 +1,22 @@
+nombre:
+  es: Modelo de servicio
+  en: Service model
+tipo: definicion
+definicion:
+  es: 'Lo que una red garantiza a quien la usa: entrega, orden, retardo máximo, velocidad mínima. El de IP es de mejor esfuerzo: intenta entregar cada datagrama, pero no garantiza nada de eso.'
+  en: 'What a network guarantees to whoever uses it: delivery, order, maximum delay, minimum rate. IP''s is best effort: it tries to deliver each datagram, but guarantees none of that.'
+ejemplo:
+  es: 'Un router con la cola llena descarta un datagrama: IP no incumple nada, porque no prometía entregarlo.'
+  en: 'A router with a full queue drops a datagram: IP breaks nothing, because it did not promise to deliver it.'
+alias:
+  es:
+  - mejor esfuerzo
+  - best effort
+  en:
+  - best effort
+relacionados:
+- capa-de-red
+- perdida-de-paquetes
+errores:
+- es: 'Pensar que IP garantiza la entrega o el orden: eso, si hace falta, lo añade TCP en los equipos finales.'
+  en: 'Thinking IP guarantees delivery or order: that, if needed, is added by TCP at the end systems.'

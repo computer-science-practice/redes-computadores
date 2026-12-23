@@ -1,0 +1,22 @@
+nombre:
+  es: Cola de prioridad
+  en: Priority queue
+tipo: definicion
+definicion:
+  es: 'Planificación por clases con prioridad: cuando el enlace queda libre, sale el primero de la clase más alta que tenga algo esperando; dentro de una clase, por orden de llegada.'
+  en: 'Scheduling by classes with priority: when the link is free, the first of the highest class with something waiting leaves; within a class, in order of arrival.'
+ejemplo:
+  es: 'Esperan C2 y C3, y llega V1 de una clase más alta: cuando acabe lo que sale, sale V1.'
+  en: 'C2 and C3 are waiting, and V1 of a higher class arrives: when what is leaving finishes, V1 leaves.'
+alias:
+  es:
+  - prioridad
+  en:
+  - priority
+relacionados:
+- planificacion-de-colas
+- fifo
+- turno-rotatorio
+errores:
+- es: 'Pensar que las clases bajas salen de vez en cuando aunque haya tráfico alto: solo salen si las altas están vacías.'
+  en: 'Thinking low classes get out now and then even with high traffic: they only leave if the high ones are empty.'

@@ -1,0 +1,234 @@
+---
+title: 'Tema 5. La capa de red y el router'
+description: Qué hace la capa de red y cómo trabaja un router. Reenvío y encaminamiento, plano de datos y plano de control, el modelo de servicio de IP, las partes de un router, la tabla de reenvío con la regla del prefijo más largo, y cómo se reparten las colas de salida (FIFO, prioridad, turno rotatorio y cola equitativa ponderada).
+sidebar:
+  label: '5. La capa de red y el router'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+El router del proveedor del piso recibe cada segundo cientos de miles de datagramas por varios enlaces.
+Para cada uno tiene que decidir, en millonésimas de segundo, por qué enlace sale. Y cuando el enlace de
+subida del piso va lleno, porque alguien sube una copia de seguridad, hay que decidir qué sale antes: el
+datagrama de la videollamada o el de la copia.
+
+Este tema abre la [[capa-de-red|capa de red]] del tema 4: qué trabajos hace, qué promete IP, cómo es por
+dentro un router y cómo decide por dónde y en qué orden salen los datagramas.
+
+## Reenvío y encaminamiento
+
+La capa de red hace dos trabajos distintos, que a menudo se confunden.
+
+<Explica concepto="reenvio">
+
+El **reenvío** es lo que hace un router con cada datagrama que le llega: mirar su dirección de destino,
+buscarla en su tabla y sacarlo por el enlace de salida que toca. Es un trabajo local, de un solo router,
+y muy rápido: se hace en nanosegundos, en el propio hardware del router.
+
+</Explica>
+
+<Explica concepto="encaminamiento">
+
+El **encaminamiento** es decidir el camino completo que siguen los datagramas de un origen a un destino,
+a través de muchos routers, y con eso rellenar las tablas de todos ellos. Es un trabajo de toda la red,
+que hacen los **algoritmos de encaminamiento**, y más lento: tarda segundos, y solo se repite cuando
+cambia algo, como un enlace que se cae.
+
+</Explica>
+
+El encaminamiento decide de antemano qué hará cada router con cada destino; el reenvío lo aplica a cada
+datagrama, uno a uno. Si se cae un enlace, el reenvío sigue con la tabla que tiene hasta que el
+encaminamiento calcula otra.
+
+<Explica concepto="plano-de-datos">
+
+El **plano de datos** es la parte del router que hace el reenvío: recibe cada datagrama, lo busca en la
+tabla y lo saca por su enlace. Trabaja datagrama a datagrama.
+
+</Explica>
+
+<Explica concepto="plano-de-control">
+
+El **plano de control** es la parte que hace el encaminamiento: calcula los caminos y rellena la tabla
+de reenvío que usa el plano de datos. Hay dos formas de organizarlo:
+
+- **En cada router.** Cada router ejecuta su propio algoritmo de encaminamiento, habla con sus vecinos
+  y calcula su tabla. Es la forma clásica de Internet.
+- **En un controlador.** Un servidor aparte, el controlador, conoce toda la red, calcula las tablas y las
+  instala en los routers, que solo reenvían. Es lo que se llama **redes definidas por software** (SDN,
+  *Software-Defined Networking*), y se usa mucho dentro de los centros de datos.
+
+</Explica>
+
+## Qué promete IP
+
+<Explica concepto="modelo-de-servicio">
+
+El **modelo de servicio** de una red dice qué garantiza a quien la usa: si los datos llegan, en qué
+orden, con qué retardo máximo, con qué velocidad mínima. El de IP es el de **mejor esfuerzo** (*best
+effort*): la red intenta entregar cada datagrama, pero no garantiza nada.
+
+- Un datagrama puede perderse, por ejemplo en una cola llena (tema 3).
+- Puede llegar desordenado o repetido.
+- No hay retardo máximo ni velocidad mínima.
+
+Parece poco, pero tiene ventajas: los routers son más sencillos, cualquier red se puede unir a Internet
+porque se le pide poco, y lo que haga falta se añade en los equipos finales, como hace TCP. Otras redes
+ofrecían más, como velocidad garantizada, pero a cambio de reservar recursos, como la
+[[conmutacion-de-circuitos|conmutación de circuitos]].
+
+</Explica>
+
+## Cómo es un router por dentro
+
+<Explica concepto="partes-del-router">
+
+Un router tiene cuatro partes:
+
+- **Puertos de entrada.** Reciben las tramas de cada enlace, sacan el datagrama y buscan su destino en
+  la tabla de reenvío. La decisión de por dónde sale se toma aquí, al entrar.
+- **Entramado de conmutación.** Lleva cada datagrama del puerto de entrada al de salida que le toca. Puede
+  ser una memoria compartida, un bus o una red de conexiones interna.
+- **Puertos de salida.** Guardan los datagramas en la cola del enlace y los envían cuando les toca, cada
+  uno dentro de una trama nueva (tema 4).
+- **Procesador de encaminamiento.** Es el plano de control: ejecuta el algoritmo de encaminamiento, o habla
+  con el controlador, y rellena la tabla de reenvío de los puertos de entrada.
+
+</Explica>
+
+Las colas están sobre todo en los puertos de salida: si a un enlace le llegan datagramas más deprisa de
+lo que puede enviarlos, esperan ahí. Es el [[retardo-de-cola|retardo de cola]] del tema 3, y cuando la
+cola se llena, la [[perdida-de-paquetes|pérdida de paquetes]]. También puede haber cola a la entrada, si
+el entramado no da abasto.
+
+## La tabla de reenvío
+
+Para buscar destinos hace falta saber algo de las direcciones IP, que el tema 6 ve a fondo.
+
+<Explica concepto="prefijo">
+
+Una dirección IPv4 tiene 32 bits, y se escribe como cuatro números de 0 a 255 separados por puntos, uno
+por cada 8 bits: `10.20.5.9`. Un **prefijo** es un grupo de direcciones que empiezan por los mismos bits.
+Se escribe con una dirección y, tras una barra, cuántos bits iniciales cuentan:
+
+- `10.0.0.0/8`: las direcciones cuyos 8 primeros bits son los de `10`, es decir, las que empiezan por
+  `10.`.
+- `10.20.0.0/16`: las que empiezan por `10.20.`.
+- `10.20.5.0/24`: las que empiezan por `10.20.5.`.
+- `0.0.0.0/0`: ningún bit cuenta, así que son todas.
+
+Cuantos más bits cuentan, más largo es el prefijo y menos direcciones abarca. En este tema los prefijos
+cortan siempre entre dos números (/8, /16, /24); el tema 6 explica los demás.
+
+</Explica>
+
+<Explica concepto="tabla-de-reenvio">
+
+La **tabla de reenvío** de un router dice por qué enlace sale cada destino. No tiene una fila por
+dirección, que serían miles de millones, sino una por prefijo: "todo lo que empiece por esto, por este
+enlace". La fila de `0.0.0.0/0` es la **ruta por defecto**: la que se usa si no encaja ninguna otra.
+
+</Explica>
+
+<Explica concepto="prefijo-mas-largo">
+
+Una dirección puede encajar en varios prefijos a la vez: `10.20.5.9` está en `10.0.0.0/8`, en
+`10.20.0.0/16` y en `10.20.5.0/24`. La regla del **prefijo más largo** dice que gana la fila cuyo prefijo
+encaja con más bits, porque es la más concreta. Así una tabla puede decir "lo de `10.` va por el enlace
+1, salvo lo de `10.20.`, que va por el 2".
+
+</Explica>
+
+**Ejemplo.** El router del proveedor tiene esta tabla:
+
+| Prefijo | Enlace |
+|---|---|
+| `10.0.0.0/8` | 1 |
+| `10.20.0.0/16` | 2 |
+| `10.20.5.0/24` | 3 |
+| `0.0.0.0/0` | 4 |
+
+- `10.20.5.9` encaja en las cuatro filas; la más larga es `/24`: sale por el enlace 3.
+- `10.20.7.1` encaja en `/8`, `/16` y `/0`, no en `10.20.5.0/24`: sale por el 2.
+- `10.99.0.1` encaja en `/8` y `/0`: sale por el 1.
+- `192.0.2.1` solo encaja en la ruta por defecto: sale por el 4.
+
+El orden de las filas no importa: gana la más larga, esté donde esté.
+
+## Quién sale antes
+
+Cuando en la cola de un enlace esperan varios datagramas, el router tiene que elegir cuál envía cuando
+el enlace queda libre. Esa elección es la **planificación** de la cola.
+
+<Explica concepto="planificacion-de-colas">
+
+La **planificación de colas** es la regla con la que el puerto de salida elige el siguiente datagrama que
+envía, de entre los que esperan. El que se está enviando no se interrumpe: la regla solo decide cuando
+el enlace queda libre. Algunas reglas separan los datagramas en **clases**, por ejemplo por el tipo de
+tráfico, y cada clase tiene su cola.
+
+</Explica>
+
+<Explica concepto="fifo">
+
+En **FIFO** (*First In, First Out*), los datagramas salen en el orden en que llegaron, sin clases. Es la
+regla más sencilla. Si la cola está llena, el que llega se descarta.
+
+</Explica>
+
+<Explica concepto="cola-de-prioridad">
+
+En una **cola de prioridad**, cada clase tiene una prioridad y, cuando el enlace queda libre, sale el
+primero de la clase más alta que tenga algo esperando; dentro de una clase, por orden de llegada. Las
+clases bajas solo salen si las altas están vacías, así que, con mucho tráfico alto, las bajas pueden
+esperar mucho.
+
+</Explica>
+
+<Explica concepto="turno-rotatorio">
+
+En el **turno rotatorio** (*round robin*), las clases se turnan: sale uno de una clase, después uno de la
+siguiente, y así en círculo. Si a una clase le toca y no tiene nada, se pasa a la siguiente sin esperar.
+Si los datagramas miden lo mismo, cada clase con tráfico se lleva una parte igual del enlace.
+
+</Explica>
+
+<Explica concepto="cola-equitativa-ponderada">
+
+En la **cola equitativa ponderada** (WFQ, *Weighted Fair Queuing*), las clases también se turnan, pero
+cada una tiene un **peso**, y se lleva una parte del enlace proporcional a él. Si el enlace va a R bit/s
+y la clase i tiene peso wᵢ, cuando todas tienen tráfico se lleva **R · wᵢ / (suma de los pesos)**. Si
+alguna está vacía, su parte se reparte entre las demás, en la misma proporción.
+
+</Explica>
+
+**Ejemplo.** Por el enlace de subida del piso salen dos clases: la videollamada (V) y una copia de
+seguridad (C). Enviar un datagrama cuesta 1 ms. En el instante 0 esperan C1, C2 y C3; V1 llega a los 0,5
+ms, y V2, a los 1,5 ms.
+
+| Regla | Orden de salida |
+|---|---|
+| FIFO | C1, C2, C3, V1, V2 |
+| Prioridad (V más alta) | C1, V1, V2, C2, C3 |
+| Turno rotatorio | C1, V1, C2, V2, C3 |
+
+- En FIFO, V1 llegó después que C3, así que sale después.
+- Con prioridad, C1 sale primero porque en el instante 0 no hay nada de V. En el 1 ms ya espera V1, que
+  pasa delante; en el 2 ms ya ha llegado V2, que también pasa.
+- En el turno rotatorio, a C1 le sigue V1, después C2, después V2 y al final C3.
+
+Con WFQ y pesos 1 para la videollamada y 3 para la copia, en un enlace de 20 Mbit/s la copia se lleva 20
+· 3 / 4 = 15 Mbit/s y la videollamada 20 · 1 / 4 = 5 Mbit/s mientras las dos tienen datos. Si la
+videollamada se corta, la copia se lleva los 20.
+
+## Para practicar
+
+1. ¿Cuál de los dos trabajos de la capa de red se hace en nanosegundos y cuál tarda segundos? ¿Qué plano
+   hace cada uno?
+2. Con la tabla del ejemplo, ¿por qué enlace sale `10.20.50.1`? ¿Y `11.20.5.9`?
+3. Un router recibe un datagrama y lo pierde porque su cola está llena. ¿Incumple el modelo de servicio
+   de IP?
+4. En el ejemplo de las colas, ¿qué orden saldría con prioridad si la copia fuera la clase más alta?
+5. Un enlace de 100 Mbit/s usa WFQ con tres clases de pesos 1, 2 y 2. ¿Qué parte se lleva cada una si
+   las tres tienen tráfico? ¿Y si la de peso 1 se queda sin nada?

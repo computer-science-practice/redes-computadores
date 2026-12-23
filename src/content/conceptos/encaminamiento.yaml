@@ -1,0 +1,25 @@
+nombre:
+  es: Encaminamiento
+  en: Routing
+tipo: definicion
+definicion:
+  es: Decidir los caminos que siguen los datagramas por la red, de un origen a un destino, y con eso rellenar las tablas de reenvío. Lo hacen los algoritmos de encaminamiento; es de toda la red y tarda segundos.
+  en: Deciding the paths datagrams follow across the network, from a source to a destination, and filling in the forwarding tables with them. Routing algorithms do it; it is network-wide and takes seconds.
+ejemplo:
+  es: 'Se cae un enlace del núcleo: el encaminamiento calcula otros caminos y cambia las tablas de los routers.'
+  en: 'A core link goes down: routing computes other paths and changes the routers'' tables.'
+alias:
+  es:
+  - encaminar
+  - algoritmo de encaminamiento
+  - routing
+  en:
+  - route
+  - routing algorithm
+relacionados:
+- reenvio
+- plano-de-control
+- tabla-de-reenvio
+errores:
+- es: 'Pensar que se calcula para cada datagrama: se calcula de antemano y solo se repite cuando cambia la red.'
+  en: 'Thinking it is computed for each datagram: it is computed in advance and only repeated when the network changes.'

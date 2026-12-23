@@ -1,0 +1,28 @@
+nombre:
+  es: Partes de un router
+  en: Parts of a router
+tipo: definicion
+definicion:
+  es: Puertos de entrada (reciben y buscan el destino en la tabla), entramado de conmutación (lleva cada datagrama al puerto de salida), puertos de salida (con la cola del enlace) y procesador de encaminamiento (el plano de control).
+  en: Input ports (they receive and look up the destination in the table), switching fabric (it takes each datagram to the output port), output ports (with the link queue) and routing processor (the control plane).
+ejemplo:
+  es: Si al enlace 2 le llegan datagramas de cuatro entradas a la vez, esperan en la cola del puerto de salida 2.
+  en: If datagrams from four inputs reach link 2 at once, they wait in output port 2's queue.
+alias:
+  es:
+  - puerto de entrada
+  - puerto de salida
+  - entramado de conmutación
+  - procesador de encaminamiento
+  en:
+  - input port
+  - output port
+  - switching fabric
+  - routing processor
+relacionados:
+- plano-de-datos
+- plano-de-control
+- retardo-de-cola
+errores:
+- es: 'Pensar que la decisión de salida se toma en el puerto de salida: se toma en el de entrada, al buscar en la tabla.'
+  en: 'Thinking the output decision is made at the output port: it is made at the input port, when looking up the table.'

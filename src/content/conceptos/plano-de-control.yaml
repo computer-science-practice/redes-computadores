@@ -1,0 +1,25 @@
+nombre:
+  es: Plano de control
+  en: Control plane
+tipo: definicion
+definicion:
+  es: La parte que hace el encaminamiento y rellena las tablas de reenvío. Puede estar en cada router, que habla con sus vecinos, o en un controlador aparte que instala las tablas en los routers (redes definidas por software, SDN).
+  en: The part that does routing and fills in the forwarding tables. It can be in each router, which talks to its neighbours, or in a separate controller that installs the tables in the routers (software-defined networking, SDN).
+ejemplo:
+  es: En un centro de datos con SDN, un controlador calcula las tablas de todos los switches y se las envía.
+  en: In a data centre with SDN, a controller computes every switch's table and sends it to them.
+alias:
+  es:
+  - SDN
+  - redes definidas por software
+  - controlador
+  en:
+  - SDN
+  - software-defined networking
+  - controller
+relacionados:
+- plano-de-datos
+- encaminamiento
+errores:
+- es: 'Pensar que con SDN el controlador reenvía los datagramas: los reenvían los routers; el controlador solo les da las tablas.'
+  en: 'Thinking that with SDN the controller forwards the datagrams: the routers forward them; the controller only gives them the tables.'

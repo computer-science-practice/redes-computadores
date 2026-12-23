@@ -1,0 +1,229 @@
+---
+title: 'Topic 5. The network layer and the router'
+description: What the network layer does and how a router works. Forwarding and routing, data plane and control plane, IP's service model, the parts of a router, the forwarding table with the longest prefix rule, and how output queues are shared (FIFO, priority, round robin and weighted fair queuing).
+sidebar:
+  label: '5. The network layer and the router'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+The flat's provider's router receives hundreds of thousands of datagrams every second over several
+links. For each one it has to decide, in millionths of a second, which link it leaves on. And when the
+flat's upload link is full, because someone is uploading a backup, someone has to decide what goes
+first: the video call's datagram or the backup's.
+
+This topic opens up the [[capa-de-red|network layer]] from topic 4: what jobs it does, what IP promises,
+what a router looks like inside and how it decides where and in what order datagrams leave.
+
+## Forwarding and routing
+
+The network layer does two different jobs, which are often confused.
+
+<Explica concepto="reenvio">
+
+**Forwarding** is what a router does with each datagram that reaches it: look at its destination
+address, look it up in its table and send it out on the right outgoing link. It is a local job, of a
+single router, and very fast: it is done in nanoseconds, in the router's own hardware.
+
+</Explica>
+
+<Explica concepto="encaminamiento">
+
+**Routing** is deciding the complete path datagrams follow from a source to a destination, through many
+routers, and filling in all their tables with it. It is a network-wide job, done by **routing
+algorithms**, and slower: it takes seconds, and is only repeated when something changes, such as a link
+going down.
+
+</Explica>
+
+Routing decides in advance what each router will do with each destination; forwarding applies it to
+each datagram, one by one. If a link goes down, forwarding carries on with the table it has until routing
+computes another.
+
+<Explica concepto="plano-de-datos">
+
+The **data plane** is the part of the router that does the forwarding: it receives each datagram, looks
+it up in the table and sends it out on its link. It works datagram by datagram.
+
+</Explica>
+
+<Explica concepto="plano-de-control">
+
+The **control plane** is the part that does the routing: it computes the paths and fills in the
+forwarding table the data plane uses. There are two ways of organising it:
+
+- **In each router.** Each router runs its own routing algorithm, talks to its neighbours and computes
+  its table. It is the classic way on the Internet.
+- **In a controller.** A separate server, the controller, knows the whole network, computes the tables
+  and installs them in the routers, which only forward. This is called **software-defined networking**
+  (SDN), and it is widely used inside data centres.
+
+</Explica>
+
+## What IP promises
+
+<Explica concepto="modelo-de-servicio">
+
+A network's **service model** says what it guarantees to whoever uses it: whether data arrives, in what
+order, with what maximum delay, with what minimum rate. IP's is **best effort**: the network tries to
+deliver each datagram, but guarantees nothing.
+
+- A datagram may be lost, for example in a full queue (topic 3).
+- It may arrive out of order or duplicated.
+- There is no maximum delay and no minimum rate.
+
+It seems little, but it has advantages: routers are simpler, any network can join the Internet because
+little is asked of it, and whatever is needed is added at the end systems, as TCP does. Other networks
+offered more, such as a guaranteed rate, but in exchange for reserving resources, like
+[[conmutacion-de-circuitos|circuit switching]].
+
+</Explica>
+
+## What a router looks like inside
+
+<Explica concepto="partes-del-router">
+
+A router has four parts:
+
+- **Input ports.** They receive the frames from each link, take out the datagram and look up its
+  destination in the forwarding table. The decision about where it leaves is made here, on the way in.
+- **Switching fabric.** It takes each datagram from the input port to the output port it needs. It can
+  be a shared memory, a bus or an internal interconnection network.
+- **Output ports.** They keep the datagrams in the link's queue and send them when their turn comes, each
+  inside a new frame (topic 4).
+- **Routing processor.** It is the control plane: it runs the routing algorithm, or talks to the
+  controller, and fills in the input ports' forwarding table.
+
+</Explica>
+
+Queues are mostly at the output ports: if datagrams reach a link faster than it can send them, they wait
+there. It is the [[retardo-de-cola|queuing delay]] of topic 3, and when the queue fills up, [[perdida-de-paquetes|packet loss]]. There can also be a queue at the input, if the fabric
+cannot keep up.
+
+## The forwarding table
+
+Looking up destinations requires knowing something about IP addresses, which topic 6 covers in depth.
+
+<Explica concepto="prefijo">
+
+An IPv4 address has 32 bits, and is written as four numbers from 0 to 255 separated by dots, one for
+each 8 bits: `10.20.5.9`. A **prefix** is a group of addresses that start with the same bits. It is
+written as an address and, after a slash, how many initial bits count:
+
+- `10.0.0.0/8`: the addresses whose first 8 bits are those of `10`, that is, those starting with `10.`.
+- `10.20.0.0/16`: those starting with `10.20.`.
+- `10.20.5.0/24`: those starting with `10.20.5.`.
+- `0.0.0.0/0`: no bit counts, so it is all of them.
+
+The more bits count, the longer the prefix and the fewer addresses it covers. In this topic prefixes
+always cut between two numbers (/8, /16, /24); topic 6 explains the rest.
+
+</Explica>
+
+<Explica concepto="tabla-de-reenvio">
+
+A router's **forwarding table** says which link each destination leaves on. It does not have a row per
+address, which would be billions, but one per prefix: "everything starting with this, on this link".
+The `0.0.0.0/0` row is the **default route**: the one used if no other matches.
+
+</Explica>
+
+<Explica concepto="prefijo-mas-largo">
+
+An address can match several prefixes at once: `10.20.5.9` is in `10.0.0.0/8`, in `10.20.0.0/16` and in
+`10.20.5.0/24`. The **longest prefix** rule says the row whose prefix matches with more bits wins,
+because it is the most specific. That way a table can say "what starts with `10.` goes on link 1, except
+what starts with `10.20.`, which goes on link 2".
+
+</Explica>
+
+**Example.** The provider's router has this table:
+
+| Prefix | Link |
+|---|---|
+| `10.0.0.0/8` | 1 |
+| `10.20.0.0/16` | 2 |
+| `10.20.5.0/24` | 3 |
+| `0.0.0.0/0` | 4 |
+
+- `10.20.5.9` matches all four rows; the longest is `/24`: it leaves on link 3.
+- `10.20.7.1` matches `/8`, `/16` and `/0`, not `10.20.5.0/24`: it leaves on link 2.
+- `10.99.0.1` matches `/8` and `/0`: it leaves on link 1.
+- `192.0.2.1` only matches the default route: it leaves on link 4.
+
+The order of the rows does not matter: the longest wins, wherever it is.
+
+## Who goes first
+
+When several datagrams are waiting in a link's queue, the router has to choose which one it sends when
+the link becomes free. That choice is the queue's **scheduling**.
+
+<Explica concepto="planificacion-de-colas">
+
+**Queue scheduling** is the rule the output port uses to choose the next datagram it sends, among those
+waiting. The one being sent is not interrupted: the rule only decides when the link becomes free. Some
+rules split datagrams into **classes**, for example by type of traffic, and each class has its own
+queue.
+
+</Explica>
+
+<Explica concepto="fifo">
+
+In **FIFO** (*First In, First Out*), datagrams leave in the order they arrived, with no classes. It is the
+simplest rule. If the queue is full, the one arriving is dropped.
+
+</Explica>
+
+<Explica concepto="cola-de-prioridad">
+
+In a **priority queue**, each class has a priority and, when the link becomes free, the first datagram of
+the highest class with something waiting leaves; within a class, in order of arrival. Low classes only
+leave if the high ones are empty, so, with a lot of high traffic, low ones may wait a long time.
+
+</Explica>
+
+<Explica concepto="turno-rotatorio">
+
+In **round robin**, classes take turns: one leaves from one class, then one from the next, and so on in
+a circle. If it is a class's turn and it has nothing, the next one goes without waiting. If datagrams
+are the same size, each class with traffic gets an equal share of the link.
+
+</Explica>
+
+<Explica concepto="cola-equitativa-ponderada">
+
+In **weighted fair queuing** (WFQ), classes also take turns, but each one has a **weight**, and gets a
+share of the link proportional to it. If the link runs at R bit/s and class i has weight wᵢ, when they
+all have traffic it gets **R · wᵢ / (sum of the weights)**. If one is empty, its share is split among the
+others, in the same proportion.
+
+</Explica>
+
+**Example.** Two classes leave over the flat's upload link: the video call (V) and a backup (C). Sending
+a datagram takes 1 ms. At time 0, C1, C2 and C3 are waiting; V1 arrives at 0,5 ms, and V2 at 1,5 ms.
+
+| Rule | Order of departure |
+|---|---|
+| FIFO | C1, C2, C3, V1, V2 |
+| Priority (V higher) | C1, V1, V2, C2, C3 |
+| Round robin | C1, V1, C2, V2, C3 |
+
+- In FIFO, V1 arrived after C3, so it leaves after it.
+- With priority, C1 leaves first because at time 0 there is nothing from V. At 1 ms V1 is already
+  waiting, and goes ahead; at 2 ms V2 has already arrived, and goes ahead too.
+- In round robin, C1 is followed by V1, then C2, then V2 and finally C3.
+
+With WFQ and weights 1 for the video call and 3 for the backup, on a 20 Mbit/s link the backup gets 20 ·
+3 / 4 = 15 Mbit/s and the video call 20 · 1 / 4 = 5 Mbit/s while both have data. If the video call is cut
+off, the backup gets all 20.
+
+## Practice
+
+1. Which of the network layer's two jobs is done in nanoseconds and which takes seconds? Which plane does
+   each one?
+2. With the example's table, which link does `10.20.50.1` leave on? And `11.20.5.9`?
+3. A router receives a datagram and loses it because its queue is full. Does it break IP's service model?
+4. In the queues example, what order would come out with priority if the backup were the highest class?
+5. A 100 Mbit/s link uses WFQ with three classes of weights 1, 2 and 2. What share does each one get if
+   all three have traffic? And if the weight-1 one runs out?

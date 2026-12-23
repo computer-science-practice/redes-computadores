@@ -41,7 +41,7 @@ orden.
 
 ### Red y transporte
 
-5. La capa de red y el router
+5. [La capa de red y el router](temario/tema-5/) · [resumen](resumen/tema-5/)
 6. Direcciones IPv4
 7. NAT e IPv6
 8. La capa de transporte: UDP y TCP

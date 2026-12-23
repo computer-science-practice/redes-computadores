@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- partes-del-router
+enunciado:
+  es: ¿En qué parte del router se busca el destino de un datagrama en la tabla de reenvío?
+  en: In which part of the router is a datagram's destination looked up in the forwarding table?
+opciones:
+- texto:
+    es: En el entramado de conmutación
+    en: In the switching fabric
+  porque:
+    es: El entramado lleva el datagrama; no decide adónde.
+    en: The fabric carries the datagram; it does not decide where.
+- texto:
+    es: En el procesador de encaminamiento, para cada datagrama
+    en: In the routing processor, for each datagram
+  porque:
+    es: Ese calcula la tabla, no la consulta por cada datagrama.
+    en: That one computes the table, it does not look it up for each datagram.
+- texto:
+    es: En el puerto de entrada
+    en: At the input port
+  correcta: true
+  porque:
+    es: La decisión se toma al entrar.
+    en: The decision is made on the way in.
+- texto:
+    es: En el puerto de salida
+    en: At the output port
+  porque:
+    es: Para llegar ahí ya hay que saber cuál es.
+    en: To get there you already need to know which one.
+pistas:
+- es: Antes de cruzar el router hay que saber adónde va.
+  en: Before crossing the router you need to know where it goes.
+explicacion:
+  es: Entre las [[partes-del-router|partes del router]], los puertos de entrada buscan el destino en la
+    tabla; el entramado lleva el datagrama al puerto de salida que toca.
+  en: Among the [[partes-del-router|parts of the router]], the input ports look up the destination in
+    the table; the fabric takes the datagram to the right output port.

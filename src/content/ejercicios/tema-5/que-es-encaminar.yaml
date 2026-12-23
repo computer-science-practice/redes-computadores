@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- encaminamiento
+enunciado:
+  es: ¿Qué es el encaminamiento?
+  en: What is routing?
+opciones:
+- texto:
+    es: Elegir qué datagrama de la cola sale cuando el enlace queda libre
+    en: Choosing which datagram in the queue leaves when the link is free
+  porque:
+    es: Eso es la planificación de la cola.
+    en: That is queue scheduling.
+- texto:
+    es: Poner a cada datagrama la cabecera con las direcciones IP
+    en: Putting the header with the IP addresses on each datagram
+  porque:
+    es: Eso lo hace el equipo de origen, al encapsular.
+    en: The source does that, when encapsulating.
+- texto:
+    es: Sacar cada datagrama por el enlace que dice la tabla del router
+    en: Sending each datagram out on the link the router's table says
+  porque:
+    es: Eso es el reenvío.
+    en: That is forwarding.
+- texto:
+    es: Calcular los caminos por la red y rellenar con ellos las tablas de reenvío
+    en: Computing the paths across the network and filling in the forwarding tables with them
+  correcta: true
+  porque:
+    es: Lo hacen los algoritmos de encaminamiento.
+    en: Routing algorithms do it.
+pistas:
+- es: Es un trabajo de toda la red.
+  en: It is a network-wide job.
+explicacion:
+  es: El [[encaminamiento|encaminamiento]] decide los caminos y rellena las tablas; después, el reenvío
+    las aplica.
+  en: '[[encaminamiento|Routing]] decides the paths and fills in the tables; then forwarding applies them.'

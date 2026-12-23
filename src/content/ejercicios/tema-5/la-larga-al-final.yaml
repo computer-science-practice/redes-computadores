@@ -1,0 +1,70 @@
+tipo: test
+dificultad: alta
+conceptos:
+- prefijo-mas-largo
+- tabla-de-reenvio
+enunciado:
+  es: 'En esta tabla de reenvío, la fila más concreta está al final. ¿Por qué enlace sale un datagrama
+    para `192.168.40.17`?
+
+    | Prefijo | Enlace |
+
+    |---|---|
+
+    | `192.168.0.0/16` | 1 |
+
+    | `0.0.0.0/0` | 2 |
+
+    | `172.16.0.0/16` | 3 |
+
+    | `192.168.40.0/24` | 4 |'
+  en: 'In this forwarding table, the most specific row is at the end. Which link does a datagram for `192.168.40.17`
+    leave on?
+
+    | Prefix | Link |
+
+    |---|---|
+
+    | `192.168.0.0/16` | 1 |
+
+    | `0.0.0.0/0` | 2 |
+
+    | `172.16.0.0/16` | 3 |
+
+    | `192.168.40.0/24` | 4 |'
+opciones:
+- texto:
+    es: Por el 1
+    en: On link 1
+  porque:
+    es: '`192.168.0.0/16` encaja, pero con 16 bits; `192.168.40.0/24` encaja con más.'
+    en: '`192.168.0.0/16` matches, but with 16 bits; `192.168.40.0/24` matches with more.'
+- texto:
+    es: Por el 3
+    en: On link 3
+  porque:
+    es: '`192.168.40.17` no empieza como `172.16.0.0/16`.'
+    en: '`192.168.40.17` does not start like `172.16.0.0/16`.'
+- texto:
+    es: Por el 2
+    en: On link 2
+  porque:
+    es: '`0.0.0.0/0` encaja, pero con 0 bits; `192.168.40.0/24` encaja con más.'
+    en: '`0.0.0.0/0` matches, but with 0 bits; `192.168.40.0/24` matches with more.'
+- texto:
+    es: Por el 4
+    en: On link 4
+  correcta: true
+  porque:
+    es: '`192.168.40.0/24` es el prefijo más largo de los que encajan.'
+    en: '`192.168.40.0/24` is the longest of the matching prefixes.'
+pistas:
+- es: ¿Importa el orden de las filas?
+  en: Does the order of the rows matter?
+explicacion:
+  es: 'Encajan `192.168.0.0/16`, `0.0.0.0/0` y `192.168.40.0/24`. No gana la primera que encaja, sino
+    la más larga, esté donde esté: `/24`, el enlace 4. Es la regla del [[prefijo-mas-largo|prefijo más
+    largo]] en la [[tabla-de-reenvio|tabla de reenvío]].'
+  en: '`192.168.0.0/16`, `0.0.0.0/0` and `192.168.40.0/24` match. It is not the first match that wins,
+    but the longest, wherever it is: `/24`, link 4. It is the [[prefijo-mas-largo|longest prefix]] rule
+    in the [[tabla-de-reenvio|forwarding table]].'

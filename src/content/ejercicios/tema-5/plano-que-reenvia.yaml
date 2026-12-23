@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- plano-de-datos
+enunciado:
+  es: ¿Qué parte de un router hace el reenvío, datagrama a datagrama?
+  en: Which part of a router does the forwarding, datagram by datagram?
+opciones:
+- texto:
+    es: La capa de transporte del router
+    en: The router's transport layer
+  porque:
+    es: Un router no tiene capa de transporte.
+    en: A router has no transport layer.
+- texto:
+    es: El plano de control
+    en: The control plane
+  porque:
+    es: Calcula las tablas; no reenvía.
+    en: It computes the tables; it does not forward.
+- texto:
+    es: El controlador de SDN
+    en: The SDN controller
+  porque:
+    es: Instala las tablas en los routers; no reenvía.
+    en: It installs the tables in the routers; it does not forward.
+- texto:
+    es: El plano de datos
+    en: The data plane
+  correcta: true
+  porque:
+    es: Recibe, busca en la tabla y saca por el enlace.
+    en: It receives, looks up the table and sends out on the link.
+pistas:
+- es: Trabaja con cada datagrama, muy deprisa.
+  en: It works with each datagram, very fast.
+explicacion:
+  es: El [[plano-de-datos|plano de datos]] hace el reenvío con la tabla que le da el plano de control.
+  en: The [[plano-de-datos|data plane]] does the forwarding with the table the control plane gives it.

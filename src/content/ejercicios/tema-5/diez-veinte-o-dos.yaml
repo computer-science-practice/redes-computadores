@@ -1,0 +1,68 @@
+tipo: test
+dificultad: alta
+conceptos:
+- prefijo-mas-largo
+- prefijo
+enunciado:
+  es: 'Un router tiene esta tabla de reenvío. ¿Por qué enlace sale un datagrama para `10.2.50.7`?
+
+    | Prefijo | Enlace |
+
+    |---|---|
+
+    | `10.0.0.0/8` | 1 |
+
+    | `10.20.0.0/16` | 2 |
+
+    | `10.2.0.0/16` | 3 |
+
+    | `0.0.0.0/0` | 4 |'
+  en: 'A router has this forwarding table. Which link does a datagram for `10.2.50.7` leave on?
+
+    | Prefix | Link |
+
+    |---|---|
+
+    | `10.0.0.0/8` | 1 |
+
+    | `10.20.0.0/16` | 2 |
+
+    | `10.2.0.0/16` | 3 |
+
+    | `0.0.0.0/0` | 4 |'
+opciones:
+- texto:
+    es: Por el 1
+    en: On link 1
+  porque:
+    es: '`10.0.0.0/8` encaja, pero con 8 bits; `10.2.0.0/16` encaja con más.'
+    en: '`10.0.0.0/8` matches, but with 8 bits; `10.2.0.0/16` matches with more.'
+- texto:
+    es: Por el 3
+    en: On link 3
+  correcta: true
+  porque:
+    es: '`10.2.0.0/16` es el prefijo más largo de los que encajan.'
+    en: '`10.2.0.0/16` is the longest of the matching prefixes.'
+- texto:
+    es: Por el 4
+    en: On link 4
+  porque:
+    es: '`0.0.0.0/0` encaja, pero con 0 bits; `10.2.0.0/16` encaja con más.'
+    en: '`0.0.0.0/0` matches, but with 0 bits; `10.2.0.0/16` matches with more.'
+- texto:
+    es: Por el 2
+    en: On link 2
+  porque:
+    es: '`10.2.50.7` no empieza como `10.20.0.0/16`.'
+    en: '`10.2.50.7` does not start like `10.20.0.0/16`.'
+pistas:
+- es: 'Compara número a número, no letra a letra: ¿es el segundo número 20 o 2?'
+  en: 'Compare number by number, not character by character: is the second number 20 or 2?'
+explicacion:
+  es: 'El segundo número de `10.2.50.7` es 2, no 20: no encaja en `10.20.0.0/16`, aunque lo parezca al
+    leerlo deprisa. Encaja en `10.0.0.0/8`, `10.2.0.0/16` y `/0`; por el [[prefijo-mas-largo|prefijo más
+    largo]], sale por el 3. Cada número de la dirección son 8 bits del [[prefijo|prefijo]].'
+  en: 'The second number of `10.2.50.7` is 2, not 20: it does not match `10.20.0.0/16`, even if it looks
+    like it at a glance. It matches `10.0.0.0/8`, `10.2.0.0/16` and `/0`; by the [[prefijo-mas-largo|longest
+    prefix]], it leaves on link 3. Each number of the address is 8 bits of the [[prefijo|prefix]].'

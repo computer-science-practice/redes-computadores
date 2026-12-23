@@ -1,0 +1,48 @@
+tipo: test
+dificultad: alta
+conceptos:
+- turno-rotatorio
+- planificacion-de-colas
+enunciado:
+  es: Un enlace usa turno rotatorio con tres clases, en el orden V, J, C. Enviar un datagrama cuesta 1
+    ms. En el instante 0 esperan V1 y V2 (clase V), J1 (clase J) y C1, C2 y C3 (clase C); J2 llega a los
+    4,5 ms. ¿En qué orden salen?
+  en: A link uses round robin with three classes, in the order V, J, C. Sending a datagram takes 1 ms.
+    At time 0, V1 and V2 (class V), J1 (class J) and C1, C2 and C3 (class C) are waiting; J2 arrives at
+    4,5 ms. In what order do they leave?
+opciones:
+- texto:
+    es: V1, V2, J1, J2, C1, C2, C3
+    en: V1, V2, J1, J2, C1, C2, C3
+  porque:
+    es: Eso es prioridad, no turnos.
+    en: That is priority, not turns.
+- texto:
+    es: V1, J1, C1, V2, J2, C2, C3
+    en: V1, J1, C1, V2, J2, C2, C3
+  porque:
+    es: 'A los 4 ms le toca a J, pero J2 aún no ha llegado: se salta a C.'
+    en: 'At 4 ms it is J''s turn, but J2 has not arrived yet: C goes instead.'
+- texto:
+    es: V1, J1, C1, V2, C2, C3, J2
+    en: V1, J1, C1, V2, C2, C3, J2
+  porque:
+    es: A los 5 ms, J2 ya ha llegado, y tras C le toca a V, que está vacía, y después a J.
+    en: At 5 ms J2 has already arrived, and after C it is V's turn, which is empty, and then J's.
+- texto:
+    es: V1, J1, C1, V2, C2, J2, C3
+    en: V1, J1, C1, V2, C2, J2, C3
+  correcta: true
+  porque:
+    es: Turnos V, J, C; las clases vacías se saltan.
+    en: Turns V, J, C; empty classes are skipped.
+pistas:
+- es: A los 3 ms sale V2; a los 4 ms le toca a J. ¿Ha llegado J2?
+  en: At 3 ms V2 leaves; at 4 ms it is J's turn. Has J2 arrived?
+explicacion:
+  es: 'Turnos: V1 (0 ms), J1 (1), C1 (2), V2 (3). A los 4 ms le toca a J, que está vacía: sale C2. A los
+    5 ms le toca a V, vacía, y después a J, donde ya está J2. Queda C3. En el [[turno-rotatorio|turno
+    rotatorio]], la [[planificacion-de-colas|planificación]] salta las clases vacías sin esperar.'
+  en: 'Turns: V1 (0 ms), J1 (1), C1 (2), V2 (3). At 4 ms it is J''s turn, which is empty: C2 leaves. At
+    5 ms it is V''s turn, empty, and then J''s, where J2 already is. C3 remains. In [[turno-rotatorio|round
+    robin]], [[planificacion-de-colas|scheduling]] skips empty classes without waiting.'

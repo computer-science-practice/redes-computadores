@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- cola-equitativa-ponderada
+enunciado:
+  es: 'El enlace de subida del piso, de 40 Mbit/s, usa cola equitativa ponderada: peso 1 para la copia
+    de seguridad y 3 para la videollamada, y las dos envían sin parar. ¿Cuántos segundos tarda en subir
+    una copia de 5 MB?'
+  en: 'The flat''s 40 Mbit/s upload link uses weighted fair queuing: weight 1 for the backup and 3 for
+    the video call, and both send non-stop. How many seconds does it take to upload a 5 MB backup?'
+respuestas:
+  es:
+  - '4'
+  - 4 s
+  - 4 segundos
+  en:
+  - '4'
+  - 4 s
+  - 4 seconds
+pistas:
+- es: Primero, la parte del enlace que se lleva la copia.
+  en: First, the share of the link the backup gets.
+explicacion:
+  es: 'La copia se lleva 40 · 1 / 4 = 10 Mbit/s. 5 MB son 40 Mbit: 40 / 10 = 4 s. Si la videollamada se
+    cortara, la [[cola-equitativa-ponderada|cola equitativa ponderada]] le daría a la copia los 40 Mbit/s
+    y tardaría 1 s.'
+  en: 'The backup gets 40 · 1 / 4 = 10 Mbit/s. 5 MB is 40 Mbit: 40 / 10 = 4 s. If the video call were
+    cut off, [[cola-equitativa-ponderada|weighted fair queuing]] would give the backup all 40 Mbit/s and
+    it would take 1 s.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fifo
+enunciado:
+  es: A la cola FIFO de un enlace llegan, por este orden, A, B y C. ¿En qué orden salen?
+  en: A, B and C arrive, in this order, at a link's FIFO queue. In what order do they leave?
+opciones:
+- texto:
+    es: B, A, C
+    en: B, A, C
+  porque:
+    es: No hay razón para adelantar a B.
+    en: There is no reason for B to go ahead.
+- texto:
+    es: Depende de la clase de cada uno
+    en: It depends on each one's class
+  porque:
+    es: FIFO no tiene clases.
+    en: FIFO has no classes.
+- texto:
+    es: C, B, A
+    en: C, B, A
+  porque:
+    es: Eso sería el último en llegar, el primero en salir.
+    en: That would be last in, first out.
+- texto:
+    es: A, B, C
+    en: A, B, C
+  correcta: true
+  porque:
+    es: En el orden en que llegaron.
+    en: In the order they arrived.
+pistas:
+- es: First In, First Out.
+  en: First In, First Out.
+explicacion:
+  es: Con [[fifo|FIFO]], el primero en llegar es el primero en salir.
+  en: With [[fifo|FIFO]], the first to arrive is the first to leave.

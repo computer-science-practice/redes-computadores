@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- modelo-de-servicio
+enunciado:
+  es: ¿Verdadero o falso? IP garantiza que cada datagrama llegue en menos de un tiempo máximo.
+  en: True or false? IP guarantees that each datagram arrives within a maximum time.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué garantiza el mejor esfuerzo?
+  en: What does best effort guarantee?
+explicacion:
+  es: 'El [[modelo-de-servicio|modelo de servicio]] de IP es de mejor esfuerzo: no garantiza la entrega,
+    ni el orden, ni un retardo máximo, ni una velocidad mínima.'
+  en: 'IP''s [[modelo-de-servicio|service model]] is best effort: it guarantees neither delivery, nor
+    order, nor a maximum delay, nor a minimum rate.'

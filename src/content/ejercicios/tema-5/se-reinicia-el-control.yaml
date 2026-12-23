@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- plano-de-datos
+- plano-de-control
+enunciado:
+  es: El procesador de encaminamiento de un router se reinicia y tarda un minuto en volver. ¿Qué pasa
+    mientras con los datagramas que llegan?
+  en: A router's routing processor restarts and takes a minute to come back. What happens meanwhile to
+    the datagrams that arrive?
+opciones:
+- texto:
+    es: Se siguen reenviando con la tabla que ya tenían los puertos de entrada
+    en: They keep being forwarded with the table the input ports already had
+  correcta: true
+  porque:
+    es: El plano de datos no depende de que el control esté calculando.
+    en: The data plane does not depend on the control plane computing.
+- texto:
+    es: Se descartan todos hasta que vuelva el procesador
+    en: They are all dropped until the processor comes back
+  porque:
+    es: El reenvío no lo hace el procesador de encaminamiento.
+    en: Forwarding is not done by the routing processor.
+- texto:
+    es: Los reenvía el procesador de otro router de la red
+    en: Another router's processor forwards them
+  porque:
+    es: Cada router reenvía lo suyo.
+    en: Each router forwards its own.
+- texto:
+    es: Esperan en la cola de entrada hasta que se recalcule la tabla
+    en: They wait in the input queue until the table is recomputed
+  porque:
+    es: La tabla sigue ahí; se usa la que hay.
+    en: The table is still there; the existing one is used.
+pistas:
+- es: ¿Qué plano hace el reenvío?
+  en: Which plane does the forwarding?
+explicacion:
+  es: El [[plano-de-datos|plano de datos]] reenvía con la tabla que tiene; el [[plano-de-control|plano
+    de control]] solo la actualiza. Si cambiara la red en ese minuto, la tabla se quedaría vieja.
+  en: The [[plano-de-datos|data plane]] forwards with the table it has; the [[plano-de-control|control
+    plane]] only updates it. If the network changed in that minute, the table would go stale.

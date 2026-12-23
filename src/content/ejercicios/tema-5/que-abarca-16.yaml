@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- prefijo
+enunciado:
+  es: ¿Qué direcciones abarca el prefijo `10.20.0.0/16`?
+  en: Which addresses does the prefix `10.20.0.0/16` cover?
+opciones:
+- texto:
+    es: Las que empiezan por `10.20.`
+    en: Those starting with `10.20.`
+  correcta: true
+  porque:
+    es: 'Cuentan los 16 primeros bits: los dos primeros números.'
+    en: 'The first 16 bits count: the first two numbers.'
+- texto:
+    es: Las que empiezan por `10.`
+    en: Those starting with `10.`
+  porque:
+    es: Eso sería `/8`.
+    en: That would be `/8`.
+- texto:
+    es: Las que acaban en `.20.0.0`
+    en: Those ending in `.20.0.0`
+  porque:
+    es: Un prefijo mira el principio, no el final.
+    en: A prefix looks at the start, not the end.
+- texto:
+    es: Solo la dirección `10.20.0.0`
+    en: Only the address `10.20.0.0`
+  porque:
+    es: Un prefijo es un grupo de direcciones.
+    en: A prefix is a group of addresses.
+pistas:
+- es: Cada número son 8 bits.
+  en: Each number is 8 bits.
+explicacion:
+  es: 'El [[prefijo|prefijo]] `/16` cuenta los 16 primeros bits, que son los dos primeros números: `10.20.`.'
+  en: 'The `/16` [[prefijo|prefix]] counts the first 16 bits, which are the first two numbers: `10.20.`.'

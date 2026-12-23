@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tabla-de-reenvio
+enunciado:
+  es: ¿Para qué sirve la fila `0.0.0.0/0` de una tabla de reenvío?
+  en: What is the `0.0.0.0/0` row of a forwarding table for?
+opciones:
+- texto:
+    es: Es la dirección del propio router
+    en: It is the router's own address
+  porque:
+    es: No es una dirección, es un prefijo que abarca todas.
+    en: It is not an address, it is a prefix covering all of them.
+- texto:
+    es: 'Es la ruta por defecto: se usa si no encaja ninguna otra fila'
+    en: 'It is the default route: it is used if no other row matches'
+  correcta: true
+  porque:
+    es: Encaja con todo, pero es la más corta.
+    en: It matches everything, but it is the shortest.
+- texto:
+    es: Descarta los datagramas que no tienen destino
+    en: It drops datagrams with no destination
+  porque:
+    es: 'Al contrario: les da una salida.'
+    en: 'The opposite: it gives them a way out.'
+- texto:
+    es: Gana siempre, porque encaja con cualquier destino
+    en: It always wins, because it matches any destination
+  porque:
+    es: Gana el prefijo más largo, y /0 es el más corto.
+    en: The longest prefix wins, and /0 is the shortest.
+pistas:
+- es: ¿Cuántos bits cuentan en `/0`?
+  en: How many bits count in `/0`?
+explicacion:
+  es: 'En la [[tabla-de-reenvio|tabla de reenvío]], `0.0.0.0/0` es la ruta por defecto: abarca todas las
+    direcciones, y por ser la más corta solo se usa si no encaja otra.'
+  en: 'In the [[tabla-de-reenvio|forwarding table]], `0.0.0.0/0` is the default route: it covers all addresses,
+    and being the shortest it is only used if no other matches.'

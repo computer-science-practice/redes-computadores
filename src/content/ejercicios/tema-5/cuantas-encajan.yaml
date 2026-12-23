@@ -1,0 +1,47 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- prefijo
+- tabla-de-reenvio
+enunciado:
+  es: 'Con la tabla de reenvío de abajo, ¿en cuántas filas encaja el destino `10.30.8.200`?
+
+    | Prefijo | Enlace |
+
+    |---|---|
+
+    | `10.0.0.0/8` | 1 |
+
+    | `10.30.0.0/16` | 2 |
+
+    | `10.30.8.0/24` | 3 |
+
+    | `0.0.0.0/0` | 4 |'
+  en: 'With the forwarding table below, how many rows does the destination `10.30.8.200` match?
+
+    | Prefix | Link |
+
+    |---|---|
+
+    | `10.0.0.0/8` | 1 |
+
+    | `10.30.0.0/16` | 2 |
+
+    | `10.30.8.0/24` | 3 |
+
+    | `0.0.0.0/0` | 4 |'
+respuestas:
+  es:
+  - '4'
+  - 4 filas
+  en:
+  - '4'
+  - 4 rows
+pistas:
+- es: 'Mira cada prefijo: ¿empieza `10.30.8.200` como él? `/0` encaja siempre.'
+  en: 'Look at each prefix: does `10.30.8.200` start like it? `/0` always matches.'
+explicacion:
+  es: 'Encaja en `10.0.0.0/8`, `10.30.0.0/16`, `10.30.8.0/24`, `0.0.0.0/0`: 4 filas. Un destino puede
+    estar en varios [[prefijo|prefijos]] a la vez, y la tabla usa el más largo.'
+  en: 'It matches `10.0.0.0/8`, `10.30.0.0/16`, `10.30.8.0/24`, `0.0.0.0/0`: 4 rows. A destination can
+    be in several [[prefijo|prefixes]] at once, and the table uses the longest.'

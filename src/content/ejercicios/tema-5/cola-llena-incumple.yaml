@@ -1,0 +1,32 @@
+tipo: test
+dificultad: media
+conceptos:
+- modelo-de-servicio
+- perdida-de-paquetes
+enunciado:
+  es: ¿Verdadero o falso? Si un router descarta un datagrama porque su cola está llena, incumple el modelo
+    de servicio de IP.
+  en: True or false? If a router drops a datagram because its queue is full, it breaks IP's service model.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Prometía IP entregarlo?
+  en: Did IP promise to deliver it?
+explicacion:
+  es: 'El [[modelo-de-servicio|modelo de servicio]] de IP es de mejor esfuerzo: no promete la entrega,
+    así que una [[perdida-de-paquetes|pérdida]] en una cola llena no incumple nada. Si hace falta, TCP
+    lo vuelve a enviar.'
+  en: 'IP''s [[modelo-de-servicio|service model]] is best effort: it does not promise delivery, so a [[perdida-de-paquetes|loss]]
+    in a full queue breaks nothing. If needed, TCP sends it again.'

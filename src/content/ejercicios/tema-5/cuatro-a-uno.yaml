@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- partes-del-router
+- retardo-de-cola
+enunciado:
+  es: Por cuatro enlaces de entrada llegan a la vez datagramas que salen todos por el mismo enlace. ¿Dónde
+    esperan?
+  en: Datagrams arrive at once over four input links, and all leave on the same link. Where do they wait?
+opciones:
+- texto:
+    es: En la cola del puerto de salida de ese enlace
+    en: In the queue of that link's output port
+  correcta: true
+  porque:
+    es: El enlace solo envía uno cada vez.
+    en: The link only sends one at a time.
+- texto:
+    es: 'En ningún sitio: tres de los cuatro se descartan siempre'
+    en: 'Nowhere: three of the four are always dropped'
+  porque:
+    es: Solo se descartan si la cola está llena.
+    en: They are only dropped if the queue is full.
+- texto:
+    es: En los equipos de origen, que esperan a que el router les avise
+    en: At the sources, which wait for the router to tell them
+  porque:
+    es: El router no avisa para que esperen.
+    en: The router does not tell them to wait.
+- texto:
+    es: En el procesador de encaminamiento
+    en: In the routing processor
+  porque:
+    es: 'Ese es el plano de control: no guarda datagramas.'
+    en: 'That is the control plane: it does not keep datagrams.'
+pistas:
+- es: ¿Cuántos puede enviar a la vez el enlace de salida?
+  en: How many can the outgoing link send at once?
+explicacion:
+  es: 'Entre las [[partes-del-router|partes del router]], el puerto de salida guarda la cola del enlace:
+    ahí esperan, y es el [[retardo-de-cola|retardo de cola]].'
+  en: 'Among the [[partes-del-router|parts of the router]], the output port keeps the link''s queue: they
+    wait there, and that is the [[retardo-de-cola|queuing delay]].'

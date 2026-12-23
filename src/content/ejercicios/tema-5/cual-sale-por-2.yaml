@@ -1,0 +1,62 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tabla-de-reenvio
+- prefijo-mas-largo
+enunciado:
+  es: 'Con esta tabla, ¿cuál de estos destinos sale por el enlace 2?
+
+    | Prefijo | Enlace |
+
+    |---|---|
+
+    | `10.0.0.0/8` | 1 |
+
+    | `10.30.0.0/16` | 2 |
+
+    | `10.30.8.0/24` | 3 |'
+  en: 'With this table, which of these destinations leaves on link 2?
+
+    | Prefix | Link |
+
+    |---|---|
+
+    | `10.0.0.0/8` | 1 |
+
+    | `10.30.0.0/16` | 2 |
+
+    | `10.30.8.0/24` | 3 |'
+opciones:
+- texto:
+    es: '`10.77.30.8`'
+    en: '`10.77.30.8`'
+  porque:
+    es: 'Solo encaja en `/8`: sale por el 1. El 30 está en otro sitio.'
+    en: 'It only matches `/8`: it leaves on link 1. The 30 is in another place.'
+- texto:
+    es: '`30.10.8.1`'
+    en: '`30.10.8.1`'
+  porque:
+    es: 'No encaja en ninguna fila, y no hay ruta por defecto: se descarta.'
+    en: 'It matches no row, and there is no default route: it is dropped.'
+- texto:
+    es: '`10.30.8.9`'
+    en: '`10.30.8.9`'
+  porque:
+    es: 'Encaja también en `10.30.8.0/24`, que es más largo: sale por el 3.'
+    en: 'It also matches `10.30.8.0/24`, which is longer: it leaves on link 3.'
+- texto:
+    es: '`10.30.77.1`'
+    en: '`10.30.77.1`'
+  correcta: true
+  porque:
+    es: 'Encaja en `/8` y `/16`; gana `/16`: sale por el 2.'
+    en: 'It matches `/8` and `/16`; `/16` wins: it leaves on link 2.'
+pistas:
+- es: Para cada uno, busca la fila más larga que encaja.
+  en: For each one, find the longest matching row.
+explicacion:
+  es: 'Sale por el 2 lo que encaja en `10.30.0.0/16` pero no en `10.30.8.0/24`: `10.30.77.1`. Con el [[prefijo-mas-largo|prefijo
+    más largo]], `10.30.8.9` se va por el 3.'
+  en: 'What leaves on link 2 is what matches `10.30.0.0/16` but not `10.30.8.0/24`: `10.30.77.1`. By the
+    [[prefijo-mas-largo|longest prefix]], `10.30.8.9` goes on link 3.'

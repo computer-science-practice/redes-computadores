@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cola-de-prioridad
+- cola-equitativa-ponderada
+enunciado:
+  es: En un enlace, la clase alta envía sin parar todo lo que el enlace puede sacar. ¿Qué le pasa a la
+    clase baja con prioridad, y qué le pasaría con cola equitativa ponderada?
+  en: On a link, the high class sends non-stop everything the link can carry. What happens to the low
+    class with priority, and what would happen with weighted fair queuing?
+opciones:
+- texto:
+    es: Con prioridad no sale nunca; con WFQ se lleva la parte de su peso
+    en: With priority it never gets out; with WFQ it gets its weight's share
+  correcta: true
+  porque:
+    es: La prioridad solo atiende a la baja si la alta está vacía.
+    en: Priority only serves the low class if the high one is empty.
+- texto:
+    es: Con las dos reglas se lleva la mitad del enlace, por turnos
+    en: With both rules it gets half the link, taking turns
+  porque:
+    es: La prioridad no reparte por turnos.
+    en: Priority does not share by turns.
+- texto:
+    es: Con las dos reglas no sale nunca mientras la alta envíe sin parar
+    en: With both rules it never gets out while the high one sends non-stop
+  porque:
+    es: WFQ garantiza a cada clase la parte de su peso.
+    en: WFQ guarantees each class its weight's share.
+- texto:
+    es: Con prioridad sale uno de cada dos; con WFQ no sale nunca
+    en: With priority one in two gets out; with WFQ it never gets out
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+pistas:
+- es: ¿Cuándo atiende la prioridad a la clase baja?
+  en: When does priority serve the low class?
+explicacion:
+  es: 'Con [[cola-de-prioridad|prioridad]], la clase baja solo sale si la alta está vacía: con la alta
+    siempre llena, no sale nunca. La [[cola-equitativa-ponderada|cola equitativa ponderada]] le da a cada
+    clase con tráfico su parte, aunque las demás envíen sin parar.'
+  en: 'With [[cola-de-prioridad|priority]], the low class only gets out if the high one is empty: with
+    the high one always full, it never does. [[cola-equitativa-ponderada|Weighted fair queuing]] gives
+    each class with traffic its share, even if the others send non-stop.'

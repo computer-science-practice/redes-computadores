@@ -1,0 +1,48 @@
+tipo: test
+dificultad: media
+conceptos:
+- cola-de-prioridad
+- planificacion-de-colas
+enunciado:
+  es: 'Por un enlace salen datagramas de dos clases: V, la más alta, y C. Enviar uno cuesta 1 ms. En el
+    instante 0 esperan C1 y C2; V1 llega en el instante 0,5 ms; C3 llega en el instante 1 ms; V2 llega
+    en el instante 2,5 ms. ¿En qué orden salen con prioridad?'
+  en: 'Datagrams of two classes leave over a link: V, the highest, and C. Sending one takes 1 ms. At time
+    0 C1 and C2 are waiting; V1 arrives at 0,5 ms; C3 arrives at 1 ms; V2 arrives at 2,5 ms. In what order
+    do they leave with priority?'
+opciones:
+- texto:
+    es: V1, V2, C1, C2, C3
+    en: V1, V2, C1, C2, C3
+  porque:
+    es: C1 sale en el instante 0, cuando aún no hay nada de V, y no se interrumpe.
+    en: C1 leaves at time 0, when there is nothing from V yet, and is not interrupted.
+- texto:
+    es: C1, C2, V1, C3, V2
+    en: C1, C2, V1, C3, V2
+  porque:
+    es: Ese es el orden de llegada, FIFO.
+    en: That is the order of arrival, FIFO.
+- texto:
+    es: C1, V1, C2, C3, V2
+    en: C1, V1, C2, C3, V2
+  porque:
+    es: Cuando el enlace queda libre, en el instante 3 ms, V2 ya ha llegado y pasa delante de C3.
+    en: When the link becomes free at 3 ms, V2 has already arrived and goes ahead of C3.
+- texto:
+    es: C1, V1, C2, V2, C3
+    en: C1, V1, C2, V2, C3
+  correcta: true
+  porque:
+    es: Cada vez que el enlace queda libre sale lo más alto que esté esperando.
+    en: Each time the link becomes free, the highest thing waiting leaves.
+pistas:
+- es: 'Mira qué espera cada vez que el enlace queda libre: en 0, 1, 2, 3 y 4 ms.'
+  en: 'Look at what is waiting each time the link becomes free: at 0, 1, 2, 3 and 4 ms.'
+explicacion:
+  es: 'Con [[cola-de-prioridad|prioridad]]: C1, V1, C2, V2, C3. En el instante 0 solo hay C; desde entonces,
+    cada vez que el enlace queda libre sale primero lo de V que haya llegado. La [[planificacion-de-colas|planificación]]
+    no interrumpe al que ya sale.'
+  en: 'With [[cola-de-prioridad|priority]]: C1, V1, C2, V2, C3. At time 0 there is only C; from then on,
+    each time the link becomes free, whatever V has arrived goes first. [[planificacion-de-colas|Scheduling]]
+    does not interrupt the one already leaving.'

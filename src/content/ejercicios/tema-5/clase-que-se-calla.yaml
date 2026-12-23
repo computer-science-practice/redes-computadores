@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- cola-equitativa-ponderada
+enunciado:
+  es: Un enlace de 100 Mbit/s usa cola equitativa ponderada con tres clases de pesos 1, 2 y 2. La de peso
+    1 se queda sin tráfico. ¿Cuántos Mbit/s se lleva ahora cada una de las otras dos?
+  en: A 100 Mbit/s link uses weighted fair queuing with three classes of weights 1, 2 and 2. The weight-1
+    class runs out of traffic. How many Mbit/s does each of the other two get now?
+respuestas:
+  es:
+  - '50'
+  - 50 Mbit/s
+  en:
+  - '50'
+  - 50 Mbit/s
+pistas:
+- es: Solo cuentan los pesos de las clases que tienen algo que enviar.
+  en: Only the weights of the classes with something to send count.
+explicacion:
+  es: 'Sin la clase de peso 1: 100 · 2 / (2 + 2) = 50 Mbit/s cada una. Con las tres, serían 40. En la
+    [[cola-equitativa-ponderada|cola equitativa ponderada]], lo que deja una clase vacía se reparte entre
+    las demás.'
+  en: 'Without the weight-1 class: 100 · 2 / (2 + 2) = 50 Mbit/s each. With all three, it would be 40.
+    In [[cola-equitativa-ponderada|weighted fair queuing]], what an empty class leaves is shared among
+    the others.'

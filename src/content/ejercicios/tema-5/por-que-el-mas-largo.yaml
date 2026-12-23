@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- prefijo-mas-largo
+enunciado:
+  es: ¿Por qué, si un destino encaja en varias filas, gana la del prefijo más largo?
+  en: Why, if a destination matches several rows, does the longest prefix row win?
+opciones:
+- texto:
+    es: Porque abarca más direcciones que las demás
+    en: Because it covers more addresses than the others
+  porque:
+    es: 'Es al revés: cuantos más bits cuentan, menos direcciones.'
+    en: 'It is the other way round: the more bits count, the fewer addresses.'
+- texto:
+    es: Porque es la que lleva al enlace más rápido del router
+    en: Because it leads to the router's fastest link
+  porque:
+    es: La regla no mira la velocidad de los enlaces.
+    en: The rule does not look at link rates.
+- texto:
+    es: 'Porque es la más concreta: abarca menos direcciones'
+    en: 'Because it is the most specific: it covers fewer addresses'
+  correcta: true
+  porque:
+    es: Permite excepciones dentro de un prefijo general.
+    en: It allows exceptions inside a general prefix.
+- texto:
+    es: Porque es la que está más arriba en la tabla
+    en: Because it is the highest one in the table
+  porque:
+    es: El orden de las filas no importa.
+    en: The order of the rows does not matter.
+pistas:
+- es: '`10.20.0.0/16` está dentro de `10.0.0.0/8`.'
+  en: '`10.20.0.0/16` is inside `10.0.0.0/8`.'
+explicacion:
+  es: El [[prefijo-mas-largo|prefijo más largo]] es el más concreto, y así una tabla puede decir "todo
+    `10.` por aquí, salvo `10.20.`, por allá".
+  en: The [[prefijo-mas-largo|longest prefix]] is the most specific, so a table can say "all of `10.`
+    this way, except `10.20.`, that way".

@@ -15,3 +15,7 @@ checked instantly. Many are about a short case, a calculation or a message.
 2. [The network core](tema-2/) · [exam](tema-2/examen/)
 3. [Delay and loss](tema-3/) · [exam](tema-3/examen/)
 4. [Layers and encapsulation](tema-4/) · [exam](tema-4/examen/)
+
+## Network and transport
+
+5. [The network layer and the router](tema-5/) · [exam](tema-5/examen/)

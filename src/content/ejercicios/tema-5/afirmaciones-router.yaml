@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reenvio
+- encaminamiento
+- plano-de-datos
+- modelo-de-servicio
+enunciado:
+  es: ¿Cuáles de estas afirmaciones son correctas?
+  en: Which of these statements are correct?
+opciones:
+- texto:
+    es: El plano de datos calcula la tabla de reenvío del router
+    en: The data plane computes the router's forwarding table
+  porque:
+    es: Eso lo hace el plano de control.
+    en: The control plane does that.
+- texto:
+    es: IP puede perder un datagrama sin incumplir su modelo de servicio
+    en: IP can lose a datagram without breaking its service model
+  correcta: true
+  porque:
+    es: Es de mejor esfuerzo.
+    en: It is best effort.
+- texto:
+    es: El encaminamiento se calcula de nuevo para cada datagrama que llega
+    en: Routing is computed again for each datagram that arrives
+  porque:
+    es: Se calcula de antemano y cuando cambia la red.
+    en: It is computed in advance and when the network changes.
+- texto:
+    es: El reenvío lo hace cada router con su tabla, datagrama a datagrama
+    en: Each router does forwarding with its table, datagram by datagram
+  correcta: true
+  porque:
+    es: Es el plano de datos.
+    en: It is the data plane.
+pistas:
+- es: Repasa qué hace cada plano y qué promete IP.
+  en: Go over what each plane does and what IP promises.
+explicacion:
+  es: El [[reenvio|reenvío]] es del [[plano-de-datos|plano de datos]], datagrama a datagrama; el [[encaminamiento|encaminamiento]]
+    calcula las tablas de antemano. El [[modelo-de-servicio|modelo de servicio]] de IP no garantiza la
+    entrega.
+  en: '[[reenvio|Forwarding]] belongs to the [[plano-de-datos|data plane]], datagram by datagram; [[encaminamiento|routing]]
+    computes the tables in advance. IP''s [[modelo-de-servicio|service model]] does not guarantee delivery.'

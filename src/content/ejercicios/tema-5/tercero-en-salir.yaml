@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- cola-de-prioridad
+- fifo
+enunciado:
+  es: 'Por un enlace salen dos clases: V, la más alta, y C. Enviar un datagrama cuesta 1 ms. En el instante
+    0 espera C1; C2 llega en el instante 0,2 ms; C3 llega en el instante 0,3 ms; V1 llega en el instante
+    1,5 ms; V2 llega en el instante 1,6 ms. Con prioridad, ¿cuál sale en tercer lugar?'
+  en: 'Two classes leave over a link: V, the highest, and C. Sending a datagram takes 1 ms. At time 0
+    C1 is waiting; C2 arrives at 0,2 ms; C3 arrives at 0,3 ms; V1 arrives at 1,5 ms; V2 arrives at 1,6
+    ms. With priority, which one leaves third?'
+respuestas:
+  es:
+  - V1
+  - v1
+  en:
+  - V1
+  - v1
+pistas:
+- es: El enlace queda libre en los instantes 0, 1 y 2 ms. ¿Qué espera en cada momento?
+  en: The link becomes free at 0, 1 and 2 ms. What is waiting at each moment?
+explicacion:
+  es: En el instante 0 sale C1; en el 1 ms aún no ha llegado nada de V, así que sale C2; en el 2 ms ya
+    esperan V1, V2 y C3, y con [[cola-de-prioridad|prioridad]] sale V1. Con [[fifo|FIFO]], el tercero
+    sería C3.
+  en: At 0 ms C1 leaves; at 1 ms nothing from V has arrived yet, so C2 leaves; at 2 ms V1, V2 and C3 are
+    waiting, and with [[cola-de-prioridad|priority]] V1 leaves. With [[fifo|FIFO]], the third would be
+    C3.

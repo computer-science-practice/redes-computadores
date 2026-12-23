@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- encaminamiento
+- reenvio
+enunciado:
+  es: Se cae un enlace entre dos routers del núcleo. ¿Qué trabajo de la capa de red calcula nuevos caminos
+    para evitarlo?
+  en: A link between two core routers goes down. Which network layer job computes new paths to avoid it?
+opciones:
+- texto:
+    es: El reenvío
+    en: Forwarding
+  porque:
+    es: Aplica la tabla que hay; no calcula caminos.
+    en: It applies the existing table; it does not compute paths.
+- texto:
+    es: El modelo de servicio
+    en: The service model
+  porque:
+    es: Dice qué se garantiza; no calcula nada.
+    en: It says what is guaranteed; it computes nothing.
+- texto:
+    es: El encaminamiento
+    en: Routing
+  correcta: true
+  porque:
+    es: Calcula otros caminos y cambia las tablas.
+    en: It computes other paths and changes the tables.
+- texto:
+    es: La planificación de las colas
+    en: Queue scheduling
+  porque:
+    es: Ordena los datagramas de una cola.
+    en: It orders the datagrams in a queue.
+pistas:
+- es: ¿Quién rellena las tablas?
+  en: Who fills in the tables?
+explicacion:
+  es: El [[encaminamiento|encaminamiento]] calcula caminos nuevos y actualiza las tablas; el [[reenvio|reenvío]]
+    usa las nuevas en cuanto están.
+  en: '[[encaminamiento|Routing]] computes new paths and updates the tables; [[reenvio|forwarding]] uses
+    the new ones as soon as they are there.'

@@ -1,0 +1,31 @@
+tipo: test
+dificultad: baja
+conceptos:
+- turno-rotatorio
+enunciado:
+  es: ¿Verdadero o falso? En el turno rotatorio, si le toca a una clase que no tiene nada que enviar,
+    el enlace espera sin enviar hasta el turno siguiente.
+  en: True or false? In round robin, if it is the turn of a class with nothing to send, the link waits
+    without sending until the next turn.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Se deja el enlace parado?
+  en: Is the link left idle?
+explicacion:
+  es: 'En el [[turno-rotatorio|turno rotatorio]], una clase vacía se salta y sale la siguiente que tenga
+    algo: el enlace no se queda parado.'
+  en: 'In [[turno-rotatorio|round robin]], an empty class is skipped and the next one with something goes:
+    the link is not left idle.'

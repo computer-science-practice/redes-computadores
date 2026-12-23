@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- turno-rotatorio
+enunciado:
+  es: En el instante 0 esperan en la cola de un enlace C1, C2 y C3, de la clase C, y V1 y V2, de la clase
+    V. Con turno rotatorio y empezando por V, ¿en qué orden salen?
+  en: At time 0, C1, C2 and C3, of class C, and V1 and V2, of class V, are waiting in a link's queue.
+    With round robin and starting with V, in what order do they leave?
+opciones:
+- texto:
+    es: V1, V2, C1, C2, C3
+    en: V1, V2, C1, C2, C3
+  porque:
+    es: Eso es prioridad para V, no turnos.
+    en: That is priority for V, not turns.
+- texto:
+    es: C1, V1, C2, V2, C3
+    en: C1, V1, C2, V2, C3
+  porque:
+    es: Empieza por V, no por C.
+    en: It starts with V, not C.
+- texto:
+    es: V1, C1, V2, C2, C3
+    en: V1, C1, V2, C2, C3
+  correcta: true
+  porque:
+    es: Se turnan, y cuando V se vacía solo queda C.
+    en: They take turns, and when V empties only C is left.
+- texto:
+    es: V1, C1, V2, C2
+    en: V1, C1, V2, C2
+  porque:
+    es: 'Faltaría C3: cuando V se vacía, C sigue saliendo.'
+    en: 'C3 would be missing: when V empties, C keeps leaving.'
+pistas:
+- es: Uno de cada clase, alternando; una clase vacía se salta.
+  en: One from each class, alternating; an empty class is skipped.
+explicacion:
+  es: 'Con [[turno-rotatorio|turno rotatorio]]: V1, C1, V2, C2, C3. Tras V2, la clase V está vacía, así
+    que C3 sale sin esperar.'
+  en: 'With [[turno-rotatorio|round robin]]: V1, C1, V2, C2, C3. After V2, class V is empty, so C3 leaves
+    without waiting.'

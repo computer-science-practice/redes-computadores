@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reenvio
+enunciado:
+  es: Un router mira la dirección de destino de un datagrama, la busca en su tabla y lo saca por el enlace
+    2. ¿Qué trabajo de la capa de red está haciendo?
+  en: A router looks at a datagram's destination address, looks it up in its table and sends it out on
+    link 2. Which network layer job is it doing?
+opciones:
+- texto:
+    es: Encapsulado
+    en: Encapsulation
+  porque:
+    es: Poner cabeceras no es elegir enlace.
+    en: Adding headers is not choosing a link.
+- texto:
+    es: Reenvío
+    en: Forwarding
+  correcta: true
+  porque:
+    es: Aplica la tabla a un datagrama.
+    en: It applies the table to one datagram.
+- texto:
+    es: Encaminamiento
+    en: Routing
+  porque:
+    es: El encaminamiento calcula las tablas, no las aplica.
+    en: Routing computes the tables, it does not apply them.
+- texto:
+    es: Planificación de la cola
+    en: Queue scheduling
+  porque:
+    es: Eso decide el orden de salida, no el enlace.
+    en: That decides the order of departure, not the link.
+pistas:
+- es: Es local, de un solo router y un solo datagrama.
+  en: It is local, of a single router and a single datagram.
+explicacion:
+  es: El [[reenvio|reenvío]] es buscar el destino de cada datagrama en la tabla y sacarlo por su enlace.
+  en: '[[reenvio|Forwarding]] is looking up each datagram''s destination in the table and sending it out
+    on its link.'

@@ -1,0 +1,66 @@
+tipo: test
+dificultad: media
+conceptos:
+- tabla-de-reenvio
+- prefijo-mas-largo
+enunciado:
+  es: 'Un router tiene esta tabla de reenvío. ¿Por qué enlace sale un datagrama para `10.30.9.4`?
+
+    | Prefijo | Enlace |
+
+    |---|---|
+
+    | `10.0.0.0/8` | 1 |
+
+    | `10.30.0.0/16` | 2 |
+
+    | `10.30.8.0/24` | 3 |
+
+    | `0.0.0.0/0` | 4 |'
+  en: 'A router has this forwarding table. Which link does a datagram for `10.30.9.4` leave on?
+
+    | Prefix | Link |
+
+    |---|---|
+
+    | `10.0.0.0/8` | 1 |
+
+    | `10.30.0.0/16` | 2 |
+
+    | `10.30.8.0/24` | 3 |
+
+    | `0.0.0.0/0` | 4 |'
+opciones:
+- texto:
+    es: Por el 1
+    en: On link 1
+  porque:
+    es: '`10.0.0.0/8` encaja, pero con 8 bits; `10.30.0.0/16` encaja con más.'
+    en: '`10.0.0.0/8` matches, but with 8 bits; `10.30.0.0/16` matches with more.'
+- texto:
+    es: Por el 3
+    en: On link 3
+  porque:
+    es: '`10.30.9.4` no empieza como `10.30.8.0/24`.'
+    en: '`10.30.9.4` does not start like `10.30.8.0/24`.'
+- texto:
+    es: Por el 4
+    en: On link 4
+  porque:
+    es: '`0.0.0.0/0` encaja, pero con 0 bits; `10.30.0.0/16` encaja con más.'
+    en: '`0.0.0.0/0` matches, but with 0 bits; `10.30.0.0/16` matches with more.'
+- texto:
+    es: Por el 2
+    en: On link 2
+  correcta: true
+  porque:
+    es: '`10.30.0.0/16` es el prefijo más largo de los que encajan.'
+    en: '`10.30.0.0/16` is the longest of the matching prefixes.'
+pistas:
+- es: ¿Qué filas encajan? De ellas, ¿cuál cuenta más bits?
+  en: Which rows match? Of those, which counts more bits?
+explicacion:
+  es: '`10.30.9.4` encaja en `10.0.0.0/8`, `10.30.0.0/16`, `0.0.0.0/0`. Con el [[prefijo-mas-largo|prefijo
+    más largo]] gana `10.30.0.0/16`: sale por el 2.'
+  en: '`10.30.9.4` matches `10.0.0.0/8`, `10.30.0.0/16`, `0.0.0.0/0`. By the [[prefijo-mas-largo|longest
+    prefix]], `10.30.0.0/16` wins: it leaves on link 2.'

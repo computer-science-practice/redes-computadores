@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- plano-de-control
+enunciado:
+  es: En una red definida por software (SDN), ¿quién calcula las tablas de reenvío?
+  en: In a software-defined network (SDN), who computes the forwarding tables?
+opciones:
+- texto:
+    es: Los equipos finales, que eligen el camino de cada datagrama
+    en: The end systems, which choose each datagram's path
+  porque:
+    es: Los equipos finales no calculan tablas de reenvío.
+    en: End systems do not compute forwarding tables.
+- texto:
+    es: Cada router, hablando con sus vecinos
+    en: Each router, talking to its neighbours
+  porque:
+    es: Esa es la forma clásica, sin SDN.
+    en: That is the classic way, without SDN.
+- texto:
+    es: 'Nadie: las tablas las escribe a mano el proveedor'
+    en: 'Nobody: the provider writes the tables by hand'
+  porque:
+    es: En SDN las calcula un programa, el controlador.
+    en: In SDN a program computes them, the controller.
+- texto:
+    es: Un controlador aparte, que las instala en los routers
+    en: A separate controller, which installs them in the routers
+  correcta: true
+  porque:
+    es: Los routers solo reenvían.
+    en: The routers only forward.
+pistas:
+- es: SDN separa el plano de control de los routers.
+  en: SDN separates the control plane from the routers.
+explicacion:
+  es: Con SDN, el [[plano-de-control|plano de control]] está en un controlador que conoce toda la red;
+    los routers se quedan con el plano de datos.
+  en: With SDN, the [[plano-de-control|control plane]] is in a controller that knows the whole network;
+    the routers keep the data plane.

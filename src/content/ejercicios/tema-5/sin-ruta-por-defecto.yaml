@@ -1,0 +1,62 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tabla-de-reenvio
+enunciado:
+  es: 'Con la misma tabla, sin ruta por defecto, llega un datagrama para `30.10.8.1`. ¿Qué hace el router?
+
+    | Prefijo | Enlace |
+
+    |---|---|
+
+    | `10.0.0.0/8` | 1 |
+
+    | `10.30.0.0/16` | 2 |
+
+    | `10.30.8.0/24` | 3 |'
+  en: 'With the same table, with no default route, a datagram for `30.10.8.1` arrives. What does the router
+    do?
+
+    | Prefix | Link |
+
+    |---|---|
+
+    | `10.0.0.0/8` | 1 |
+
+    | `10.30.0.0/16` | 2 |
+
+    | `10.30.8.0/24` | 3 |'
+opciones:
+- texto:
+    es: Lo descarta, y suele avisar al origen con un mensaje ICMP
+    en: It drops it, and usually warns the source with an ICMP message
+  correcta: true
+  porque:
+    es: No hay fila que le dé salida.
+    en: There is no row giving it a way out.
+- texto:
+    es: Lo guarda en la cola hasta que el encaminamiento añada una fila
+    en: It keeps it in the queue until routing adds a row
+  porque:
+    es: Los routers no guardan datagramas sin salida.
+    en: Routers do not keep datagrams with no way out.
+- texto:
+    es: Lo saca por el enlace 1, porque es la primera fila
+    en: It sends it on link 1, because it is the first row
+  porque:
+    es: Tiene que encajar; `30.` no encaja en `10.`.
+    en: It has to match; `30.` does not match `10.`.
+- texto:
+    es: Lo saca por el 3, porque `8.1` se parece a `8.0`
+    en: It sends it on link 3, because `8.1` looks like `8.0`
+  porque:
+    es: Un prefijo mira el principio de la dirección.
+    en: A prefix looks at the start of the address.
+pistas:
+- es: ¿Encaja en alguna fila?
+  en: Does it match any row?
+explicacion:
+  es: 'No encaja en ninguna fila de la [[tabla-de-reenvio|tabla de reenvío]] y no hay `0.0.0.0/0`: el
+    router descarta el datagrama y suele avisar al origen con ICMP.'
+  en: 'It matches no row of the [[tabla-de-reenvio|forwarding table]] and there is no `0.0.0.0/0`: the
+    router drops the datagram and usually warns the source with ICMP.'

@@ -1,0 +1,15 @@
+nombre:
+  es: Retardo de procesado
+  en: Processing delay
+tipo: definicion
+definicion:
+  es: Lo que tarda un router en leer la cabecera de un paquete, comprobar que no tiene errores y decidir por qué enlace sale. En un router actual, microsegundos o menos.
+  en: How long a router takes to read a packet's header, check it has no errors and decide which link it leaves on. In a modern router, microseconds or less.
+alias:
+  es:
+  - procesamiento
+  en:
+  - processing
+relacionados:
+- retardo-nodal
+- retardo-de-cola

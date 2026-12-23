@@ -1,0 +1,27 @@
+nombre:
+  es: Traceroute
+  en: Traceroute
+tipo: metodo
+definicion:
+  es: Programa que muestra los routers hasta un destino y el tiempo de ida y vuelta a cada uno. Envía paquetes con un contador de saltos cada vez mayor; el router donde el contador llega a cero lo descarta y avisa con un mensaje ICMP.
+  en: A program that shows the routers on the way to a destination and the round-trip time to each. It sends packets with a growing hop counter; the router where the counter reaches zero drops it and warns with an ICMP message.
+ejemplo:
+  es: Una línea con * * * es un router que no avisa; si el salto siguiente contesta, los paquetes pasan por él igualmente.
+  en: A line with * * * is a router that does not warn; if the next hop answers, packets go through it all the same.
+alias:
+  es:
+  - tracert
+  - ICMP
+  - contador de saltos
+  - TTL
+  en:
+  - tracert
+  - ICMP
+  - hop counter
+  - TTL
+relacionados:
+- tiempo-de-ida-y-vuelta
+- conmutador-de-paquetes
+errores:
+- es: 'Pensar que un salto con menos tiempo que el anterior está más cerca: cada medida es de otros paquetes, y algunos routers contestan sin prisa.'
+  en: 'Thinking a hop with less time than the previous one is closer: each measurement comes from other packets, and some routers answer without hurrying.'

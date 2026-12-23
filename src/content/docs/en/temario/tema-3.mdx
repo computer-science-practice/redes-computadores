@@ -1,0 +1,203 @@
+---
+title: 'Topic 3. Delay and loss'
+description: How long a packet takes to arrive and why. The four delays of each hop (processing, queuing, transmission and propagation), traffic intensity and losses, end-to-end delay, round-trip time and how it all shows up with traceroute.
+sidebar:
+  label: '3. Delay and loss'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+The gamer in the flat notices that, against a server in Madrid, his character responds instantly, and
+against one in New York, with a slight delay, even though the connection is the same. His flatmate
+uploads a long video and it takes the same time to any server. Behind both lies how long a packet takes
+to cross the network, which is not a single time, but the sum of several.
+
+This topic separates those times, explains when a router starts losing packets and shows how to measure
+it all from a computer with traceroute.
+
+## The four delays of each hop
+
+Each time a [[paquete|packet]] goes through a router and leaves on a link towards the next one, it adds
+four delays.
+
+<Explica concepto="retardo-de-procesado">
+
+The **processing delay** is how long the router takes to read the packet's header, check that it has no
+errors and decide which link it leaves on. In a modern router it is microseconds or less.
+
+</Explica>
+
+<Explica concepto="retardo-de-cola">
+
+The **queuing delay** is how long the packet waits in the outgoing link's queue (the one from
+[[conmutacion-de-paquetes|packet switching]]) until its turn comes: it depends on how many packets are
+ahead of it. If the queue is empty, it is zero; with heavy traffic, it can reach milliseconds or more. It
+is the only one of the four that depends on the traffic at that moment, so it changes a lot from one
+packet to another, even if the packets are identical.
+
+</Explica>
+
+<Explica concepto="retardo-de-transmision">
+
+The **transmission delay** is how long it takes to put all the packet's bits on the link, one after
+another. If the packet has L bits and the link runs at R bit/s (its
+[[velocidad-de-transmision|transmission rate]]), it is **L / R**. It is the
+[[almacenamiento-y-reenvio|store-and-forward]] calculation from topic 2: it does not depend on distance,
+only on the packet size and the link rate.
+
+</Explica>
+
+<Explica concepto="retardo-de-propagacion">
+
+The **propagation delay** is how long each bit, once on the link, takes to travel it from one end to the
+other. If the link is d metres long and the signal moves at s metres per second, it is **d / s**. In
+fibre and copper the signal travels at about 2 · 10⁸ m/s, two thirds of the speed of light in a vacuum;
+through the air, at about 3 · 10⁸ m/s. It does not depend on the packet size or the link rate.
+
+</Explica>
+
+<Explica concepto="retardo-nodal">
+
+The **nodal delay** is what a packet adds up in one hop, from when it reaches a router until it reaches
+the next one:
+
+**nodal delay = processing + queuing + transmission + propagation**
+
+</Explica>
+
+The hardest thing to tell apart is transmission from propagation. Transmission is how long it takes to
+**push** the packet onto the link; propagation, how long each bit takes to **reach** the other side. One
+way to see it: if a 1500-byte packet is sent over a 100 Mbit/s link between two buildings on the same
+campus, 300 m apart, transmission takes 0,12 ms and propagation 0,0015 ms: when the last bit leaves, the
+first arrived long ago. Over a 6000 km undersea cable at the same rate, transmission still takes
+0,12 ms, but propagation takes 30 ms.
+
+**Example.** The game server is in New York. One stretch of the path is a 6000 km undersea cable at 10
+Gbit/s, and the game's packets are 250 bytes.
+
+1. Transmission: 250 × 8 = 2000 bits; 2000 / 10 000 000 000 = 0,0000002 s, that is, 0,2 µs.
+2. Propagation: 6 000 000 m / (2 · 10⁸ m/s) = 0,03 s, that is, 30 ms.
+
+On that stretch, propagation is 150 000 times larger. That is why the gamer's delay depends on distance
+and is not fixed by paying for more speed: more Mbit/s cut transmission, not propagation. Conversely, his
+flatmate's long video depends mostly on transmission: many bits over a slow upload link.
+
+## Queues and losses
+
+<Explica concepto="intensidad-de-trafico">
+
+A link's **traffic intensity** compares what arrives with what the link can send out. If a packets of L
+bits arrive per second at a link of R bit/s, the intensity is **L · a / R**.
+
+- If it is **much less than 1**, the queue is almost always empty and the queuing delay is almost zero.
+- The **closer it gets to 1**, the more the queue grows, and the queuing delay rises faster and faster,
+  because traffic arrives in bursts and there are moments when many packets come together.
+- If it **exceeds 1**, more bits arrive than the link can send: the queue grows without stopping until it
+  is full.
+
+</Explica>
+
+**Example.** Packets of 1250 bytes (10 000 bits) arrive at a router's 10 Mbit/s link.
+
+- With 600 packets per second: 10 000 × 600 / 10 000 000 = 0,6. There will be some waiting now and then.
+- With 950 per second: 0,95. Queues will be long and delays large.
+- With 1200 per second: 1,2. 12 Mbit/s arrive at a 10 Mbit/s link: 2 Mbit are left over every second, and
+  the queue fills up at once.
+
+<Explica concepto="perdida-de-paquetes">
+
+When a link's queue is full and another packet arrives, the router drops it: there is **packet loss**.
+For the source and the destination, the packet simply does not arrive. The source may send it again (TCP
+does, topic 8) or it may never be sent (on a video call it is not worth it: it would arrive late).
+
+The proportion of lost packets grows with traffic intensity. A larger queue loses less, but makes packets
+wait longer.
+
+</Explica>
+
+## End to end
+
+<Explica concepto="retardo-de-extremo-a-extremo">
+
+The **end-to-end delay** is how long a packet takes from leaving the source device until it reaches the
+destination: the sum of the nodal delays of each hop, including the first one, from the source device
+itself.
+
+If there are N identical links and no queues, it is **N · (processing + transmission + propagation)**.
+If the links are different, each one is added with its own numbers.
+
+</Explica>
+
+**Example.** From the laptop to the university server there are three links with no queues: the home
+Wi-Fi (100 Mbit/s, 10 m), the access fibre (600 Mbit/s, 4 km) and a link in the provider's network (10
+Gbit/s, 400 km). The packet is 1500 bytes (12 000 bits), and each hop takes 2 µs of processing.
+
+| Link | Transmission | Propagation | Processing | Sum |
+|---|---|---|---|---|
+| Wi-Fi | 120 µs | 0,03 µs | 2 µs | 122,03 µs |
+| Access fibre | 20 µs | 20 µs | 2 µs | 42 µs |
+| Provider's network | 1,2 µs | 2000 µs | 2 µs | 2003,2 µs |
+
+The total is 2167,23 µs, about 2,17 ms. On the Wi-Fi, propagation uses the speed through the air (3 · 10⁸
+m/s); on the other two, that of fibre (2 · 10⁸ m/s). The fastest link is the one that takes longest,
+because it is the longest.
+
+<Explica concepto="tiempo-de-ida-y-vuelta">
+
+The **round-trip time** (RTT) is what passes from when a device sends a small packet until the answer
+reaches it: the end-to-end delay going, the one coming back and however long the other device takes to
+answer. It is what the `ping` command measures and what a gamer calls "latency" or "ping".
+
+Careful: the RTT is not the propagation delay. It includes it twice, but also the other delays, going and
+coming back.
+
+</Explica>
+
+## Traceroute
+
+<Explica concepto="traceroute">
+
+**Traceroute** (on Windows, `tracert`) is a program that shows the routers packets go through on the way
+to a destination and the round-trip time to each one.
+
+It works thanks to a counter every packet carries in its header: the number of hops it has left. Each
+router subtracts one, and if it reaches zero, it drops the packet and warns the source with an error
+message of the **ICMP** protocol, with its own address. Traceroute sends three packets with the counter
+at 1 (the first router drops them), then three with the counter at 2 (the second drops them), and so on
+until it reaches the destination. From each warning it notes who sent it and how long it took.
+
+</Explica>
+
+**Example.** From the flat's laptop, traceroute to the university server gives this:
+
+```
+ 1  192.168.1.1        1,1 ms    0,9 ms    1,0 ms
+ 2  10.20.0.1          3,2 ms    3,5 ms    3,1 ms
+ 3  203.0.113.9        4,0 ms    4,4 ms    3,9 ms
+ 4  198.51.100.14     12,6 ms   12,1 ms   12,9 ms
+ 5  * * *
+ 6  198.51.100.77     13,4 ms   13,0 ms   13,8 ms
+```
+
+- Each line is a hop, with the router's address and the RTTs of the three packets. The first is the home
+  router.
+- The three times of a hop are not equal, because each packet meets different queues.
+- From hop 3 to 4, the RTT rises by about 8 ms: between those two routers there is probably a long link.
+  There and back, 8 ms of propagation is about 4 ms one way, about 800 km of fibre.
+- Hop 5 does not answer (`* * *`): that router does not send the warnings, or sends them late. But
+  packets do go through it, because hop 6 answers.
+- Sometimes a hop has a lower RTT than the previous one. It does not mean it is closer: each measurement
+  comes from different packets, and some routers answer these warnings without hurrying.
+
+## Practice
+
+1. A 500-byte packet leaves on a 2 Mbit/s link that is 2000 km long. Work out its transmission delay and
+   its propagation delay. Which is larger?
+2. Which of the four delays of a hop changes if the link is replaced by one ten times faster? And if its
+   length is doubled?
+3. 9000 packets of 1500 bytes per second arrive at a 100 Mbit/s link. What traffic intensity does it
+   have? What do you expect to happen to its queue?
+4. A 1000-byte packet crosses two identical links of 50 Mbit/s and 100 km each, with no queues and 1 µs
+   of processing at each hop. What is its end-to-end delay?
+5. In a traceroute, hop 7 has times of 45 ms and hop 8, of 44 ms. Is router 8 closer than router 7?

@@ -1,0 +1,24 @@
+nombre:
+  es: Retardo de propagación
+  en: Propagation delay
+tipo: definicion
+definicion:
+  es: 'Lo que tarda un bit en recorrer un enlace de un extremo a otro: d / s, con d la longitud y s la velocidad de la señal, unos 2 · 10⁸ m/s en fibra y cobre y unos 3 · 10⁸ m/s por el aire. No depende del tamaño del paquete ni de la velocidad del enlace.'
+  en: 'How long a bit takes to travel a link from one end to the other: d / s, with d the length and s the signal speed, about 2 · 10⁸ m/s in fibre and copper and about 3 · 10⁸ m/s through the air. It does not depend on the packet size or the link rate.'
+formula: $d_{prop} = \dfrac{d}{s}$
+ejemplo:
+  es: 'Un cable submarino de 6000 km: 6 000 000 / (2 · 10⁸) s = 30 ms, vaya a 1 Gbit/s o a 100 Gbit/s.'
+  en: 'A 6000 km undersea cable: 6 000 000 / (2 · 10⁸) s = 30 ms, at 1 Gbit/s or 100 Gbit/s.'
+alias:
+  es:
+  - d/s
+  - latencia de la distancia
+  en:
+  - d/s
+  - distance latency
+relacionados:
+- retardo-de-transmision
+- retardo-nodal
+errores:
+- es: 'Pensar que contratar más velocidad la reduce: más Mbit/s acortan la transmisión, no la propagación.'
+  en: 'Thinking that paying for more speed reduces it: more Mbit/s shorten transmission, not propagation.'

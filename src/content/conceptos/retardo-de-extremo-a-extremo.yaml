@@ -1,0 +1,23 @@
+nombre:
+  es: Retardo de extremo a extremo
+  en: End-to-end delay
+tipo: regla
+definicion:
+  es: 'Lo que tarda un paquete desde que sale del origen hasta que llega al destino: la suma de los retardos nodales de todos los saltos. Con N enlaces iguales y sin colas, N · (procesado + transmisión + propagación).'
+  en: 'How long a packet takes from leaving the source until reaching the destination: the sum of the nodal delays of every hop. With N identical links and no queues, N · (processing + transmission + propagation).'
+ejemplo:
+  es: Tres enlaces distintos sin colas se suman uno a uno, cada uno con su transmisión, su propagación y su procesado.
+  en: Three different links with no queues are added one by one, each with its transmission, its propagation and its processing.
+alias:
+  es:
+  - retardo total
+  - latencia de un sentido
+  en:
+  - total delay
+  - one-way latency
+relacionados:
+- retardo-nodal
+- tiempo-de-ida-y-vuelta
+errores:
+- es: Usar la misma velocidad para todos los enlaces cuando son distintos.
+  en: Using the same rate for every link when they are different.

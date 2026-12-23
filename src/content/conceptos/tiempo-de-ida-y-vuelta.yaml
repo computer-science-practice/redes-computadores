@@ -1,0 +1,25 @@
+nombre:
+  es: Tiempo de ida y vuelta
+  en: Round-trip time
+tipo: definicion
+definicion:
+  es: 'Lo que pasa desde que un equipo envía un paquete pequeño hasta que recibe la respuesta: el retardo de ida, el de vuelta y lo que tarde el otro en contestar. Lo mide ping. No es el retardo de propagación, aunque lo incluye dos veces.'
+  en: 'What passes from when a device sends a small packet until it receives the answer: the delay going, the delay coming back and however long the other takes to answer. Ping measures it. It is not the propagation delay, although it includes it twice.'
+ejemplo:
+  es: Un ping de 24 ms a un servidor quiere decir que ida, vuelta y respuesta suman 24 ms.
+  en: A 24 ms ping to a server means going, coming back and answering add up to 24 ms.
+alias:
+  es:
+  - RTT
+  - ping
+  - latencia
+  en:
+  - RTT
+  - ping
+  - latency
+relacionados:
+- retardo-de-extremo-a-extremo
+- traceroute
+errores:
+- es: 'Llamar retardo de propagación al resultado de ping: es ida y vuelta, y con todos los retardos.'
+  en: 'Calling the ping result the propagation delay: it is there and back, with all the delays.'

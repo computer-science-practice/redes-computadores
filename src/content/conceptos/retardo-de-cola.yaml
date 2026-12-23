@@ -1,0 +1,25 @@
+nombre:
+  es: Retardo de cola
+  en: Queuing delay
+tipo: definicion
+definicion:
+  es: 'Lo que un paquete espera en la cola del enlace de salida hasta que le toca. Depende del tráfico de ese momento: es cero con la cola vacía y crece mucho cuando la intensidad de tráfico se acerca a 1.'
+  en: 'How long a packet waits in the outgoing link''s queue until its turn. It depends on the traffic at that moment: zero with an empty queue, and it grows a lot as traffic intensity approaches 1.'
+ejemplo:
+  es: Dos paquetes iguales por el mismo router pueden esperar 0 ms o 5 ms según cuántos tengan delante.
+  en: Two identical packets through the same router may wait 0 ms or 5 ms depending on how many are ahead of them.
+alias:
+  es:
+  - espera en cola
+  - congestión
+  en:
+  - queueing delay
+  - waiting in the queue
+  - congestion
+relacionados:
+- intensidad-de-trafico
+- retardo-nodal
+- perdida-de-paquetes
+errores:
+- es: 'Pensar que es fijo para cada router: cambia de un paquete a otro con el tráfico.'
+  en: 'Thinking it is fixed for each router: it changes from one packet to another with the traffic.'

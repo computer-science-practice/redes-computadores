@@ -1,0 +1,21 @@
+nombre:
+  es: Pérdida de paquetes
+  en: Packet loss
+tipo: definicion
+definicion:
+  es: 'Lo que pasa cuando llega un paquete a una cola llena: el router lo descarta y no llega a su destino. Crece con la intensidad de tráfico. El origen puede volver a enviarlo o no, según la aplicación.'
+  en: 'What happens when a packet reaches a full queue: the router drops it and it does not reach its destination. It grows with traffic intensity. The source may send it again or not, depending on the application.'
+alias:
+  es:
+  - paquete perdido
+  - descarte
+  en:
+  - lost packet
+  - drop
+relacionados:
+- intensidad-de-trafico
+- retardo-de-cola
+- conmutacion-de-paquetes
+errores:
+- es: 'Pensar que una cola más grande lo arregla todo: se pierde menos, pero se espera más.'
+  en: 'Thinking a larger queue fixes everything: less is lost, but there is more waiting.'

@@ -1,0 +1,207 @@
+---
+title: 'Tema 3. Retardos y pérdidas'
+description: Cuánto tarda un paquete en llegar y por qué. Los cuatro retardos de cada salto (procesado, cola, transmisión y propagación), la intensidad de tráfico y las pérdidas, el retardo de extremo a extremo, el tiempo de ida y vuelta y cómo se ve todo con traceroute.
+sidebar:
+  label: '3. Retardos y pérdidas'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+El jugador del piso nota que, contra un servidor de Madrid, su personaje responde al instante, y contra
+uno de Nueva York, con un pequeño retraso, aunque la conexión es la misma. Su compañera sube un vídeo
+largo y tarda lo mismo a cualquier servidor. Detrás de las dos cosas está lo que tarda un paquete en
+cruzar la red, que no es un solo tiempo, sino la suma de varios.
+
+Este tema separa esos tiempos, explica cuándo un router empieza a perder paquetes y enseña a medir todo
+desde un ordenador con traceroute.
+
+## Los cuatro retardos de cada salto
+
+Cada vez que un [[paquete|paquete]] pasa por un router y sale por un enlace hacia el siguiente, suma
+cuatro retardos.
+
+<Explica concepto="retardo-de-procesado">
+
+El **retardo de procesado** es lo que tarda el router en leer la cabecera del paquete, comprobar que no
+tiene errores y decidir por qué enlace sale. En un router actual son microsegundos o menos.
+
+</Explica>
+
+<Explica concepto="retardo-de-cola">
+
+El **retardo de cola** es lo que el paquete espera en la cola del enlace de salida (la de la
+[[conmutacion-de-paquetes|conmutación de paquetes]]) hasta que le toca:
+depende de cuántos paquetes tenga delante. Si la cola está vacía, es cero; si hay mucho tráfico, puede
+llegar a milisegundos o más. Es el único de los cuatro que depende del tráfico que haya en ese momento,
+así que cambia mucho de un paquete a otro, aunque los paquetes sean iguales.
+
+</Explica>
+
+<Explica concepto="retardo-de-transmision">
+
+El **retardo de transmisión** es lo que se tarda en poner todos los bits del paquete en el enlace, uno
+detrás de otro. Si el paquete tiene L bits y el enlace va a R bit/s (su
+[[velocidad-de-transmision|velocidad de transmisión]]), es **L / R**. Es la cuenta del
+[[almacenamiento-y-reenvio|almacenamiento y reenvío]] del tema 2: no depende de la distancia, solo del
+tamaño del paquete y de la velocidad del enlace.
+
+</Explica>
+
+<Explica concepto="retardo-de-propagacion">
+
+El **retardo de propagación** es lo que tarda cada bit, una vez en el enlace, en recorrerlo de un
+extremo a otro. Si el enlace mide d metros y la señal avanza a s metros por segundo, es **d / s**. En la
+fibra y en el cobre la señal va a unos 2 · 10⁸ m/s, dos tercios de la velocidad de la luz en el vacío;
+por el aire, a unos 3 · 10⁸ m/s. No depende del tamaño del paquete ni de la velocidad del enlace.
+
+</Explica>
+
+<Explica concepto="retardo-nodal">
+
+El **retardo nodal** es lo que suma un paquete en un salto, desde que llega a un router hasta que llega
+al siguiente:
+
+**retardo nodal = procesado + cola + transmisión + propagación**
+
+</Explica>
+
+Lo que más cuesta distinguir es la transmisión de la propagación. La transmisión es cuánto se tarda en
+**sacar** el paquete al enlace; la propagación, cuánto tarda cada bit en **llegar** al otro lado. Una
+forma de verlo: si se envía un paquete de 1500 bytes por un enlace de 100 Mbit/s entre dos edificios del
+mismo campus, a 300 m, la transmisión cuesta 0,12 ms y la propagación, 0,0015 ms: cuando sale el último
+bit, el primero llegó hace mucho. Por un cable submarino de 6000 km con la misma velocidad, la
+transmisión sigue costando 0,12 ms, pero la propagación cuesta 30 ms.
+
+**Ejemplo.** El servidor del juego está en Nueva York. Un tramo del camino es un cable submarino de 6000
+km a 10 Gbit/s, y los paquetes del juego miden 250 bytes.
+
+1. Transmisión: 250 × 8 = 2000 bits; 2000 / 10 000 000 000 = 0,0000002 s, es decir, 0,2 µs.
+2. Propagación: 6 000 000 m / (2 · 10⁸ m/s) = 0,03 s, es decir, 30 ms.
+
+En ese tramo, la propagación es 150 000 veces mayor. Por eso el retraso del jugador depende de la
+distancia y no se arregla contratando más velocidad: más Mbit/s reducen la transmisión, no la
+propagación. Al revés, el vídeo largo de su compañera depende sobre todo de la transmisión: muchos bits
+por un enlace de subida lento.
+
+## Colas y pérdidas
+
+<Explica concepto="intensidad-de-trafico">
+
+La **intensidad de tráfico** de un enlace compara lo que llega con lo que el enlace puede sacar. Si
+llegan a por segundo paquetes de L bits a un enlace de R bit/s, la intensidad es **L · a / R**.
+
+- Si es **mucho menor que 1**, la cola casi siempre está vacía y el retardo de cola es casi nulo.
+- Cuanto más **se acerca a 1**, más crece la cola, y el retardo de cola sube cada vez más deprisa,
+  porque el tráfico llega a rachas y hay ratos en que se juntan muchos paquetes.
+- Si **pasa de 1**, llegan más bits de los que el enlace puede enviar: la cola crece sin parar hasta
+  llenarse.
+
+</Explica>
+
+**Ejemplo.** Al enlace de 10 Mbit/s de un router llegan paquetes de 1250 bytes (10 000 bits).
+
+- Con 600 paquetes por segundo: 10 000 × 600 / 10 000 000 = 0,6. Habrá algo de espera a ratos.
+- Con 950 por segundo: 0,95. Las colas serán largas y los retardos, grandes.
+- Con 1200 por segundo: 1,2. Llegan 12 Mbit/s a un enlace de 10: sobran 2 Mbit cada segundo, y la cola se
+  llena enseguida.
+
+<Explica concepto="perdida-de-paquetes">
+
+Cuando la cola de un enlace está llena y llega otro paquete, el router lo descarta: hay una **pérdida de
+paquetes**. Para el origen y el destino, el paquete simplemente no llega. Puede volver a enviarlo el
+origen (lo hace TCP, tema 8) o no enviarse nunca (en una videollamada no merece la pena: llegaría
+tarde).
+
+La proporción de paquetes perdidos crece con la intensidad de tráfico. Una cola más grande pierde menos,
+pero hace esperar más.
+
+</Explica>
+
+## De extremo a extremo
+
+<Explica concepto="retardo-de-extremo-a-extremo">
+
+El **retardo de extremo a extremo** es lo que tarda un paquete desde que sale del equipo de origen hasta
+que llega al de destino: la suma de los retardos nodales de cada salto, incluido el primero, desde el
+propio equipo de origen.
+
+Si hay N enlaces iguales y no hay colas, es **N · (procesado + transmisión + propagación)**. Si los
+enlaces son distintos, se suma cada uno con sus números.
+
+</Explica>
+
+**Ejemplo.** Del portátil al servidor de la universidad hay tres enlaces sin colas: el Wi-Fi de casa (100
+Mbit/s, 10 m), la fibra de acceso (600 Mbit/s, 4 km) y un enlace de la red del proveedor (10 Gbit/s, 400
+km). El paquete mide 1500 bytes (12 000 bits), y en cada salto se procesa en 2 µs.
+
+| Enlace | Transmisión | Propagación | Procesado | Suma |
+|---|---|---|---|---|
+| Wi-Fi | 120 µs | 0,03 µs | 2 µs | 122,03 µs |
+| Fibra de acceso | 20 µs | 20 µs | 2 µs | 42 µs |
+| Red del proveedor | 1,2 µs | 2000 µs | 2 µs | 2003,2 µs |
+
+El total es 2167,23 µs, unos 2,17 ms. En el Wi-Fi, la propagación usa la velocidad por el aire (3 · 10⁸
+m/s); en los otros dos, la de la fibra (2 · 10⁸ m/s). El enlace más rápido es el que más tarda, porque es
+el más largo.
+
+<Explica concepto="tiempo-de-ida-y-vuelta">
+
+El **tiempo de ida y vuelta** (RTT, *Round-Trip Time*) es lo que pasa desde que un equipo envía un
+paquete pequeño hasta que le llega la respuesta: el retardo de extremo a extremo de ida, el de vuelta y
+lo que tarde el otro equipo en contestar. Es lo que mide la orden `ping` y lo que un jugador llama
+"latencia" o "ping".
+
+Ojo: el RTT no es el retardo de propagación. Lo incluye dos veces, pero también los demás retardos, de
+ida y de vuelta.
+
+</Explica>
+
+## Traceroute
+
+<Explica concepto="traceroute">
+
+**Traceroute** (en Windows, `tracert`) es un programa que muestra los routers por los que pasan los
+paquetes hasta un destino y el tiempo de ida y vuelta hasta cada uno.
+
+Funciona gracias a un contador que lleva todo paquete en su cabecera: el número de saltos que le
+quedan. Cada router le resta uno, y si llega a cero, descarta el paquete y avisa al origen con un
+mensaje de error del protocolo **ICMP**, con su propia dirección. Traceroute envía tres paquetes con el
+contador a 1 (los descarta el primer router), después tres con el contador a 2 (los descarta el
+segundo), y así hasta llegar al destino. De cada aviso apunta quién lo envió y cuánto tardó.
+
+</Explica>
+
+**Ejemplo.** Desde el portátil del piso, traceroute hacia el servidor de la universidad da esto:
+
+```
+ 1  192.168.1.1        1,1 ms    0,9 ms    1,0 ms
+ 2  10.20.0.1          3,2 ms    3,5 ms    3,1 ms
+ 3  203.0.113.9        4,0 ms    4,4 ms    3,9 ms
+ 4  198.51.100.14     12,6 ms   12,1 ms   12,9 ms
+ 5  * * *
+ 6  198.51.100.77     13,4 ms   13,0 ms   13,8 ms
+```
+
+- Cada línea es un salto, con la dirección del router y los RTT de los tres paquetes. El primero es el
+  router de casa.
+- Los tres tiempos de un salto no son iguales, porque cada paquete encuentra colas distintas.
+- Del salto 3 al 4, el RTT sube unos 8 ms: entre esos dos routers hay probablemente un enlace largo.
+  Ida y vuelta, 8 ms de propagación son unos 4 ms de ida, unos 800 km de fibra.
+- El salto 5 no contesta (`* * *`): ese router no envía los avisos, o los manda tarde. Pero los paquetes
+  sí pasan por él, porque el salto 6 contesta.
+- A veces un salto tiene un RTT menor que el anterior. No quiere decir que esté más cerca: cada medida es
+  de otros paquetes, y algunos routers responden a estos avisos sin prisa.
+
+## Para practicar
+
+1. Un paquete de 500 bytes sale por un enlace de 2 Mbit/s que mide 2000 km. Calcula su retardo de
+   transmisión y su retardo de propagación. ¿Cuál es mayor?
+2. ¿Cuál de los cuatro retardos de un salto cambia si el enlace se cambia por otro diez veces más rápido?
+   ¿Y si se dobla su longitud?
+3. A un enlace de 100 Mbit/s llegan 9000 paquetes de 1500 bytes por segundo. ¿Qué intensidad de tráfico
+   tiene? ¿Qué esperas que pase con su cola?
+4. Un paquete de 1000 bytes cruza dos enlaces iguales de 50 Mbit/s y 100 km cada uno, sin colas y con 1
+   µs de procesado en cada salto. ¿Cuál es su retardo de extremo a extremo?
+5. En un traceroute, el salto 7 tiene tiempos de 45 ms y el salto 8, de 44 ms. ¿Está el router 8 más cerca
+   que el 7?

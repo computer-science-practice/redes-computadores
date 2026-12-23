@@ -1,0 +1,21 @@
+nombre:
+  es: Retardo nodal
+  en: Nodal delay
+tipo: regla
+definicion:
+  es: 'Lo que suma un paquete en un salto, de un router al siguiente: procesado, más cola, más transmisión, más propagación.'
+  en: 'What a packet adds up in one hop, from one router to the next: processing, plus queuing, plus transmission, plus propagation.'
+formula: $d_{nodal} = d_{proc} + d_{q} + d_{trans} + d_{prop}$
+alias:
+  es:
+  - retardo de un salto
+  - cuatro retardos
+  en:
+  - hop delay
+  - four delays
+relacionados:
+- retardo-de-procesado
+- retardo-de-cola
+- retardo-de-transmision
+- retardo-de-propagacion
+- retardo-de-extremo-a-extremo

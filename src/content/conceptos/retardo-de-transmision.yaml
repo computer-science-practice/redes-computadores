@@ -1,0 +1,27 @@
+nombre:
+  es: Retardo de transmisión
+  en: Transmission delay
+tipo: definicion
+definicion:
+  es: 'Lo que se tarda en poner todos los bits de un paquete en un enlace: L / R, con L los bits del paquete y R la velocidad del enlace. No depende de la distancia.'
+  en: 'How long it takes to put all of a packet''s bits on a link: L / R, with L the packet''s bits and R the link rate. It does not depend on distance.'
+formula: $d_{trans} = \dfrac{L}{R}$
+ejemplo:
+  es: 'Un paquete de 1500 bytes por un enlace de 100 Mbit/s: 12 000 / 100 000 000 s = 0,12 ms, mida el enlace 300 m o 6000 km.'
+  en: 'A 1500-byte packet on a 100 Mbit/s link: 12 000 / 100 000 000 s = 0,12 ms, whether the link is 300 m or 6000 km long.'
+alias:
+  es:
+  - L/R
+  - tiempo de transmisión
+  en:
+  - L/R
+  - transmission time
+relacionados:
+- retardo-de-propagacion
+- velocidad-de-transmision
+- almacenamiento-y-reenvio
+errores:
+- es: 'Confundirlo con la propagación: la transmisión depende del tamaño y la velocidad; la propagación, de la distancia.'
+  en: 'Confusing it with propagation: transmission depends on size and rate; propagation, on distance.'
+- es: Olvidar pasar los bytes a bits.
+  en: Forgetting to convert bytes to bits.

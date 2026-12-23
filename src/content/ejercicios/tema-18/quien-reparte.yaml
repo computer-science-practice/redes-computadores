@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- virtualizacion
+enunciado:
+  es: ¿Qué programa reparte un servidor físico entre varias máquinas virtuales?
+  en: Which program divides a physical server among several virtual machines?
+opciones:
+- texto:
+    es: El balanceador de carga
+    en: The load balancer
+  porque:
+    es: Reparte peticiones, no el servidor.
+    en: It spreads requests, not the server.
+- texto:
+    es: El navegador
+    en: The browser
+  porque:
+    es: Es el cliente de la web.
+    en: It is the web's client.
+- texto:
+    es: El servicio de nombres
+    en: The naming service
+  porque:
+    es: Da direcciones a partir de nombres.
+    en: It gives addresses from names.
+- texto:
+    es: El hipervisor
+    en: The hypervisor
+  correcta: true
+  porque:
+    es: Las aísla entre sí.
+    en: It isolates them from one another.
+pistas:
+- es: Está por debajo de los sistemas operativos de las máquinas.
+  en: It sits below the machines' operating systems.
+explicacion:
+  es: En la [[virtualizacion|virtualización]], el hipervisor da a cada máquina virtual su parte del servidor.
+  en: In [[virtualizacion|virtualisation]], the hypervisor gives each virtual machine its share of the
+    server.

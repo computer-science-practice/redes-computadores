@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- iaas
+- paas
+enunciado:
+  es: Un equipo quiere elegir la versión exacta del sistema operativo e instalar un programa de copias
+    de seguridad suyo junto a su aplicación. ¿Qué modelo le conviene?
+  en: A team wants to choose the exact operating system version and install its own backup program next
+    to its application. Which model suits it?
+opciones:
+- texto:
+    es: FaaS
+    en: FaaS
+  porque:
+    es: Solo sube funciones.
+    en: It only uploads functions.
+- texto:
+    es: SaaS
+    en: SaaS
+  porque:
+    es: Ni siquiera la aplicación es suya.
+    en: Not even the application is theirs.
+- texto:
+    es: PaaS
+    en: PaaS
+  porque:
+    es: El sistema lo elige y lo mantiene el proveedor.
+    en: The provider chooses and maintains the system.
+- texto:
+    es: IaaS
+    en: IaaS
+  correcta: true
+  porque:
+    es: El sistema es suyo.
+    en: The system is theirs.
+pistas:
+- es: ¿En qué modelo controla el cliente el sistema operativo?
+  en: In which model does the customer control the operating system?
+explicacion:
+  es: Solo en [[iaas|IaaS]] es el sistema operativo del cliente. En [[paas|PaaS]] es más cómodo, pero
+    el proveedor decide el sistema y no se instala nada fuera de la aplicación.
+  en: Only in [[iaas|IaaS]] is the operating system the customer's. In [[paas|PaaS]] it is more convenient,
+    but the provider decides the system and nothing is installed outside the application.

@@ -1,0 +1,40 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- pago-por-uso
+enunciado:
+  es: Un servidor propio sale por 700 € al año (compra repartida, luz y mantenimiento). Una máquina virtual
+    igual cuesta 0,10 € la hora. El servicio está ocupado todo el año. ¿Cuántos euros al año se ahorran
+    con el servidor propio?
+  en: An own server comes to €700 a year (spread purchase, electricity and maintenance). An equal virtual
+    machine costs €0.10 an hour. The service is busy all year. How many euros a year are saved with the
+    own server?
+respuestas:
+  es:
+  - '176'
+  - 176,00
+  - '176.00'
+  - 176 €
+  - 176 euros
+  - 176,00 €
+  - 176,00 euros
+  - 176.00 €
+  - 176.00 euros
+  en:
+  - '176'
+  - 176,00
+  - '176.00'
+  - 176 €
+  - 176 euros
+  - 176,00 €
+  - 176,00 euros
+  - 176.00 €
+  - 176.00 euros
+pistas:
+- es: Primero, lo que cuesta la máquina virtual las 8760 horas.
+  en: First, what the virtual machine costs for 8760 hours.
+explicacion:
+  es: 'Nube: 8760 × 0,10 = 876 €. Propio: 700 €. Diferencia: 176 €. Con una carga constante, el [[pago-por-uso|pago
+    por uso]] no compensa.'
+  en: 'Cloud: 8760 × 0.10 = €876. Own: €700. Difference: €176. With a constant load, [[pago-por-uso|pay-per-use]]
+    does not pay off.'

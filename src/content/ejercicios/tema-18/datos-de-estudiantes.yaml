@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- regiones-y-zonas
+- inconvenientes-del-cloud
+enunciado:
+  es: Un servicio guarda datos personales de estudiantes de una universidad española. ¿Qué hay que mirar
+    al elegir la región?
+  en: A service stores personal data of students at a Spanish university. What has to be checked when
+    choosing the region?
+opciones:
+- texto:
+    es: Que la región tenga una sola zona
+    en: That the region has a single zone
+  porque:
+    es: Varias zonas aguantan mejor.
+    en: Several zones hold up better.
+- texto:
+    es: 'Nada: la región no cambia nada'
+    en: 'Nothing: the region changes nothing'
+  porque:
+    es: Decide el país y la latencia.
+    en: It decides country and latency.
+- texto:
+    es: En qué país quedan los datos, por el RGPD
+    en: Which country the data ends up in, because of the GDPR
+  correcta: true
+  porque:
+    es: La ley limita a dónde llevarlos.
+    en: The law limits where to take them.
+- texto:
+    es: Que sea la región más barata, sin más
+    en: That it is the cheapest region, nothing else
+  porque:
+    es: El precio no es lo único.
+    en: Price is not the only thing.
+pistas:
+- es: La región decide dónde están los datos.
+  en: The region decides where the data is.
+explicacion:
+  es: 'Los datos personales están protegidos por ley: elegir la [[regiones-y-zonas|región]] es elegir
+    el país. Es uno de los [[inconvenientes-del-cloud|inconvenientes de la nube]].'
+  en: 'Personal data is protected by law: choosing the [[regiones-y-zonas|region]] is choosing the country.
+    It is one of the [[inconvenientes-del-cloud|drawbacks of the cloud]].'

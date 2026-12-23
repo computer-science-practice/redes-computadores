@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- regiones-y-zonas
+enunciado:
+  es: ¿Por qué se reparte el servicio de aulas entre dos zonas de disponibilidad de la misma región?
+  en: Why is the classroom service spread over two availability zones in the same region?
+opciones:
+- texto:
+    es: Para bajar el RTT a la mitad
+    en: To halve the RTT
+  porque:
+    es: Las dos están igual de lejos.
+    en: Both are equally far.
+- texto:
+    es: Para que siga si una zona se cae
+    en: So it keeps going if a zone goes down
+  correcta: true
+  porque:
+    es: Cada zona tiene su luz y su red.
+    en: Each zone has its power and network.
+- texto:
+    es: Para pagar menos
+    en: To pay less
+  porque:
+    es: Dos copias cuestan más.
+    en: Two copies cost more.
+- texto:
+    es: Para que los datos estén en dos países
+    en: So the data is in two countries
+  porque:
+    es: Las zonas están en la misma región.
+    en: The zones are in the same region.
+pistas:
+- es: ¿Qué tienen propio las zonas?
+  en: What do zones have of their own?
+explicacion:
+  es: 'Las [[regiones-y-zonas|zonas de disponibilidad]] tienen electricidad y red propias: un fallo en
+    una no tumba la otra.'
+  en: '[[regiones-y-zonas|Availability zones]] have their own power and network: a failure in one does
+    not bring down the other.'

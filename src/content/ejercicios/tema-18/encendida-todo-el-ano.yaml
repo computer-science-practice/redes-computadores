@@ -1,0 +1,42 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- pago-por-uso
+enunciado:
+  es: Una máquina virtual de 0,12 € por hora está encendida todo el año, día y noche. ¿Cuántos euros cuesta?
+  en: A €0.12-per-hour virtual machine is on all year, day and night. How many euros does it cost?
+respuestas:
+  es:
+  - 1051,2
+  - 1051,20
+  - '1051.2'
+  - '1051.20'
+  - 1051,2 €
+  - 1051,2 euros
+  - 1051,20 €
+  - 1051,20 euros
+  - 1051.2 €
+  - 1051.2 euros
+  - 1051.20 €
+  - 1051.20 euros
+  en:
+  - 1051,2
+  - 1051,20
+  - '1051.2'
+  - '1051.20'
+  - 1051,2 €
+  - 1051,2 euros
+  - 1051,20 €
+  - 1051,20 euros
+  - 1051.2 €
+  - 1051.2 euros
+  - 1051.20 €
+  - 1051.20 euros
+pistas:
+- es: 24 horas × 365 días.
+  en: 24 hours × 365 days.
+explicacion:
+  es: 8760 h × 0,12 = 1051,20 €. Con el [[pago-por-uso|pago por uso]], una máquina siempre encendida se
+    paga entera.
+  en: 8760 h × 0.12 = €1051.20. With [[pago-por-uso|pay-per-use]], a machine that is always on is paid
+    for in full.

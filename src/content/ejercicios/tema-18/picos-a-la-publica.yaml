@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- nube-hibrida
+enunciado:
+  es: Una universidad atiende la matrícula con su nube privada, y en los picos lleva a una nube pública
+    lo que no cabe. ¿Cómo se llama esto?
+  en: A university handles enrolment with its private cloud, and at peaks takes to a public cloud whatever
+    does not fit. What is this called?
+opciones:
+- texto:
+    es: Desbordamiento
+    en: Cloud bursting
+  correcta: true
+  porque:
+    es: En una nube híbrida.
+    en: In a hybrid cloud.
+- texto:
+    es: Escalar en vertical
+    en: Scaling vertically
+  porque:
+    es: Sería una máquina más grande.
+    en: It would be a bigger machine.
+- texto:
+    es: Lock-in
+    en: Lock-in
+  porque:
+    es: Es la dependencia del proveedor.
+    en: It is provider dependence.
+- texto:
+    es: Nube comunitaria
+    en: Community cloud
+  porque:
+    es: Es de varias organizaciones.
+    en: It belongs to several organisations.
+pistas:
+- es: Lo que se desborda va a otra nube.
+  en: What overflows goes to another cloud.
+explicacion:
+  es: 'Es el desbordamiento, el uso típico de una [[nube-hibrida|nube híbrida]]: la carga normal en casa,
+    los picos fuera.'
+  en: 'It is cloud bursting, the typical use of a [[nube-hibrida|hybrid cloud]]: normal load at home,
+    peaks outside.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cloud-computing
+enunciado:
+  es: Un proveedor deja pedir un servidor nuevo desde su web, a cualquier hora, sin hablar con nadie.
+    ¿Qué característica de la nube es?
+  en: A provider lets a new server be requested from its website, at any hour, without talking to anyone.
+    Which cloud characteristic is it?
+opciones:
+- texto:
+    es: Autoservicio bajo demanda
+    en: On-demand self-service
+  correcta: true
+  porque:
+    es: El cliente lo pide solo.
+    en: The customer requests it alone.
+- texto:
+    es: Elasticidad rápida
+    en: Rapid elasticity
+  porque:
+    es: Es crecer y decrecer con la carga.
+    en: It is growing and shrinking with the load.
+- texto:
+    es: Servicio medido
+    en: Measured service
+  porque:
+    es: Es medir el uso para cobrarlo.
+    en: It is measuring use to charge for it.
+- texto:
+    es: Recursos agrupados
+    en: Resource pooling
+  porque:
+    es: Es compartir los equipos entre clientes.
+    en: It is sharing machines among customers.
+pistas:
+- es: ¿Quién hace el trabajo de pedirlo?
+  en: Who does the work of requesting it?
+explicacion:
+  es: Es el autoservicio bajo demanda, la primera de las cinco características de la [[cloud-computing|computación
+    en la nube]].
+  en: It is on-demand self-service, the first of the five characteristics of [[cloud-computing|cloud computing]].

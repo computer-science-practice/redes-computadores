@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- responsabilidad-compartida
+- inconvenientes-del-cloud
+enunciado:
+  es: Una empresa deja un almacenamiento de la nube abierto a todo el mundo, y alguien descarga los datos
+    de sus clientes. ¿De quién es el fallo?
+  en: A company leaves cloud storage open to the whole world, and someone downloads its customers' data.
+    Whose fault is it?
+opciones:
+- texto:
+    es: Del proveedor, que guarda los datos
+    en: The provider's, which stores the data
+  porque:
+    es: Lo guarda como le dijeron.
+    en: It stores it as it was told.
+- texto:
+    es: 'De nadie: en la nube es inevitable'
+    en: 'Nobody''s: in the cloud it is unavoidable'
+  porque:
+    es: Bien configurado, no pasa.
+    en: Well configured, it does not happen.
+- texto:
+    es: Del proveedor de Internet
+    en: The Internet provider's
+  porque:
+    es: Solo lleva los paquetes.
+    en: It only carries the packets.
+- texto:
+    es: 'De la empresa: la configuración era suya'
+    en: 'The company''s: the configuration was theirs'
+  correcta: true
+  porque:
+    es: Datos y accesos, siempre del cliente.
+    en: Data and access, always the customer's.
+pistas:
+- es: ¿Quién decide quién puede entrar?
+  en: Who decides who may get in?
+explicacion:
+  es: 'Es la seguridad compartida, uno de los [[inconvenientes-del-cloud|inconvenientes de la nube]]:
+    el proveedor protege su parte, pero los accesos los configura el cliente, según [[responsabilidad-compartida|quién
+    se encarga de qué]].'
+  en: 'It is shared security, one of the [[inconvenientes-del-cloud|drawbacks of the cloud]]: the provider
+    protects its part, but the customer configures access, according to [[responsabilidad-compartida|who
+    takes care of what]].'

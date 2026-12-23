@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cloud-computing
+- pago-por-uso
+enunciado:
+  es: El proveedor cuenta las horas de cada máquina y los gigabytes guardados, y la factura sale de ahí.
+    ¿Qué característica es?
+  en: The provider counts each machine's hours and the gigabytes stored, and the bill comes from that.
+    Which characteristic is it?
+opciones:
+- texto:
+    es: Recursos agrupados
+    en: Resource pooling
+  porque:
+    es: Es compartir los equipos.
+    en: It is sharing the machines.
+- texto:
+    es: Autoservicio bajo demanda
+    en: On-demand self-service
+  porque:
+    es: Es pedir sin hablar con nadie.
+    en: It is requesting without talking to anyone.
+- texto:
+    es: Acceso amplio por la red
+    en: Broad network access
+  porque:
+    es: Es usarlo desde cualquier equipo.
+    en: It is using it from any device.
+- texto:
+    es: Servicio medido
+    en: Measured service
+  correcta: true
+  porque:
+    es: Lo que permite el pago por uso.
+    en: What makes pay-per-use possible.
+pistas:
+- es: Para cobrar por uso hay que medirlo.
+  en: To charge for use it has to be measured.
+explicacion:
+  es: El servicio medido de la [[cloud-computing|nube]] es lo que permite el [[pago-por-uso|pago por uso]].
+  en: The [[cloud-computing|cloud]]'s measured service is what makes [[pago-por-uso|pay-per-use]] possible.

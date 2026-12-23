@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- responsabilidad-compartida
+- iaas
+enunciado:
+  es: La universidad tiene el servidor de aulas en una máquina virtual alquilada (IaaS). Sale un parche
+    de seguridad para el sistema operativo. ¿Quién lo instala?
+  en: The university has the classroom server on a rented virtual machine (IaaS). A security patch for
+    the operating system comes out. Who installs it?
+opciones:
+- texto:
+    es: El proveedor
+    en: The provider
+  porque:
+    es: Solo hasta la virtualización.
+    en: Only up to virtualisation.
+- texto:
+    es: 'Nadie: en la nube no hace falta'
+    en: 'Nobody: it is not needed in the cloud'
+  porque:
+    es: Sigue haciendo falta.
+    en: It is still needed.
+- texto:
+    es: El fabricante del hipervisor
+    en: The hypervisor's maker
+  porque:
+    es: El hipervisor está por debajo del sistema.
+    en: The hypervisor is below the system.
+- texto:
+    es: La universidad
+    en: The university
+  correcta: true
+  porque:
+    es: En IaaS, el sistema es del cliente.
+    en: In IaaS, the system is the customer's.
+pistas:
+- es: En la tabla, ¿de quién es el sistema operativo en IaaS?
+  en: In the table, whose is the operating system in IaaS?
+explicacion:
+  es: En [[iaas|IaaS]] el proveedor se encarga del hardware y la virtualización; el sistema operativo
+    y lo de encima son del cliente. Es el reparto de [[responsabilidad-compartida|quién se encarga de
+    qué]].
+  en: In [[iaas|IaaS]] the provider takes care of hardware and virtualisation; the operating system and
+    what is above are the customer's. It is the split of [[responsabilidad-compartida|who takes care of
+    what]].

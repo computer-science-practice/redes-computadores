@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- responsabilidad-compartida
+- saas
+enunciado:
+  es: La universidad usa un correo web contratado (SaaS). ¿Quién decide qué usuarios pueden leer cada
+    buzón?
+  en: The university uses a hired webmail (SaaS). Who decides which users can read each mailbox?
+opciones:
+- texto:
+    es: 'Nadie: todos pueden leerlo todo'
+    en: 'Nobody: everyone can read everything'
+  porque:
+    es: Eso sería un fallo grave.
+    en: That would be a serious flaw.
+- texto:
+    es: El proveedor de la red
+    en: The network provider
+  porque:
+    es: Solo lleva los paquetes.
+    en: It only carries the packets.
+- texto:
+    es: El proveedor del correo
+    en: The mail provider
+  porque:
+    es: Da la aplicación, no decide los accesos.
+    en: It provides the application, not the access.
+- texto:
+    es: La universidad
+    en: The university
+  correcta: true
+  porque:
+    es: Datos y accesos, siempre el cliente.
+    en: Data and access, always the customer.
+pistas:
+- es: En la tabla, la primera fila.
+  en: In the table, the first row.
+explicacion:
+  es: 'Incluso en [[saas|SaaS]], los datos y quién entra son del cliente: es la fila que nunca cambia
+    de [[responsabilidad-compartida|quién se encarga de qué]].'
+  en: 'Even in [[saas|SaaS]], the data and who gets in are the customer''s: it is the row of [[responsabilidad-compartida|who
+    takes care of what]] that never changes.'

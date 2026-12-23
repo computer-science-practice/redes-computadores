@@ -37,3 +37,4 @@ corta, con corrección al momento. Muchas tratan de un caso corto, de un cálcul
 15. [Sockets en Java](tema-15/) · [examen](tema-15/examen/)
 16. [Invocación remota](tema-16/) · [examen](tema-16/examen/)
 17. [Servicios REST en Java](tema-17/) · [examen](tema-17/examen/)
+18. [Cloud computing](tema-18/) · [examen](tema-18/examen/)

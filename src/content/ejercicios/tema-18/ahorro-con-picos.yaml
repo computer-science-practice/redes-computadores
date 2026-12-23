@@ -1,0 +1,41 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- elasticidad
+- pago-por-uso
+enunciado:
+  es: Un servicio necesita 5 servidores todo el año y 20 más durante 4 semanas. Con servidores propios
+    hay que tener todos todo el año, a 1200 € cada uno al año. En la nube, cada máquina cuesta 0,10 €
+    la hora. ¿Cuántos euros al año se ahorran en la nube?
+  en: A service needs 5 servers all year and 20 more for 4 weeks. With own servers all of them must be
+    kept all year, at €1200 each a year. In the cloud, each machine costs €0.10 an hour. How many euros
+    a year are saved in the cloud?
+respuestas:
+  es:
+  - '24276'
+  - 24276,00
+  - '24276.00'
+  - 24276 €
+  - 24276 euros
+  - 24276,00 €
+  - 24276,00 euros
+  - 24276.00 €
+  - 24276.00 euros
+  en:
+  - '24276'
+  - 24276,00
+  - '24276.00'
+  - 24276 €
+  - 24276 euros
+  - 24276,00 €
+  - 24276,00 euros
+  - 24276.00 €
+  - 24276.00 euros
+pistas:
+- es: 'Propios: 25 servidores. Nube: las horas de cada grupo.'
+  en: 'Own: 25 servers. Cloud: each group''s hours.'
+explicacion:
+  es: 'Propios: 25 × 1200 = 30 000 €. Nube: (5 × 8760 + 20 × 672) × 0,10 = 5724 €. Ahorro: 24 276 €. La
+    [[elasticidad|elasticidad]] evita pagar el pico todo el año: [[pago-por-uso|pago por uso]].'
+  en: 'Own: 25 × 1200 = €30,000. Cloud: (5 × 8760 + 20 × 672) × 0.10 = €5724. Saving: €24,276. [[elasticidad|Elasticity]]
+    avoids paying for the peak all year: [[pago-por-uso|pay-per-use]].'

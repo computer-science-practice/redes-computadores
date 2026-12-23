@@ -1,0 +1,33 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- pago-por-uso
+- elasticidad
+enunciado:
+  es: Un servicio necesita 3 máquinas virtuales todo el año y 12 más durante 2 semanas. Cada máquina cuesta
+    0,08 € por hora. ¿Cuántos euros cuesta al año?
+  en: A service needs 3 virtual machines all year and 12 more for 2 weeks. Each machine costs €0.08 per
+    hour. How many euros does it cost a year?
+respuestas:
+  es:
+  - 2424,96
+  - '2424.96'
+  - 2424,96 €
+  - 2424,96 euros
+  - 2424.96 €
+  - 2424.96 euros
+  en:
+  - 2424,96
+  - '2424.96'
+  - 2424,96 €
+  - 2424,96 euros
+  - 2424.96 €
+  - 2424.96 euros
+pistas:
+- es: Un año tiene 8760 horas, y una semana, 168.
+  en: A year has 8760 hours, and a week, 168.
+explicacion:
+  es: '(3 × 8760 + 12 × 336) × 0,08 = 30 312 × 0,08 = 2424,96 €. Con la [[elasticidad|elasticidad]], las
+    máquinas de más solo se pagan esas semanas: es el [[pago-por-uso|pago por uso]].'
+  en: '(3 × 8760 + 12 × 336) × 0.08 = 30,312 × 0.08 = €2424.96. With [[elasticidad|elasticity]], the extra
+    machines are only paid for those weeks: it is [[pago-por-uso|pay-per-use]].'

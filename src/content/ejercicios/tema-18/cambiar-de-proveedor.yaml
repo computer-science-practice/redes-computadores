@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- inconvenientes-del-cloud
+enunciado:
+  es: Una empresa usa la base de datos propia de su proveedor. Al cambiar de proveedor, tiene que reescribir
+    parte del programa. ¿Qué inconveniente es?
+  en: A company uses its provider's own database. When changing provider, it has to rewrite part of the
+    program. Which drawback is it?
+opciones:
+- texto:
+    es: Dónde están guardados los datos
+    en: Where the data is stored
+  porque:
+    es: Es una cuestión de leyes.
+    en: It is a legal question.
+- texto:
+    es: Dependencia del proveedor
+    en: Provider dependence (lock-in)
+  correcta: true
+  porque:
+    es: Cada uno tiene sus servicios.
+    en: Each one has its services.
+- texto:
+    es: Seguridad compartida
+    en: Shared security
+  porque:
+    es: Es el reparto de la protección.
+    en: It is the division of protection.
+- texto:
+    es: Dependencia de la red
+    en: Network dependence
+  porque:
+    es: Es no poder usarlo sin conexión.
+    en: It is not being able to use it offline.
+pistas:
+- es: Atarse a los servicios de uno.
+  en: Being tied to one's services.
+explicacion:
+  es: 'Entre los [[inconvenientes-del-cloud|inconvenientes de la nube]], el lock-in: los servicios propios
+    de un proveedor atan a él.'
+  en: 'Among the [[inconvenientes-del-cloud|drawbacks of the cloud]], lock-in: a provider''s own services
+    tie you to it.'

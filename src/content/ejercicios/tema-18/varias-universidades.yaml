@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- modelos-de-despliegue
+enunciado:
+  es: Cinco universidades con las mismas necesidades montan una nube que solo usan ellas, y reparten los
+    gastos. ¿Qué modelo es, y qué ganan frente a una nube privada cada una?
+  en: Five universities with the same needs set up a cloud only they use, and share the costs. Which model
+    is it, and what do they gain over a private cloud each?
+opciones:
+- texto:
+    es: 'Privada: es igual que tener cinco'
+    en: 'Private: it is the same as having five'
+  porque:
+    es: Es una para varias organizaciones.
+    en: It is one for several organisations.
+- texto:
+    es: 'Pública: cualquiera puede usarla'
+    en: 'Public: anyone can use it'
+  porque:
+    es: Solo la usan las cinco.
+    en: Only the five use it.
+- texto:
+    es: 'Comunitaria: reparten el coste'
+    en: 'Community: they share the cost'
+  correcta: true
+  porque:
+    es: Y siguen siendo solo ellas.
+    en: And it is still only them.
+- texto:
+    es: 'Híbrida: mezclan pública y privada'
+    en: 'Hybrid: they mix public and private'
+  porque:
+    es: No hay parte pública.
+    en: There is no public part.
+pistas:
+- es: ¿Cuántas organizaciones, y con qué en común?
+  en: How many organisations, and with what in common?
+explicacion:
+  es: 'Una nube compartida por varias organizaciones con las mismas necesidades es comunitaria: reparten
+    el coste y mantienen el control. Es uno de los [[modelos-de-despliegue|modelos de despliegue]].'
+  en: 'A cloud shared by several organisations with the same needs is a community cloud: they share the
+    cost and keep control. It is one of the [[modelos-de-despliegue|deployment models]].'

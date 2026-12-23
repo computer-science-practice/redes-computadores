@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- serverless
+enunciado:
+  es: ¿Verdadero o falso? Con las funciones sin servidor, el código se ejecuta sin que haya ningún servidor.
+  en: True or false? With serverless functions, the code runs without there being any server.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Quién gestiona los servidores?
+  en: Who manages the servers?
+explicacion:
+  es: Las [[serverless|funciones sin servidor]] se ejecutan en servidores del proveedor; "sin servidor"
+    quiere decir que el cliente no los ve ni los gestiona.
+  en: '[[serverless|Serverless functions]] run on the provider''s servers; "serverless" means the customer
+    does not see or manage them.'

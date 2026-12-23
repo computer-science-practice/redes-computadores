@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- modelos-de-despliegue
+enunciado:
+  es: La universidad monta una nube que solo usan sus departamentos. ¿Qué modelo de despliegue es?
+  en: The university sets up a cloud used only by its departments. Which deployment model is it?
+opciones:
+- texto:
+    es: Pública
+    en: Public
+  porque:
+    es: Sería para cualquiera que pague.
+    en: It would be for anyone who pays.
+- texto:
+    es: Híbrida
+    en: Hybrid
+  porque:
+    es: Mezclaría privada y pública.
+    en: It would mix private and public.
+- texto:
+    es: Privada
+    en: Private
+  correcta: true
+  porque:
+    es: Una sola organización.
+    en: A single organisation.
+- texto:
+    es: Comunitaria
+    en: Community
+  porque:
+    es: Sería de varias organizaciones.
+    en: It would belong to several organisations.
+pistas:
+- es: ¿Cuántas organizaciones la usan?
+  en: How many organisations use it?
+explicacion:
+  es: Una nube para una sola organización es privada. Es uno de los [[modelos-de-despliegue|modelos de
+    despliegue]].
+  en: A cloud for a single organisation is private. It is one of the [[modelos-de-despliegue|deployment
+    models]].

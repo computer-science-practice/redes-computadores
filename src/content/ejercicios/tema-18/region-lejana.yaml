@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- regiones-y-zonas
+enunciado:
+  es: Una aplicación hace 4 peticiones REST seguidas, cada una después de recibir la anterior. Con el
+    servidor en una región lejana, el RTT es de 280 ms; en una cercana, de 30 ms. Sin contar lo que tarda
+    el servidor, ¿cuántos ms más tarda con la región lejana?
+  en: An application makes 4 REST requests in a row, each after receiving the previous one. With the server
+    in a far region, the RTT is 280 ms; in a near one, 30 ms. Not counting server time, how many ms longer
+    does it take with the far region?
+respuestas:
+  es:
+  - '1000'
+  - 1000 ms
+  en:
+  - '1000'
+  - 1000 ms
+pistas:
+- es: Cada petición cuesta un RTT.
+  en: Each request costs one RTT.
+explicacion:
+  es: '4 × 280 = 1120 ms frente a 4 × 30 = 120 ms: 1000 ms más. Elegir la [[regiones-y-zonas|región]]
+    decide la latencia.'
+  en: '4 × 280 = 1120 ms versus 4 × 30 = 120 ms: 1000 ms more. Choosing the [[regiones-y-zonas|region]]
+    decides latency.'

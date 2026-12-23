@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- elasticidad
+enunciado:
+  es: Para aguantar más carga, se cambia una máquina virtual de 4 núcleos por una de 16. ¿Cómo se llama
+    esta forma de escalar?
+  en: To cope with more load, a 4-core virtual machine is replaced by a 16-core one. What is this way
+    of scaling called?
+opciones:
+- texto:
+    es: Balanceo de carga
+    en: Load balancing
+  porque:
+    es: Es repartir entre varias.
+    en: It is spreading among several.
+- texto:
+    es: Desbordamiento
+    en: Cloud bursting
+  porque:
+    es: Es pasar carga a la nube pública.
+    en: It is moving load to the public cloud.
+- texto:
+    es: En vertical
+    en: Vertically
+  correcta: true
+  porque:
+    es: Un servidor más grande.
+    en: A bigger server.
+- texto:
+    es: En horizontal
+    en: Horizontally
+  porque:
+    es: Sería añadir más máquinas.
+    en: It would be adding more machines.
+pistas:
+- es: ¿Hay más máquinas o una mayor?
+  en: Are there more machines or a bigger one?
+explicacion:
+  es: Cambiar a un servidor más grande es escalar en vertical, y tiene un límite; añadir servidores es
+    en horizontal. Las dos son formas de [[elasticidad|elasticidad]].
+  en: Switching to a bigger server is scaling vertically, and it has a limit; adding servers is horizontally.
+    Both are forms of [[elasticidad|elasticity]].

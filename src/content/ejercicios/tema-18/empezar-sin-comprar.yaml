@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ventajas-del-cloud
+enunciado:
+  es: Un grupo de estudiantes quiere probar una aplicación sin gastar en equipos. ¿Qué ventaja de la nube
+    le sirve?
+  en: A group of students wants to try out an application without spending on machines. Which advantage
+    of the cloud helps them?
+opciones:
+- texto:
+    es: Sin inversión inicial
+    en: No upfront investment
+  correcta: true
+  porque:
+    es: Se empieza pagando poco.
+    en: It starts by paying little.
+- texto:
+    es: Los datos no salen del aula
+    en: The data does not leave the classroom
+  porque:
+    es: Van al centro de datos.
+    en: It goes to the data centre.
+- texto:
+    es: Más control sobre el hardware
+    en: More control over the hardware
+  porque:
+    es: El hardware es del proveedor.
+    en: The hardware is the provider's.
+- texto:
+    es: Funciona sin conexión a Internet
+    en: It works with no Internet connection
+  porque:
+    es: Necesita la red.
+    en: It needs the network.
+pistas:
+- es: ¿Qué hay que pagar al empezar?
+  en: What has to be paid to start?
+explicacion:
+  es: 'Una de las [[ventajas-del-cloud|ventajas de la nube]]: no hay que comprar nada para empezar.'
+  en: 'One of the [[ventajas-del-cloud|advantages of the cloud]]: nothing has to be bought to start.'

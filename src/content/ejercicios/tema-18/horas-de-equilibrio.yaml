@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- pago-por-uso
+enunciado:
+  es: Un servidor propio sale por 1050 € al año. Una máquina virtual igual cuesta 0,15 € la hora. ¿A partir
+    de cuántas horas de uso al año sale más barato el servidor propio?
+  en: An own server comes to €1050 a year. An equal virtual machine costs €0.15 an hour. From how many
+    hours of use a year is the own server cheaper?
+respuestas:
+  es:
+  - '7000'
+  - 7000 h
+  - 7000 horas
+  en:
+  - '7000'
+  - 7000 h
+  - 7000 hours
+pistas:
+- es: ¿Cuántas horas de máquina virtual pagan lo que cuesta el propio?
+  en: How many virtual machine hours pay for what the own one costs?
+explicacion:
+  es: 1050 / 0,15 = 7000 h. Por debajo, la nube es más barata; por encima, el propio. Es la cuenta del
+    [[pago-por-uso|pago por uso]] frente a comprar.
+  en: 1050 / 0.15 = 7000 h. Below that, the cloud is cheaper; above, the own one. It is the sum of [[pago-por-uso|pay-per-use]]
+    versus buying.

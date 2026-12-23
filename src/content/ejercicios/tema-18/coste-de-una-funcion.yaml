@@ -1,0 +1,39 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- serverless
+- pago-por-uso
+enunciado:
+  es: Una función sin servidor se ejecuta 200 000 veces al mes y cada ejecución dura 0,5 s. El proveedor
+    cobra 0,00002 € por segundo de ejecución. ¿Cuántos euros cuesta al mes?
+  en: A serverless function runs 200,000 times a month and each run lasts 0.5 s. The provider charges
+    €0.00002 per second of execution. How many euros does it cost a month?
+respuestas:
+  es:
+  - '2'
+  - 2,00
+  - '2.00'
+  - 2 €
+  - 2 euros
+  - 2,00 €
+  - 2,00 euros
+  - 2.00 €
+  - 2.00 euros
+  en:
+  - '2'
+  - 2,00
+  - '2.00'
+  - 2 €
+  - 2 euros
+  - 2,00 €
+  - 2,00 euros
+  - 2.00 €
+  - 2.00 euros
+pistas:
+- es: Segundos totales × precio por segundo.
+  en: Total seconds × price per second.
+explicacion:
+  es: '200 000 × 0,5 = 100 000 s; × 0,00002 = 2 €. Con [[serverless|funciones sin servidor]] solo se paga
+    el tiempo de ejecución: [[pago-por-uso|pago por uso]] llevado al extremo.'
+  en: '200,000 × 0.5 = 100,000 s; × 0.00002 = €2. With [[serverless|serverless functions]] only execution
+    time is paid for: [[pago-por-uso|pay-per-use]] taken to the extreme.'

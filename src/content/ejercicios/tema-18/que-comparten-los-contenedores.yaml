@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- virtualizacion
+enunciado:
+  es: ¿Qué comparten varios contenedores del mismo equipo que no comparten varias máquinas virtuales?
+  en: What do several containers on the same machine share that several virtual machines do not?
+opciones:
+- texto:
+    es: Los archivos de cada programa
+    en: Each program's files
+  porque:
+    es: Están aislados.
+    en: They are isolated.
+- texto:
+    es: El núcleo del sistema operativo
+    en: The operating system's kernel
+  correcta: true
+  porque:
+    es: Cada máquina virtual tiene el suyo.
+    en: Each virtual machine has its own.
+- texto:
+    es: La dirección IP
+    en: The IP address
+  porque:
+    es: Cada uno puede tener la suya.
+    en: Each can have its own.
+- texto:
+    es: 'Nada: son lo mismo'
+    en: 'Nothing: they are the same'
+  porque:
+    es: Los contenedores pesan menos por algo.
+    en: Containers are lighter for a reason.
+pistas:
+- es: Por eso arrancan antes.
+  en: That is why they start faster.
+explicacion:
+  es: En la [[virtualizacion|virtualización]], cada máquina virtual lleva su sistema operativo; los contenedores
+    comparten el núcleo del equipo, y por eso pesan menos y aíslan menos.
+  en: In [[virtualizacion|virtualisation]], each virtual machine carries its operating system; containers
+    share the machine's kernel, which is why they are lighter and isolate less.

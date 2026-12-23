@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- serverless
+- iaas
+enunciado:
+  es: Un servicio recibe unas diez peticiones al día, de un segundo cada una. ¿Con qué modelo paga menos?
+  en: A service receives about ten requests a day, of one second each. With which model does it pay least?
+opciones:
+- texto:
+    es: Una nube privada
+    en: A private cloud
+  porque:
+    es: Hay que mantener los equipos.
+    en: The machines must be maintained.
+- texto:
+    es: Una máquina virtual en IaaS
+    en: A virtual machine in IaaS
+  porque:
+    es: Encendida, se paga todo el día.
+    en: Switched on, it is paid for all day.
+- texto:
+    es: Funciones sin servidor
+    en: Serverless functions
+  correcta: true
+  porque:
+    es: Paga unos diez segundos al día.
+    en: It pays for about ten seconds a day.
+- texto:
+    es: Servidores propios
+    en: Own servers
+  porque:
+    es: Se pagan aunque estén parados.
+    en: They are paid for even when idle.
+pistas:
+- es: ¿Qué se paga cuando no hay peticiones?
+  en: What is paid when there are no requests?
+explicacion:
+  es: 'Con [[serverless|funciones sin servidor]] se paga por ejecución: sin peticiones, nada. Una máquina
+    de [[iaas|IaaS]] cobra todas las horas que está encendida.'
+  en: 'With [[serverless|serverless functions]] each run is paid for: with no requests, nothing. An [[iaas|IaaS]]
+    machine charges for every hour it is on.'

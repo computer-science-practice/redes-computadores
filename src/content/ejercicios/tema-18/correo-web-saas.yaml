@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- saas
+enunciado:
+  es: 'La universidad contrata un correo web: los estudiantes entran con el navegador y nadie de la universidad
+    instala nada. ¿Qué modelo de servicio es?'
+  en: 'The university hires a webmail service: students log in with the browser and nobody at the university
+    installs anything. Which service model is it?'
+opciones:
+- texto:
+    es: PaaS
+    en: PaaS
+  porque:
+    es: Habría que subir un programa propio.
+    en: A program of one's own would have to be uploaded.
+- texto:
+    es: IaaS
+    en: IaaS
+  porque:
+    es: Habría que instalar el sistema y el correo.
+    en: The system and the mail would have to be installed.
+- texto:
+    es: SaaS
+    en: SaaS
+  correcta: true
+  porque:
+    es: Una aplicación terminada.
+    en: A finished application.
+- texto:
+    es: Nube privada
+    en: Private cloud
+  porque:
+    es: Es un modelo de despliegue, no de servicio.
+    en: It is a deployment model, not a service model.
+pistas:
+- es: Se usa, no se programa ni se instala.
+  en: It is used, not programmed or installed.
+explicacion:
+  es: Usar una aplicación terminada por la red es [[saas|SaaS]].
+  en: Using a finished application over the network is [[saas|SaaS]].

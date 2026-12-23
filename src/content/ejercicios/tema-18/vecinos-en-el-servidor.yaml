@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cloud-computing
+- virtualizacion
+enunciado:
+  es: Por los recursos agrupados, la máquina virtual de la universidad puede estar en el mismo servidor
+    físico que las de otras empresas. ¿Qué impide que unas lean la memoria de las otras?
+  en: Because of resource pooling, the university's virtual machine may be on the same physical server
+    as other companies'. What stops one from reading the others' memory?
+opciones:
+- texto:
+    es: El aislamiento del hipervisor
+    en: The hypervisor's isolation
+  correcta: true
+  porque:
+    es: Cada máquina ve solo lo suyo.
+    en: Each machine sees only its own.
+- texto:
+    es: El RGPD
+    en: The GDPR
+  porque:
+    es: Es una ley, no un mecanismo.
+    en: It is a law, not a mechanism.
+- texto:
+    es: El balanceador de carga
+    en: The load balancer
+  porque:
+    es: Reparte peticiones, no aísla.
+    en: It spreads requests, it does not isolate.
+- texto:
+    es: La zona de disponibilidad
+    en: The availability zone
+  porque:
+    es: Es un centro de datos, no un servidor.
+    en: It is a data centre, not a server.
+pistas:
+- es: ¿Qué programa reparte el servidor?
+  en: Which program divides the server?
+explicacion:
+  es: 'Los recursos agrupados (multiinquilino) de la [[cloud-computing|nube]] se apoyan en la [[virtualizacion|virtualización]]:
+    el hipervisor aísla las máquinas virtuales entre sí.'
+  en: 'The [[cloud-computing|cloud]]''s resource pooling (multi-tenancy) rests on [[virtualizacion|virtualisation]]:
+    the hypervisor isolates virtual machines from one another.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- paas
+enunciado:
+  es: Un equipo sube el programa del servidor de aulas, y la plataforma lo arranca y le da una URL. No
+    toca el sistema operativo. ¿Qué modelo es?
+  en: A team uploads the classroom server program, and the platform starts it and gives it a URL. It does
+    not touch the operating system. Which model is it?
+opciones:
+- texto:
+    es: SaaS
+    en: SaaS
+  porque:
+    es: Ahí no se sube código propio.
+    en: There no code of one's own is uploaded.
+- texto:
+    es: PaaS
+    en: PaaS
+  correcta: true
+  porque:
+    es: 'Plataforma: se sube el código.'
+    en: 'Platform: the code is uploaded.'
+- texto:
+    es: IaaS
+    en: IaaS
+  porque:
+    es: Ahí el sistema es cosa del cliente.
+    en: There the system is the customer's business.
+- texto:
+    es: Nube híbrida
+    en: Hybrid cloud
+  porque:
+    es: Es un modelo de despliegue.
+    en: It is a deployment model.
+pistas:
+- es: El cliente pone el código; el proveedor, el resto.
+  en: The customer provides the code; the provider, the rest.
+explicacion:
+  es: Subir el código y que el proveedor lo ejecute es [[paas|PaaS]].
+  en: Uploading the code and having the provider run it is [[paas|PaaS]].

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- pago-por-uso
+- elasticidad
+enunciado:
+  es: ¿Cuál de estos servicios saca menos ventaja de la nube frente a servidores propios?
+  en: Which of these services gains least from the cloud compared with own servers?
+opciones:
+- texto:
+    es: Un cálculo que ocupa los mismos servidores todo el año
+    en: A computation that keeps the same servers busy all year
+  correcta: true
+  porque:
+    es: Sin picos, la elasticidad no ahorra.
+    en: Without peaks, elasticity saves nothing.
+- texto:
+    es: Una prueba de dos semanas de una aplicación nueva
+    en: A two-week trial of a new application
+  porque:
+    es: No hay que comprar nada.
+    en: Nothing has to be bought.
+- texto:
+    es: Un servicio que crece mes a mes y no se sabe cuánto
+    en: A service growing month by month by an unknown amount
+  porque:
+    es: Se añade capacidad sin adivinar.
+    en: Capacity is added without guessing.
+- texto:
+    es: Una web de entradas con picos al abrir la venta
+    en: A ticket website with peaks when sales open
+  porque:
+    es: Los picos se pagan solo cuando hay.
+    en: Peaks are paid only when they happen.
+pistas:
+- es: ¿Dónde no sirven ni la elasticidad ni el pago por uso?
+  en: Where do neither elasticity nor pay-per-use help?
+explicacion:
+  es: Con carga constante, la [[elasticidad|elasticidad]] no tiene nada que quitar, y el [[pago-por-uso|pago
+    por uso]] puede salir más caro que comprar.
+  en: With constant load, [[elasticidad|elasticity]] has nothing to remove, and [[pago-por-uso|pay-per-use]]
+    can be dearer than buying.

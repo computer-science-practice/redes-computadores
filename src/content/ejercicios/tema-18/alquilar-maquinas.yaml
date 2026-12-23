@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- iaas
+enunciado:
+  es: Una empresa alquila máquinas virtuales e instala en ellas su sistema operativo y sus programas.
+    ¿Qué modelo de servicio usa?
+  en: A company rents virtual machines and installs its operating system and programs on them. Which service
+    model does it use?
+opciones:
+- texto:
+    es: PaaS
+    en: PaaS
+  porque:
+    es: Ahí no se instala el sistema operativo.
+    en: There the operating system is not installed.
+- texto:
+    es: SaaS
+    en: SaaS
+  porque:
+    es: Ahí se usa una aplicación hecha.
+    en: There a ready-made application is used.
+- texto:
+    es: IaaS
+    en: IaaS
+  correcta: true
+  porque:
+    es: Infraestructura.
+    en: Infrastructure.
+- texto:
+    es: FaaS
+    en: FaaS
+  porque:
+    es: Ahí se suben funciones sueltas.
+    en: There individual functions are uploaded.
+pistas:
+- es: Máquinas, discos y redes.
+  en: Machines, disks and networks.
+explicacion:
+  es: Alquilar máquinas virtuales y encargarse del sistema operativo hacia arriba es [[iaas|IaaS]].
+  en: Renting virtual machines and taking care of everything from the operating system up is [[iaas|IaaS]].

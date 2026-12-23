@@ -1,0 +1,23 @@
+nombre:
+  es: Socket TCP en Java
+  en: TCP socket in Java
+tipo: definicion
+definicion:
+  es: Socket es un extremo de una conexión TCP. El cliente lo crea con la dirección y el puerto, y el constructor no vuelve hasta que la conexión está hecha (si nadie escucha, ConnectException). Tiene un flujo de entrada y otro de salida; cerrarlo cierra la conexión.
+  en: Socket is one end of a TCP connection. The client creates it with the address and port, and the constructor does not return until the connection is made (if nobody listens, ConnectException). It has an input stream and an output stream; closing it closes the connection.
+ejemplo:
+  es: new Socket("aulas.universidad.example", 6000) conecta con el servidor de aulas.
+  en: new Socket("aulas.universidad.example", 6000) connects to the classroom server.
+alias:
+  es:
+  - Socket
+  - getInputStream
+  - getOutputStream
+  en:
+  - Socket
+  - getInputStream
+  - getOutputStream
+relacionados:
+- serversocket
+- flujos
+- tcp

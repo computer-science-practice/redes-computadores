@@ -1,0 +1,28 @@
+nombre:
+  es: Flujos
+  en: Streams
+tipo: definicion
+definicion:
+  es: 'Sucesiones de bytes que se leen o escriben por orden. Los de un socket se envuelven para texto: BufferedReader lee líneas con readLine (null si el otro ha cerrado) y PrintWriter escribe con println; con true, vacía el búfer en cada println.'
+  en: 'Sequences of bytes read or written in order. A socket''s streams are wrapped for text: BufferedReader reads lines with readLine (null if the other side has closed) and PrintWriter writes with println; with true, it flushes the buffer on each println.'
+ejemplo:
+  es: Sin el true ni flush(), el "PLAZAS A12" del cliente se queda en su búfer y el servidor espera para siempre.
+  en: Without the true or flush(), the client's "PLACES A12" stays in its buffer and the server waits forever.
+alias:
+  es:
+  - BufferedReader
+  - PrintWriter
+  - readLine
+  - flush
+  en:
+  - BufferedReader
+  - PrintWriter
+  - readLine
+  - flush
+relacionados:
+- socket-tcp-java
+- delimitar-mensajes
+- llamada-bloqueante
+errores:
+- es: 'Olvidar vaciar el búfer: lo escrito no se envía, y los dos lados se quedan esperando.'
+  en: 'Forgetting to flush: what was written is not sent, and both sides keep waiting.'

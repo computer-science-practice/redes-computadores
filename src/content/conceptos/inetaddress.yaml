@@ -1,0 +1,21 @@
+nombre:
+  es: InetAddress
+  en: InetAddress
+tipo: definicion
+definicion:
+  es: La clase de Java para una dirección IP. InetAddress.getByName busca un nombre con DNS (o acepta una dirección escrita o "localhost"); si el nombre no existe, lanza UnknownHostException.
+  en: Java's class for an IP address. InetAddress.getByName looks a name up with DNS (or accepts a written address or "localhost"); if the name does not exist, it throws UnknownHostException.
+ejemplo:
+  es: InetAddress.getByName("aulas.universidad.example") devuelve la dirección del servidor de aulas.
+  en: InetAddress.getByName("aulas.universidad.example") returns the classroom server's address.
+alias:
+  es:
+  - localhost
+  - getByName
+  en:
+  - localhost
+  - getByName
+relacionados:
+- socket-udp-java
+- socket-tcp-java
+- dns

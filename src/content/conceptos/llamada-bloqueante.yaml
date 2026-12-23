@@ -1,0 +1,22 @@
+nombre:
+  es: Llamada bloqueante
+  en: Blocking call
+tipo: definicion
+definicion:
+  es: 'Una operación que deja el programa parado hasta que pasa algo: receive hasta que llega un datagrama, accept hasta que se conecta un cliente, new Socket hasta que hay conexión, readLine hasta que llega una línea o el otro cierra.'
+  en: 'An operation that leaves the program stopped until something happens: receive until a datagram arrives, accept until a client connects, new Socket until there is a connection, readLine until a line arrives or the other side closes.'
+ejemplo:
+  es: El servidor se queda en readLine mientras el cliente no envía su línea.
+  en: The server stays in readLine while the client does not send its line.
+alias:
+  es:
+  - bloquear
+  en:
+  - block
+relacionados:
+- tiempo-de-espera
+- servidor-concurrente
+- flujos
+errores:
+- es: 'Dejar a los dos lados leyendo a la vez: ninguno escribe y el programa se cuelga.'
+  en: 'Leaving both sides reading at once: neither writes and the program hangs.'

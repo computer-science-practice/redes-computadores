@@ -1,0 +1,23 @@
+nombre:
+  es: Servidor concurrente
+  en: Concurrent server
+tipo: definicion
+definicion:
+  es: 'Atiende a cada cliente en un hilo distinto: el bucle principal solo hace accept y pasa el Socket a un hilo nuevo. Así un cliente lento no retrasa a los demás. Un hilo es una línea de ejecución que avanza a la vez que las demás.'
+  en: 'It serves each client in a different thread: the main loop only calls accept and hands the Socket to a new thread. That way a slow client does not delay the others. A thread is a line of execution that advances at the same time as the others.'
+ejemplo:
+  es: new Thread(() -> atiende(cliente)).start();
+  en: new Thread(() -> serve(client)).start();
+alias:
+  es:
+  - hilo
+  - Thread
+  en:
+  - thread
+  - Thread
+relacionados:
+- serversocket
+- llamada-bloqueante
+errores:
+- es: 'Pensar que un servidor de uno en uno atiende a varios a la vez: los demás esperan a que acabe el actual.'
+  en: 'Thinking a one-at-a-time server serves several at once: the others wait until the current one finishes.'

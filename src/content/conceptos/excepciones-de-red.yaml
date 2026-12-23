@@ -1,0 +1,22 @@
+nombre:
+  es: Excepciones de red
+  en: Network exceptions
+tipo: definicion
+definicion:
+  es: 'Subclases comprobadas de IOException: UnknownHostException (el nombre no existe), ConnectException (nadie escucha en el puerto), BindException (puerto en uso) y SocketTimeoutException (se acabó el tiempo de espera).'
+  en: 'Checked subclasses of IOException: UnknownHostException (the name does not exist), ConnectException (nobody listens on the port), BindException (port in use) and SocketTimeoutException (the timeout ran out).'
+ejemplo:
+  es: Si el servidor de aulas está apagado, el cliente recibe ConnectException.
+  en: If the classroom server is off, the client gets ConnectException.
+alias:
+  es:
+  - UnknownHostException
+  - ConnectException
+  - BindException
+  en:
+  - UnknownHostException
+  - ConnectException
+  - BindException
+relacionados:
+- tiempo-de-espera
+- socket-tcp-java

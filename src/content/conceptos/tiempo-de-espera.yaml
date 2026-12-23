@@ -1,0 +1,20 @@
+nombre:
+  es: Tiempo de espera
+  en: Timeout
+tipo: definicion
+definicion:
+  es: setSoTimeout(ms) pone un máximo a las lecturas de un socket (receive, readLine). Si pasa sin que llegue nada, la llamada lanza SocketTimeoutException. Con UDP, es la forma de saber que una respuesta se ha perdido.
+  en: setSoTimeout(ms) puts a maximum on a socket's reads (receive, readLine). If it passes with nothing arriving, the call throws SocketTimeoutException. With UDP, it is the way of knowing a reply has been lost.
+ejemplo:
+  es: Con setSoTimeout(3000), si en 3 s no llega la respuesta, el sensor vuelve a enviar su aviso.
+  en: With setSoTimeout(3000), if the reply does not arrive within 3 s, the sensor resends its notice.
+alias:
+  es:
+  - setSoTimeout
+  - SocketTimeoutException
+  en:
+  - setSoTimeout
+  - SocketTimeoutException
+relacionados:
+- llamada-bloqueante
+- excepciones-de-red

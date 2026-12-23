@@ -1,0 +1,17 @@
+nombre:
+  es: Cliente HTTP con sockets
+  en: HTTP client with sockets
+tipo: metodo
+definicion:
+  es: 'Como HTTP es texto sobre TCP, un Socket al puerto 80 puede escribir la petición a mano (líneas acabadas en \r\n, Host obligatorio en HTTP/1.1, línea en blanco al final) y leer la respuesta línea a línea. Con Connection: close, se lee hasta que readLine da null.'
+  en: 'As HTTP is text over TCP, a Socket to port 80 can write the request by hand (lines ending in \r\n, Host required in HTTP/1.1, a blank line at the end) and read the response line by line. With Connection: close, it reads until readLine gives null.'
+ejemplo:
+  es: 'GET / HTTP/1.1, Host: www.example.com, Connection: close y una línea en blanco.'
+  en: 'GET / HTTP/1.1, Host: www.example.com, Connection: close and a blank line.'
+relacionados:
+- http
+- socket-tcp-java
+- delimitar-mensajes
+errores:
+- es: 'Olvidar la línea en blanco final: el servidor sigue esperando más cabeceras.'
+  en: 'Forgetting the final blank line: the server keeps waiting for more headers.'

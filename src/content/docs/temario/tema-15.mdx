@@ -1,0 +1,355 @@
+---
+title: 'Tema 15. Sockets en Java'
+description: Cómo se programa una aplicación de red con sockets en Java. Direcciones y puertos, sockets UDP con datagramas, sockets TCP con un servidor que escucha y un cliente que se conecta, flujos y delimitación de mensajes, llamadas que bloquean y tiempos de espera, servidores que atienden a varios clientes, errores de red y un cliente HTTP escrito a mano.
+sidebar:
+  label: '15. Sockets en Java'
+  order: 15
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Este tema programa la aplicación de aulas del tema 14 con **sockets** (tema 9), en Java: los sensores
+avisan por UDP y los móviles preguntan por TCP. Las clases están en el paquete `java.net`. El Java que se
+usa (clases, excepciones, `try` con recursos, lambdas) es el de
+[Diseño y Programación Orientada a Objetos](https://computer-science-practice.github.io/programacion-orientada-objetos/);
+lo que es propio de la red se explica aquí.
+
+## Direcciones y puertos
+
+<Explica concepto="inetaddress">
+
+En Java, una dirección IP es un objeto `InetAddress`. `InetAddress.getByName("aulas.universidad.example")`
+la busca con DNS (tema 12); si el nombre no existe, lanza `UnknownHostException`. También acepta una
+dirección escrita, como `"203.0.113.10"`, y `"localhost"`, que es el propio equipo (127.0.0.1).
+
+Un extremo de una comunicación es siempre una **dirección y un puerto** (tema 8). El servidor elige su
+puerto, que tiene que ser conocido para que los clientes lo encuentren; el cliente suele dejar que el
+sistema le dé uno libre cualquiera.
+
+</Explica>
+
+## UDP: datagramas
+
+<Explica concepto="socket-udp-java">
+
+Con UDP no hay conexión: cada mensaje es un **datagrama** independiente, con su destino. En Java:
+
+- `DatagramSocket` es el socket. `new DatagramSocket(5000)` lo asocia al puerto 5000 (para un servidor);
+  `new DatagramSocket()`, a uno libre cualquiera (para un cliente).
+- `DatagramPacket` es un datagrama: los bytes, cuántos son y, para enviar, la dirección y el puerto de
+  destino.
+- `socket.send(paquete)` lo envía; `socket.receive(paquete)` **espera** a que llegue uno y lo copia en el
+  paquete, con la dirección y el puerto de quien lo envió.
+
+Lo que se envía son bytes: un texto se pasa a bytes con `getBytes`, y de vuelta con `new String`, los dos con
+la misma codificación (UTF-8, tema 14).
+
+</Explica>
+
+**Ejemplo.** El servidor que recibe los avisos de los sensores:
+
+```java
+import java.io.IOException;
+import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.nio.charset.StandardCharsets;
+
+public class ReceptorAulas {
+    public static void main(String[] args) throws IOException {
+        try (DatagramSocket socket = new DatagramSocket(5000)) {
+            byte[] buffer = new byte[512];
+            while (true) {
+                DatagramPacket paquete = new DatagramPacket(buffer, buffer.length);
+                socket.receive(paquete);                     // espera un datagrama
+                String texto = new String(paquete.getData(), 0, paquete.getLength(), StandardCharsets.UTF_8);
+                System.out.println(paquete.getAddress().getHostAddress() + ":" + paquete.getPort() + " " + texto);
+            }
+        }
+    }
+}
+```
+
+Y un sensor, que envía un aviso y acaba:
+
+```java
+import java.io.IOException;
+import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.net.InetAddress;
+import java.nio.charset.StandardCharsets;
+
+public class Sensor {
+    public static void main(String[] args) throws IOException {
+        try (DatagramSocket socket = new DatagramSocket()) {   // un puerto libre cualquiera
+            byte[] datos = "A12 libre".getBytes(StandardCharsets.UTF_8);
+            InetAddress servidor = InetAddress.getByName("aulas.universidad.example");
+            DatagramPacket paquete = new DatagramPacket(datos, datos.length, servidor, 5000);
+            socket.send(paquete);
+        }
+    }
+}
+```
+
+<Explica concepto="limites-del-datagrama">
+
+Tres cosas que hay que tener en cuenta con UDP:
+
+- **Cada datagrama llega entero o no llega.** Si se pierde, nadie avisa: el sensor no sabe si su aviso ha
+  llegado. Si importa, el programa tiene que pedir una respuesta y reenviar si no llega.
+- **El búfer de recepción fija el máximo.** Si llega un datagrama más largo que el búfer, se copian los
+  primeros bytes y **el resto se pierde**.
+- **El búfer se reutiliza.** `getData()` devuelve el búfer entero; lo que ha llegado son solo los
+  `getLength()` primeros bytes. Si se lee el búfer entero, aparecen restos de un datagrama anterior más largo.
+
+</Explica>
+
+## TCP: conexiones
+
+Con TCP, el servidor y el cliente hacen cosas distintas: el servidor **escucha** en su puerto y acepta
+conexiones; el cliente **se conecta**. Una vez conectados, los dos tienen un socket igual, y cada uno lee y
+escribe en él.
+
+<Explica concepto="serversocket">
+
+Un **`ServerSocket`** es el socket del servidor que **escucha**: `new ServerSocket(6000)` lo asocia al
+puerto 6000. No sirve para enviar ni recibir datos: solo para esperar clientes.
+
+`servidor.accept()` **espera** a que un cliente se conecte (el establecimiento en tres pasos lo hace TCP por
+debajo, tema 8) y devuelve un **`Socket` nuevo** para hablar con ese cliente. El `ServerSocket` sigue
+escuchando, y cada `accept()` siguiente devuelve otro `Socket`, uno por cliente.
+
+Si el puerto ya lo usa otro programa, el constructor lanza `BindException`.
+
+</Explica>
+
+<Explica concepto="socket-tcp-java">
+
+Un **`Socket`** es un extremo de una conexión TCP. El cliente lo crea con `new Socket("aulas.universidad.example", 6000)`:
+el constructor busca la dirección, establece la conexión y no vuelve hasta que está hecha. Si en ese puerto
+no escucha nadie, lanza `ConnectException` (conexión rechazada).
+
+Cada socket tiene dos **flujos**: `getInputStream()`, para leer lo que llega del otro lado, y
+`getOutputStream()`, para escribirle. Cerrar el socket cierra la conexión (TCP envía su FIN).
+
+</Explica>
+
+<Explica concepto="flujos">
+
+Un **flujo** de Java es una sucesión de bytes que se lee o se escribe por orden. Los de un socket son de
+bytes; para trabajar con texto por líneas se envuelven:
+
+- `new BufferedReader(new InputStreamReader(entrada, StandardCharsets.UTF_8))` lee **líneas** con
+  `readLine()`, que devuelve la línea sin el salto, o `null` cuando el otro lado ha cerrado.
+- `new PrintWriter(new OutputStreamWriter(salida, StandardCharsets.UTF_8), true)` escribe con `println`.
+  El `true` hace que cada `println` **vacíe el búfer** (`flush`) y se envíe en el momento; sin él, lo escrito
+  se queda en el búfer hasta que se llena, se llama a `flush()` o se cierra.
+
+</Explica>
+
+**Ejemplo.** El servidor de aulas, que contesta cuántas plazas libres hay:
+
+```java
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.io.PrintWriter;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.nio.charset.StandardCharsets;
+
+public class ServidorAulas {
+    public static void main(String[] args) throws IOException {
+        try (ServerSocket servidor = new ServerSocket(6000)) {
+            while (true) {
+                try (Socket cliente = servidor.accept();                       // espera a un cliente
+                     BufferedReader entrada = new BufferedReader(
+                         new InputStreamReader(cliente.getInputStream(), StandardCharsets.UTF_8));
+                     PrintWriter salida = new PrintWriter(
+                         new OutputStreamWriter(cliente.getOutputStream(), StandardCharsets.UTF_8), true)) {
+                    String peticion = entrada.readLine();                      // "PLAZAS A12"
+                    String aula = peticion.substring("PLAZAS ".length());
+                    salida.println(plazasLibres(aula));
+                }
+            }
+        }
+    }
+
+    static int plazasLibres(String aula) {
+        return aula.equals("A12") ? 40 : 0;
+    }
+}
+```
+
+Y el cliente del móvil:
+
+```java
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.io.PrintWriter;
+import java.net.Socket;
+import java.nio.charset.StandardCharsets;
+
+public class ClienteAulas {
+    public static void main(String[] args) throws IOException {
+        try (Socket socket = new Socket("aulas.universidad.example", 6000);
+             BufferedReader entrada = new BufferedReader(
+                 new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
+             PrintWriter salida = new PrintWriter(
+                 new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8), true)) {
+            salida.println("PLAZAS A12");
+            System.out.println("Libres: " + entrada.readLine());
+        }
+    }
+}
+```
+
+El cliente escribe `Libres: 40`.
+
+<Diagrama nombre="tema-15/plazas" />
+
+<Explica concepto="delimitar-mensajes">
+
+TCP entrega un **flujo de bytes** (tema 8), no mensajes: si el cliente escribe dos veces, el servidor puede
+recibirlo todo de una vez, o en tres trozos. Las fronteras entre mensajes las tiene que marcar el
+**protocolo de la aplicación**, y hay tres formas habituales:
+
+- Un **separador**: cada mensaje acaba en un salto de línea, y se lee con `readLine()`. Es lo que hacen
+  el ejemplo, SMTP y las cabeceras de HTTP.
+- La **longitud delante**: primero se envía cuántos bytes ocupa el mensaje y luego el mensaje. Es lo que
+  hace HTTP con `Content-Length`.
+- **Cerrar la conexión** al acabar: el otro lee hasta que `readLine()` devuelve `null`. Solo sirve para un
+  mensaje por conexión.
+
+Con UDP no hace falta: cada datagrama es un mensaje.
+
+</Explica>
+
+## Esperas
+
+<Explica concepto="llamada-bloqueante">
+
+Varias operaciones **bloquean**: el programa se queda parado en esa línea hasta que pasa algo.
+
+| Llamada | Espera hasta que… |
+|---|---|
+| `receive` (UDP) | llega un datagrama |
+| `accept` | se conecta un cliente |
+| `new Socket(…)` | la conexión está establecida (o falla) |
+| `readLine` | llega una línea entera, o el otro lado cierra |
+
+Si los dos lados esperan a la vez a que el otro hable (por ejemplo, porque uno escribió sin vaciar el
+búfer), el programa se queda colgado para siempre.
+
+</Explica>
+
+<Explica concepto="tiempo-de-espera">
+
+Para no esperar para siempre, `socket.setSoTimeout(3000)` pone un **tiempo máximo de espera** de 3000 ms a
+las lecturas (`receive`, `readLine`) de ese socket. Si pasa ese tiempo sin que llegue nada, la llamada lanza
+`SocketTimeoutException`, y el programa decide: reintentar, avisar o rendirse. Con UDP es la forma de
+darse cuenta de que una respuesta se ha perdido.
+
+</Explica>
+
+<Explica concepto="servidor-concurrente">
+
+El servidor de aulas atiende a los clientes **de uno en uno**: mientras habla con uno, los demás esperan
+su turno, aunque solo estén conectándose. Si un cliente tarda en escribir su petición, todos los demás
+esperan con él.
+
+Un **servidor concurrente** atiende a cada cliente en un **hilo** distinto. Un hilo (`Thread`) es una
+línea de ejecución dentro del mismo programa, que avanza a la vez que las demás. El bucle principal solo
+acepta y pasa cada cliente a un hilo nuevo:
+
+```java
+while (true) {
+    Socket cliente = servidor.accept();
+    new Thread(() -> atiende(cliente)).start();
+}
+```
+
+donde `atiende` hace lo que antes hacía el bucle con ese cliente (leer, contestar y cerrar). Así, un cliente
+lento solo se retrasa a sí mismo. Si muchos hilos usan los mismos datos a la vez, hay que coordinarlos, pero
+eso ya es programación concurrente.
+
+</Explica>
+
+## Errores de red
+
+<Explica concepto="excepciones-de-red">
+
+Las operaciones de red lanzan excepciones comprobadas, subclases de `IOException`:
+
+| Excepción | Cuándo |
+|---|---|
+| `UnknownHostException` | El nombre no existe en DNS |
+| `ConnectException` | Nadie escucha en ese puerto (conexión rechazada) |
+| `BindException` | El puerto que se pide ya está en uso |
+| `SocketTimeoutException` | Se acabó el tiempo de espera |
+
+Un programa de red tiene que contar con ellas: la red falla, y el otro lado puede no estar.
+
+</Explica>
+
+## Un cliente HTTP con sockets
+
+<Explica concepto="cliente-http-con-sockets">
+
+HTTP (tema 10) es texto sobre TCP, así que se puede hablar con un servidor web con un `Socket`: se escribe
+la petición tal cual y se lee la respuesta línea a línea. HTTP acaba cada línea con dos caracteres,
+retorno de carro y salto de línea (`\r\n` en Java), y la petición termina con una línea en blanco.
+
+</Explica>
+
+```java
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.io.PrintWriter;
+import java.net.Socket;
+import java.nio.charset.StandardCharsets;
+
+public class ClienteWeb {
+    public static void main(String[] args) throws IOException {
+        String servidor = "www.example.com";
+        try (Socket socket = new Socket(servidor, 80);
+             BufferedReader entrada = new BufferedReader(
+                 new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
+             PrintWriter salida = new PrintWriter(
+                 new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8))) {
+            salida.print("GET / HTTP/1.1\r\n");
+            salida.print("Host: " + servidor + "\r\n");
+            salida.print("Connection: close\r\n");
+            salida.print("\r\n");
+            salida.flush();                                  // envía lo que hay en el búfer
+            String linea;
+            while ((linea = entrada.readLine()) != null) {   // null: el servidor ha cerrado
+                System.out.println(linea);
+            }
+        }
+    }
+}
+```
+
+- La petición lleva `Connection: close`, así que el servidor cierra al acabar la respuesta, y el bucle
+  termina cuando `readLine()` devuelve `null`.
+- Sin `Host`, un servidor HTTP/1.1 contesta `400 Bad Request`.
+- El programa escribe la línea de estado (`HTTP/1.1 200 OK`), las cabeceras, una línea vacía y el HTML.
+
+Sirve para ver HTTP por dentro. Para HTTPS habría que poner TLS encima del socket, y en un programa de
+verdad se usa la clase `HttpClient` de Java, que hace todo esto (y más) por sí sola.
+
+## Para practicar
+
+1. ¿Qué escribe el receptor de aulas si el sensor envía `"B3 ocupada"`?
+2. El receptor tiene un búfer de 4 bytes y llega `"A12 libre"`. ¿Qué texto escribe?
+3. En el servidor de aulas, ¿qué socket se usa para leer la petición: `servidor` o `cliente`?
+4. ¿Qué pasa si el cliente crea su `PrintWriter` sin el `true`?
+5. ¿Qué excepción lanza `new Socket("aulas.universidad.example", 7000)` si en el 7000 no escucha nadie?
+6. Si el servidor tarda 2 s en contestar a cada cliente y llegan tres a la vez, ¿cuánto espera el último con
+   el servidor de uno en uno? ¿Y con un hilo por cliente?

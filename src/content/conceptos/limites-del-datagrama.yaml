@@ -1,0 +1,22 @@
+nombre:
+  es: Límites del datagrama
+  en: Datagram limits
+tipo: regla
+definicion:
+  es: 'Con UDP, cada datagrama llega entero o no llega, sin aviso. Si es más largo que el búfer de recepción, se pierde lo que no cabe. getData devuelve el búfer entero: lo recibido son los getLength primeros bytes.'
+  en: 'With UDP, each datagram arrives whole or not at all, without notice. If it is longer than the receive buffer, what does not fit is lost. getData returns the whole buffer: what was received is the first getLength bytes.'
+ejemplo:
+  es: Con un búfer de 4 bytes, "A12 libre" se recibe como "A12 ".
+  en: With a 4-byte buffer, "A12 free" is received as "A12 ".
+alias:
+  es:
+  - getLength
+  - búfer de recepción
+  en:
+  - getLength
+  - receive buffer
+relacionados:
+- socket-udp-java
+errores:
+- es: 'Leer el búfer entero con new String(getData()): salen restos de datagramas anteriores.'
+  en: 'Reading the whole buffer with new String(getData()): leftovers of earlier datagrams appear.'

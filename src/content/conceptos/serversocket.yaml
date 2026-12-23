@@ -1,0 +1,23 @@
+nombre:
+  es: ServerSocket
+  en: ServerSocket
+tipo: definicion
+definicion:
+  es: El socket TCP del servidor que escucha en un puerto. accept espera a que se conecte un cliente y devuelve un Socket nuevo para hablar con él; el ServerSocket sigue escuchando. Si el puerto está en uso, BindException.
+  en: The server's TCP socket that listens on a port. accept waits for a client to connect and returns a new Socket to talk to it; the ServerSocket keeps listening. If the port is in use, BindException.
+ejemplo:
+  es: new ServerSocket(6000); cada accept() da el Socket de un cliente.
+  en: new ServerSocket(6000); each accept() gives one client's Socket.
+alias:
+  es:
+  - accept
+  - socket de escucha
+  en:
+  - accept
+  - listening socket
+relacionados:
+- socket-tcp-java
+- servidor-concurrente
+errores:
+- es: 'Leer o escribir en el ServerSocket: se habla con el Socket que devuelve accept.'
+  en: 'Reading or writing on the ServerSocket: you talk through the Socket accept returns.'

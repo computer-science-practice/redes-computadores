@@ -1,0 +1,23 @@
+nombre:
+  es: Socket UDP en Java
+  en: UDP socket in Java
+tipo: definicion
+definicion:
+  es: DatagramSocket es el socket (con un puerto fijo para un servidor, o uno libre para un cliente) y DatagramPacket un datagrama con sus bytes y, al enviar, su destino. send envía; receive espera un datagrama y lo copia, con la dirección y el puerto de quien lo envió.
+  en: DatagramSocket is the socket (with a fixed port for a server, or a free one for a client) and DatagramPacket a datagram with its bytes and, when sending, its destination. send sends; receive waits for a datagram and copies it, with the sender's address and port.
+ejemplo:
+  es: El sensor envía "A12 libre" al puerto 5000; el receptor lo recibe con receive.
+  en: The sensor sends "A12 free" to port 5000; the receiver gets it with receive.
+alias:
+  es:
+  - DatagramSocket
+  - DatagramPacket
+  - datagrama
+  en:
+  - DatagramSocket
+  - DatagramPacket
+  - datagram
+relacionados:
+- limites-del-datagrama
+- udp
+- socket

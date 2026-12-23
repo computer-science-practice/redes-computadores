@@ -1,0 +1,23 @@
+nombre:
+  es: Delimitar mensajes
+  en: Message framing
+tipo: metodo
+definicion:
+  es: 'TCP entrega un flujo de bytes, no mensajes, así que el protocolo de la aplicación marca dónde acaba cada uno: con un separador (un salto de línea), con la longitud delante o cerrando la conexión. Con UDP, cada datagrama ya es un mensaje.'
+  en: 'TCP delivers a byte stream, not messages, so the application protocol marks where each one ends: with a separator (a newline), with the length first or by closing the connection. With UDP, each datagram already is a message.'
+ejemplo:
+  es: El servidor de aulas lee una línea por petición; HTTP usa Content-Length para el cuerpo.
+  en: The classroom server reads one line per request; HTTP uses Content-Length for the body.
+alias:
+  es:
+  - separador
+  - longitud delante
+  en:
+  - separator
+  - length prefix
+relacionados:
+- flujos
+- tcp
+errores:
+- es: 'Suponer que cada write del emisor llega como un read en el receptor: TCP puede juntar o partir los datos.'
+  en: 'Assuming each write by the sender arrives as one read at the receiver: TCP may join or split the data.'

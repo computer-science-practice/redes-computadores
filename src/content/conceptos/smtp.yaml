@@ -1,0 +1,34 @@
+nombre:
+  es: SMTP
+  en: SMTP
+tipo: definicion
+definicion:
+  es: 'Simple Mail Transfer Protocol: lleva el correo hasta el servidor del destinatario, sobre TCP (25 entre servidores; 587 del agente a su servidor, con usuario y TLS). Es de empuje, de texto y persistente. Órdenes EHLO, MAIL FROM, RCPT TO, DATA (acaba en una línea con un punto) y QUIT; respuestas con códigos de tres cifras.'
+  en: 'Simple Mail Transfer Protocol: it carries email to the recipient''s server, over TCP (25 between servers; 587 from the agent to its server, with login and TLS). It is push, text-based and persistent. Commands EHLO, MAIL FROM, RCPT TO, DATA (ending in a line with a dot) and QUIT; replies with three-digit codes.'
+ejemplo:
+  es: RCPT TO:<amiga@correo.example> → 250 OK; si no existe, 550.
+  en: RCPT TO:<amiga@correo.example> → 250 OK; if it does not exist, 550.
+alias:
+  es:
+  - MAIL FROM
+  - RCPT TO
+  - DATA
+  - protocolo de empuje
+  - puerto 25
+  - puerto 587
+  en:
+  - MAIL FROM
+  - RCPT TO
+  - DATA
+  - push protocol
+  - port 25
+  - port 587
+relacionados:
+- sobre-y-cabeceras
+- servidor-de-correo
+- imap
+errores:
+- es: 'Pensar que SMTP sirve para leer el correo: solo lo lleva hasta el buzón; se lee con IMAP o por web.'
+  en: 'Thinking SMTP is for reading email: it only carries it to the mailbox; it is read with IMAP or the web.'
+- es: 'Confundir 4xx y 5xx: 4xx es pasajero y se reintenta; 5xx es definitivo.'
+  en: 'Mixing up 4xx and 5xx: 4xx is temporary and retried; 5xx is permanent.'

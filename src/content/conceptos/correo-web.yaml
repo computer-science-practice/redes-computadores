@@ -1,0 +1,22 @@
+nombre:
+  es: Correo web
+  en: Webmail
+tipo: definicion
+definicion:
+  es: El agente es el navegador, que habla con el servidor de correo web por HTTPS; ese servidor guarda los buzones y envía a los demás por SMTP.
+  en: The agent is the browser, which talks to the webmail server over HTTPS; that server keeps the mailboxes and sends to others over SMTP.
+ejemplo:
+  es: Desde la web de correo, el navegador envía un POST; el servidor lo manda por SMTP.
+  en: From the webmail site, the browser sends a POST; the server sends it on over SMTP.
+alias:
+  es:
+  - webmail
+  en:
+  - web mail
+relacionados:
+- http
+- smtp
+- imap
+errores:
+- es: 'Pensar que con el correo web los servidores dejan de usar SMTP: entre servidores sigue igual.'
+  en: 'Thinking that with webmail servers stop using SMTP: between servers it is unchanged.'

@@ -1,0 +1,24 @@
+nombre:
+  es: Formato del mensaje
+  en: Message format
+tipo: definicion
+definicion:
+  es: 'Texto: cabeceras (From, To, Cc, Subject, Date…), una línea en blanco y el cuerpo. Cada servidor por el que pasa añade una cabecera Received.'
+  en: 'Text: headers (From, To, Cc, Subject, Date…), a blank line and the body. Each server it passes through adds a Received header.'
+ejemplo:
+  es: Leyendo las cabeceras Received de abajo arriba se ve el camino del correo.
+  en: Reading the Received headers from bottom to top shows the email's path.
+alias:
+  es:
+  - cabeceras de correo
+  - Received
+  - Subject
+  - Cc
+  en:
+  - email headers
+  - Received
+  - Subject
+  - Cc
+relacionados:
+- sobre-y-cabeceras
+- mime

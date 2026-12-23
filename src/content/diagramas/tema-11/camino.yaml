@@ -1,0 +1,16 @@
+tipo: mensajes
+descripcion: "El camino de un correo, con cuatro líneas: el agente de la estudiante, el servidor de universidad.example, el de correo.example y el agente de la amiga. El agente de la estudiante lo envía con SMTP al servidor de la universidad, que lo envía con SMTP al servidor de correo.example, que lo deja en el buzón. Más tarde, el agente de la amiga pide el buzón con IMAP y recibe el mensaje.|An email's path, with four lines: the student's agent, the universidad.example server, the correo.example server and the friend's agent. The student's agent sends it with SMTP to the university server, which sends it with SMTP to the correo.example server, which puts it in the mailbox. Later, the friend's agent asks for the mailbox with IMAP and receives the message."
+separacion: 150
+escala: 36
+equipos:
+  a: Estudiante|Student
+  su: Universidad|University
+  sc: correo.example
+  b: Amiga|Friend
+mensajes:
+  - { de: a, a: su, sale: 0, llega: 0.8, texto: SMTP }
+  - { de: su, a: sc, sale: 1.1, llega: 1.9, texto: SMTP }
+  - { de: b, a: sc, sale: 3.2, llega: 4, texto: IMAP }
+  - { de: sc, a: b, sale: 4.2, llega: 5, texto: "IMAP: el mensaje|IMAP: the message" }
+marcas:
+  - { equipo: sc, en: 1.9, texto: Al buzón|To the mailbox, lado: derecha }

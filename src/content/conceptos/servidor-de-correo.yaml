@@ -1,0 +1,23 @@
+nombre:
+  es: Servidor de correo
+  en: Mail server
+tipo: definicion
+definicion:
+  es: 'Guarda los buzones de sus usuarios y una cola de salida. Siempre encendido: si el servidor de destino no contesta, reintenta durante días antes de avisar al remitente.'
+  en: 'It keeps its users'' mailboxes and an outgoing queue. Always on: if the destination server does not answer, it retries for days before telling the sender.'
+ejemplo:
+  es: El servidor de correo.example guarda el correo aunque el portátil de la amiga esté apagado.
+  en: The correo.example server keeps the email even if the friend's laptop is off.
+alias:
+  es:
+  - buzón
+  - cola de salida
+  en:
+  - mailbox
+  - outgoing queue
+relacionados:
+- agente-de-usuario
+- smtp
+errores:
+- es: 'Pensar que el correo va del portátil del remitente al del destinatario: pasa por los dos servidores.'
+  en: 'Thinking email goes from the sender''s laptop to the recipient''s: it goes through both servers.'

@@ -1,0 +1,27 @@
+nombre:
+  es: MIME
+  en: MIME
+tipo: definicion
+definicion:
+  es: 'Multipurpose Internet Mail Extensions: cabeceras para enviar cualquier cosa por un correo de texto. Content-Type dice qué es (multipart/mixed para adjuntos); base64 escribe cada 3 bytes con 4 caracteres, así que un adjunto crece un tercio.'
+  en: 'Multipurpose Internet Mail Extensions: headers for sending anything in a text email. Content-Type says what it is (multipart/mixed for attachments); base64 writes each 3 bytes as 4 characters, so an attachment grows by a third.'
+ejemplo:
+  es: 6 MB de fotos viajan como 6 × 4 / 3 = 8 MB.
+  en: 6 MB of photos travel as 6 × 4 / 3 = 8 MB.
+alias:
+  es:
+  - base64
+  - Content-Type
+  - adjunto
+  - multipart
+  en:
+  - base64
+  - Content-Type
+  - attachment
+  - multipart
+relacionados:
+- formato-del-mensaje
+- smtp
+errores:
+- es: 'Pensar que el adjunto viaja con su tamaño: en base64 ocupa 4/3.'
+  en: 'Thinking the attachment travels at its own size: in base64 it takes 4/3.'

@@ -1,0 +1,28 @@
+nombre:
+  es: Sobre y cabeceras
+  en: Envelope and headers
+tipo: definicion
+definicion:
+  es: 'El sobre son MAIL FROM y RCPT TO, lo que usan los servidores para entregar; las cabeceras From y To van dentro del mensaje y son lo que ve el usuario. No tienen por qué coincidir: la copia oculta solo está en el sobre.'
+  en: 'The envelope is MAIL FROM and RCPT TO, which servers use to deliver; the From and To headers go inside the message and are what the user sees. They need not match: a blind copy is only in the envelope.'
+ejemplo:
+  es: 'Dos RCPT TO y un solo To: uno de los destinatarios va en copia oculta.'
+  en: 'Two RCPT TO and a single To: one of the recipients is a blind copy.'
+alias:
+  es:
+  - copia oculta
+  - CCO
+  - Bcc
+  - SPF
+  - DKIM
+  en:
+  - blind copy
+  - Bcc
+  - SPF
+  - DKIM
+relacionados:
+- smtp
+- formato-del-mensaje
+errores:
+- es: 'Fiarse del From: SMTP no lo comprueba; por eso existen SPF y DKIM.'
+  en: 'Trusting the From: SMTP does not check it; that is why SPF and DKIM exist.'

@@ -1,0 +1,190 @@
+---
+title: 'Topic 11. Email'
+description: How an email travels. User agents and mail servers, a message's path, SMTP and its dialogue, the envelope and the headers, the message format and attachments with MIME and base64, and how email is read with IMAP or on the web.
+sidebar:
+  label: '11. Email'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+The student sends a friend the photos from the trip from her university account,
+`estudiante@universidad.example`. The friend, `amiga@correo.example`, has her laptop switched off, and
+even so the email will be waiting for her when she turns it on, on the laptop and on the phone at once.
+Email is one of the Internet's oldest applications, and the way it manages this is different from the
+web.
+
+## The pieces
+
+<Explica concepto="agente-de-usuario">
+
+The **user agent** is the program used to read and write email: an app on the computer or phone, or a
+webmail site in the browser. It does not send the email to the recipient: it hands it to its mail
+server, and reads what is in its server's mailbox.
+
+</Explica>
+
+<Explica concepto="servidor-de-correo">
+
+A **mail server** keeps its users' **mailboxes**, with the messages that arrive for them, and an
+**outgoing queue** with the messages it has to send to other servers. It is always on: if the
+destination server does not answer, it keeps the message in the queue and tries again every so often,
+for days, before giving up and telling the sender.
+
+That is why email is not sent directly from one device to another: the friend's laptop may be off, but
+her server is not.
+
+</Explica>
+
+An email takes this path:
+
+1. The student's agent hands it to the university server, with SMTP.
+2. The university server finds out, with DNS (topic 12), which is `correo.example`'s mail server, and
+   sends it there with SMTP.
+3. The `correo.example` server puts it in the friend's mailbox.
+4. When the friend opens her agent, it reads the mailbox with IMAP (or on the web).
+
+<Diagrama nombre="tema-11/camino" />
+
+## SMTP
+
+<Explica concepto="smtp">
+
+**SMTP** (*Simple Mail Transfer Protocol*) carries email to the recipient's server. It is one of the
+Internet's first protocols, and runs over TCP:
+
+- Between servers, on **port 25**.
+- From the agent to its own server, on **port 587**, with TLS and a username and password, so that only
+  the server's users can send through it.
+
+It is a **push** protocol: whoever has the email opens the connection and sends it. HTTP, by contrast,
+is a **pull** protocol: whoever wants an object asks for it. Like HTTP/1.1, it is text-based and uses
+persistent connections: several emails can go over one connection.
+
+The client sends commands, and the server answers each one with a three-digit code, as in HTTP: `2xx`
+is fine, `3xx` expects more data, `4xx` is a temporary failure (it will be retried) and `5xx` a permanent
+failure.
+
+</Explica>
+
+**Example.** The dialogue between the university server (C, client) and `correo.example`'s (S, server),
+after opening the TCP connection:
+
+```text
+S: 220 mx.correo.example
+C: EHLO universidad.example
+S: 250 mx.correo.example
+C: MAIL FROM:<estudiante@universidad.example>
+S: 250 OK
+C: RCPT TO:<amiga@correo.example>
+S: 250 OK
+C: DATA
+S: 354 Write the message; end with a line with a dot
+C: From: estudiante@universidad.example
+C: To: amiga@correo.example
+C: Subject: Trip photos
+C:
+C: Here are the photos.
+C: .
+S: 250 OK, queued
+C: QUIT
+S: 221 Bye
+```
+
+- `EHLO` introduces the client.
+- `MAIL FROM` says who is sending, and `RCPT TO` to whom; there can be several `RCPT TO`, one per
+  recipient.
+- `DATA` announces the message, which ends with a line containing just a dot.
+- `QUIT` closes.
+
+If the friend did not exist, the answer to `RCPT TO` would be `550`, a permanent failure.
+
+<Explica concepto="sobre-y-cabeceras">
+
+In SMTP there are two senders and two recipients:
+
+- The **envelope** is the `MAIL FROM` and `RCPT TO` commands. It is what servers use to deliver.
+- The `From` and `To` **headers** go **inside** the message, after `DATA`, and are what the agent shows
+  the user.
+
+They need not match. With a **blind copy** (*Bcc*), the hidden recipient goes in an `RCPT TO`, but in no
+header: it reaches them, and nobody else sees it. The flip side: since SMTP does not check the headers, a
+`From` can be forged. Today servers check, with records published in DNS, whether the sending server is
+allowed to send on behalf of that domain (SPF) and whether the message carries the domain's signature
+(DKIM).
+
+</Explica>
+
+## The message
+
+<Explica concepto="formato-del-mensaje">
+
+An **email message** is text, like an HTTP message: some **headers**, a blank line and the **body**. The
+most common headers:
+
+| Header | What it says |
+|---|---|
+| `From` | The sender |
+| `To` | The recipients |
+| `Cc` | The recipients in copy, whom everyone sees |
+| `Subject` | The subject |
+| `Date` | When it was written |
+
+Each server the message passes through also adds a `Received` header, with its name and the time:
+reading them shows the path it has taken.
+
+</Explica>
+
+<Explica concepto="mime">
+
+SMTP was born for 7-bit ASCII text: no accents, no images. **MIME** (*Multipurpose Internet Mail
+Extensions*) allows anything to be sent inside that text, with new headers:
+
+- `Content-Type` says what it is: `text/plain`, `text/html`, `image/jpeg`… A message with attachments is
+  `multipart/mixed`: several parts, each with its type, separated by a boundary line.
+- `Content-Transfer-Encoding: base64` says that part is encoded in **base64**.
+
+**Base64** turns any file into safe text: it takes the bytes **3 at a time** (24 bits), splits them into
+**4 chunks of 6 bits**, and writes each chunk with one of 64 characters (A–Z, a–z, 0–9, `+` and `/`).
+So every 3 bytes of the file take 4 characters: an attachment **grows by a third** when sent.
+
+MIME's `Content-Type` values are the same ones HTTP uses.
+
+</Explica>
+
+**Example.** The trip photos take 6 MB. In base64 they take 6 × 4 / 3 = 8 MB, and that is what travels
+over SMTP. If the friend's server does not accept emails over 7 MB, it rejects it, even though the photos
+"weigh" 6.
+
+## Reading email
+
+<Explica concepto="imap">
+
+**IMAP** (*Internet Message Access Protocol*) is the protocol with which the agent reads the mailbox on
+the server. Messages **stay on the server**: the agent downloads them to show them, but folders, read
+flags and deletions are kept there. That is why the friend sees the same on her laptop and her phone. It
+runs over TCP, on port 993 with TLS (143 unencrypted).
+
+Its predecessor, **POP3**, downloaded messages to the device and usually deleted them from the server:
+once read on the laptop, they were no longer on the phone.
+
+</Explica>
+
+<Explica concepto="correo-web">
+
+With **webmail**, the user agent is the browser: it talks to the webmail server over HTTP (HTTPS), and it
+is that server that keeps the mailboxes and sends over SMTP to the other servers. For the rest of the
+Internet nothing changes: between servers, email still goes over SMTP.
+
+</Explica>
+
+## Practice
+
+1. Why does the student's laptop not send the email directly to the friend's?
+2. In the example dialogue, which command would have to be repeated to send to a second recipient as
+   well?
+3. An email has `To: amiga@correo.example`, but the envelope has two `RCPT TO`. What has happened?
+4. How much does a 900 kB attachment take in base64?
+5. With POP3 and deletion, the friend reads an email on the laptop. Will she see it later on her phone?
+   And with IMAP?

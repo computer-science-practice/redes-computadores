@@ -1,0 +1,24 @@
+nombre:
+  es: IMAP
+  en: IMAP
+tipo: definicion
+definicion:
+  es: 'Internet Message Access Protocol: el agente lee el buzón, que se queda en el servidor con sus carpetas y marcas, y así todos los dispositivos ven lo mismo. Puerto 993 con TLS. POP3, su antecesor, descargaba y solía borrar.'
+  en: 'Internet Message Access Protocol: the agent reads the mailbox, which stays on the server with its folders and flags, so every device sees the same. Port 993 with TLS. POP3, its predecessor, downloaded and usually deleted.'
+ejemplo:
+  es: La amiga lee un correo en el móvil y en el portátil ya aparece como leído.
+  en: The friend reads an email on her phone and on the laptop it already shows as read.
+alias:
+  es:
+  - POP3
+  - puerto 993
+  en:
+  - POP3
+  - port 993
+relacionados:
+- agente-de-usuario
+- smtp
+- correo-web
+errores:
+- es: 'Pensar que IMAP envía correo: solo lee el buzón; se envía con SMTP.'
+  en: 'Thinking IMAP sends email: it only reads the mailbox; email is sent with SMTP.'

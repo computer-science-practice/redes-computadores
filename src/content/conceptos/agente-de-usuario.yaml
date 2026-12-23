@@ -1,0 +1,21 @@
+nombre:
+  es: Agente de usuario
+  en: User agent
+tipo: definicion
+definicion:
+  es: El programa con el que se lee y se escribe el correo (aplicación o web). Entrega lo que se envía a su servidor de correo y lee el buzón de ese servidor; nunca envía directamente al destinatario.
+  en: The program used to read and write email (an app or a website). It hands what is sent to its mail server and reads that server's mailbox; it never sends directly to the recipient.
+ejemplo:
+  es: La aplicación de correo del móvil de la amiga es su agente de usuario.
+  en: The mail app on the friend's phone is her user agent.
+alias:
+  es:
+  - programa de correo
+  - cliente de correo
+  en:
+  - mail client
+  - email client
+relacionados:
+- servidor-de-correo
+- smtp
+- imap

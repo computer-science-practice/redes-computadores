@@ -1,0 +1,187 @@
+---
+title: 'Tema 11. Correo electrónico'
+description: Cómo viaja un correo. Agentes de usuario y servidores de correo, el camino de un mensaje, SMTP y su diálogo, el sobre y las cabeceras, el formato del mensaje y los adjuntos con MIME y base64, y cómo se leen los correos con IMAP o por web.
+sidebar:
+  label: '11. Correo electrónico'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+La estudiante envía a una amiga las fotos de la excursión desde su cuenta de la universidad,
+`estudiante@universidad.example`. La amiga, `amiga@correo.example`, tiene el portátil apagado, y aun así
+el correo le estará esperando cuando lo encienda, en el portátil y en el móvil a la vez. El correo es una
+de las aplicaciones más antiguas de Internet, y la forma en que lo consigue es distinta de la web.
+
+## Las piezas
+
+<Explica concepto="agente-de-usuario">
+
+El **agente de usuario** es el programa con el que se lee y se escribe el correo: una aplicación del
+ordenador o del móvil, o una web de correo en el navegador. No envía el correo al destinatario: se lo
+entrega a su servidor de correo, y lee lo que hay en el buzón de su servidor.
+
+</Explica>
+
+<Explica concepto="servidor-de-correo">
+
+Un **servidor de correo** guarda los **buzones** de sus usuarios, con los mensajes que les llegan, y una
+**cola de salida** con los mensajes que tiene que enviar a otros servidores. Está siempre encendido: si el
+servidor de destino no contesta, guarda el mensaje en la cola y lo vuelve a intentar cada poco, durante
+días, antes de rendirse y avisar al remitente.
+
+Por eso el correo no se envía directamente de un equipo a otro: el portátil de la amiga puede estar
+apagado, pero su servidor no.
+
+</Explica>
+
+Un correo hace este camino:
+
+1. El agente de la estudiante se lo entrega al servidor de la universidad, con SMTP.
+2. El servidor de la universidad busca, con DNS (tema 12), cuál es el servidor de correo de
+   `correo.example`, y se lo envía con SMTP.
+3. El servidor de `correo.example` lo deja en el buzón de la amiga.
+4. Cuando la amiga abre su agente, este lee el buzón con IMAP (o con la web).
+
+<Diagrama nombre="tema-11/camino" />
+
+## SMTP
+
+<Explica concepto="smtp">
+
+**SMTP** (*Simple Mail Transfer Protocol*) lleva el correo hasta el servidor del destinatario. Es de los
+primeros protocolos de Internet, y va sobre TCP:
+
+- Entre servidores, en el **puerto 25**.
+- Del agente a su propio servidor, en el **puerto 587**, con TLS y con usuario y contraseña, para que solo
+  los usuarios del servidor puedan enviar por él.
+
+Es un protocolo de **empuje**: el que tiene el correo abre la conexión y lo envía. HTTP, en cambio, es de
+**tirar**: el que quiere un objeto lo pide. Como HTTP/1.1, es de texto y usa conexiones persistentes: por
+una conexión pueden ir varios correos.
+
+El cliente envía órdenes, y el servidor contesta a cada una con un código de tres cifras, como en HTTP:
+`2xx` va bien, `3xx` espera más datos, `4xx` es un fallo pasajero (se reintentará) y `5xx` un fallo
+definitivo.
+
+</Explica>
+
+**Ejemplo.** El diálogo entre el servidor de la universidad (C, cliente) y el de `correo.example` (S,
+servidor), tras abrir la conexión TCP:
+
+```text
+S: 220 mx.correo.example
+C: EHLO universidad.example
+S: 250 mx.correo.example
+C: MAIL FROM:<estudiante@universidad.example>
+S: 250 OK
+C: RCPT TO:<amiga@correo.example>
+S: 250 OK
+C: DATA
+S: 354 Escribe el mensaje; acaba con una línea con un punto
+C: From: estudiante@universidad.example
+C: To: amiga@correo.example
+C: Subject: Fotos de la excursión
+C:
+C: Aquí van las fotos.
+C: .
+S: 250 OK, en cola
+C: QUIT
+S: 221 Adiós
+```
+
+- `EHLO` presenta al cliente.
+- `MAIL FROM` dice quién envía, y `RCPT TO` a quién; puede haber varios `RCPT TO`, uno por destinatario.
+- `DATA` anuncia el mensaje, que acaba con una línea que solo tiene un punto.
+- `QUIT` cierra.
+
+Si la amiga no existiera, la respuesta a `RCPT TO` sería `550`, un fallo definitivo.
+
+<Explica concepto="sobre-y-cabeceras">
+
+En SMTP hay dos remitentes y dos destinatarios:
+
+- El **sobre** son las órdenes `MAIL FROM` y `RCPT TO`. Es lo que usan los servidores para entregar.
+- Las **cabeceras** `From` y `To` van **dentro** del mensaje, después de `DATA`, y son lo que el agente le
+  enseña al usuario.
+
+No tienen por qué coincidir. Con **copia oculta** (CCO, *Bcc*), el destinatario oculto va en un
+`RCPT TO`, pero no en ninguna cabecera: le llega, y nadie más lo ve. La otra cara: como SMTP no comprueba
+las cabeceras, un `From` se puede falsificar. Hoy los servidores comprueban, con registros publicados en
+DNS, si el servidor que envía tiene permiso para enviar en nombre de ese dominio (SPF) y si el mensaje
+lleva la firma del dominio (DKIM).
+
+</Explica>
+
+## El mensaje
+
+<Explica concepto="formato-del-mensaje">
+
+Un **mensaje de correo** es texto, como un mensaje HTTP: unas **cabeceras**, una línea en blanco y el
+**cuerpo**. Las cabeceras más comunes:
+
+| Cabecera | Qué dice |
+|---|---|
+| `From` | El remitente |
+| `To` | Los destinatarios |
+| `Cc` | Los destinatarios en copia, que todos ven |
+| `Subject` | El asunto |
+| `Date` | Cuándo se escribió |
+
+Cada servidor por el que pasa el mensaje añade además una cabecera `Received`, con su nombre y la hora:
+leyéndolas, se ve el camino que ha seguido.
+
+</Explica>
+
+<Explica concepto="mime">
+
+SMTP nació para texto en ASCII de 7 bits: sin tildes, sin imágenes. **MIME** (*Multipurpose Internet Mail
+Extensions*) permite enviar cualquier cosa dentro de ese texto, con cabeceras nuevas:
+
+- `Content-Type` dice qué es: `text/plain`, `text/html`, `image/jpeg`… Un mensaje con adjuntos es
+  `multipart/mixed`: varias partes, cada una con su tipo, separadas por una línea frontera.
+- `Content-Transfer-Encoding: base64` dice que esa parte va codificada en **base64**.
+
+**Base64** convierte cualquier archivo en texto seguro: toma los bytes de **3 en 3** (24 bits), los parte
+en **4 trozos de 6 bits**, y escribe cada trozo con uno de 64 caracteres (A–Z, a–z, 0–9, `+` y `/`). Así,
+cada 3 bytes del archivo ocupan 4 caracteres: un adjunto **crece un tercio** al enviarlo.
+
+Los `Content-Type` de MIME son los mismos que usa HTTP.
+
+</Explica>
+
+**Ejemplo.** Las fotos de la excursión ocupan 6 MB. En base64 ocupan 6 × 4 / 3 = 8 MB, y eso es lo que
+viaja por SMTP. Si el servidor de la amiga no acepta correos de más de 7 MB, lo rechaza, aunque las fotos
+"pesen" 6.
+
+## Leer el correo
+
+<Explica concepto="imap">
+
+**IMAP** (*Internet Message Access Protocol*) es el protocolo con el que el agente lee el buzón que está
+en el servidor. Los mensajes **se quedan en el servidor**: el agente los descarga para enseñarlos, pero
+las carpetas, los leídos y los borrados se guardan allí. Por eso la amiga ve lo mismo en el portátil y en
+el móvil. Va sobre TCP, en el puerto 993 con TLS (143 sin cifrar).
+
+Su antecesor, **POP3**, descargaba los mensajes al equipo y, normalmente, los borraba del servidor: leídos
+en el portátil, ya no estaban en el móvil.
+
+</Explica>
+
+<Explica concepto="correo-web">
+
+Con el **correo web**, el agente de usuario es el navegador: habla con el servidor de correo web por
+HTTP (HTTPS), y es ese servidor el que guarda los buzones y envía por SMTP a los demás servidores. Para el
+resto de Internet no cambia nada: entre servidores, el correo sigue yendo por SMTP.
+
+</Explica>
+
+## Para practicar
+
+1. ¿Por qué el portátil de la estudiante no envía el correo directamente al de la amiga?
+2. En el diálogo de ejemplo, ¿qué orden habría que repetir para enviar también a un segundo
+   destinatario?
+3. Un correo tiene `To: amiga@correo.example`, pero en el sobre hay dos `RCPT TO`. ¿Qué ha pasado?
+4. ¿Cuánto ocupa en base64 un adjunto de 900 kB?
+5. Con POP3 y borrado, la amiga lee un correo en el portátil. ¿Lo verá después en el móvil? ¿Y con IMAP?

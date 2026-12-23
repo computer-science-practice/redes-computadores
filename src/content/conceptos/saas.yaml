@@ -1,0 +1,19 @@
+nombre:
+  es: SaaS
+  en: SaaS
+tipo: definicion
+definicion:
+  es: 'Software como servicio: se usa una aplicación terminada por la red, normalmente con el navegador. El cliente solo pone sus datos y su configuración.'
+  en: 'Software as a Service: a finished application is used over the network, usually with the browser. The customer only provides their data and configuration.'
+ejemplo:
+  es: El correo web de la universidad.
+  en: The university's webmail.
+alias:
+  es:
+  - software como servicio
+  en:
+  - software as a service
+relacionados:
+- iaas
+- paas
+- responsabilidad-compartida

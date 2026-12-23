@@ -1,0 +1,24 @@
+nombre:
+  es: Elasticidad
+  en: Elasticity
+tipo: definicion
+definicion:
+  es: 'Añadir o quitar capacidad según la carga, en minutos y sin comprar nada; con escalado automático, el proveedor lo hace solo, y un balanceador de carga reparte las peticiones. Escalar en horizontal: más servidores; en vertical: uno más grande.'
+  en: 'Adding or removing capacity with the load, in minutes and without buying anything; with autoscaling, the provider does it by itself, and a load balancer spreads the requests. Scaling horizontally: more servers; vertically: a bigger one.'
+ejemplo:
+  es: 2 servidores todo el año y 20 en la semana de matrícula.
+  en: 2 servers all year and 20 in enrolment week.
+alias:
+  es:
+  - escalado automático
+  - balanceador de carga
+  - escalar en horizontal
+  - escalar en vertical
+  en:
+  - autoscaling
+  - load balancer
+  - scaling horizontally
+  - scaling vertically
+relacionados:
+- pago-por-uso
+- cloud-computing

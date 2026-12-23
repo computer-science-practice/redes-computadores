@@ -1,0 +1,22 @@
+nombre:
+  es: Quién se encarga de qué
+  en: Who takes care of what
+tipo: definicion
+definicion:
+  es: 'El reparto de tareas entre cliente y proveedor en cada modelo. IaaS: el proveedor hasta la virtualización; PaaS: también sistema operativo y entorno de ejecución; SaaS: también la aplicación. Los datos y los accesos son siempre del cliente.'
+  en: 'The division of tasks between customer and provider in each model. IaaS: the provider up to virtualisation; PaaS: also operating system and runtime; SaaS: also the application. Data and access are always the customer''s.'
+ejemplo:
+  es: En IaaS, las actualizaciones del sistema operativo las instala el cliente; en PaaS, el proveedor.
+  en: In IaaS, operating system updates are installed by the customer; in PaaS, by the provider.
+alias:
+  es:
+  - modelo de responsabilidad compartida
+  en:
+  - shared responsibility model
+relacionados:
+- iaas
+- paas
+- saas
+errores:
+- es: 'Pensar que en SaaS el proveedor responde de todo: quién tiene acceso a los datos sigue siendo cosa del cliente.'
+  en: 'Thinking that in SaaS the provider answers for everything: who has access to the data is still the customer''s business.'

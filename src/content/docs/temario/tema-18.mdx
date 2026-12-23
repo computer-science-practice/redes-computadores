@@ -1,0 +1,232 @@
+---
+title: 'Tema 18. Cloud computing'
+description: Qué es la computación en la nube y sobre qué se apoya. Sus cinco características, la elasticidad y el pago por uso, la virtualización y los centros de datos repartidos en regiones, las ventajas y los inconvenientes, los modelos de servicio (IaaS, PaaS, SaaS y funciones sin servidor) con quién se encarga de qué, y los modelos de despliegue.
+sidebar:
+  label: '18. Cloud computing'
+  order: 18
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+El servicio de aulas de los temas 15 a 17 tiene que ejecutarse en algún sitio. La universidad puede comprar
+servidores, ponerlos en una sala con refrigeración y mantenerlos, o puede **alquilar** a un proveedor la
+capacidad que necesite, cuando la necesite, y usarla por la red. Esa segunda opción es la **computación en
+la nube** (*cloud computing*).
+
+## Qué es la nube
+
+<Explica concepto="cloud-computing">
+
+La **computación en la nube** es el acceso **por la red** a un conjunto **compartido** de recursos de
+cómputo (servidores, almacenamiento, redes, aplicaciones) que se piden y se liberan enseguida, casi sin
+intervención del proveedor. La definición más citada, la del NIST (el instituto de normas de EE. UU.,
+2011), le pide cinco características:
+
+1. **Autoservicio bajo demanda**: el cliente pide un servidor o más disco él solo, desde una web o una
+   API, sin hablar con nadie.
+2. **Acceso amplio por la red**: se usa por Internet con protocolos normales (HTTP, sobre todo), desde
+   cualquier tipo de equipo.
+3. **Recursos agrupados**: los equipos del proveedor se comparten entre muchos clientes (**multiinquilino**),
+   y el cliente no sabe ni le importa en qué máquina concreta está lo suyo.
+4. **Elasticidad rápida**: la capacidad crece y decrece deprisa, a veces sola, según la carga.
+5. **Servicio medido**: el uso se mide (horas de servidor, gigabytes guardados, peticiones), y se paga
+   por lo que se usa.
+
+</Explica>
+
+<Explica concepto="elasticidad">
+
+La **elasticidad** es poder añadir o quitar capacidad según la carga, en minutos y sin comprar nada. El
+servicio de aulas tiene poca carga casi todo el año, pero en la semana de matrícula recibe diez veces más
+peticiones:
+
+- Con **servidores propios** hay que comprar los que hacen falta para el pico, y el resto del año están
+  casi parados.
+- En la **nube**, se tienen pocos servidores todo el año y se añaden más solo esa semana. Con **escalado
+  automático**, el proveedor los añade o los quita solo, al ver la carga, y un **balanceador de carga**
+  reparte las peticiones entre los que haya.
+
+Escalar añadiendo más servidores iguales es **escalar en horizontal**; cambiar a un servidor más grande es
+**escalar en vertical**, y tiene un límite.
+
+</Explica>
+
+<Explica concepto="pago-por-uso">
+
+Con el **pago por uso** se paga por lo consumido, como la luz: horas de máquina, gigabytes guardados al mes,
+gigabytes que salen hacia Internet. Comprar es un **gasto de capital** (se paga al principio, se use o no);
+la nube es un **gasto de operación** (se paga cada mes, según el uso).
+
+Con el ejemplo de la matrícula: el servicio necesita **2** servidores todo el año y **20** durante una
+semana (168 horas). Una máquina virtual cuesta **0,10 € por hora**:
+
+- En la nube: 2 × 8760 h + 18 × 168 h = 17 520 + 3024 = 20 544 horas, a 0,10 € = **2054,40 €** al año.
+- Con servidores propios, hacen falta 20 todo el año. Si cada uno sale por 1500 € al año (compra repartida
+  en sus años de vida, luz, mantenimiento), son **30 000 €**.
+
+La cuenta cambia si la carga es **constante**: un servidor ocupado las 8760 horas del año cuesta en la nube
+876 €, y si uno propio sale por menos, comprar es más barato.
+
+</Explica>
+
+## Sobre qué se apoya
+
+<Explica concepto="virtualizacion">
+
+La nube se apoya en la **virtualización**: un programa, el **hipervisor**, reparte un servidor físico entre
+varias **máquinas virtuales**, cada una con su propio sistema operativo, su memoria y sus discos, aisladas
+entre sí. Para el cliente, una máquina virtual es un servidor más: tiene su dirección IP y se conecta por
+SSH. Para el proveedor, es un archivo que se crea en segundos, se mueve a otro servidor físico o se borra.
+
+Los **contenedores** van un paso más allá: varios programas aislados comparten el **núcleo** (*kernel*) del
+sistema operativo del equipo, sin un sistema propio cada uno. Pesan menos y arrancan antes que una máquina virtual, pero aíslan menos.
+
+</Explica>
+
+<Explica concepto="regiones-y-zonas">
+
+Los proveedores tienen **centros de datos** con miles de servidores, unidos por redes propias muy rápidas.
+Los agrupan en:
+
+- **Regiones**: zonas geográficas (una ciudad o un país), lejos unas de otras. Elegir la región decide la
+  latencia hasta los usuarios y en qué país están los datos.
+- **Zonas de disponibilidad**: dentro de una región, uno o varios centros de datos con su propia
+  electricidad y su propia red. Un servicio repartido en dos zonas sigue funcionando si una se cae.
+
+Igual que con una CDN (tema 13), estar cerca del usuario reduce el RTT.
+
+</Explica>
+
+## Ventajas e inconvenientes
+
+<Explica concepto="ventajas-del-cloud">
+
+- **Sin inversión inicial**: no hay que comprar equipos ni salas; se empieza pagando poco.
+- **Elasticidad**: la capacidad sigue a la carga, y no hay que adivinar cuántos servidores harán falta.
+- **Pago por uso**: lo que no se usa no se paga.
+- **Rapidez**: un servidor nuevo está listo en minutos, no en semanas.
+- **Alcance**: regiones en todo el mundo, sin construir nada.
+- **Mantenimiento**: el hardware, la electricidad, la refrigeración y (según el modelo) el sistema
+  operativo son cosa del proveedor.
+
+</Explica>
+
+<Explica concepto="inconvenientes-del-cloud">
+
+- **Dependencia de la red**: sin conexión a Internet, no hay servicio. Cada acceso añade el RTT hasta el
+  centro de datos.
+- **Dependencia del proveedor** (*lock-in*): cada uno tiene sus servicios y sus API, y cambiar de
+  proveedor puede obligar a rehacer partes del sistema.
+- **Dónde están los datos**: los datos de personas están protegidos por ley (en Europa, el RGPD), que
+  limita a qué países se pueden llevar. Hay que elegir bien la región y el proveedor.
+- **Seguridad compartida**: el proveedor protege su parte, pero una mala configuración del cliente (un
+  almacenamiento abierto a todo el mundo) sigue siendo un fallo del cliente.
+- **Costes**: con una carga constante y alta, o con mucho tráfico de salida, puede salir más caro que tener
+  los equipos propios, y la factura es difícil de prever.
+
+</Explica>
+
+## Modelos de servicio
+
+Según **qué** se alquila, hay tres modelos de servicio, de más a menos trabajo para el cliente.
+
+<Explica concepto="iaas">
+
+**Infraestructura como servicio** (**IaaS**, *Infrastructure as a Service*): se alquilan máquinas
+virtuales, discos y redes virtuales. El cliente instala y mantiene el sistema operativo, el entorno de
+ejecución (Java, por ejemplo) y su aplicación. Es como tener servidores propios, pero sin el hardware.
+
+Ejemplo: una máquina virtual con Linux en la que la universidad instala Java y arranca el servidor de aulas
+del tema 17.
+
+</Explica>
+
+<Explica concepto="paas">
+
+**Plataforma como servicio** (**PaaS**, *Platform as a Service*): el cliente sube su **código** y el
+proveedor se encarga de ejecutarlo: sistema operativo, entorno de ejecución, actualizaciones, escalado.
+Suele incluir servicios ya hechos, como bases de datos gestionadas.
+
+Ejemplo: la universidad sube el programa del servidor de aulas y la plataforma lo arranca, le da una URL y
+añade copias si hay más carga.
+
+</Explica>
+
+<Explica concepto="saas">
+
+**Software como servicio** (**SaaS**, *Software as a Service*): se usa una **aplicación** terminada, por la
+red, normalmente con el navegador. El cliente solo pone sus datos y su configuración.
+
+Ejemplo: el correo web de la universidad (tema 11), o un servicio de reservas de aulas que se contrata
+hecho, sin programar nada.
+
+</Explica>
+
+<Explica concepto="responsabilidad-compartida">
+
+Cada modelo reparte de forma distinta **quién se encarga de qué**:
+
+| Capa | Servidores propios | IaaS | PaaS | SaaS |
+|---|---|---|---|---|
+| Datos y usuarios | Cliente | Cliente | Cliente | Cliente |
+| Aplicación | Cliente | Cliente | Cliente | Proveedor |
+| Entorno de ejecución | Cliente | Cliente | Proveedor | Proveedor |
+| Sistema operativo | Cliente | Cliente | Proveedor | Proveedor |
+| Virtualización | Cliente | Proveedor | Proveedor | Proveedor |
+| Servidores, discos, red física | Cliente | Proveedor | Proveedor | Proveedor |
+| Edificio, electricidad | Cliente | Proveedor | Proveedor | Proveedor |
+
+Los **datos** y quién puede entrar son siempre cosa del cliente. Cuanto más a la derecha, menos trabajo,
+pero también menos control: en SaaS no se puede cambiar cómo funciona la aplicación.
+
+</Explica>
+
+<Explica concepto="serverless">
+
+Las **funciones sin servidor** (*serverless*, o **FaaS**, *Function as a Service*) van más allá de PaaS: el
+cliente sube **funciones** sueltas, y el proveedor las ejecuta solo cuando llega un **evento** (una
+petición HTTP, un archivo nuevo, un mensaje de una cola). Se paga por cada ejecución y por lo que dura;
+sin peticiones, no se paga nada. "Sin servidor" quiere decir que el cliente no ve ni gestiona servidores,
+no que no los haya.
+
+Ejemplo: una función que manda un correo cada vez que se crea una reserva.
+
+</Explica>
+
+## Modelos de despliegue
+
+<Explica concepto="modelos-de-despliegue">
+
+Según **para quién** es la nube:
+
+| Modelo | Quién la usa | Ejemplo |
+|---|---|---|
+| **Pública** | Cualquiera que pague; los equipos son del proveedor y se comparten | Alquilar máquinas virtuales a un gran proveedor |
+| **Privada** | Una sola organización, en sus centros de datos o en los de otro | La universidad monta su propia nube para sus departamentos |
+| **Comunitaria** | Varias organizaciones con las mismas necesidades | Una nube compartida por varias universidades |
+| **Híbrida** | Una mezcla de pública y privada, que funcionan juntas | Los expedientes en la privada; la web de matrícula en la pública |
+
+Una nube privada da más control (por ejemplo, sobre dónde están los datos), pero pierde parte de las
+ventajas: alguien tiene que comprar y mantener los equipos, y su capacidad tiene un límite.
+
+</Explica>
+
+<Explica concepto="nube-hibrida">
+
+En una **nube híbrida**, lo que tiene que quedarse en casa (datos sensibles, sistemas antiguos) va en la
+nube privada, y lo demás en la pública. Un uso típico es el **desbordamiento** (*cloud bursting*): la carga
+normal va en la privada, y en los picos lo que no cabe se lleva a la pública, pagando solo esos días.
+
+Las dos partes tienen que comunicarse de forma segura, a menudo con una VPN (tema 22).
+
+</Explica>
+
+## Para practicar
+
+1. Un proveedor permite pedir un servidor nuevo desde su web, a cualquier hora y sin hablar con nadie. ¿Qué
+   característica es?
+2. Un servicio necesita 4 servidores todo el año y 10 más durante 2 semanas. A 0,10 € la hora, ¿cuánto cuesta
+   al año en la nube?
+3. Una empresa sube su programa y no quiere saber nada del sistema operativo. ¿Qué modelo de servicio busca?
+4. En IaaS, ¿quién instala las actualizaciones de seguridad del sistema operativo?
+5. ¿Por qué un servicio repartido en dos zonas de disponibilidad aguanta mejor que uno en una sola?

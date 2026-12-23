@@ -1,0 +1,25 @@
+nombre:
+  es: Pago por uso
+  en: Pay-per-use
+tipo: definicion
+definicion:
+  es: 'Se paga lo consumido (horas de máquina, gigabytes guardados o enviados): un gasto de operación, frente al gasto de capital de comprar. Sale a cuenta con cargas variables; con una carga constante y alta, comprar puede ser más barato.'
+  en: 'What is consumed is paid for (machine hours, gigabytes stored or sent): an operating expense, versus the capital expense of buying. It pays off with variable loads; with a constant, high load, buying can be cheaper.'
+ejemplo:
+  es: 2 × 8760 h + 18 × 168 h = 20 544 h; a 0,10 €/h, 2054,40 € al año.
+  en: 2 × 8760 h + 18 × 168 h = 20,544 h; at €0.10/h, €2054.40 a year.
+alias:
+  es:
+  - servicio medido
+  - gasto de operación
+  - gasto de capital
+  en:
+  - measured service
+  - operating expense
+  - capital expense
+relacionados:
+- elasticidad
+- cloud-computing
+errores:
+- es: 'Pensar que la nube siempre sale más barata: con un servidor ocupado todo el año, puede no serlo.'
+  en: 'Thinking the cloud is always cheaper: with a server busy all year, it may not be.'

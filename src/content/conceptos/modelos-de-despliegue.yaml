@@ -1,0 +1,22 @@
+nombre:
+  es: Modelos de despliegue
+  en: Deployment models
+tipo: definicion
+definicion:
+  es: 'Para quién es la nube: pública (cualquiera que pague, equipos compartidos del proveedor), privada (una sola organización), comunitaria (varias con las mismas necesidades) o híbrida (pública y privada funcionando juntas).'
+  en: 'Who the cloud is for: public (anyone who pays, the provider''s shared machines), private (a single organisation), community (several with the same needs) or hybrid (public and private working together).'
+ejemplo:
+  es: Una nube compartida por varias universidades es comunitaria.
+  en: A cloud shared by several universities is a community cloud.
+alias:
+  es:
+  - nube pública
+  - nube privada
+  - nube comunitaria
+  en:
+  - public cloud
+  - private cloud
+  - community cloud
+relacionados:
+- nube-hibrida
+- cloud-computing

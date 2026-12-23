@@ -1,0 +1,232 @@
+---
+title: 'Topic 18. Cloud computing'
+description: What cloud computing is and what it rests on. Its five characteristics, elasticity and pay-per-use, virtualisation and data centres spread over regions, the advantages and drawbacks, the service models (IaaS, PaaS, SaaS and serverless functions) with who takes care of what, and the deployment models.
+sidebar:
+  label: '18. Cloud computing'
+  order: 18
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+The classroom service from topics 15 to 17 has to run somewhere. The university can buy servers, put them
+in a cooled room and maintain them, or it can **rent** from a provider the capacity it needs, when it needs
+it, and use it over the network. That second option is **cloud computing**.
+
+## What the cloud is
+
+<Explica concepto="cloud-computing">
+
+**Cloud computing** is access **over the network** to a **shared** pool of computing resources (servers,
+storage, networks, applications) that are requested and released right away, with almost no involvement
+from the provider. The most quoted definition, NIST's (the US standards institute, 2011), asks for five
+characteristics:
+
+1. **On-demand self-service**: the customer requests a server or more disk on their own, from a website
+   or an API, without talking to anyone.
+2. **Broad network access**: it is used over the Internet with normal protocols (HTTP, above all), from
+   any kind of device.
+3. **Resource pooling**: the provider's machines are shared among many customers (**multi-tenancy**), and
+   the customer does not know or care which specific machine holds their things.
+4. **Rapid elasticity**: capacity grows and shrinks quickly, sometimes by itself, with the load.
+5. **Measured service**: usage is measured (server hours, gigabytes stored, requests), and what is used is
+   paid for.
+
+</Explica>
+
+<Explica concepto="elasticidad">
+
+**Elasticity** is being able to add or remove capacity with the load, in minutes and without buying
+anything. The classroom service has little load almost all year, but in enrolment week it receives ten times
+more requests:
+
+- With **own servers**, the ones needed for the peak have to be bought, and the rest of the year they sit
+  almost idle.
+- In the **cloud**, a few servers are kept all year and more are added only that week. With
+  **autoscaling**, the provider adds or removes them by itself, watching the load, and a **load balancer**
+  spreads the requests among whichever there are.
+
+Scaling by adding more identical servers is **scaling horizontally**; switching to a bigger server is
+**scaling vertically**, and it has a limit.
+
+</Explica>
+
+<Explica concepto="pago-por-uso">
+
+With **pay-per-use**, what is consumed is paid for, like electricity: machine hours, gigabytes stored per
+month, gigabytes going out to the Internet. Buying is a **capital expense** (paid at the start, used or
+not); the cloud is an **operating expense** (paid each month, according to use).
+
+With the enrolment example: the service needs **2** servers all year and **20** for one week (168 hours). A
+virtual machine costs **€0.10 per hour**:
+
+- In the cloud: 2 × 8760 h + 18 × 168 h = 17,520 + 3024 = 20,544 hours, at €0.10 = **€2054.40** a year.
+- With own servers, 20 are needed all year. If each one comes to €1500 a year (purchase spread over its
+  years of life, electricity, maintenance), that is **€30,000**.
+
+The sum changes if the load is **constant**: a server busy all 8760 hours of the year costs €876 in the
+cloud, and if an own one comes to less, buying is cheaper.
+
+</Explica>
+
+## What it rests on
+
+<Explica concepto="virtualizacion">
+
+The cloud rests on **virtualisation**: a program, the **hypervisor**, divides a physical server among
+several **virtual machines**, each with its own operating system, memory and disks, isolated from one
+another. For the customer, a virtual machine is just another server: it has its IP address and is reached
+over SSH. For the provider, it is a file that is created in seconds, moved to another physical server or
+deleted.
+
+**Containers** go one step further: several isolated programs share the **kernel** of the machine's
+operating system, without a system of their own each. They are lighter and start faster than a virtual machine, but isolate less.
+
+</Explica>
+
+<Explica concepto="regiones-y-zonas">
+
+Providers have **data centres** with thousands of servers, joined by very fast networks of their own. They
+group them into:
+
+- **Regions**: geographical areas (a city or a country), far from one another. Choosing the region decides
+  the latency to the users and which country the data is in.
+- **Availability zones**: inside a region, one or more data centres with their own power and their own
+  network. A service spread over two zones keeps working if one goes down.
+
+As with a CDN (topic 13), being close to the user reduces the RTT.
+
+</Explica>
+
+## Advantages and drawbacks
+
+<Explica concepto="ventajas-del-cloud">
+
+- **No upfront investment**: no machines or rooms to buy; it starts by paying little.
+- **Elasticity**: capacity follows the load, and there is no need to guess how many servers will be needed.
+- **Pay-per-use**: what is not used is not paid for.
+- **Speed**: a new server is ready in minutes, not weeks.
+- **Reach**: regions all over the world, without building anything.
+- **Maintenance**: hardware, electricity, cooling and (depending on the model) the operating system are the
+  provider's business.
+
+</Explica>
+
+<Explica concepto="inconvenientes-del-cloud">
+
+- **Network dependence**: with no Internet connection, there is no service. Each access adds the RTT to the
+  data centre.
+- **Provider dependence** (*lock-in*): each one has its own services and APIs, and changing provider may
+  force parts of the system to be rebuilt.
+- **Where the data is**: personal data is protected by law (in Europe, the GDPR), which limits which
+  countries it may be taken to. The region and the provider have to be chosen well.
+- **Shared security**: the provider protects its part, but a bad configuration by the customer (storage
+  open to the whole world) is still the customer's fault.
+- **Costs**: with a constant, high load, or with a lot of outgoing traffic, it can be dearer than having
+  one's own machines, and the bill is hard to predict.
+
+</Explica>
+
+## Service models
+
+Depending on **what** is rented, there are three service models, from more to less work for the customer.
+
+<Explica concepto="iaas">
+
+**Infrastructure as a Service** (**IaaS**): virtual machines, disks and virtual networks are rented. The
+customer installs and maintains the operating system, the runtime environment (Java, for example) and
+their application. It is like having one's own servers, but without the hardware.
+
+Example: a Linux virtual machine on which the university installs Java and starts the classroom server from
+topic 17.
+
+</Explica>
+
+<Explica concepto="paas">
+
+**Platform as a Service** (**PaaS**): the customer uploads their **code** and the provider takes care of
+running it: operating system, runtime environment, updates, scaling. It usually includes ready-made
+services, such as managed databases.
+
+Example: the university uploads the classroom server program and the platform starts it, gives it a URL and
+adds copies if there is more load.
+
+</Explica>
+
+<Explica concepto="saas">
+
+**Software as a Service** (**SaaS**): a finished **application** is used over the network, usually with the
+browser. The customer only provides their data and their configuration.
+
+Example: the university's webmail (topic 11), or a classroom booking service hired ready-made, without
+programming anything.
+
+</Explica>
+
+<Explica concepto="responsabilidad-compartida">
+
+Each model divides **who takes care of what** differently:
+
+| Layer | Own servers | IaaS | PaaS | SaaS |
+|---|---|---|---|---|
+| Data and users | Customer | Customer | Customer | Customer |
+| Application | Customer | Customer | Customer | Provider |
+| Runtime environment | Customer | Customer | Provider | Provider |
+| Operating system | Customer | Customer | Provider | Provider |
+| Virtualisation | Customer | Provider | Provider | Provider |
+| Servers, disks, physical network | Customer | Provider | Provider | Provider |
+| Building, electricity | Customer | Provider | Provider | Provider |
+
+The **data** and who may get in are always the customer's business. The further right, the less work, but
+also the less control: in SaaS the way the application works cannot be changed.
+
+</Explica>
+
+<Explica concepto="serverless">
+
+**Serverless functions** (or **FaaS**, *Function as a Service*) go beyond PaaS: the customer uploads
+individual **functions**, and the provider runs them only when an **event** arrives (an HTTP request, a new
+file, a message from a queue). Each run and its duration are paid for; with no requests, nothing is paid.
+"Serverless" means the customer does not see or manage servers, not that there are none.
+
+Example: a function that sends an email every time a booking is created.
+
+</Explica>
+
+## Deployment models
+
+<Explica concepto="modelos-de-despliegue">
+
+Depending on **who** the cloud is for:
+
+| Model | Who uses it | Example |
+|---|---|---|
+| **Public** | Anyone who pays; the machines are the provider's and are shared | Renting virtual machines from a big provider |
+| **Private** | A single organisation, in its data centres or someone else's | The university sets up its own cloud for its departments |
+| **Community** | Several organisations with the same needs | A cloud shared by several universities |
+| **Hybrid** | A mix of public and private, working together | Student records in the private one; the enrolment website in the public one |
+
+A private cloud gives more control (for example, over where the data is), but loses part of the advantages:
+someone has to buy and maintain the machines, and its capacity has a limit.
+
+</Explica>
+
+<Explica concepto="nube-hibrida">
+
+In a **hybrid cloud**, what has to stay at home (sensitive data, old systems) goes in the private cloud, and
+the rest in the public one. A typical use is **cloud bursting**: the normal load goes in the private one, and
+at peaks whatever does not fit is taken to the public one, paying only for those days.
+
+The two parts have to communicate securely, often with a VPN (topic 22).
+
+</Explica>
+
+## Practice
+
+1. A provider lets a new server be requested from its website, at any hour and without talking to anyone.
+   Which characteristic is it?
+2. A service needs 4 servers all year and 10 more for 2 weeks. At €0.10 an hour, how much does it cost a
+   year in the cloud?
+3. A company uploads its program and wants nothing to do with the operating system. Which service model is
+   it looking for?
+4. In IaaS, who installs the operating system's security updates?
+5. Why does a service spread over two availability zones hold up better than one in a single zone?

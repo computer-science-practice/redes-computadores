@@ -1,0 +1,20 @@
+nombre:
+  es: IaaS
+  en: IaaS
+tipo: definicion
+definicion:
+  es: 'Infraestructura como servicio: se alquilan máquinas virtuales, discos y redes virtuales. El cliente instala y mantiene el sistema operativo, el entorno de ejecución y su aplicación.'
+  en: 'Infrastructure as a Service: virtual machines, disks and virtual networks are rented. The customer installs and maintains the operating system, the runtime environment and their application.'
+ejemplo:
+  es: Una máquina virtual con Linux en la que se instala Java y el servidor de aulas.
+  en: A Linux virtual machine on which Java and the classroom server are installed.
+alias:
+  es:
+  - infraestructura como servicio
+  en:
+  - infrastructure as a service
+relacionados:
+- paas
+- saas
+- responsabilidad-compartida
+- virtualizacion

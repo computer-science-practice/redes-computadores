@@ -1,0 +1,19 @@
+nombre:
+  es: Nube híbrida
+  en: Hybrid cloud
+tipo: definicion
+definicion:
+  es: 'Mezcla de nube privada (lo que tiene que quedarse en casa) y pública (lo demás), comunicadas de forma segura. Uso típico: el desbordamiento (cloud bursting), llevar a la pública solo lo que no cabe en los picos.'
+  en: 'A mix of private cloud (what has to stay at home) and public cloud (the rest), communicating securely. Typical use: cloud bursting, taking to the public one only what does not fit at peaks.'
+ejemplo:
+  es: Los expedientes en la privada; la web de matrícula, en la pública.
+  en: Student records in the private one; the enrolment website, in the public one.
+alias:
+  es:
+  - desbordamiento
+  - cloud bursting
+  en:
+  - cloud bursting
+relacionados:
+- modelos-de-despliegue
+- elasticidad

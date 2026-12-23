@@ -1,0 +1,25 @@
+nombre:
+  es: Virtualización
+  en: Virtualisation
+tipo: definicion
+definicion:
+  es: 'Un hipervisor reparte un servidor físico entre varias máquinas virtuales, cada una con su sistema operativo, aisladas entre sí. Los contenedores comparten el núcleo del sistema operativo del equipo: pesan menos y arrancan antes, pero aíslan menos.'
+  en: 'A hypervisor divides a physical server among several virtual machines, each with its operating system, isolated from one another. Containers share the kernel of the machine''s operating system: they are lighter and start faster, but isolate less.'
+ejemplo:
+  es: Un servidor físico con 64 núcleos ejecuta 16 máquinas virtuales de 4 clientes distintos.
+  en: A physical server with 64 cores runs 16 virtual machines of 4 different customers.
+alias:
+  es:
+  - hipervisor
+  - máquina virtual
+  - contenedor
+  en:
+  - hypervisor
+  - virtual machine
+  - container
+relacionados:
+- cloud-computing
+- iaas
+errores:
+- es: 'Pensar que un contenedor lleva su propio sistema operativo: comparte el núcleo del equipo.'
+  en: 'Thinking a container carries its own operating system: it shares the machine''s kernel.'

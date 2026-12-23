@@ -1,0 +1,25 @@
+nombre:
+  es: Funciones sin servidor
+  en: Serverless functions
+tipo: definicion
+definicion:
+  es: 'FaaS: el cliente sube funciones sueltas y el proveedor las ejecuta solo cuando llega un evento (una petición, un archivo, un mensaje). Se paga por ejecución y duración; sin eventos, nada. Hay servidores, pero el cliente no los ve.'
+  en: 'FaaS: the customer uploads individual functions and the provider runs them only when an event arrives (a request, a file, a message). Each run and its duration are paid for; with no events, nothing. There are servers, but the customer does not see them.'
+ejemplo:
+  es: Una función que manda un correo cada vez que se crea una reserva.
+  en: A function that sends an email every time a booking is created.
+alias:
+  es:
+  - FaaS
+  - serverless
+  - función como servicio
+  en:
+  - FaaS
+  - serverless
+  - function as a service
+relacionados:
+- paas
+- eventos
+errores:
+- es: 'Pensar que "sin servidor" quiere decir que no hay servidores: los gestiona el proveedor.'
+  en: 'Thinking "serverless" means there are no servers: the provider manages them.'

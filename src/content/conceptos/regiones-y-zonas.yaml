@@ -1,0 +1,23 @@
+nombre:
+  es: Regiones y zonas de disponibilidad
+  en: Regions and availability zones
+tipo: definicion
+definicion:
+  es: Los centros de datos se agrupan en regiones (zonas geográficas lejanas entre sí) y, dentro de cada una, en zonas de disponibilidad con electricidad y red propias. La región decide la latencia y el país de los datos; usar dos zonas aguanta la caída de una.
+  en: Data centres are grouped into regions (geographical areas far from each other) and, inside each, into availability zones with their own power and network. The region decides latency and the data's country; using two zones survives one going down.
+ejemplo:
+  es: El servicio de aulas en una región europea, repartido en dos zonas.
+  en: The classroom service in a European region, spread over two zones.
+alias:
+  es:
+  - región
+  - zona de disponibilidad
+  - centro de datos
+  en:
+  - region
+  - availability zone
+  - data centre
+relacionados:
+- cloud-computing
+- inconvenientes-del-cloud
+- cdn

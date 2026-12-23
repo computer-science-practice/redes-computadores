@@ -1,0 +1,20 @@
+nombre:
+  es: PaaS
+  en: PaaS
+tipo: definicion
+definicion:
+  es: 'Plataforma como servicio: el cliente sube su código y el proveedor lo ejecuta, con el sistema operativo, el entorno de ejecución, las actualizaciones y el escalado. Suele incluir servicios hechos, como bases de datos gestionadas.'
+  en: 'Platform as a Service: the customer uploads their code and the provider runs it, with the operating system, runtime environment, updates and scaling. It usually includes ready-made services, such as managed databases.'
+ejemplo:
+  es: Se sube el programa del servidor de aulas y la plataforma le da una URL.
+  en: The classroom server program is uploaded and the platform gives it a URL.
+alias:
+  es:
+  - plataforma como servicio
+  en:
+  - platform as a service
+relacionados:
+- iaas
+- saas
+- serverless
+- responsabilidad-compartida

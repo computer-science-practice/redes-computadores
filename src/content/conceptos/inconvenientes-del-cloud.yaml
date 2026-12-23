@@ -1,0 +1,22 @@
+nombre:
+  es: Inconvenientes de la nube
+  en: Drawbacks of the cloud
+tipo: definicion
+definicion:
+  es: Dependencia de la red, dependencia del proveedor (lock-in), dónde están los datos (protegidos por ley, como el RGPD), seguridad compartida (las malas configuraciones son del cliente) y costes difíciles de prever o altos con carga constante.
+  en: Network dependence, provider dependence (lock-in), where the data is (protected by law, such as the GDPR), shared security (bad configurations are the customer's) and costs that are hard to predict or high with constant load.
+ejemplo:
+  es: Pasar a otro proveedor obliga a rehacer la parte que usaba su base de datos propia.
+  en: Moving to another provider forces rebuilding the part that used its own database.
+alias:
+  es:
+  - lock-in
+  - dependencia del proveedor
+  - RGPD
+  en:
+  - lock-in
+  - provider dependence
+  - GDPR
+relacionados:
+- ventajas-del-cloud
+- responsabilidad-compartida

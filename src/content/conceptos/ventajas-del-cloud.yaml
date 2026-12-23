@@ -1,0 +1,14 @@
+nombre:
+  es: Ventajas de la nube
+  en: Advantages of the cloud
+tipo: definicion
+definicion:
+  es: Sin inversión inicial, elasticidad, pago por uso, servidores listos en minutos, regiones en todo el mundo, y el hardware y su mantenimiento a cargo del proveedor.
+  en: No upfront investment, elasticity, pay-per-use, servers ready in minutes, regions all over the world, and the hardware and its maintenance handled by the provider.
+ejemplo:
+  es: Un grupo de investigación alquila 100 máquinas durante un fin de semana para un cálculo.
+  en: A research group rents 100 machines for a weekend for a computation.
+relacionados:
+- inconvenientes-del-cloud
+- elasticidad
+- pago-por-uso

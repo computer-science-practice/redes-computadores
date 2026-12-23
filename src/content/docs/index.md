@@ -60,7 +60,7 @@ orden.
 15. [Sockets en Java](temario/tema-15/) · [resumen](resumen/tema-15/) · [ejercicios](ejercicios/tema-15/) · [examen](ejercicios/tema-15/examen/)
 16. [Invocación remota: RPC y REST](temario/tema-16/) · [resumen](resumen/tema-16/) · [ejercicios](ejercicios/tema-16/) · [examen](ejercicios/tema-16/examen/)
 17. [Servicios REST en Java](temario/tema-17/) · [resumen](resumen/tema-17/) · [ejercicios](ejercicios/tema-17/) · [examen](ejercicios/tema-17/examen/)
-18. Cloud computing
+18. [Cloud computing](temario/tema-18/) · [resumen](resumen/tema-18/)
 
 ### Seguridad
 

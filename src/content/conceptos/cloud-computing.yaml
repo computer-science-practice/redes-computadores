@@ -1,0 +1,26 @@
+nombre:
+  es: Computación en la nube
+  en: Cloud computing
+tipo: definicion
+definicion:
+  es: 'Acceso por la red a un conjunto compartido de recursos de cómputo que se piden y se liberan enseguida. Cinco características (NIST): autoservicio bajo demanda, acceso amplio por la red, recursos agrupados, elasticidad rápida y servicio medido.'
+  en: 'Access over the network to a shared pool of computing resources that are requested and released right away. Five characteristics (NIST): on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service.'
+ejemplo:
+  es: La universidad alquila máquinas virtuales para el servicio de aulas en lugar de comprar servidores.
+  en: The university rents virtual machines for the classroom service instead of buying servers.
+alias:
+  es:
+  - nube
+  - cloud
+  - autoservicio bajo demanda
+  - multiinquilino
+  en:
+  - cloud
+  - on-demand self-service
+  - multi-tenancy
+  - resource pooling
+relacionados:
+- elasticidad
+- pago-por-uso
+- virtualizacion
+- modelos-de-despliegue

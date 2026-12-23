@@ -1,0 +1,68 @@
+tipo: test
+dificultad: baja
+conceptos:
+- encapsulado
+- datagrama
+enunciado:
+  es: ¿Qué cabecera es la marcada con una interrogación en esta trama?
+  en: Which header is the one marked with a question mark in this frame?
+figura:
+  diagrama:
+    tipo: campos
+    descripcion: 'Una trama Ethernet que lleva una petición HTTP, con los anchos a escala. De izquierda
+      a derecha: la cabecera de Ethernet, una cabecera marcada con una interrogación, la cabecera de TCP,
+      la petición HTTP y la cola de Ethernet.|An Ethernet frame carrying an HTTP request, with widths
+      to scale. From left to right: the Ethernet header, a header marked with a question mark, the TCP
+      header, the HTTP request and the Ethernet trailer.'
+    escala: 4
+    filas:
+    - titulo: Trama|Frame
+      campos:
+      - texto: Eth.
+        ancho: 14
+        tono: 3
+      - texto: '?'
+        ancho: 20
+        tono: 2
+      - texto: TCP
+        ancho: 20
+        tono: 1
+      - texto: HTTP
+        ancho: 60
+      - texto: ''
+        ancho: 4
+        tono: 3
+opciones:
+- texto:
+    es: La de la capa física
+    en: The physical layer's
+  porque:
+    es: La capa física no añade cabecera.
+    en: The physical layer adds no header.
+- texto:
+    es: La de Wi-Fi
+    en: The Wi-Fi header
+  porque:
+    es: La de enlace es la primera, la de Ethernet.
+    en: The link header is the first, Ethernet's.
+- texto:
+    es: La de UDP
+    en: The UDP header
+  porque:
+    es: El transporte ya es TCP.
+    en: The transport is already TCP.
+- texto:
+    es: La de IP
+    en: The IP header
+  correcta: true
+  porque:
+    es: Va entre la de enlace y la de transporte.
+    en: It goes between the link and transport headers.
+pistas:
+- es: 'De fuera adentro: enlace, red, transporte, aplicación.'
+  en: 'From outside in: link, network, transport, application.'
+explicacion:
+  es: Con el [[encapsulado|encapsulado]], dentro de la trama va el [[datagrama|datagrama]], que empieza
+    por la cabecera de IP; dentro, el segmento TCP con el mensaje HTTP.
+  en: With [[encapsulado|encapsulation]], inside the frame goes the [[datagrama|datagram]], which starts
+    with the IP header; inside it, the TCP segment with the HTTP message.

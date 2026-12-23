@@ -1,0 +1,61 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- tiempo-de-ida-y-vuelta
+enunciado:
+  es: El esquema muestra un ping en el tiempo. ¿Qué tiempo de ida y vuelta mide ping, en milisegundos?
+  en: The diagram shows a ping over time. What round-trip time does ping measure, in milliseconds?
+figura:
+  diagrama:
+    tipo: mensajes
+    descripcion: Un ping en el tiempo. El portátil envía el paquete en el instante 0 ms; llega al servidor
+      a los 8 ms; el servidor contesta a los 9 ms, y la respuesta llega al portátil a los 17 ms.|A ping
+      over time. The laptop sends the packet at time 0 ms; it reaches the server at 8 ms; the server answers
+      at 9 ms, and the reply reaches the laptop at 17 ms.
+    equipos:
+      portatil: Portátil|Laptop
+      servidor: Servidor|Server
+    escala: 12
+    mensajes:
+    - de: portatil
+      a: servidor
+      sale: 0
+      llega: 8
+      texto: Ping
+    - de: servidor
+      a: portatil
+      sale: 9
+      llega: 17
+      texto: Respuesta|Reply
+    marcas:
+    - equipo: portatil
+      en: 0
+      texto: 0 ms
+      lado: izquierda
+    - equipo: servidor
+      en: 8
+      texto: 8 ms
+    - equipo: servidor
+      en: 9
+      texto: 9 ms
+    - equipo: portatil
+      en: 17
+      texto: 17 ms
+      lado: izquierda
+respuestas:
+  es:
+  - '17'
+  - 17 ms
+  - 17 milisegundos
+  en:
+  - '17'
+  - 17 ms
+  - 17 milliseconds
+pistas:
+- es: Desde que sale el paquete hasta que vuelve la respuesta.
+  en: From when the packet leaves until the reply comes back.
+explicacion:
+  es: 'El [[tiempo-de-ida-y-vuelta|tiempo de ida y vuelta]] va de los 0 ms a los 17 ms: la ida (8 ms),
+    lo que tarda el servidor en contestar (1 ms) y la vuelta (8 ms). No es solo la ida, ni solo la propagación.'
+  en: 'The [[tiempo-de-ida-y-vuelta|round-trip time]] goes from 0 ms to 17 ms: going (8 ms), the time
+    the server takes to answer (1 ms) and coming back (8 ms). It is not just going, nor just propagation.'

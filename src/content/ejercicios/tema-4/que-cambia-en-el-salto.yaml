@@ -4,39 +4,76 @@ conceptos:
 - trama
 - datagrama
 enunciado:
-  es: Un datagrama pasa por un router. ¿Qué cambia entre lo que entra y lo que sale?
-  en: A datagram goes through a router. What changes between what comes in and what goes out?
+  es: Un datagrama del portátil cruza el router del esquema hacia el proveedor. ¿Qué cambia entre lo que
+    entra y lo que sale?
+  en: A datagram from the laptop crosses the router in the diagram towards the provider. What changes
+    between what comes in and what goes out?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: 'Un router con dos enlaces de tipos distintos: por un lado, Wi-Fi hacia un portátil;
+      por el otro, fibra hacia el proveedor.|A router with two links of different kinds: on one side,
+      Wi-Fi to a laptop; on the other, fibre to the provider.'
+    equipos:
+      portatil:
+        tipo: portatil
+        nombre: Portátil|Laptop
+        en:
+        - 0
+        - 0
+      casa:
+        tipo: router
+        nombre: Router
+        en:
+        - 1.2
+        - 0
+      prov:
+        tipo: nube
+        nombre: Proveedor|Provider
+        en:
+        - 2.4
+        - 0
+    enlaces:
+    - de: portatil
+      a: casa
+      texto: Wi-Fi
+      inalambrico: true
+    - de: casa
+      a: prov
+      texto: Fibra|Fibre
 opciones:
 - texto:
-    es: El mensaje HTTP que va dentro
-    en: The HTTP message inside
+    es: 'Nada: el router reenvía la trama de Wi-Fi tal como le llega'
+    en: 'Nothing: the router forwards the Wi-Fi frame just as it arrives'
+  porque:
+    es: 'La fibra no habla Wi-Fi: hace falta una trama nueva.'
+    en: 'The fibre does not speak Wi-Fi: a new frame is needed.'
+- texto:
+    es: 'Solo la capa física: la trama es la misma, con otra señal'
+    en: 'Only the physical layer: the frame is the same, with another signal'
+  porque:
+    es: Cambia también el protocolo de enlace.
+    en: The link protocol changes too.
+- texto:
+    es: 'La trama: es nueva, de otro protocolo de enlace y con otras direcciones MAC'
+    en: 'The frame: it is new, of another link protocol and with other MAC addresses'
+  correcta: true
+  porque:
+    es: El datagrama va dentro.
+    en: The datagram goes inside.
+- texto:
+    es: El mensaje de la aplicación que va dentro del datagrama
+    en: The application message inside the datagram
   porque:
     es: El router no llega a la capa de aplicación.
     en: The router does not reach the application layer.
-- texto:
-    es: 'Nada: el router reenvía la trama tal cual'
-    en: 'Nothing: the router forwards the frame as it is'
-  porque:
-    es: Eso hace un switch, no un router.
-    en: A switch does that, not a router.
-- texto:
-    es: 'La trama: es nueva, con otras direcciones MAC'
-    en: 'The frame: it is new, with other MAC addresses'
-  correcta: true
-  porque:
-    es: El datagrama va dentro, con las mismas direcciones IP.
-    en: The datagram goes inside, with the same IP addresses.
-- texto:
-    es: Las direcciones IP de origen y de destino
-    en: The source and destination IP addresses
-  porque:
-    es: Son las mismas de punta a punta.
-    en: They are the same end to end.
 pistas:
-- es: ¿Qué cabecera quita y vuelve a poner el router?
-  en: Which header does the router remove and put back?
+- es: ¿Qué protocolo de enlace hay a cada lado?
+  en: Which link protocol is on each side?
 explicacion:
-  es: 'El router quita la [[trama|trama]], lee el [[datagrama|datagrama]] y lo mete en una trama nueva:
-    cambian las direcciones MAC, no las IP.'
-  en: 'The router removes the [[trama|frame]], reads the [[datagrama|datagram]] and puts it into a new
-    frame: the MAC addresses change, not the IP ones.'
+  es: El router quita la [[trama|trama]] de Wi-Fi, lee el [[datagrama|datagrama]] y lo mete en una trama
+    nueva para la fibra, con otras direcciones MAC. Lo que va dentro no lo toca, salvo el contador de
+    saltos.
+  en: The router removes the Wi-Fi [[trama|frame]], reads the [[datagrama|datagram]] and puts it into
+    a new frame for the fibre, with other MAC addresses. It does not touch what is inside, except the
+    hop counter.

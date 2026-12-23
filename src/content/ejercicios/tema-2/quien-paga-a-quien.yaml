@@ -3,37 +3,78 @@ dificultad: media
 conceptos:
 - jerarquia-de-proveedores
 enunciado:
-  es: Un proveedor de acceso es cliente de un proveedor regional. ¿Quién paga a quién?
-  en: An access provider is a customer of a regional provider. Who pays whom?
+  es: En el esquema, cada proveedor es cliente del que tiene encima. ¿Quién paga a quién entre el Acceso
+    A y el Regional?
+  en: In the diagram, each provider is a customer of the one above it. Who pays whom between Access A
+    and the Regional one?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: Tres niveles de proveedores. Arriba, uno de primer nivel; en medio, uno regional, unido
+      a él; abajo, dos de acceso, A y B, unidos al regional.|Three levels of providers. At the top, a
+      tier 1 one; in the middle, a regional one, joined to it; at the bottom, two access ones, A and B,
+      joined to the regional one.
+    equipos:
+      t1:
+        tipo: nube
+        nombre: Primer nivel|Tier 1
+        en:
+        - 1
+        - 0
+      reg:
+        tipo: nube
+        nombre: Regional
+        en:
+        - 1
+        - 1
+      a:
+        tipo: nube
+        nombre: Acceso A|Access A
+        en:
+        - 0.2
+        - 2
+      b:
+        tipo: nube
+        nombre: Acceso B|Access B
+        en:
+        - 1.8
+        - 2
+    enlaces:
+    - de: t1
+      a: reg
+    - de: reg
+      a: a
+    - de: reg
+      a: b
 opciones:
 - texto:
-    es: El de acceso paga al regional por llevar su tráfico al resto de Internet
-    en: The access provider pays the regional one to carry its traffic to the rest of the Internet
+    es: El Acceso A paga al Regional por llevar su tráfico al resto de Internet
+    en: Access A pays the Regional one to carry its traffic to the rest of the Internet
   correcta: true
   porque:
     es: El cliente paga al proveedor.
     en: The customer pays the provider.
 - texto:
-    es: 'Ninguno paga: se intercambian el tráfico gratis'
-    en: 'Neither pays: they exchange the traffic for free'
+    es: 'Ninguno paga: se intercambian el tráfico gratis, como iguales'
+    en: 'Neither pays: they exchange the traffic for free, as equals'
   porque:
     es: Eso es el peering, entre iguales.
     en: That is peering, between equals.
 - texto:
-    es: El regional paga al de acceso por darle tráfico
-    en: The regional one pays the access provider for giving it traffic
+    es: El Regional paga al Acceso A por todo el tráfico que le da cada mes
+    en: The Regional one pays Access A for all the traffic it gives it each month
   porque:
     es: Es al revés.
     en: It is the other way round.
 - texto:
-    es: Pagan los dos a un proveedor de primer nivel por partes iguales
-    en: Both pay a tier-1 provider equally
+    es: Pagan los dos al de primer nivel, cada uno la mitad del tráfico
+    en: Both pay the tier 1 one, each for half of the traffic
   porque:
     es: Entre ellos hay una relación de cliente y proveedor.
     en: Between them there is a customer–provider relationship.
 pistas:
-- es: ¿Quién da el servicio?
-  en: Who provides the service?
+- es: ¿Quién está encima?
+  en: Which one is above?
 explicacion:
   es: En la [[jerarquia-de-proveedores|jerarquía de proveedores]], el cliente paga al proveedor de arriba
     por llevar su tráfico.

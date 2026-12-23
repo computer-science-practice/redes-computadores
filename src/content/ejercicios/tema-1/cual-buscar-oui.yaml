@@ -3,41 +3,117 @@ dificultad: alta
 conceptos:
 - direccion-mac
 enunciado:
-  es: En la lista de equipos de un router aparecen estas direcciones MAC. ¿De cuál sirve buscar el OUI
-    para saber el fabricante?
-  en: These MAC addresses appear in a router's device list. For which one is it worth looking up the OUI
-    to find the manufacturer?
+  es: En el esquema, cada equipo del piso lleva su dirección MAC. ¿De cuál sirve buscar el OUI para saber
+    el fabricante?
+  en: In the diagram, each device in the flat shows its MAC address. For which one is it worth looking
+    up the OUI to find the manufacturer?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: 'La red del piso con la dirección MAC de cada equipo. Portátil: 4c:32:75:10:9a:e1. Móvil:
+      6a:0f:1d:44:c2:90. Tele: be:73:01:5d:aa:08. Consola: 12:9c:e4:7b:33:5f.|The flat''s network with
+      each device''s MAC address. Laptop: 4c:32:75:10:9a:e1. Phone: 6a:0f:1d:44:c2:90. TV: be:73:01:5d:aa:08.
+      Console: 12:9c:e4:7b:33:5f.'
+    equipos:
+      portatil:
+        tipo: portatil
+        nombre: Portátil|Laptop
+        en:
+        - 0
+        - 0
+        nota: 4c:32:75:10:9a:e1
+      movil:
+        tipo: movil
+        nombre: Móvil|Phone
+        en:
+        - 0
+        - 1.2
+        nota: 6a:0f:1d:44:c2:90
+      caja:
+        tipo: router
+        nombre: Caja del operador|Provider's box
+        en:
+        - 1
+        - 0.6
+      tele:
+        tipo: ordenador
+        nombre: Tele|TV
+        en:
+        - 0.5
+        - 2.1
+        nota: be:73:01:5d:aa:08
+      consola:
+        tipo: ordenador
+        nombre: Consola|Console
+        en:
+        - 1.5
+        - 2.1
+        nota: 12:9c:e4:7b:33:5f
+      proveedor:
+        tipo: nube
+        nombre: 'Proveedor
+
+          de acceso|Access
+
+          provider'
+        en:
+        - 2.4
+        - 0.6
+    enlaces:
+    - de: portatil
+      a: caja
+      texto: Wi-Fi
+      inalambrico: true
+    - de: movil
+      a: caja
+      inalambrico: true
+    - de: caja
+      a: tele
+      texto: Cable
+    - de: caja
+      a: consola
+    - de: caja
+      a: proveedor
+      texto: Fibra|Fibre
+    zonas:
+    - nombre: Red del piso|The flat's network
+      equipos:
+      - portatil
+      - movil
+      - caja
+      - tele
+      - consola
 opciones:
 - texto:
-    es: '`6a:0f:1d:44:c2:90`'
-    en: '`6a:0f:1d:44:c2:90`'
+    es: Del móvil
+    en: The phone
   porque:
-    es: 'Su segundo dígito es a: la ha inventado el equipo.'
-    en: 'Its second digit is a: the device made it up.'
+    es: '6a: su segundo dígito es a; la ha inventado el equipo.'
+    en: '6a: its second digit is a; the device made it up.'
 - texto:
-    es: '`be:73:01:5d:aa:08`'
-    en: '`be:73:01:5d:aa:08`'
+    es: De la tele
+    en: The TV
   porque:
-    es: 'Su segundo dígito es e: la ha inventado el equipo.'
-    en: 'Its second digit is e: the device made it up.'
+    es: 'be: su segundo dígito es e; la ha inventado el equipo.'
+    en: 'be: its second digit is e; the device made it up.'
 - texto:
-    es: '`4c:32:75:10:9a:e1`'
-    en: '`4c:32:75:10:9a:e1`'
+    es: Del portátil
+    en: The laptop
   correcta: true
   porque:
-    es: 'Su segundo dígito es c: viene del fabricante.'
-    en: 'Its second digit is c: it comes from the manufacturer.'
+    es: '4c: su segundo dígito es c, así que viene del fabricante.'
+    en: '4c: its second digit is c, so it comes from the manufacturer.'
 - texto:
-    es: '`12:9c:e4:7b:33:5f`'
-    en: '`12:9c:e4:7b:33:5f`'
+    es: De la consola
+    en: The console
   porque:
-    es: 'Su segundo dígito es 2: la ha inventado el equipo.'
-    en: 'Its second digit is 2: the device made it up.'
+    es: '12: su segundo dígito es 2; la ha inventado el equipo.'
+    en: '12: its second digit is 2; the device made it up.'
 pistas:
 - es: Mira el segundo dígito del primer byte de cada una.
   en: Look at the second digit of the first byte of each one.
 explicacion:
   es: Si el segundo dígito de una [[direccion-mac|dirección MAC]] es 2, 6, A o E, el equipo la ha inventado
-    y su OUI no dice nada. Solo `4c:…` viene del fabricante.
+    y su OUI no dice nada. Solo la del portátil, `4c:…`, viene del fabricante.
   en: If the second digit of a [[direccion-mac|MAC address]] is 2, 6, A or E, the device made it up and
-    its OUI says nothing. Only `4c:…` comes from the manufacturer.
+    its OUI says nothing. Only the laptop's, `4c:…`, comes from the manufacturer.

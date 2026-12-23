@@ -4,10 +4,80 @@ conceptos:
 - red-de-acceso
 - conmutador-de-paquetes
 enunciado:
-  es: La caja que deja el operador de fibra en casa tiene varias tomas de cable y da Wi-Fi. ¿Qué trabajos
-    hace?
-  en: The box a fibre operator leaves at home has several cable sockets and gives Wi-Fi. What jobs does
-    it do?
+  es: Mira las conexiones de la caja del operador en el esquema del piso. ¿Qué trabajos hace?
+  en: Look at the connections of the provider's box in the flat's diagram. What jobs does it do?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: La red del piso. El portátil y el móvil van por Wi-Fi a la caja del operador; la tele
+      y la consola, por cable. La caja se une por fibra al proveedor de acceso.|The flat's network. The
+      laptop and the phone go over Wi-Fi to the provider's box; the TV and the console, by cable. The
+      box joins the access provider over fibre.
+    equipos:
+      portatil:
+        tipo: portatil
+        nombre: Portátil|Laptop
+        en:
+        - 0
+        - 0
+      movil:
+        tipo: movil
+        nombre: Móvil|Phone
+        en:
+        - 0
+        - 1.2
+      caja:
+        tipo: router
+        nombre: Caja del operador|Provider's box
+        en:
+        - 1
+        - 0.6
+      tele:
+        tipo: ordenador
+        nombre: Tele|TV
+        en:
+        - 0.5
+        - 2.1
+      consola:
+        tipo: ordenador
+        nombre: Consola|Console
+        en:
+        - 1.5
+        - 2.1
+      proveedor:
+        tipo: nube
+        nombre: 'Proveedor
+
+          de acceso|Access
+
+          provider'
+        en:
+        - 2.4
+        - 0.6
+    enlaces:
+    - de: portatil
+      a: caja
+      texto: Wi-Fi
+      inalambrico: true
+    - de: movil
+      a: caja
+      inalambrico: true
+    - de: caja
+      a: tele
+      texto: Cable
+    - de: caja
+      a: consola
+    - de: caja
+      a: proveedor
+      texto: Fibra|Fibre
+    zonas:
+    - nombre: Red del piso|The flat's network
+      equipos:
+      - portatil
+      - movil
+      - caja
+      - tele
+      - consola
 opciones:
 - texto:
     es: Router, switch, punto de acceso y paso de la luz a señal eléctrica
@@ -26,19 +96,21 @@ opciones:
     es: Solo router entre la red de casa y la del proveedor
     en: Only router between the home network and the provider's
   porque:
-    es: Las tomas de cable son de switch, y el Wi-Fi, de punto de acceso.
-    en: The cable sockets are a switch's, and the Wi-Fi an access point's.
+    es: Los cables de la tele y la consola son de switch, y el Wi-Fi, de punto de acceso.
+    en: The TV and console cables are a switch's, and the Wi-Fi an access point's.
 - texto:
     es: Solo punto de acceso Wi-Fi para los móviles y portátiles
     en: Only Wi-Fi access point for the phones and laptops
   porque:
-    es: También une la red de casa con la del proveedor.
-    en: It also joins the home network with the provider's.
+    es: También une la red de casa con la del proveedor, por la fibra.
+    en: It also joins the home network with the provider's, over the fibre.
 pistas:
-- es: '¿Qué hace cada parte: las tomas, el Wi-Fi, la conexión con el proveedor?'
-  en: 'What does each part do: the sockets, the Wi-Fi, the connection to the provider?'
+- es: '¿Qué hace cada conexión: los cables, el Wi-Fi, la fibra?'
+  en: 'What does each connection do: the cables, the Wi-Fi, the fibre?'
 explicacion:
-  es: El router de casa hace de [[conmutador-de-paquetes|router]] y de switch, es el punto de acceso de
-    su [[red-de-acceso|red de acceso]] Wi-Fi y pasa la luz de la fibra a señales eléctricas.
-  en: The home router acts as [[conmutador-de-paquetes|router]] and switch, is the access point of its
-    Wi-Fi [[red-de-acceso|access network]] and turns the light in the fibre into electrical signals.
+  es: La caja hace de [[conmutador-de-paquetes|router]] (une el piso con el proveedor) y de switch (los
+    cables de la tele y la consola), es el punto de acceso de su [[red-de-acceso|red de acceso]] Wi-Fi
+    y pasa la luz de la fibra a señales eléctricas.
+  en: The box acts as [[conmutador-de-paquetes|router]] (it joins the flat to the provider) and switch
+    (the TV and console cables), is the access point of its Wi-Fi [[red-de-acceso|access network]] and
+    turns the light in the fibre into electrical signals.

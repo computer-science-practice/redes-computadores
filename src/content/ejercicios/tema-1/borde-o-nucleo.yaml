@@ -3,39 +3,95 @@ dificultad: media
 conceptos:
 - borde-de-la-red
 enunciado:
-  es: ¿Qué forma parte del borde de la red, y no del núcleo?
-  en: Which of these belongs to the network edge, not the core?
+  es: ¿Cuál de los enlaces numerados forma parte del núcleo de la red, y no del borde?
+  en: Which of the numbered links belongs to the network core, not the edge?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: 'Un camino con tres enlaces numerados. Enlace 1: del portátil al router de casa, por
+      Wi-Fi. Enlace 2: del router de casa al primer router del proveedor. Enlace 3: de ese router a un
+      router del núcleo.|A path with three numbered links. Link 1: from the laptop to the home router,
+      over Wi-Fi. Link 2: from the home router to the provider''s first router. Link 3: from that router
+      to a core router.'
+    equipos:
+      portatil:
+        tipo: portatil
+        nombre: Portátil|Laptop
+        en:
+        - 0
+        - 0
+      casa:
+        tipo: router
+        nombre: 'Router
+
+          de casa|Home
+
+          router'
+        en:
+        - 0.9
+        - 0
+      prov:
+        tipo: router
+        nombre: 'Primer router
+
+          del proveedor|Provider''s
+
+          first router'
+        en:
+        - 1.75
+        - 0
+      nucleo:
+        tipo: router
+        nombre: 'Router
+
+          del núcleo|Core
+
+          router'
+        en:
+        - 2.6
+        - 0
+    enlaces:
+    - de: portatil
+      a: casa
+      texto: '1'
+      inalambrico: true
+    - de: casa
+      a: prov
+      texto: '2'
+    - de: prov
+      a: nucleo
+      texto: '3'
 opciones:
 - texto:
-    es: Un router en el centro de la red de un proveedor
-    en: A router in the middle of a provider's network
+    es: El 2
+    en: Link 2
   porque:
-    es: 'Está en la malla de routers: es núcleo.'
-    en: 'It is in the mesh of routers: it is core.'
+    es: 'Es la red de acceso: llega hasta el primer router del proveedor.'
+    en: 'It is the access network: it reaches the provider''s first router.'
 - texto:
-    es: Un cable submarino entre dos continentes
-    en: An undersea cable between two continents
+    es: 'Ninguno: los tres son del borde'
+    en: 'None: all three are edge'
   porque:
-    es: 'Une redes de proveedores: es núcleo.'
-    en: 'It joins provider networks: it is core.'
+    es: Pasado el primer router del proveedor, empieza el núcleo.
+    en: Past the provider's first router, the core begins.
 - texto:
-    es: Un enlace entre dos routers de dos proveedores distintos
-    en: A link between two routers of two different providers
+    es: El 1
+    en: Link 1
   porque:
-    es: 'Une proveedores: es núcleo.'
-    en: 'It joins providers: it is core.'
+    es: Es la red de casa, en el borde.
+    en: It is the home network, at the edge.
 - texto:
-    es: La fibra que une una casa con la central del operador
-    en: The fibre joining a home to the operator's exchange
+    es: El 3
+    en: Link 3
   correcta: true
   porque:
-    es: Es parte de la red de acceso.
-    en: It is part of the access network.
+    es: Une el proveedor con el resto del núcleo.
+    en: It joins the provider to the rest of the core.
 pistas:
 - es: El borde llega hasta el primer router del proveedor.
   en: The edge reaches as far as the provider's first router.
 explicacion:
-  es: El [[borde-de-la-red|borde de la red]] son los equipos finales y las redes de acceso; el núcleo,
-    la malla de routers entre proveedores.
-  en: The [[borde-de-la-red|network edge]] is the hosts and the access networks; the core, the mesh of
-    routers between providers.
+  es: 'El [[borde-de-la-red|borde de la red]] son los equipos finales y las redes de acceso, hasta el
+    primer router del proveedor: los enlaces 1 y 2. El 3 ya es del núcleo.'
+  en: 'The [[borde-de-la-red|network edge]] is the hosts and the access networks, up to the provider''s
+    first router: links 1 and 2. Link 3 is already core.'

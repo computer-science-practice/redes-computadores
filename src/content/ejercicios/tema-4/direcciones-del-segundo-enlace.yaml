@@ -4,33 +4,85 @@ conceptos:
 - trama
 - datagrama
 enunciado:
-  es: Un datagrama va del portátil al servidor de la universidad. En el enlace del router de casa al primer
-    router del proveedor, ¿qué destinos lleva?
-  en: A datagram goes from the laptop to the university server. On the link from the home router to the
-    provider's first router, which destinations does it carry?
+  es: Un datagrama va del portátil al servidor por el camino del esquema. En el enlace del router de casa
+    al Router 1, ¿qué destinos lleva?
+  en: A datagram goes from the laptop to the server along the path in the diagram. On the link from the
+    home router to Router 1, which destinations does it carry?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: 'Del portátil al servidor de la universidad: por Wi-Fi al router de casa, de ahí al Router
+      1 del proveedor, al Router 2 y al servidor.|From the laptop to the university server: over Wi-Fi
+      to the home router, from there to the provider''s Router 1, to Router 2 and to the server.'
+    equipos:
+      portatil:
+        tipo: portatil
+        nombre: Portátil|Laptop
+        en:
+        - 0
+        - 0
+      casa:
+        tipo: router
+        nombre: 'Router
+
+          de casa|Home
+
+          router'
+        en:
+        - 0.85
+        - 0
+      r1:
+        tipo: router
+        nombre: Router 1
+        en:
+        - 1.7
+        - 0
+      r2:
+        tipo: router
+        nombre: Router 2
+        en:
+        - 2.55
+        - 0
+      servidor:
+        tipo: servidor
+        nombre: Servidor|Server
+        en:
+        - 2.55
+        - 1.1
+    enlaces:
+    - de: portatil
+      a: casa
+      texto: Wi-Fi
+      inalambrico: true
+    - de: casa
+      a: r1
+    - de: r1
+      a: r2
+    - de: r2
+      a: servidor
 opciones:
 - texto:
-    es: MAC del primer router del proveedor e IP del servidor
-    en: MAC of the provider's first router and IP of the server
+    es: MAC del Router 1 e IP del servidor
+    en: Router 1's MAC and the server's IP
   correcta: true
   porque:
     es: La trama va al siguiente equipo; el datagrama, al final.
-    en: The frame goes to the next machine; the datagram, to the end.
+    en: The frame goes to the next device; the datagram, to the end.
 - texto:
     es: MAC del servidor e IP del servidor
-    en: MAC of the server and IP of the server
+    en: The server's MAC and the server's IP
   porque:
     es: 'La MAC solo sirve dentro del enlace: el servidor no está en este.'
     en: 'The MAC only works within the link: the server is not on this one.'
 - texto:
-    es: MAC del router de casa e IP del servidor
-    en: MAC of the home router and IP of the server
+    es: MAC del Router 2 e IP del servidor
+    en: Router 2's MAC and the server's IP
   porque:
-    es: El router de casa es el origen de esta trama.
-    en: The home router is this frame's source.
+    es: El Router 2 está en el enlace siguiente.
+    en: Router 2 is on the next link.
 - texto:
-    es: MAC del primer router del proveedor e IP de ese router
-    en: MAC of the provider's first router and IP of that router
+    es: MAC del Router 1 e IP del Router 1
+    en: Router 1's MAC and Router 1's IP
   porque:
     es: La IP de destino no cambia por el camino.
     en: The destination IP does not change along the way.
@@ -38,7 +90,7 @@ pistas:
 - es: Una dirección es de un salto; la otra, de punta a punta.
   en: One address is per hop; the other, end to end.
 explicacion:
-  es: 'La [[trama|trama]] va al siguiente equipo del enlace: su MAC de destino es la del router siguiente.
-    El [[datagrama|datagrama]] va al servidor: su IP de destino no cambia.'
-  en: 'The [[trama|frame]] goes to the next machine on the link: its destination MAC is the next router''s.
-    The [[datagrama|datagram]] goes to the server: its destination IP does not change.'
+  es: 'La [[trama|trama]] va al siguiente equipo del enlace: su MAC de destino es la del Router 1. El
+    [[datagrama|datagrama]] va al servidor: su IP de destino no cambia.'
+  en: 'The [[trama|frame]] goes to the next device on the link: its destination MAC is Router 1''s. The
+    [[datagrama|datagram]] goes to the server: its destination IP does not change.'

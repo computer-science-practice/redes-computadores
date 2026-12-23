@@ -1,41 +1,104 @@
-tipo: test
+tipo: respuesta-corta
 dificultad: baja
 conceptos:
 - equipo-final
 enunciado:
-  es: En un piso con fibra, ¿cuál de estos aparatos es un equipo final?
-  en: In a flat with fibre, which of these devices is a host?
-opciones:
-- texto:
-    es: La consola con la que se juega en línea
-    en: The console used for online gaming
-  correcta: true
-  porque:
-    es: 'En ella se ejecuta el programa que se comunica: el juego.'
-    en: 'The communicating program runs on it: the game.'
-- texto:
-    es: La fibra que llega a la central
-    en: The fibre that reaches the exchange
-  porque:
-    es: Es un enlace, no un equipo.
-    en: It is a link, not a device.
-- texto:
-    es: El router del operador
-    en: The operator's router
-  porque:
-    es: Reenvía paquetes, pero no ejecuta los programas que se comunican.
-    en: It forwards packets, but does not run the communicating programs.
-- texto:
-    es: Un router de la red del proveedor
-    en: A router in the provider's network
-  porque:
-    es: Está en el núcleo y solo reenvía paquetes.
-    en: It is in the core and only forwards packets.
+  es: ¿Cuántos equipos finales hay en esta red de una oficina?
+  en: How many hosts are there in this office network?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: Red de una oficina. Dos puestos y un servidor van por cable a un switch; el switch se
+      une a un punto de acceso Wi-Fi, al que se conecta un móvil, y a un router, que va al proveedor.|An
+      office network. Two desks and a server go by cable to a switch; the switch joins a Wi-Fi access
+      point, which a phone connects to, and a router, which goes to the provider.
+    equipos:
+      pc1:
+        tipo: ordenador
+        nombre: Puesto 1|Desk 1
+        en:
+        - 0
+        - 0
+      pc2:
+        tipo: ordenador
+        nombre: Puesto 2|Desk 2
+        en:
+        - 0
+        - 1.1
+      sw:
+        tipo: switch
+        nombre: Switch
+        en:
+        - 0.9
+        - 0.55
+      router:
+        tipo: router
+        nombre: Router
+        en:
+        - 1.75
+        - 0.55
+      isp:
+        tipo: nube
+        nombre: Proveedor|Provider
+        en:
+        - 2.6
+        - 0.55
+      srv:
+        tipo: servidor
+        nombre: Servidor|Server
+        en:
+        - 0.9
+        - 1.8
+      ap:
+        tipo: punto-de-acceso
+        nombre: Punto de acceso|Access point
+        en:
+        - 1.75
+        - 1.8
+      movil:
+        tipo: movil
+        nombre: Móvil|Phone
+        en:
+        - 2.6
+        - 1.8
+    enlaces:
+    - de: pc1
+      a: sw
+    - de: pc2
+      a: sw
+    - de: sw
+      a: srv
+    - de: sw
+      a: router
+    - de: sw
+      a: ap
+    - de: ap
+      a: movil
+      inalambrico: true
+    - de: router
+      a: isp
+respuestas:
+  es:
+  - '4'
+  - cuatro
+  - 4 equipos
+  - cuatro equipos
+  - 4 equipos finales
+  - cuatro equipos finales
+  en:
+  - '4'
+  - four
+  - 4 hosts
+  - four hosts
+  - 4 end systems
+  - four end systems
 pistas:
-- es: ¿En qué aparato se ejecuta un programa que habla con otro?
-  en: On which device does a program that talks to another run?
+- es: Cuenta los aparatos en los que se ejecuta un programa que habla con otro.
+  en: Count the devices on which a program that talks to another runs.
+- es: El switch, el punto de acceso y el router solo reenvían.
+  en: The switch, the access point and the router only forward.
 explicacion:
-  es: Los [[equipo-final|equipos finales]] están en los extremos y ejecutan los programas que se comunican.
-    Los routers solo reenvían paquetes.
-  en: '[[equipo-final|Hosts]] are at the edges and run the communicating programs. Routers only forward
-    packets.'
+  es: 'Son [[equipo-final|equipos finales]] los dos puestos, el servidor y el móvil: cuatro. El switch,
+    el punto de acceso y el router reenvían lo que les llega, y el proveedor es otra red.'
+  en: 'The [[equipo-final|hosts]] are the two desks, the server and the phone: four. The switch, the access
+    point and the router forward what reaches them, and the provider is another network.'

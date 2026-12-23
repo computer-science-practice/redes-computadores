@@ -3,27 +3,79 @@ dificultad: media
 conceptos:
 - almacenamiento-y-reenvio
 enunciado:
-  es: Entre un portátil y un servidor hay tres routers. ¿Cuántas veces se envía cada paquete por un enlace,
-    con almacenamiento y reenvío?
-  en: Between a laptop and a server there are three routers. How many times is each packet sent over a
-    link, with store-and-forward?
+  es: En el esquema, ¿cuántas veces se envía cada paquete por un enlace, con almacenamiento y reenvío?
+  en: In the diagram, how many times is each packet sent over a link, with store-and-forward?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: 'Un camino del portátil al servidor con cuatro routers en medio: Router 1, Router 2,
+      Router 3 y Router 4.|A path from the laptop to the server with four routers in between: Router 1,
+      Router 2, Router 3 and Router 4.'
+    equipos:
+      portatil:
+        tipo: portatil
+        nombre: Portátil|Laptop
+        en:
+        - 0
+        - 0
+      r1:
+        tipo: router
+        nombre: Router 1
+        en:
+        - 0.85
+        - 0
+      r2:
+        tipo: router
+        nombre: Router 2
+        en:
+        - 1.7
+        - 0
+      r3:
+        tipo: router
+        nombre: Router 3
+        en:
+        - 2.55
+        - 0
+      r4:
+        tipo: router
+        nombre: Router 4
+        en:
+        - 2.55
+        - 1.1
+      servidor:
+        tipo: servidor
+        nombre: Servidor|Server
+        en:
+        - 1.7
+        - 1.1
+    enlaces:
+    - de: portatil
+      a: r1
+    - de: r1
+      a: r2
+    - de: r2
+      a: r3
+    - de: r3
+      a: r4
+    - de: r4
+      a: servidor
 opciones:
 - texto:
-    es: Dos
-    en: Two
+    es: Seis
+    en: Six
   porque:
-    es: Cada router lo vuelve a enviar.
-    en: Each router sends it again.
+    es: Hay un enlace entre cada dos equipos seguidos, y son seis equipos.
+    en: There is one link between each two consecutive devices, and there are six devices.
+- texto:
+    es: Cinco
+    en: Five
+  correcta: true
+  porque:
+    es: Cuatro routers en medio separan cinco enlaces.
+    en: Four routers in between separate five links.
 - texto:
     es: Cuatro
     en: Four
-  correcta: true
-  porque:
-    es: Tres routers en medio separan cuatro enlaces.
-    en: Three routers in between separate four links.
-- texto:
-    es: Tres
-    en: Three
   porque:
     es: Se cuentan enlaces, no routers.
     en: Links are counted, not routers.
@@ -34,10 +86,10 @@ opciones:
     es: Se envía de nuevo en cada enlace.
     en: It is sent again on each link.
 pistas:
-- es: 'Dibuja: portátil, router, router, router, servidor. ¿Cuántas líneas hay?'
-  en: 'Draw it: laptop, router, router, router, server. How many lines are there?'
+- es: Cuenta las líneas, no los routers.
+  en: Count the lines, not the routers.
 explicacion:
   es: Con [[almacenamiento-y-reenvio|almacenamiento y reenvío]] el paquete se envía una vez por enlace,
-    y tres routers en medio son cuatro enlaces.
-  en: With [[almacenamiento-y-reenvio|store-and-forward]] the packet is sent once per link, and three
-    routers in between make four links.
+    y cuatro routers en medio son cinco enlaces.
+  en: With [[almacenamiento-y-reenvio|store-and-forward]] the packet is sent once per link, and four routers
+    in between make five links.

@@ -3,10 +3,59 @@ dificultad: media
 conceptos:
 - almacenamiento-y-reenvio
 enunciado:
-  es: Un paquete de 1250 bytes cruza 4 enlaces de 20 Mbit/s. Contando solo el tiempo de enviarlo en cada
+  es: Un paquete de 1250 bytes recorre el camino del esquema. Contando solo el tiempo de enviarlo en cada
     enlace, ¿cuántos milisegundos tarda en llegar?
-  en: A 1250-byte packet crosses 4 links of 20 Mbit/s. Counting only the time to send it on each link,
+  en: A 1250-byte packet travels the path in the diagram. Counting only the time to send it on each link,
     how many milliseconds does it take to arrive?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: Un camino del portátil al servidor con 4 enlaces de 20 Mbit/s y 3 routers en medio.|A
+      path from the laptop to the server with 4 links of 20 Mbit/s and 3 routers in between.
+    equipos:
+      portatil:
+        tipo: portatil
+        nombre: Portátil|Laptop
+        en:
+        - 0
+        - 0
+      r1:
+        tipo: router
+        nombre: Router 1
+        en:
+        - 0.85
+        - 0
+      r2:
+        tipo: router
+        nombre: Router 2
+        en:
+        - 1.7
+        - 0
+      r3:
+        tipo: router
+        nombre: Router 3
+        en:
+        - 2.55
+        - 0
+      servidor:
+        tipo: servidor
+        nombre: Servidor|Server
+        en:
+        - 2.55
+        - 1.1
+    enlaces:
+    - de: portatil
+      a: r1
+      texto: 20 Mbit/s
+    - de: r1
+      a: r2
+      texto: 20 Mbit/s
+    - de: r2
+      a: r3
+      texto: 20 Mbit/s
+    - de: r3
+      a: servidor
+      texto: 20 Mbit/s
 respuestas:
   es:
   - '2'

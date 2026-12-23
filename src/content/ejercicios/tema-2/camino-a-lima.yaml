@@ -1,42 +1,103 @@
-tipo: test
+tipo: respuesta-corta
 dificultad: alta
 conceptos:
 - jerarquia-de-proveedores
 - nucleo-de-la-red
 enunciado:
-  es: ¿Qué camino es posible para un paquete que va de un piso de Madrid a un móvil de Lima?
-  en: Which path is possible for a packet going from a flat in Madrid to a phone in Lima?
-opciones:
-- texto:
-    es: Del router de casa al móvil por un único enlace submarino
-    en: From the home router to the phone over a single undersea link
-  porque:
-    es: Hay que cruzar las redes de varios proveedores.
-    en: The networks of several providers have to be crossed.
-- texto:
-    es: Proveedor de acceso del piso, proveedor de primer nivel, proveedor de la familia, móvil
-    en: The flat's access provider, a tier-1 provider, the family's provider, the phone
-  correcta: true
-  porque:
-    es: Sube por la jerarquía, cruza y baja.
-    en: It goes up the hierarchy, crosses and comes down.
-- texto:
-    es: Proveedor de acceso del piso, móvil de Lima, proveedor de la familia
-    en: The flat's access provider, the phone in Lima, the family's provider
-  porque:
-    es: 'El móvil es el destino: no puede estar en medio.'
-    en: 'The phone is the destination: it cannot be in the middle.'
-- texto:
-    es: Un circuito reservado desde el router de casa hasta el móvil de Lima
-    en: A circuit reserved from the home router to the phone in Lima
-  porque:
-    es: Internet no reserva circuitos.
-    en: The Internet does not reserve circuits.
+  es: Una videollamada va del piso al móvil de Lima por el camino del esquema. ¿Por cuántas redes de proveedores
+    pasan sus paquetes?
+  en: A video call goes from the flat to the phone in Lima along the path in the diagram. Through how
+    many provider networks do its packets go?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: El camino de una videollamada. El piso se une por fibra a su proveedor de acceso, cliente
+      de un proveedor de primer nivel A. A tiene peering con otro de primer nivel, B, del que es cliente
+      el proveedor de acceso de Perú, que llega por radio al móvil de Lima.|The path of a video call.
+      The flat joins its access provider over fibre, a customer of a tier 1 provider A. A has peering
+      with another tier 1 one, B, whose customer is the access provider in Peru, which reaches the phone
+      in Lima over radio.
+    equipos:
+      piso:
+        tipo: router
+        nombre: Piso|Flat
+        en:
+        - 0
+        - 2.3
+      es:
+        tipo: nube
+        nombre: 'Acceso
+
+          (España)|Access
+
+          (Spain)'
+        en:
+        - 0
+        - 1.3
+      t1a:
+        tipo: nube
+        nombre: Primer nivel A|Tier 1 A
+        en:
+        - 0.85
+        - 0
+      t1b:
+        tipo: nube
+        nombre: Primer nivel B|Tier 1 B
+        en:
+        - 1.7
+        - 0
+      pe:
+        tipo: nube
+        nombre: 'Acceso
+
+          (Perú)|Access
+
+          (Peru)'
+        en:
+        - 2.55
+        - 1.3
+      movil:
+        tipo: movil
+        nombre: Móvil|Phone
+        en:
+        - 2.55
+        - 2.3
+    enlaces:
+    - de: piso
+      a: es
+      texto: Fibra|Fibre
+    - de: es
+      a: t1a
+    - de: t1a
+      a: t1b
+      texto: peering
+    - de: pe
+      a: t1b
+    - de: pe
+      a: movil
+      inalambrico: true
+respuestas:
+  es:
+  - '4'
+  - cuatro
+  - 4 redes
+  - cuatro redes
+  - 4 proveedores
+  - cuatro proveedores
+  en:
+  - '4'
+  - four
+  - 4 networks
+  - four networks
+  - 4 providers
+  - four providers
 pistas:
-- es: Empieza en el borde, cruza el núcleo y termina en el borde.
-  en: It starts at the edge, crosses the core and ends at the edge.
+- es: 'Cuenta las nubes: el piso y el móvil son el borde.'
+  en: 'Count the clouds: the flat and the phone are the edge.'
 explicacion:
-  es: El paquete sale del borde, cruza el [[nucleo-de-la-red|núcleo]] por la [[jerarquia-de-proveedores|jerarquía
-    de proveedores]] y llega al borde del destino.
-  en: The packet leaves the edge, crosses the [[nucleo-de-la-red|core]] through the [[jerarquia-de-proveedores|provider
-    hierarchy]] and reaches the destination's edge.
+  es: 'Los dos proveedores de acceso y los dos de primer nivel: cuatro redes. El paquete sube por la [[jerarquia-de-proveedores|jerarquía
+    de proveedores]], cruza el [[nucleo-de-la-red|núcleo]] por el peering entre A y B, y baja hasta el
+    borde del destino.'
+  en: 'The two access providers and the two tier 1 ones: four networks. The packet goes up the [[jerarquia-de-proveedores|provider
+    hierarchy]], crosses the [[nucleo-de-la-red|core]] through the peering between A and B, and comes
+    down to the destination''s edge.'

@@ -1,0 +1,58 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- sobrecarga-de-cabeceras
+enunciado:
+  es: La trama del esquema ocupa 118 bytes. ¿Cuántos bytes de datos de la aplicación lleva?
+  en: The frame in the diagram takes 118 bytes. How many bytes of application data does it carry?
+figura:
+  diagrama:
+    tipo: campos
+    descripcion: 'Una trama Ethernet de 118 bytes, con los anchos a escala: cabecera de Ethernet, 14 bytes;
+      cabecera de IP, 20; cabecera de TCP, 20; los datos de la aplicación, sin tamaño, y la cola de Ethernet,
+      4.|A 118-byte Ethernet frame, with widths to scale: Ethernet header, 14 bytes; IP header, 20; TCP
+      header, 20; the application data, with no size, and the Ethernet trailer, 4.'
+    escala: 4
+    filas:
+    - titulo: Trama|Frame
+      marcas:
+      - desde: 0
+        hasta: 118
+        texto: 118 bytes
+      campos:
+      - texto: Eth.
+        ancho: 14
+        tono: 3
+        debajo: '14'
+      - texto: IP
+        ancho: 20
+        tono: 2
+        debajo: '20'
+      - texto: TCP
+        ancho: 20
+        tono: 1
+        debajo: '20'
+      - texto: Datos|Data
+        ancho: 60
+        debajo: '?'
+      - texto: ''
+        ancho: 4
+        tono: 3
+        debajo: '4'
+respuestas:
+  es:
+  - '60'
+  - 60 bytes
+  - 60 B
+  en:
+  - '60'
+  - 60 bytes
+  - 60 B
+pistas:
+- es: Quita a la trama lo que ocupan las cabeceras y la cola.
+  en: Take away from the frame what the headers and the trailer take.
+explicacion:
+  es: 118 − 14 − 20 − 20 − 4 = 60 bytes. La [[sobrecarga-de-cabeceras|sobrecarga de las cabeceras]] son
+    58 bytes de cada 118.
+  en: 118 − 14 − 20 − 20 − 4 = 60 bytes. The [[sobrecarga-de-cabeceras|header overhead]] is 58 bytes out
+    of every 118.

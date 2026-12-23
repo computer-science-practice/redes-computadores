@@ -3,12 +3,50 @@ dificultad: alta
 conceptos:
 - almacenamiento-y-reenvio
 enunciado:
-  es: 'Un paquete de 1250 bytes cruza tres enlaces seguidos: el Wi-Fi de casa a 100 Mbit/s, un enlace
-    de acceso a 10 Mbit/s y un enlace del núcleo a 1000 Mbit/s. Contando solo los envíos, ¿cuántos milisegundos
-    tarda?'
-  en: 'A 1250-byte packet crosses three links in a row: the home Wi-Fi at 100 Mbit/s, an access link at
-    10 Mbit/s and a core link at 1000 Mbit/s. Counting only the sending, how many milliseconds does it
-    take?'
+  es: Un paquete de 1250 bytes recorre el camino del esquema. Contando solo los envíos, ¿cuántos milisegundos
+    tarda?
+  en: A 1250-byte packet travels the path in the diagram. Counting only the sending, how many milliseconds
+    does it take?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: 'Un camino del portátil al servidor con tres enlaces: de 100, de 10 y de 1000 Mbit/s.|A
+      path from the laptop to the server with three links: 100, 10 and 1000 Mbit/s.'
+    equipos:
+      portatil:
+        tipo: portatil
+        nombre: Portátil|Laptop
+        en:
+        - 0
+        - 0
+      r1:
+        tipo: router
+        nombre: Router 1
+        en:
+        - 0.85
+        - 0
+      r2:
+        tipo: router
+        nombre: Router 2
+        en:
+        - 1.7
+        - 0
+      servidor:
+        tipo: servidor
+        nombre: Servidor|Server
+        en:
+        - 2.55
+        - 0
+    enlaces:
+    - de: portatil
+      a: r1
+      texto: 100 Mbit/s
+    - de: r1
+      a: r2
+      texto: 10 Mbit/s
+    - de: r2
+      a: servidor
+      texto: 1000 Mbit/s
 respuestas:
   es:
   - 1,11

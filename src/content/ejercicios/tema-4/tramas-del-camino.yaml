@@ -4,10 +4,62 @@ conceptos:
 - trama
 - datagrama
 enunciado:
-  es: Del portátil al servidor de la universidad, un datagrama pasa por el router de casa y por dos routers
-    del proveedor. ¿Cuántas tramas distintas lo llevan?
-  en: From the laptop to the university server, a datagram goes through the home router and two of the
-    provider's routers. How many different frames carry it?
+  es: Un datagrama va del portátil al servidor por el camino del esquema. ¿Cuántas tramas distintas lo
+    llevan?
+  en: A datagram goes from the laptop to the server along the path in the diagram. How many different
+    frames carry it?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: 'Del portátil al servidor de la universidad: por Wi-Fi al router de casa, de ahí al Router
+      1 del proveedor, al Router 2 y al servidor.|From the laptop to the university server: over Wi-Fi
+      to the home router, from there to the provider''s Router 1, to Router 2 and to the server.'
+    equipos:
+      portatil:
+        tipo: portatil
+        nombre: Portátil|Laptop
+        en:
+        - 0
+        - 0
+      casa:
+        tipo: router
+        nombre: 'Router
+
+          de casa|Home
+
+          router'
+        en:
+        - 0.85
+        - 0
+      r1:
+        tipo: router
+        nombre: Router 1
+        en:
+        - 1.7
+        - 0
+      r2:
+        tipo: router
+        nombre: Router 2
+        en:
+        - 2.55
+        - 0
+      servidor:
+        tipo: servidor
+        nombre: Servidor|Server
+        en:
+        - 2.55
+        - 1.1
+    enlaces:
+    - de: portatil
+      a: casa
+      texto: Wi-Fi
+      inalambrico: true
+    - de: casa
+      a: r1
+    - de: r1
+      a: r2
+    - de: r2
+      a: servidor
 respuestas:
   es:
   - '4'
@@ -20,8 +72,8 @@ respuestas:
   - 4 frames
   - four frames
 pistas:
-- es: Una trama por enlace. ¿Cuántos enlaces hay con tres routers en medio?
-  en: One frame per link. How many links are there with three routers in between?
+- es: Una trama por enlace.
+  en: One frame per link.
 explicacion:
   es: 'Con tres routers hay cuatro enlaces, y cada router hace una [[trama|trama]] nueva: cuatro tramas.
     El [[datagrama|datagrama]] es el mismo en todas.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- multiplexacion
+enunciado:
+  es: Llega un segmento al portátil. ¿Qué mira la capa de transporte para saber a qué programa dárselo?
+  en: A segment arrives at the laptop. What does the transport layer look at to know which program to
+    give it to?
+opciones:
+- texto:
+    es: La dirección MAC
+    en: The MAC address
+  porque:
+    es: Esa sirve dentro del enlace, no entre programas.
+    en: That works within the link, not between programs.
+- texto:
+    es: El número de secuencia
+    en: The sequence number
+  porque:
+    es: Ordena los bytes, no elige programa.
+    en: It orders bytes, it does not choose a program.
+- texto:
+    es: El puerto de origen
+    en: The source port
+  porque:
+    es: Ese es el del programa que lo envió.
+    en: That is the sending program's.
+- texto:
+    es: El puerto de destino
+    en: The destination port
+  correcta: true
+  porque:
+    es: Es el del programa que escucha.
+    en: It is the listening program's.
+pistas:
+- es: Es la demultiplexación.
+  en: It is demultiplexing.
+explicacion:
+  es: En la [[multiplexacion|demultiplexación]], el receptor entrega cada segmento al programa por su
+    puerto de destino.
+  en: In [[multiplexacion|demultiplexing]], the receiver delivers each segment to the program by its destination
+    port.

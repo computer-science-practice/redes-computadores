@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- establecimiento-en-tres-pasos
+enunciado:
+  es: Un cliente envía un SYN con número de secuencia 4200. ¿Qué número de acuse lleva el SYN-ACK del
+    servidor?
+  en: A client sends a SYN with sequence number 4200. Which acknowledgement number does the server's SYN-ACK
+    carry?
+respuestas:
+  es:
+  - '4201'
+  en:
+  - '4201'
+pistas:
+- es: El SYN gasta un número.
+  en: The SYN uses up one number.
+explicacion:
+  es: 4200 + 1 = 4201. En el [[establecimiento-en-tres-pasos|establecimiento en tres pasos]], el SYN cuenta
+    como un byte.
+  en: 4200 + 1 = 4201. In the [[establecimiento-en-tres-pasos|three-way handshake]], the SYN counts as
+    one byte.

@@ -1,0 +1,57 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- retransmision
+- numero-de-secuencia
+enunciado:
+  es: En la figura, el servidor vuelve a enviar el segmento perdido y esta vez llega. ¿Qué acuse envía
+    el cliente?
+  en: In the figure, the server sends the lost segment again and this time it arrives. Which ack does
+    the client send?
+figura:
+  diagrama:
+    tipo: mensajes
+    descripcion: Un servidor envía al cliente cuatro segmentos de 500 bytes seguidos, con números de secuencia
+      0, 500, 1000 y 1500. El de 500 se pierde por el camino; los otros tres llegan.|A server sends the
+      client four 500-byte segments in a row, with sequence numbers 0, 500, 1000 and 1500. The one at
+      500 is lost on the way; the other three arrive.
+    separacion: 300
+    escala: 40
+    equipos:
+      servidor: Servidor|Server
+      cliente: Cliente|Client
+    mensajes:
+    - de: servidor
+      a: cliente
+      sale: 0.0
+      llega: 1.2
+      texto: sec = 0|seq = 0
+    - de: servidor
+      a: cliente
+      sale: 1.1
+      llega: 2.3
+      texto: sec = 500|seq = 500
+      perdido: true
+    - de: servidor
+      a: cliente
+      sale: 2.2
+      llega: 3.4000000000000004
+      texto: sec = 1000|seq = 1000
+    - de: servidor
+      a: cliente
+      sale: 3.3000000000000003
+      llega: 4.5
+      texto: sec = 1500|seq = 1500
+respuestas:
+  es:
+  - '2000'
+  en:
+  - '2000'
+pistas:
+- es: Con el hueco cubierto, ya tiene todo lo que se envió.
+  en: With the gap filled, it now has everything that was sent.
+explicacion:
+  es: 'Tras la [[retransmision|retransmisión]] tiene los bytes 0 a 1999 sin huecos: el [[numero-de-secuencia|acuse]]
+    salta a 2000.'
+  en: 'After the [[retransmision|retransmission]] it has bytes 0 to 1999 with no gaps: the [[numero-de-secuencia|ack]]
+    jumps to 2000.'

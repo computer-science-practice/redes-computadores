@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- cabecera-udp
+enunciado:
+  es: ¿Cuántos bytes mide la cabecera de UDP?
+  en: How many bytes is the UDP header?
+respuestas:
+  es:
+  - '8'
+  - 8 bytes
+  - 8 B
+  en:
+  - '8'
+  - 8 bytes
+  - 8 B
+pistas:
+- es: Son cuatro campos de 16 bits.
+  en: It is four 16-bit fields.
+explicacion:
+  es: '4 × 16 bits = 64 bits = 8 bytes: la [[cabecera-udp|cabecera de UDP]].'
+  en: '4 × 16 bits = 64 bits = 8 bytes: the [[cabecera-udp|UDP header]].'

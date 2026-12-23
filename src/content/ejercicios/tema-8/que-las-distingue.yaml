@@ -1,0 +1,59 @@
+tipo: test
+dificultad: media
+conceptos:
+- identificador-de-conexion
+enunciado:
+  es: 'Un servidor web, `198.51.100.10`, tiene estas dos conexiones TCP en su puerto 443. ¿Qué las distingue?
+
+
+    | IP de origen | Puerto de origen | IP de destino | Puerto de destino |
+
+    |---|---|---|---|
+
+    | `203.0.113.5` | 40 001 | `198.51.100.10` | 443 |
+
+    | `203.0.113.5` | 40 002 | `198.51.100.10` | 443 |'
+  en: 'A web server, `198.51.100.10`, has these two TCP connections on its port 443. What tells them apart?
+
+
+    | Source IP | Source port | Destination IP | Destination port |
+
+    |---|---|---|---|
+
+    | `203.0.113.5` | 40,001 | `198.51.100.10` | 443 |
+
+    | `203.0.113.5` | 40,002 | `198.51.100.10` | 443 |'
+opciones:
+- texto:
+    es: La IP de origen
+    en: The source IP
+  porque:
+    es: Es la misma en las dos.
+    en: It is the same in both.
+- texto:
+    es: El puerto de origen
+    en: The source port
+  correcta: true
+  porque:
+    es: Es el único de los cuatro valores que cambia.
+    en: It is the only one of the four values that changes.
+- texto:
+    es: El puerto de destino
+    en: The destination port
+  porque:
+    es: Las dos van al 443.
+    en: Both go to 443.
+- texto:
+    es: 'Nada: el servidor las mezcla'
+    en: 'Nothing: the server mixes them up'
+  porque:
+    es: Basta con que cambie uno de los cuatro valores.
+    en: It is enough for one of the four values to change.
+pistas:
+- es: TCP mira cuatro valores.
+  en: TCP looks at four values.
+explicacion:
+  es: El [[identificador-de-conexion|identificador de una conexión]] TCP son los cuatro valores; aquí
+    solo cambia el puerto de origen, y basta. Son dos portátiles tras el mismo NAT.
+  en: The TCP [[identificador-de-conexion|connection identifier]] is the four values; here only the source
+    port changes, and that is enough. They are two laptops behind the same NAT.

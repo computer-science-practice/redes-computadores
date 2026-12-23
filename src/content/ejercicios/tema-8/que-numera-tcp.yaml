@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- numero-de-secuencia
+enunciado:
+  es: ¿Qué numera TCP con el número de secuencia?
+  en: What does TCP number with the sequence number?
+opciones:
+- texto:
+    es: Las conexiones
+    en: The connections
+  porque:
+    es: Las conexiones se distinguen por los cuatro valores.
+    en: Connections are told apart by the four values.
+- texto:
+    es: Los bytes
+    en: The bytes
+  correcta: true
+  porque:
+    es: El número de secuencia es el del primer byte del segmento.
+    en: The sequence number is that of the segment's first byte.
+- texto:
+    es: Los segmentos
+    en: The segments
+  porque:
+    es: 'No van 1, 2, 3: saltan tantos como bytes lleva cada uno.'
+    en: 'They do not go 1, 2, 3: they jump by as many bytes as each carries.'
+- texto:
+    es: Los mensajes del programa
+    en: The program's messages
+  porque:
+    es: TCP no ve mensajes, sino un flujo de bytes.
+    en: TCP sees no messages, just a byte stream.
+pistas:
+- es: TCP es un flujo de bytes.
+  en: TCP is a byte stream.
+explicacion:
+  es: 'El [[numero-de-secuencia|número de secuencia]] cuenta bytes: el de un segmento es el de su primer
+    byte.'
+  en: 'The [[numero-de-secuencia|sequence number]] counts bytes: a segment''s is that of its first byte.'

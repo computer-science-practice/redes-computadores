@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- retransmision
+- tiempo-de-ida-y-vuelta
+enunciado:
+  es: Un emisor TCP pone el temporizador de retransmisión en la mitad del RTT. ¿Qué pasa?
+  en: A TCP sender sets the retransmission timer to half the RTT. What happens?
+opciones:
+- texto:
+    es: 'No pasa nada: el temporizador no influye en lo que se envía'
+    en: 'Nothing: the timer does not affect what is sent'
+  porque:
+    es: Al acabarse, se repite el segmento.
+    en: When it runs out, the segment is repeated.
+- texto:
+    es: El receptor cierra la conexión con un FIN
+    en: The receiver closes the connection with a FIN
+  porque:
+    es: Los repetidos se descartan, no cierran nada.
+    en: Duplicates are dropped, they close nothing.
+- texto:
+    es: Repite segmentos que no se habían perdido
+    en: It repeats segments that were not lost
+  correcta: true
+  porque:
+    es: El acuse tarda al menos un RTT.
+    en: The ack takes at least one RTT.
+- texto:
+    es: Recupera antes las pérdidas, sin ningún inconveniente
+    en: It recovers losses sooner, with no drawback
+  porque:
+    es: Casi todo lo que repite había llegado bien.
+    en: Almost everything it repeats had arrived fine.
+pistas:
+- es: ¿Cuánto tarda, como poco, en volver un acuse?
+  en: How long does an ack take to come back, at the least?
+explicacion:
+  es: 'El acuse no puede llegar antes de un [[tiempo-de-ida-y-vuelta|RTT]]: con un temporizador más corto,
+    todos los segmentos se repetirían. Por eso la [[retransmision|retransmisión]] usa un tiempo algo mayor
+    que el RTT.'
+  en: 'The ack cannot arrive before one [[tiempo-de-ida-y-vuelta|RTT]]: with a shorter timer, every segment
+    would be repeated. That is why [[retransmision|retransmission]] uses a time somewhat longer than the
+    RTT.'

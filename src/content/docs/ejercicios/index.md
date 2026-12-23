@@ -21,3 +21,4 @@ corta, con corrección al momento. Muchas tratan de un caso corto, de un cálcul
 5. [La capa de red y el router](tema-5/) · [examen](tema-5/examen/)
 6. [Direcciones IPv4](tema-6/) · [examen](tema-6/examen/)
 7. [NAT e IPv6](tema-7/) · [examen](tema-7/examen/)
+8. [La capa de transporte](tema-8/) · [examen](tema-8/examen/)

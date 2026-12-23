@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- puertos-conocidos
+enunciado:
+  es: El navegador abre una conexión con un servidor web. ¿Desde qué puerto sale?
+  en: The browser opens a connection to a web server. Which port does it go out from?
+opciones:
+- texto:
+    es: Uno libre y alto que elige el sistema
+    en: A free, high one the system picks
+  correcta: true
+  porque:
+    es: Solo dura lo que la conexión.
+    en: It only lasts as long as the connection.
+- texto:
+    es: El 0, porque el cliente no tiene puerto
+    en: 0, because the client has no port
+  porque:
+    es: Todo segmento lleva puerto de origen.
+    en: Every segment carries a source port.
+- texto:
+    es: El 80, el de la web
+    en: 80, the web's
+  porque:
+    es: Es un puerto conocido de servidor.
+    en: It is a well-known server port.
+- texto:
+    es: El 443, el mismo que el servidor
+    en: 443, the same as the server
+  porque:
+    es: El 443 es el del servidor.
+    en: 443 is the server's.
+pistas:
+- es: Los puertos conocidos son para los servidores.
+  en: Well-known ports are for servers.
+explicacion:
+  es: El servidor escucha en un [[puertos-conocidos|puerto conocido]]; el cliente usa uno dinámico, libre.
+  en: The server listens on a [[puertos-conocidos|well-known port]]; the client uses a free dynamic one.

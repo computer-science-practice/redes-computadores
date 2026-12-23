@@ -21,3 +21,4 @@ checked instantly. Many are about a short case, a calculation or a message.
 5. [The network layer and the router](tema-5/) · [exam](tema-5/examen/)
 6. [IPv4 addresses](tema-6/) · [exam](tema-6/examen/)
 7. [NAT and IPv6](tema-7/) · [exam](tema-7/examen/)
+8. [The transport layer](tema-8/) · [exam](tema-8/examen/)

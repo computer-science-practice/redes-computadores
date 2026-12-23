@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- identificador-de-conexion
+- udp
+- tcp
+enunciado:
+  es: Dos clientes envían a la vez al puerto 53 de un servidor por UDP, y otros dos se conectan a su puerto
+    443 por TCP. ¿Cómo los reparte el servidor?
+  en: Two clients send at once to a server's port 53 over UDP, and two others connect to its port 443
+    over TCP. How does the server split them?
+opciones:
+- texto:
+    es: Rechaza a uno de cada par por usar el mismo puerto
+    en: It rejects one of each pair for using the same port
+  porque:
+    es: Muchos clientes pueden usar el mismo puerto de destino.
+    en: Many clients can use the same destination port.
+- texto:
+    es: Los dos de UDP, al mismo programa; los de TCP, cada uno a su conexión
+    en: The two UDP ones, to the same program; the TCP ones, each to its own connection
+  correcta: true
+  porque:
+    es: UDP solo mira el destino; TCP, los cuatro valores.
+    en: UDP only looks at the destination; TCP, the four values.
+- texto:
+    es: Los cuatro, al mismo programa, porque comparten dirección del servidor
+    en: All four, to the same program, since they share the server's address
+  porque:
+    es: El puerto de destino es distinto.
+    en: The destination port differs.
+- texto:
+    es: Cada cliente, a su propia conexión, tanto en UDP como en TCP
+    en: Each client, to its own connection, in UDP as in TCP
+  porque:
+    es: UDP no tiene conexiones.
+    en: UDP has no connections.
+pistas:
+- es: ¿Qué valores mira cada protocolo para entregar?
+  en: Which values does each protocol look at to deliver?
+explicacion:
+  es: '[[udp|UDP]] entrega por IP y puerto de destino: los dos van al programa del 53. [[tcp|TCP]] usa
+    el [[identificador-de-conexion|identificador]] de cuatro valores: dos conexiones distintas en el 443.'
+  en: '[[udp|UDP]] delivers by destination IP and port: both go to the program on 53. [[tcp|TCP]] uses
+    the four-value [[identificador-de-conexion|identifier]]: two different connections on 443.'

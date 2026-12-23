@@ -1,0 +1,72 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cabecera-udp
+enunciado:
+  es: En la cabecera de UDP de la figura falta el nombre de un campo. ¿Cuál es?
+  en: A field's name is missing in the UDP header in the figure. Which is it?
+figura:
+  diagrama:
+    tipo: campos
+    descripcion: 'La cabecera de UDP, en filas de 32 bits. Primera fila: puerto de origen y puerto de
+      destino. Segunda fila: un campo con una interrogación y la suma de comprobación. Debajo, los datos.|The
+      UDP header, in 32-bit rows. First row: source port and destination port. Second row: a field with
+      a question mark and the checksum. Below, the data.'
+    escala: 16
+    filas:
+    - marcas:
+      - desde: 0
+        hasta: 16
+        texto: 16 bits
+      - desde: 16
+        hasta: 32
+        texto: 16 bits
+      campos:
+      - texto: Puerto de origen|Source port
+        ancho: 16
+        tono: 1
+      - texto: Puerto de destino|Destination port
+        ancho: 16
+        tono: 1
+    - campos:
+      - texto: '?'
+        ancho: 16
+        tono: 3
+      - texto: Suma de comprobación|Checksum
+        ancho: 16
+        tono: 1
+    - campos:
+      - texto: Datos|Data
+        ancho: 32
+opciones:
+- texto:
+    es: Dirección IP de destino
+    en: Destination IP address
+  porque:
+    es: Va en la cabecera de red, no en la de UDP.
+    en: It goes in the network header, not UDP's.
+- texto:
+    es: Número de secuencia
+    en: Sequence number
+  porque:
+    es: UDP no numera nada.
+    en: UDP numbers nothing.
+- texto:
+    es: Ventana
+    en: Window
+  porque:
+    es: UDP no tiene control de flujo.
+    en: UDP has no flow control.
+- texto:
+    es: Longitud
+    en: Length
+  correcta: true
+  porque:
+    es: Los bytes del segmento entero.
+    en: The bytes of the whole segment.
+pistas:
+- es: La cabecera de UDP tiene cuatro campos.
+  en: The UDP header has four fields.
+explicacion:
+  es: La [[cabecera-udp|cabecera de UDP]] es puerto de origen, puerto de destino, longitud y suma de comprobación.
+  en: The [[cabecera-udp|UDP header]] is source port, destination port, length and checksum.

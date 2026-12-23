@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- establecimiento-en-tres-pasos
+- tiempo-de-ida-y-vuelta
+enunciado:
+  es: Un navegador abre una conexión TCP con un servidor a 30 ms de RTT y envía su petición con el ACK
+    del tercer paso. Sin contar transmisión ni procesado, ¿cuántos milisegundos pasan desde el SYN hasta
+    que llega el primer byte de la respuesta?
+  en: A browser opens a TCP connection to a server 30 ms of RTT away and sends its request with the third-step
+    ACK. Not counting transmission or processing, how many milliseconds pass from the SYN until the first
+    byte of the reply arrives?
+respuestas:
+  es:
+  - '60'
+  - 60 ms
+  - 60 milisegundos
+  en:
+  - '60'
+  - 60 ms
+  - 60 milliseconds
+pistas:
+- es: Un RTT para SYN y SYN-ACK; otro para la petición y la respuesta.
+  en: One RTT for SYN and SYN-ACK; another for the request and the reply.
+explicacion:
+  es: 'El [[establecimiento-en-tres-pasos|establecimiento]] cuesta un [[tiempo-de-ida-y-vuelta|RTT]],
+    30 ms; la petición va con el ACK y la respuesta tarda otro: 2 × 30 = 60 ms.'
+  en: 'The [[establecimiento-en-tres-pasos|handshake]] costs one [[tiempo-de-ida-y-vuelta|RTT]], 30 ms;
+    the request goes with the ACK and the reply takes another: 2 × 30 = 60 ms.'

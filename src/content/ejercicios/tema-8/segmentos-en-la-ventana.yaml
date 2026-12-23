@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- tcp
+enunciado:
+  es: Un receptor TCP anuncia una ventana de 4000 bytes. El emisor tiene muchos datos y envía segmentos
+    de 1000 bytes. ¿Cuántos puede enviar antes de recibir ningún acuse?
+  en: A TCP receiver announces a window of 4000 bytes. The sender has plenty of data and sends 1000-byte
+    segments. How many can it send before receiving any ack?
+respuestas:
+  es:
+  - '4'
+  - 4 segmentos
+  en:
+  - '4'
+  - 4 segments
+pistas:
+- es: La ventana dice cuánto le cabe al receptor.
+  en: The window says how much room the receiver has.
+explicacion:
+  es: '4000 / 1000 = 4. Es el control de flujo de [[tcp|TCP]]: no se envía más de lo que cabe en el receptor.'
+  en: '4000 / 1000 = 4. It is [[tcp|TCP]]''s flow control: no more is sent than fits at the receiver.'

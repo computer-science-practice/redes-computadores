@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- suma-de-comprobacion
+enunciado:
+  es: Calcula la suma de comprobación de las palabras `4500`, `0073`, `c0a8`, en hexadecimal.
+  en: Work out the checksum of the words `4500`, `0073`, `c0a8`, in hexadecimal.
+respuestas:
+  es:
+  - f9e3
+  - '0xf9e3'
+  en:
+  - f9e3
+  - '0xf9e3'
+pistas:
+- es: Suma, devuelve el acarreo por la derecha si lo hay, e invierte los bits.
+  en: Add, bring back any carry on the right, and invert the bits.
+explicacion:
+  es: '`4500` + `0073` = `4573`; + `c0a8` = `1061b`, que pasa de 16 bits: `061b` + 1 = `061c`. Invertido,
+    `f9e3`. Es la [[suma-de-comprobacion|suma de comprobación]].'
+  en: '`4500` + `0073` = `4573`; + `c0a8` = `1061b`, which goes past 16 bits: `061b` + 1 = `061c`. Inverted,
+    `f9e3`. It is the [[suma-de-comprobacion|checksum]].'

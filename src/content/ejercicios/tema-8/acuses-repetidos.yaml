@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- retransmision
+enunciado:
+  es: En la misma situación, el servidor recibe el acuse 500 cuatro veces seguidas. ¿Qué hace?
+  en: In the same situation, the server receives ack 500 four times in a row. What does it do?
+opciones:
+- texto:
+    es: Repite enseguida el segmento que empieza en el 500
+    en: It repeats the segment starting at 500 at once
+  correcta: true
+  porque:
+    es: Tres acuses repetidos bastan para no esperar al temporizador.
+    en: Three duplicate acks are enough not to wait for the timer.
+- texto:
+    es: Cierra la conexión con RST
+    en: It closes the connection with RST
+  porque:
+    es: Una pérdida no es motivo para cortar.
+    en: A loss is no reason to cut off.
+- texto:
+    es: Espera a que se acabe el temporizador, sin más
+    en: It waits for the timer to run out, nothing else
+  porque:
+    es: Con tres acuses repetidos no espera.
+    en: With three duplicate acks it does not wait.
+- texto:
+    es: Repite los cuatro segmentos
+    en: It repeats all four segments
+  porque:
+    es: Solo falta el del 500; el acuse no dice que falten los demás.
+    en: Only the one at 500 is missing; the ack does not say the others are.
+pistas:
+- es: Cada segmento que llega tras el hueco provoca otro acuse 500.
+  en: Each segment arriving after the gap causes another ack 500.
+explicacion:
+  es: El primer acuse 500 es normal; los otros tres son repetidos. Con tres repetidos, la [[retransmision|retransmisión]]
+    no espera al temporizador.
+  en: The first ack 500 is normal; the other three are duplicates. With three duplicates, [[retransmision|retransmission]]
+    does not wait for the timer.

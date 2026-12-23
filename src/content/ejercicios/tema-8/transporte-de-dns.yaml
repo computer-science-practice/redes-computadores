@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- udp
+enunciado:
+  es: ¿Sobre qué transporte suele ir una consulta DNS?
+  en: Which transport does a DNS query usually run over?
+opciones:
+- texto:
+    es: IP sin transporte
+    en: IP with no transport
+  porque:
+    es: Hacen falta puertos para llegar al programa.
+    en: Ports are needed to reach the program.
+- texto:
+    es: TCP
+    en: TCP
+  porque:
+    es: Abrir conexión costaría un RTT más por una sola pregunta.
+    en: Opening a connection would cost an extra RTT for a single question.
+- texto:
+    es: Ethernet
+    en: Ethernet
+  porque:
+    es: Es de la capa de enlace.
+    en: It belongs to the link layer.
+- texto:
+    es: UDP
+    en: UDP
+  correcta: true
+  porque:
+    es: Una pregunta y una respuesta, sin esperar a abrir conexión.
+    en: One question and one answer, with no wait to open a connection.
+pistas:
+- es: Es una pregunta corta con una respuesta corta.
+  en: It is a short question with a short answer.
+explicacion:
+  es: 'DNS va sobre [[udp|UDP]]: no espera a abrir conexión y el servidor no guarda nada de cada cliente.'
+  en: 'DNS runs over [[udp|UDP]]: it does not wait to open a connection and the server keeps nothing about
+    each client.'

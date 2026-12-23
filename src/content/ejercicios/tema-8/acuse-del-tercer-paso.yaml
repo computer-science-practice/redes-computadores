@@ -1,0 +1,50 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- establecimiento-en-tres-pasos
+- numero-de-secuencia
+enunciado:
+  es: En la figura falta el número de acuse del tercer segmento. ¿Cuál es?
+  en: The acknowledgement number of the third segment is missing in the figure. What is it?
+figura:
+  diagrama:
+    tipo: mensajes
+    descripcion: Establecimiento en tres pasos. El cliente envía SYN con número de secuencia 800; el servidor
+      contesta SYN-ACK con número de secuencia 3000 y acuse 801; el cliente envía ACK con un acuse que
+      falta, marcado con una interrogación.|Three-way handshake. The client sends SYN with sequence number
+      800; the server replies SYN-ACK with sequence number 3000 and ack 801; the client sends ACK with
+      a missing ack, marked with a question mark.
+    separacion: 320
+    escala: 45
+    equipos:
+      cliente: Cliente|Client
+      servidor: Servidor|Server
+    mensajes:
+    - de: cliente
+      a: servidor
+      sale: 0
+      llega: 1
+      texto: SYN, sec = 800|SYN, seq = 800
+    - de: servidor
+      a: cliente
+      sale: 1.4
+      llega: 2.4
+      texto: SYN-ACK, sec = 3000, acuse = 801|SYN-ACK, seq = 3000, ack = 801
+    - de: cliente
+      a: servidor
+      sale: 2.8
+      llega: 3.8
+      texto: ACK, acuse = ?|ACK, ack = ?
+respuestas:
+  es:
+  - '3001'
+  en:
+  - '3001'
+pistas:
+- es: El cliente confirma el SYN del servidor.
+  en: The client confirms the server's SYN.
+explicacion:
+  es: 'El servidor eligió 3000, y su SYN gasta un número: el cliente confirma con 3001. Así acaba el [[establecimiento-en-tres-pasos|establecimiento
+    en tres pasos]]; el 801 era el acuse del servidor.'
+  en: 'The server chose 3000, and its SYN uses up one number: the client confirms with 3001. That ends
+    the [[establecimiento-en-tres-pasos|three-way handshake]]; 801 was the server''s ack.'

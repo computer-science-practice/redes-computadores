@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- puertos-conocidos
+enunciado:
+  es: ¿En qué puerto escucha un servidor web con HTTPS?
+  en: Which port does a web server with HTTPS listen on?
+respuestas:
+  es:
+  - '443'
+  en:
+  - '443'
+pistas:
+- es: Es uno de los puertos conocidos.
+  en: It is one of the well-known ports.
+explicacion:
+  es: HTTPS usa el 443, uno de los [[puertos-conocidos|puertos conocidos]] (el 80 es HTTP sin cifrar).
+  en: HTTPS uses 443, one of the [[puertos-conocidos|well-known ports]] (80 is unencrypted HTTP).

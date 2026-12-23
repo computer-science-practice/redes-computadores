@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- servicio-de-transporte
+enunciado:
+  es: ¿Qué equipos miran la cabecera de transporte de un segmento para entregarlo?
+  en: Which devices look at a segment's transport header to deliver it?
+opciones:
+- texto:
+    es: Los equipos finales
+    en: The end devices
+  correcta: true
+  porque:
+    es: El transporte solo funciona en los extremos.
+    en: Transport only runs at the ends.
+- texto:
+    es: Solo el primer router
+    en: Only the first router
+  porque:
+    es: Un router normal no la mira.
+    en: An ordinary router does not look at it.
+- texto:
+    es: Todos los routers del camino
+    en: Every router on the path
+  porque:
+    es: Los routers reenvían con la cabecera de red.
+    en: Routers forward using the network header.
+- texto:
+    es: Los switches
+    en: Switches
+  porque:
+    es: Un switch trabaja con tramas, más abajo.
+    en: A switch works with frames, lower down.
+pistas:
+- es: ¿Entre quiénes da servicio la capa de transporte?
+  en: Between whom does the transport layer provide service?
+explicacion:
+  es: El [[servicio-de-transporte|servicio de transporte]] es entre programas de dos equipos finales;
+    los routers solo miran la cabecera de red (salvo los que hacen NAT).
+  en: The [[servicio-de-transporte|transport service]] is between programs on two end devices; routers
+    only look at the network header (except those doing NAT).

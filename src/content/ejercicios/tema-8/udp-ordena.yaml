@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- udp
+enunciado:
+  es: ¿Verdadero o falso? UDP entrega los segmentos al programa en el orden en que se enviaron.
+  en: True or false? UDP delivers segments to the program in the order they were sent.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué añade UDP a IP?
+  en: What does UDP add to IP?
+explicacion:
+  es: '[[udp|UDP]] solo añade puertos y suma de comprobación: si los segmentos llegan desordenados, así
+    se entregan.'
+  en: '[[udp|UDP]] only adds ports and a checksum: if segments arrive out of order, that is how they are
+    delivered.'

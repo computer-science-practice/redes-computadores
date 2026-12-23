@@ -1,0 +1,25 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- mss
+- cabecera-ipv6
+enunciado:
+  es: Por Ethernet (MTU de 1500 bytes), ¿cuál es el MSS de una conexión TCP sobre IPv6, sin opciones?
+  en: Over Ethernet (MTU of 1500 bytes), what is the MSS of a TCP connection over IPv6, with no options?
+respuestas:
+  es:
+  - '1440'
+  - 1440 bytes
+  - 1440 B
+  en:
+  - '1440'
+  - 1440 bytes
+  - 1440 B
+pistas:
+- es: La cabecera de IPv6 mide 40 bytes.
+  en: The IPv6 header is 40 bytes.
+explicacion:
+  es: 1500 − 40 (IPv6) − 20 (TCP) = 1440. El [[mss|MSS]] es menor que con IPv4 por la [[cabecera-ipv6|cabecera
+    de IPv6]], más grande.
+  en: 1500 − 40 (IPv6) − 20 (TCP) = 1440. The [[mss|MSS]] is smaller than with IPv4 because of the larger
+    [[cabecera-ipv6|IPv6 header]].

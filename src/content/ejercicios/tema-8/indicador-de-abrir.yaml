@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cabecera-tcp
+- establecimiento-en-tres-pasos
+enunciado:
+  es: ¿Qué indicador de la cabecera de TCP lleva el primer segmento de una conexión?
+  en: Which TCP header flag does the first segment of a connection carry?
+opciones:
+- texto:
+    es: FIN
+    en: FIN
+  porque:
+    es: Cierra.
+    en: It closes.
+- texto:
+    es: RST
+    en: RST
+  porque:
+    es: Corta de golpe.
+    en: It cuts off at once.
+- texto:
+    es: Solo ACK
+    en: Only ACK
+  porque:
+    es: Aún no hay nada que confirmar.
+    en: There is nothing to confirm yet.
+- texto:
+    es: SYN
+    en: SYN
+  correcta: true
+  porque:
+    es: Abre la conexión.
+    en: It opens the connection.
+pistas:
+- es: Es el primer paso del establecimiento.
+  en: It is the first step of the handshake.
+explicacion:
+  es: El [[establecimiento-en-tres-pasos|establecimiento en tres pasos]] empieza con un segmento con SYN,
+    uno de los indicadores de la [[cabecera-tcp|cabecera de TCP]].
+  en: The [[establecimiento-en-tres-pasos|three-way handshake]] starts with a segment with SYN, one of
+    the [[cabecera-tcp|TCP header]] flags.

@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- mss
+enunciado:
+  es: Con un MSS de 1460 bytes, ¿cuántos segmentos hacen falta para enviar un archivo de 50 000 bytes?
+  en: With an MSS of 1460 bytes, how many segments does it take to send a 50,000-byte file?
+respuestas:
+  es:
+  - '35'
+  - 35 segmentos
+  en:
+  - '35'
+  - 35 segments
+pistas:
+- es: 'Divide y redondea hacia arriba: el último va a medias.'
+  en: 'Divide and round up: the last one is half full.'
+explicacion:
+  es: '50 000 / 1460 = 34,25: 34 segmentos llenos y uno con 360 bytes, 35 en total. Cada uno lleva como
+    mucho el [[mss|MSS]] de datos.'
+  en: '50,000 / 1460 = 34.25: 34 full segments and one with 360 bytes, 35 in total. Each carries at most
+    the [[mss|MSS]] of data.'

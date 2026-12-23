@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cierre-de-conexion
+- establecimiento-en-tres-pasos
+enunciado:
+  es: Un cliente envía un SYN al puerto 8080 de un servidor en el que no escucha ningún programa. ¿Qué
+    recibe?
+  en: A client sends a SYN to port 8080 of a server where no program is listening. What does it receive?
+opciones:
+- texto:
+    es: Su SYN de vuelta, sin cambios
+    en: Its own SYN back, unchanged
+  porque:
+    es: Nadie devuelve los segmentos.
+    en: Nobody sends segments back.
+- texto:
+    es: Un segmento con FIN
+    en: A segment with FIN
+  porque:
+    es: FIN cierra una conexión que existe.
+    en: FIN closes a connection that exists.
+- texto:
+    es: Un segmento con RST
+    en: A segment with RST
+  correcta: true
+  porque:
+    es: No hay nadie que acepte la conexión.
+    en: There is nobody to accept the connection.
+- texto:
+    es: Un SYN-ACK, y luego nada
+    en: A SYN-ACK, and then nothing
+  porque:
+    es: El SYN-ACK solo lo envía un programa que escucha.
+    en: Only a listening program sends the SYN-ACK.
+pistas:
+- es: No hay conexión que cerrar.
+  en: There is no connection to close.
+explicacion:
+  es: 'Sin nadie en el puerto, el [[establecimiento-en-tres-pasos|establecimiento]] no sigue: llega un
+    RST, que corta en vez de [[cierre-de-conexion|cerrar]] ordenadamente.'
+  en: 'With nobody on the port, the [[establecimiento-en-tres-pasos|handshake]] does not continue: an
+    RST arrives, which cuts off instead of [[cierre-de-conexion|closing]] in order.'

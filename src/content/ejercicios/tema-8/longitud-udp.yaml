@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- cabecera-udp
+enunciado:
+  es: Un segmento UDP lleva 120 bytes de datos. ¿Qué valor tiene el campo longitud de su cabecera?
+  en: A UDP segment carries 120 bytes of data. What value does its header's length field have?
+respuestas:
+  es:
+  - '128'
+  - 128 bytes
+  - 128 B
+  en:
+  - '128'
+  - 128 bytes
+  - 128 B
+pistas:
+- es: La longitud incluye la cabecera.
+  en: The length includes the header.
+explicacion:
+  es: '120 + 8 = 128: la longitud de la [[cabecera-udp|cabecera de UDP]] cuenta el segmento entero.'
+  en: '120 + 8 = 128: the length in the [[cabecera-udp|UDP header]] counts the whole segment.'

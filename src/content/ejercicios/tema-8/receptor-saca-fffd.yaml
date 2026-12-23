@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- suma-de-comprobacion
+- udp
+enunciado:
+  es: Un receptor UDP suma todas las palabras de un segmento con su suma de comprobación y le sale `fffd`.
+    ¿Qué hace?
+  en: A UDP receiver adds all the words of a segment with its checksum and gets `fffd`. What does it do?
+opciones:
+- texto:
+    es: Pide que se lo vuelvan a enviar
+    en: It asks for it to be sent again
+  porque:
+    es: 'UDP no pide nada: no tiene retransmisión.'
+    en: 'UDP asks for nothing: it has no retransmission.'
+- texto:
+    es: 'Lo entrega: casi es `ffff`'
+    en: 'It delivers it: it is almost `ffff`'
+  porque:
+    es: Tiene que salir exactamente `ffff`.
+    en: It has to come out exactly `ffff`.
+- texto:
+    es: 'Lo descarta: ha cambiado algún bit'
+    en: 'It drops it: some bit has changed'
+  correcta: true
+  porque:
+    es: Sin errores saldría `ffff`.
+    en: With no errors it would get `ffff`.
+- texto:
+    es: Corrige los dos bits que fallan
+    en: It fixes the two wrong bits
+  porque:
+    es: La suma detecta errores, no dice dónde están.
+    en: The checksum detects errors, it does not say where they are.
+pistas:
+- es: ¿Qué sale si no ha cambiado nada?
+  en: What comes out if nothing has changed?
+explicacion:
+  es: Con la [[suma-de-comprobacion|suma de comprobación]], el resultado correcto es `ffff`. [[udp|UDP]]
+    descarta el segmento erróneo y no hace nada más.
+  en: With the [[suma-de-comprobacion|checksum]], the right result is `ffff`. [[udp|UDP]] drops the bad
+    segment and does nothing else.

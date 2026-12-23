@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- numero-de-secuencia
+enunciado:
+  es: Un emisor TCP envía segmentos de 1460 bytes empezando en el byte 1000. Llegan los dos primeros.
+    ¿Qué número de acuse envía el receptor?
+  en: A TCP sender sends 1460-byte segments starting at byte 1000. The first two arrive. Which acknowledgement
+    number does the receiver send?
+respuestas:
+  es:
+  - '3920'
+  en:
+  - '3920'
+pistas:
+- es: El acuse es el siguiente byte que espera.
+  en: The ack is the next byte it expects.
+explicacion:
+  es: Los dos segmentos llevan los bytes 1000 a 3919; el siguiente es 3920. Es el [[numero-de-secuencia|número
+    de acuse]].
+  en: The two segments carry bytes 1000 to 3919; the next is 3920. It is the [[numero-de-secuencia|acknowledgement
+    number]].

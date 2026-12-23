@@ -1,0 +1,56 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- numero-de-secuencia
+enunciado:
+  es: En la figura, el cliente envía un acuse cada vez que le llega un segmento. ¿Qué número de acuse
+    envía al llegarle el último?
+  en: In the figure, the client sends an ack each time a segment arrives. Which acknowledgement number
+    does it send when the last one arrives?
+figura:
+  diagrama:
+    tipo: mensajes
+    descripcion: Un servidor envía al cliente cuatro segmentos de 500 bytes seguidos, con números de secuencia
+      0, 500, 1000 y 1500. El de 500 se pierde por el camino; los otros tres llegan.|A server sends the
+      client four 500-byte segments in a row, with sequence numbers 0, 500, 1000 and 1500. The one at
+      500 is lost on the way; the other three arrive.
+    separacion: 300
+    escala: 40
+    equipos:
+      servidor: Servidor|Server
+      cliente: Cliente|Client
+    mensajes:
+    - de: servidor
+      a: cliente
+      sale: 0.0
+      llega: 1.2
+      texto: sec = 0|seq = 0
+    - de: servidor
+      a: cliente
+      sale: 1.1
+      llega: 2.3
+      texto: sec = 500|seq = 500
+      perdido: true
+    - de: servidor
+      a: cliente
+      sale: 2.2
+      llega: 3.4000000000000004
+      texto: sec = 1000|seq = 1000
+    - de: servidor
+      a: cliente
+      sale: 3.3000000000000003
+      llega: 4.5
+      texto: sec = 1500|seq = 1500
+respuestas:
+  es:
+  - '500'
+  en:
+  - '500'
+pistas:
+- es: 'El acuse es acumulativo: no puede saltar el hueco.'
+  en: 'The ack is cumulative: it cannot skip the gap.'
+explicacion:
+  es: 'Le faltan los bytes 500 a 999. Aunque tenga del 1000 al 1999, el [[numero-de-secuencia|acuse]]
+    dice "todo hasta aquí sin huecos": 500.'
+  en: 'It is missing bytes 500 to 999. Even though it has 1000 to 1999, the [[numero-de-secuencia|ack]]
+    says "everything up to here with no gaps": 500.'

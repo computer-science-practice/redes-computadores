@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- udp
+- tcp
+enunciado:
+  es: Una videollamada en directo pierde de vez en cuando un trozo de imagen. ¿Qué transporte le conviene?
+  en: A live video call loses a piece of image now and then. Which transport suits it?
+opciones:
+- texto:
+    es: TCP, porque UDP no lleva puertos
+    en: TCP, because UDP carries no ports
+  porque:
+    es: UDP sí lleva puertos.
+    en: UDP does carry ports.
+- texto:
+    es: 'UDP: un trozo que llega tarde ya no sirve'
+    en: 'UDP: a piece that arrives late is useless'
+  correcta: true
+  porque:
+    es: Prefiere perder a retrasarse.
+    en: It would rather lose than fall behind.
+- texto:
+    es: UDP, porque garantiza un retardo máximo
+    en: UDP, because it guarantees a maximum delay
+  porque:
+    es: Ningún transporte puede garantizarlo.
+    en: No transport can guarantee it.
+- texto:
+    es: 'TCP: así no se pierde ningún trozo de imagen'
+    en: 'TCP: that way no piece of image is lost'
+  porque:
+    es: Repetir un trozo retrasa todo lo de detrás.
+    en: Repeating a piece delays everything behind it.
+pistas:
+- es: ¿Sirve de algo un trozo de imagen que llega un segundo tarde?
+  en: Is a piece of image that arrives a second late any use?
+explicacion:
+  es: 'En directo importa más el retardo que no perder nada: [[udp|UDP]] envía al ritmo que quiere el
+    programa, y [[tcp|TCP]] frenaría para repetir.'
+  en: 'Live, delay matters more than losing nothing: [[udp|UDP]] sends at the program''s pace, and [[tcp|TCP]]
+    would slow down to repeat.'

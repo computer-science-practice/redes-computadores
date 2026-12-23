@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- suma-de-comprobacion
+enunciado:
+  es: Calcula la suma de comprobación de las palabras `8000`, `8000`, `0001`, en hexadecimal.
+  en: Work out the checksum of the words `8000`, `8000`, `0001`, in hexadecimal.
+respuestas:
+  es:
+  - fffd
+  - '0xfffd'
+  en:
+  - fffd
+  - '0xfffd'
+pistas:
+- es: '`8000` + `8000` ya pasa de 16 bits.'
+  en: '`8000` + `8000` already goes past 16 bits.'
+explicacion:
+  es: '`8000` + `8000` = `10000`: `0000` + 1 = `0001`; + `0001` = `0002`. Invertido, `fffd`. Sin devolver
+    el acarreo saldría otro resultado: es la regla de la [[suma-de-comprobacion|suma de comprobación]].'
+  en: '`8000` + `8000` = `10000`: `0000` + 1 = `0001`; + `0001` = `0002`. Inverted, `fffd`. Without bringing
+    back the carry the result would differ: it is the [[suma-de-comprobacion|checksum]] rule.'

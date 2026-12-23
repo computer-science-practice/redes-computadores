@@ -1,0 +1,115 @@
+tipo: test
+dificultad: media
+conceptos:
+- smtp
+enunciado:
+  es: En este diálogo, `nadie@correo.example` no existe. ¿Qué código pone el servidor en lugar del marcado
+    con `???`?
+  en: In this dialogue, `nadie@correo.example` does not exist. Which code does the server put in place
+    of the one marked `???`?
+figura:
+  codigo:
+    es: 'S: 220 mx.correo.example
+
+      C: EHLO universidad.example
+
+      S: 250 mx.correo.example
+
+      C: MAIL FROM:<estudiante@universidad.example>
+
+      S: 250 OK
+
+      C: RCPT TO:<nadie@correo.example>
+
+      S: ???
+
+      C: DATA
+
+      S: 354 …
+
+      C: From: estudiante@universidad.example
+
+      C: To: nadie@correo.example
+
+      C: Subject: Apuntes
+
+      C:
+
+      C: …
+
+      C: .
+
+      S: 250 OK
+
+      C: QUIT
+
+      S: 221 …
+
+      '
+    en: 'S: 220 mx.correo.example
+
+      C: EHLO universidad.example
+
+      S: 250 mx.correo.example
+
+      C: MAIL FROM:<estudiante@universidad.example>
+
+      S: 250 OK
+
+      C: RCPT TO:<nadie@correo.example>
+
+      S: ???
+
+      C: DATA
+
+      S: 354 …
+
+      C: From: estudiante@universidad.example
+
+      C: To: nadie@correo.example
+
+      C: Subject: Apuntes
+
+      C:
+
+      C: …
+
+      C: .
+
+      S: 250 OK
+
+      C: QUIT
+
+      S: 221 …'
+opciones:
+- texto:
+    es: '250'
+    en: '250'
+  porque:
+    es: Sería aceptarlo.
+    en: That would be accepting it.
+- texto:
+    es: '221'
+    en: '221'
+  porque:
+    es: Es la despedida tras QUIT.
+    en: It is the goodbye after QUIT.
+- texto:
+    es: '550'
+    en: '550'
+  correcta: true
+  porque:
+    es: 'Fallo definitivo: no hay tal buzón.'
+    en: 'Permanent failure: there is no such mailbox.'
+- texto:
+    es: '354'
+    en: '354'
+  porque:
+    es: Es la respuesta a DATA.
+    en: It is the reply to DATA.
+pistas:
+- es: Es un fallo que no se arregla reintentando.
+  en: It is a failure that retrying will not fix.
+explicacion:
+  es: 'Un buzón que no existe es un fallo definitivo, 5xx: [[smtp|SMTP]] contesta `550`.'
+  en: 'A mailbox that does not exist is a permanent failure, 5xx: [[smtp|SMTP]] answers `550`.'

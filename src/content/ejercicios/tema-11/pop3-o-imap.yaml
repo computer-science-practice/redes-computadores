@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- imap
+enunciado:
+  es: Con POP3, que descarga y borra del servidor, la amiga lee un correo en el portátil. Después abre
+    el móvil. ¿Qué ve?
+  en: With POP3, which downloads and deletes from the server, the friend reads an email on the laptop.
+    Then she opens her phone. What does she see?
+opciones:
+- texto:
+    es: Lo ve en la bandeja de entrada, como no leído
+    en: She sees it in the inbox, as unread
+  porque:
+    es: Ya no está en el servidor.
+    en: It is no longer on the server.
+- texto:
+    es: 'No ve el correo: ya no está en el servidor'
+    en: 'She does not see the email: it is no longer on the server'
+  correcta: true
+  porque:
+    es: Con IMAP sí lo vería, como leído.
+    en: With IMAP she would see it, marked read.
+- texto:
+    es: Lo ve en la bandeja de entrada, marcado como leído
+    en: She sees it in the inbox, marked as read
+  porque:
+    es: Eso pasaría con IMAP.
+    en: That would happen with IMAP.
+- texto:
+    es: Lo ve dos veces, una por cada dispositivo
+    en: She sees it twice, once per device
+  porque:
+    es: Solo hay una copia, en el portátil.
+    en: There is only one copy, on the laptop.
+pistas:
+- es: ¿Dónde queda el mensaje tras leerlo con POP3?
+  en: Where is the message after reading it with POP3?
+explicacion:
+  es: POP3 se lo llevó al portátil. Con [[imap|IMAP]], el mensaje y su marca de leído se quedan en el
+    servidor.
+  en: POP3 took it to the laptop. With [[imap|IMAP]], the message and its read flag stay on the server.

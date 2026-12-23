@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- imap
+enunciado:
+  es: ¿Verdadero o falso? Con IMAP, los mensajes se quedan en el servidor, y por eso se ven igual desde
+    el portátil y desde el móvil.
+  en: True or false? With IMAP, messages stay on the server, and that is why they look the same from the
+    laptop and the phone.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Dónde se guardan las carpetas y los leídos?
+  en: Where are folders and read flags kept?
+explicacion:
+  es: '[[imap|IMAP]] guarda el buzón, las carpetas y las marcas en el servidor.'
+  en: '[[imap|IMAP]] keeps the mailbox, folders and flags on the server.'

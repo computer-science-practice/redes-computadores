@@ -1,0 +1,25 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- mime
+enunciado:
+  es: Un correo lleva dos adjuntos de 1,2 MB y 2,4 MB. Sin contar el texto, ¿cuántos MB viajan por SMTP?
+  en: An email carries two attachments of 1.2 MB and 2.4 MB. Not counting the text, how many MB travel
+    over SMTP?
+respuestas:
+  es:
+  - 4,8
+  - '4.8'
+  - 4,8 MB
+  - 4.8 MB
+  en:
+  - 4,8
+  - '4.8'
+  - 4,8 MB
+  - 4.8 MB
+pistas:
+- es: Suma y aplica el 4/3.
+  en: Add them up and apply 4/3.
+explicacion:
+  es: (1,2 + 2,4) × 4 / 3 = 3,6 × 4 / 3 = 4,8 MB, por base64 en [[mime|MIME]].
+  en: (1.2 + 2.4) × 4 / 3 = 3.6 × 4 / 3 = 4.8 MB, because of base64 in [[mime|MIME]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- imap
+enunciado:
+  es: ¿Con qué protocolo lee el programa de correo de la amiga los mensajes de su buzón?
+  en: Which protocol does the friend's mail program use to read the messages in her mailbox?
+opciones:
+- texto:
+    es: DHCP
+    en: DHCP
+  porque:
+    es: Da la configuración de red.
+    en: It gives the network configuration.
+- texto:
+    es: IMAP
+    en: IMAP
+  correcta: true
+  porque:
+    es: Lee el buzón, que se queda en el servidor.
+    en: It reads the mailbox, which stays on the server.
+- texto:
+    es: MIME
+    en: MIME
+  porque:
+    es: Es el formato de los adjuntos.
+    en: It is the attachments' format.
+- texto:
+    es: SMTP
+    en: SMTP
+  porque:
+    es: Lleva el correo hasta el buzón, no lo lee.
+    en: It carries email to the mailbox, it does not read it.
+pistas:
+- es: SMTP solo empuja hacia el buzón.
+  en: SMTP only pushes towards the mailbox.
+explicacion:
+  es: Para leer el buzón se usa [[imap|IMAP]] (o la web).
+  en: To read the mailbox, [[imap|IMAP]] (or the web) is used.

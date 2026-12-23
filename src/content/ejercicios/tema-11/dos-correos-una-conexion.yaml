@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- smtp
+enunciado:
+  es: El servidor de la universidad tiene dos correos para `correo.example` y los envía por una sola conexión.
+    ¿Cuántas veces aparece `MAIL FROM` en el diálogo?
+  en: The university server has two emails for `correo.example` and sends them over a single connection.
+    How many times does `MAIL FROM` appear in the dialogue?
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: '`EHLO` y `QUIT` van una vez; cada correo lleva lo suyo.'
+  en: '`EHLO` and `QUIT` go once; each email carries its own.'
+explicacion:
+  es: '[[smtp|SMTP]] es persistente: un `EHLO`, y por cada correo un `MAIL FROM`, sus `RCPT TO` y su `DATA`;
+    al final, un `QUIT`.'
+  en: '[[smtp|SMTP]] is persistent: one `EHLO`, and for each email a `MAIL FROM`, its `RCPT TO` and its
+    `DATA`; at the end, one `QUIT`.'

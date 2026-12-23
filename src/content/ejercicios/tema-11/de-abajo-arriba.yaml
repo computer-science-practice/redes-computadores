@@ -1,0 +1,55 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- formato-del-mensaje
+- servidor-de-correo
+enunciado:
+  es: En estas cabeceras, ¿cuántos segundos pasaron desde que el portátil entregó el correo hasta que
+    llegó al servidor del buzón de la amiga?
+  en: In these headers, how many seconds passed from the laptop handing over the email until it reached
+    the server holding the friend's mailbox?
+figura:
+  codigo:
+    es: 'Received: from mx.correo.example by buzon.correo.example; Wed, 23 Dec 2026 10:15:09
+
+      Received: from smtp.universidad.example by mx.correo.example; Wed, 23 Dec 2026 10:15:07
+
+      Received: from portatil by smtp.universidad.example; Wed, 23 Dec 2026 10:15:04
+
+      From: estudiante@universidad.example
+
+      To: amiga@correo.example
+
+      Subject: Fotos
+
+      '
+    en: 'Received: from mx.correo.example by buzon.correo.example; Wed, 23 Dec 2026 10:15:09
+
+      Received: from smtp.universidad.example by mx.correo.example; Wed, 23 Dec 2026 10:15:07
+
+      Received: from portatil by smtp.universidad.example; Wed, 23 Dec 2026 10:15:04
+
+      From: estudiante@universidad.example
+
+      To: amiga@correo.example
+
+      Subject: Fotos'
+respuestas:
+  es:
+  - '5'
+  - 5 segundos
+  - 5 s
+  en:
+  - '5'
+  - 5 seconds
+  - 5 s
+pistas:
+- es: La cabecera de más abajo es la del primer salto.
+  en: The lowest header is the first hop's.
+explicacion:
+  es: 'Se leen de abajo arriba: smtp.universidad.example lo recibió a las 10:15:04 y buzon.correo.example
+    a las 10:15:09, 5 segundos después. Cada [[servidor-de-correo|servidor]] añade su `Received` encima,
+    en el [[formato-del-mensaje|mensaje]].'
+  en: 'They are read from bottom to top: smtp.universidad.example received it at 10:15:04 and buzon.correo.example
+    at 10:15:09, 5 seconds later. Each [[servidor-de-correo|server]] adds its `Received` on top, in the
+    [[formato-del-mensaje|message]].'

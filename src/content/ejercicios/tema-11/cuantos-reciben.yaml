@@ -1,0 +1,115 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- sobre-y-cabeceras
+- smtp
+enunciado:
+  es: ¿A cuántas personas les llega este correo?
+  en: How many people does this email reach?
+figura:
+  codigo:
+    es: 'S: 220 mx.correo.example
+
+      C: EHLO universidad.example
+
+      S: 250 mx.correo.example
+
+      C: MAIL FROM:<estudiante@universidad.example>
+
+      S: 250 OK
+
+      C: RCPT TO:<amiga@correo.example>
+
+      S: 250 OK
+
+      C: RCPT TO:<compi@correo.example>
+
+      S: 250 OK
+
+      C: RCPT TO:<profe@correo.example>
+
+      S: 250 OK
+
+      C: DATA
+
+      S: 354 …
+
+      C: From: estudiante@universidad.example
+
+      C: To: amiga@correo.example, compi@correo.example
+
+      C: Subject: Apuntes
+
+      C:
+
+      C: …
+
+      C: .
+
+      S: 250 OK
+
+      C: QUIT
+
+      S: 221 …
+
+      '
+    en: 'S: 220 mx.correo.example
+
+      C: EHLO universidad.example
+
+      S: 250 mx.correo.example
+
+      C: MAIL FROM:<estudiante@universidad.example>
+
+      S: 250 OK
+
+      C: RCPT TO:<amiga@correo.example>
+
+      S: 250 OK
+
+      C: RCPT TO:<compi@correo.example>
+
+      S: 250 OK
+
+      C: RCPT TO:<profe@correo.example>
+
+      S: 250 OK
+
+      C: DATA
+
+      S: 354 …
+
+      C: From: estudiante@universidad.example
+
+      C: To: amiga@correo.example, compi@correo.example
+
+      C: Subject: Apuntes
+
+      C:
+
+      C: …
+
+      C: .
+
+      S: 250 OK
+
+      C: QUIT
+
+      S: 221 …'
+respuestas:
+  es:
+  - '3'
+  - 3 personas
+  - 3 destinatarios
+  en:
+  - '3'
+  - 3 people
+  - 3 recipients
+pistas:
+- es: Los servidores entregan según el sobre.
+  en: Servers deliver according to the envelope.
+explicacion:
+  es: 'Hay tres `RCPT TO`, así que llega a tres, aunque la cabecera `To` solo nombre a dos. Lo que manda
+    es el sobre: [[sobre-y-cabeceras|sobre y cabeceras]] no tienen por qué coincidir en [[smtp|SMTP]].'
+  en: 'There are three `RCPT TO`, so it reaches three, even though the `To` header only names two. The
+    envelope rules: [[sobre-y-cabeceras|envelope and headers]] need not match in [[smtp|SMTP]].'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mime
+enunciado:
+  es: ¿Cuánto crece un adjunto al codificarlo en base64?
+  en: How much does an attachment grow when encoded in base64?
+opciones:
+- texto:
+    es: 'Un cuarto: cada 4 bytes ocupan 5'
+    en: 'A quarter: every 4 bytes take 5'
+  porque:
+    es: La cuenta es 4/3, no 5/4.
+    en: The figure is 4/3, not 5/4.
+- texto:
+    es: 'Un tercio: cada 3 bytes ocupan 4'
+    en: 'A third: every 3 bytes take 4'
+  correcta: true
+  porque:
+    es: 4/3 del tamaño.
+    en: 4/3 of the size.
+- texto:
+    es: 'El doble: cada byte ocupa dos'
+    en: 'Double: each byte takes two'
+  porque:
+    es: Eso sería escribir cada byte con dos caracteres.
+    en: That would be writing each byte with two characters.
+- texto:
+    es: 'Nada: ocupa lo mismo que el original'
+    en: 'Nothing: it takes the same as the original'
+  porque:
+    es: Cada 3 bytes ocupan 4.
+    en: Every 3 bytes take 4.
+pistas:
+- es: 24 bits se parten en trozos de 6.
+  en: 24 bits are split into 6-bit chunks.
+explicacion:
+  es: 'En [[mime|MIME]], base64 escribe 24 bits (3 bytes) con 4 caracteres de 6 bits: crece un tercio.'
+  en: 'In [[mime|MIME]], base64 writes 24 bits (3 bytes) with 4 6-bit characters: it grows by a third.'

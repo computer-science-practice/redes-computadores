@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- smtp
+enunciado:
+  es: Tras la orden `DATA`, ¿cómo sabe el servidor SMTP que se ha acabado el mensaje?
+  en: After the `DATA` command, how does the SMTP server know the message has ended?
+opciones:
+- texto:
+    es: Por la orden QUIT
+    en: By the QUIT command
+  porque:
+    es: QUIT cierra la sesión, después.
+    en: QUIT closes the session, afterwards.
+- texto:
+    es: Por una línea que solo tiene un punto
+    en: By a line containing just a dot
+  correcta: true
+  porque:
+    es: Esa línea cierra el mensaje.
+    en: That line closes the message.
+- texto:
+    es: Porque se cierra la conexión TCP
+    en: Because the TCP connection closes
+  porque:
+    es: La conexión puede seguir para más correos.
+    en: The connection can carry on for more emails.
+- texto:
+    es: Por una línea en blanco
+    en: By a blank line
+  porque:
+    es: La línea en blanco separa cabeceras y cuerpo.
+    en: The blank line separates headers and body.
+pistas:
+- es: Mira el diálogo de ejemplo del tema.
+  en: Look at the topic's example dialogue.
+explicacion:
+  es: En [[smtp|SMTP]], el mensaje tras `DATA` acaba con una línea con un solo punto.
+  en: In [[smtp|SMTP]], the message after `DATA` ends with a line with a single dot.

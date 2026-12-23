@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- servidor-de-correo
+- smtp
+enunciado:
+  es: El servidor de `correo.example` está caído durante tres horas. ¿Qué pasa con un correo que la estudiante
+    envía en ese tiempo?
+  en: The `correo.example` server is down for three hours. What happens to an email the student sends
+    during that time?
+opciones:
+- texto:
+    es: Se pierde, porque no hay nadie que lo reciba
+    en: It is lost, because there is nobody to receive it
+  porque:
+    es: Queda en la cola de salida.
+    en: It stays in the outgoing queue.
+- texto:
+    es: El de la universidad lo guarda y lo entrega al volver el otro
+    en: The university's keeps it and delivers it when the other is back
+  correcta: true
+  porque:
+    es: Reintenta durante días.
+    en: It retries for days.
+- texto:
+    es: El portátil de la estudiante lo reintenta
+    en: The student's laptop retries it
+  porque:
+    es: Ya lo entregó a su servidor.
+    en: It has already handed it to its server.
+- texto:
+    es: Vuelve enseguida a la estudiante con un error 550
+    en: It bounces back to the student at once with a 550 error
+  porque:
+    es: No hay respuesta, así que no es un fallo definitivo.
+    en: There is no answer, so it is not a permanent failure.
+pistas:
+- es: ¿Quién tiene el correo cuando falla la entrega?
+  en: Who has the email when delivery fails?
+explicacion:
+  es: El [[servidor-de-correo|servidor de correo]] de la universidad lo deja en la cola y [[smtp|SMTP]]
+    lo vuelve a intentar hasta que el otro contesta.
+  en: The university's [[servidor-de-correo|mail server]] keeps it in the queue and [[smtp|SMTP]] tries
+    again until the other answers.

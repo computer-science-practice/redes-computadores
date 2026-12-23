@@ -1,0 +1,131 @@
+tipo: test
+dificultad: media
+conceptos:
+- sobre-y-cabeceras
+enunciado:
+  es: En el mismo diálogo, ¿quién recibe el correo en copia oculta?
+  en: In the same dialogue, who receives the email as a blind copy?
+figura:
+  codigo:
+    es: 'S: 220 mx.correo.example
+
+      C: EHLO universidad.example
+
+      S: 250 mx.correo.example
+
+      C: MAIL FROM:<estudiante@universidad.example>
+
+      S: 250 OK
+
+      C: RCPT TO:<amiga@correo.example>
+
+      S: 250 OK
+
+      C: RCPT TO:<compi@correo.example>
+
+      S: 250 OK
+
+      C: RCPT TO:<profe@correo.example>
+
+      S: 250 OK
+
+      C: DATA
+
+      S: 354 …
+
+      C: From: estudiante@universidad.example
+
+      C: To: amiga@correo.example, compi@correo.example
+
+      C: Subject: Apuntes
+
+      C:
+
+      C: …
+
+      C: .
+
+      S: 250 OK
+
+      C: QUIT
+
+      S: 221 …
+
+      '
+    en: 'S: 220 mx.correo.example
+
+      C: EHLO universidad.example
+
+      S: 250 mx.correo.example
+
+      C: MAIL FROM:<estudiante@universidad.example>
+
+      S: 250 OK
+
+      C: RCPT TO:<amiga@correo.example>
+
+      S: 250 OK
+
+      C: RCPT TO:<compi@correo.example>
+
+      S: 250 OK
+
+      C: RCPT TO:<profe@correo.example>
+
+      S: 250 OK
+
+      C: DATA
+
+      S: 354 …
+
+      C: From: estudiante@universidad.example
+
+      C: To: amiga@correo.example, compi@correo.example
+
+      C: Subject: Apuntes
+
+      C:
+
+      C: …
+
+      C: .
+
+      S: 250 OK
+
+      C: QUIT
+
+      S: 221 …'
+opciones:
+- texto:
+    es: estudiante@universidad.example
+    en: estudiante@universidad.example
+  porque:
+    es: Es el remitente.
+    en: It is the sender.
+- texto:
+    es: compi@correo.example
+    en: compi@correo.example
+  porque:
+    es: 'Está en `To`: todos lo ven.'
+    en: 'It is in `To`: everyone sees it.'
+- texto:
+    es: amiga@correo.example
+    en: amiga@correo.example
+  porque:
+    es: Está en `To`.
+    en: It is in `To`.
+- texto:
+    es: profe@correo.example
+    en: profe@correo.example
+  correcta: true
+  porque:
+    es: Está en el sobre, pero no en ninguna cabecera.
+    en: It is in the envelope, but in no header.
+pistas:
+- es: Busca el destinatario que solo está en un `RCPT TO`.
+  en: Find the recipient that is only in an `RCPT TO`.
+explicacion:
+  es: 'La copia oculta es el destinatario del sobre que no sale en las cabeceras: [[sobre-y-cabeceras|sobre
+    y cabeceras]].'
+  en: 'The blind copy is the envelope recipient that does not appear in the headers: [[sobre-y-cabeceras|envelope
+    and headers]].'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- smtp
+- http
+enunciado:
+  es: SMTP es un protocolo de empuje, y HTTP, de tirar. ¿Qué quiere decir?
+  en: SMTP is a push protocol, and HTTP a pull one. What does that mean?
+opciones:
+- texto:
+    es: Que SMTP va sobre UDP y HTTP, en cambio, sobre TCP
+    en: That SMTP runs over UDP and HTTP, instead, over TCP
+  porque:
+    es: Los dos van sobre TCP.
+    en: Both run over TCP.
+- texto:
+    es: Que SMTP no tiene códigos de respuesta y HTTP, en cambio, sí
+    en: That SMTP has no reply codes and HTTP, instead, does
+  porque:
+    es: Los tiene, de tres cifras.
+    en: It has them, three digits.
+- texto:
+    es: Que SMTP es más rápido que HTTP en cualquier tipo de red
+    en: That SMTP is faster than HTTP on any kind of network
+  porque:
+    es: No es cuestión de velocidad.
+    en: It is not about speed.
+- texto:
+    es: Que en SMTP envía quien tiene el correo; en HTTP, pide quien lo quiere
+    en: That in SMTP whoever has the email sends, and in HTTP whoever wants it asks
+  correcta: true
+  porque:
+    es: Quién abre la conexión.
+    en: Who opens the connection.
+pistas:
+- es: ¿Quién abre la conexión en cada caso?
+  en: Who opens the connection in each case?
+explicacion:
+  es: En [[smtp|SMTP]] el que tiene el mensaje lo empuja; en [[http|HTTP]] el cliente tira del objeto
+    que quiere.
+  en: In [[smtp|SMTP]] whoever has the message pushes it; in [[http|HTTP]] the client pulls the object
+    it wants.

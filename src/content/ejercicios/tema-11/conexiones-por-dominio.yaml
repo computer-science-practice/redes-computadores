@@ -1,0 +1,25 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- smtp
+- servidor-de-correo
+enunciado:
+  es: La estudiante envía un correo a `a@correo.example`, `b@correo.example` y `c@otro.example`. ¿Cuántas
+    conexiones SMTP abre el servidor de la universidad para entregarlo?
+  en: The student sends an email to `a@correo.example`, `b@correo.example` and `c@otro.example`. How many
+    SMTP connections does the university server open to deliver it?
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Una por servidor de destino.
+  en: One per destination server.
+explicacion:
+  es: Una con `correo.example`, con dos `RCPT TO`, y otra con `otro.example`. El [[servidor-de-correo|servidor]]
+    agrupa por dominio en [[smtp|SMTP]].
+  en: One to `correo.example`, with two `RCPT TO`, and another to `otro.example`. The [[servidor-de-correo|server]]
+    groups by domain in [[smtp|SMTP]].

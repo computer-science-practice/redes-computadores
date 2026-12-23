@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- mime
+enunciado:
+  es: Los bytes de la palabra `Red` son 82, 101, 100. En base64 se parten en cuatro trozos de 6 bits.
+    ¿Qué valen esos cuatro números, en decimal? Escríbelos separados por espacios.
+  en: The bytes of the word `Red` are 82, 101, 100. In base64 they are split into four 6-bit chunks. What
+    are those four numbers, in decimal? Write them separated by spaces.
+respuestas:
+  es:
+  - 20 38 21 36
+  - 20, 38, 21, 36
+  - 20,38,21,36
+  en:
+  - 20 38 21 36
+  - 20, 38, 21, 36
+  - 20,38,21,36
+pistas:
+- es: Pasa los tres bytes a binario, ponlos seguidos y corta cada 6 bits.
+  en: Turn the three bytes into binary, put them together and cut every 6 bits.
+explicacion:
+  es: '01010010 01100101 01100100 → 010100 100110 010101 100100 = 20, 38, 21, 36. En el alfabeto de base64
+    son `UmVk`: así codifica [[mime|MIME]] un adjunto.'
+  en: '01010010 01100101 01100100 → 010100 100110 010101 100100 = 20, 38, 21, 36. In the base64 alphabet
+    they are `UmVk`: that is how [[mime|MIME]] encodes an attachment.'

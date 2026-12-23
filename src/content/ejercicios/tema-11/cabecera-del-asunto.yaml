@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- formato-del-mensaje
+enunciado:
+  es: ¿Qué cabecera de un correo lleva el asunto?
+  en: Which email header carries the subject?
+opciones:
+- texto:
+    es: To
+    en: To
+  porque:
+    es: Los destinatarios.
+    en: The recipients.
+- texto:
+    es: Date
+    en: Date
+  porque:
+    es: La fecha.
+    en: The date.
+- texto:
+    es: Subject
+    en: Subject
+  correcta: true
+  porque:
+    es: El asunto.
+    en: The subject.
+- texto:
+    es: Received
+    en: Received
+  porque:
+    es: La añade cada servidor por el que pasa.
+    en: Each server it passes through adds it.
+pistas:
+- es: 'Está en inglés: "asunto".'
+  en: It is the English word.
+explicacion:
+  es: '`Subject` es una de las cabeceras del [[formato-del-mensaje|mensaje]].'
+  en: '`Subject` is one of the [[formato-del-mensaje|message]] headers.'

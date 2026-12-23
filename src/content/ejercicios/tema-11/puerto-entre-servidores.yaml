@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- smtp
+enunciado:
+  es: ¿En qué puerto se conectan dos servidores de correo para pasarse un mensaje con SMTP?
+  en: Which port do two mail servers connect on to pass a message with SMTP?
+respuestas:
+  es:
+  - '25'
+  en:
+  - '25'
+pistas:
+- es: El 587 es del agente a su servidor.
+  en: 587 is from the agent to its server.
+explicacion:
+  es: Entre servidores, [[smtp|SMTP]] usa el puerto 25.
+  en: Between servers, [[smtp|SMTP]] uses port 25.

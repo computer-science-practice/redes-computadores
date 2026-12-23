@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sobre-y-cabeceras
+- smtp
+enunciado:
+  es: 'Llega a la amiga un correo con `From: rector@universidad.example` enviado desde un servidor que
+    no es de la universidad. ¿Qué lo descubre?'
+  en: 'An email with `From: rector@universidad.example`, sent from a server that is not the university''s,
+    reaches the friend. What exposes it?'
+opciones:
+- texto:
+    es: SMTP, que comprueba la cabecera From al recibirlo del otro servidor
+    en: SMTP, which checks the From header when receiving it from the other server
+  porque:
+    es: SMTP no comprueba las cabeceras.
+    en: SMTP does not check headers.
+- texto:
+    es: Base64, que solo deja codificar mensajes de remitentes reales
+    en: Base64, which only lets messages from real senders be encoded
+  porque:
+    es: Base64 es una codificación.
+    en: Base64 is an encoding.
+- texto:
+    es: 'SPF: la universidad publica en DNS qué servidores pueden enviar por ella'
+    en: 'SPF: the university publishes in DNS which servers may send for it'
+  correcta: true
+  porque:
+    es: Ese servidor no está en la lista.
+    en: That server is not on the list.
+- texto:
+    es: IMAP, que lo marca como falso al descargarlo en el móvil de la amiga
+    en: IMAP, which flags it as fake when downloading it to the friend's phone
+  porque:
+    es: IMAP solo lee el buzón.
+    en: IMAP only reads the mailbox.
+pistas:
+- es: SMTP deja poner cualquier From.
+  en: SMTP allows any From.
+explicacion:
+  es: Las cabeceras no las comprueba [[smtp|SMTP]] ([[sobre-y-cabeceras|sobre y cabeceras]]); SPF y DKIM,
+    con registros en DNS, dicen qué servidores y qué firmas son del dominio.
+  en: '[[smtp|SMTP]] does not check headers ([[sobre-y-cabeceras|envelope and headers]]); SPF and DKIM,
+    with DNS records, say which servers and signatures belong to the domain.'

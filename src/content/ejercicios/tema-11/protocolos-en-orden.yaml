@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- smtp
+- imap
+- correo-web
+enunciado:
+  es: La estudiante escribe desde la web de correo de la universidad a la amiga, que lee con la aplicación
+    del móvil. ¿Qué protocolos usa el correo, en orden?
+  en: The student writes from the university's webmail site to the friend, who reads with her phone app.
+    Which protocols does the email use, in order?
+opciones:
+- texto:
+    es: HTTPS, HTTPS, IMAP
+    en: HTTPS, HTTPS, IMAP
+  porque:
+    es: Entre servidores de correo se usa SMTP.
+    en: Between mail servers, SMTP is used.
+- texto:
+    es: HTTPS, SMTP, IMAP
+    en: HTTPS, SMTP, IMAP
+  correcta: true
+  porque:
+    es: Navegador → servidor web; servidor → servidor; buzón → móvil.
+    en: Browser → web server; server → server; mailbox → phone.
+- texto:
+    es: SMTP, SMTP, IMAP
+    en: SMTP, SMTP, IMAP
+  porque:
+    es: El navegador no habla SMTP.
+    en: The browser does not speak SMTP.
+- texto:
+    es: HTTPS, IMAP, SMTP
+    en: HTTPS, IMAP, SMTP
+  porque:
+    es: Entre servidores va SMTP, y se lee con IMAP.
+    en: Between servers it is SMTP, and it is read with IMAP.
+pistas:
+- es: El primer tramo lo hace un navegador.
+  en: The first stretch is done by a browser.
+explicacion:
+  es: '[[correo-web|Correo web]]: HTTPS hasta el servidor; entre servidores, [[smtp|SMTP]]; y la amiga
+    lee con [[imap|IMAP]].'
+  en: '[[correo-web|Webmail]]: HTTPS to the server; between servers, [[smtp|SMTP]]; and the friend reads
+    with [[imap|IMAP]].'

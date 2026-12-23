@@ -1,0 +1,48 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- formato-del-mensaje
+enunciado:
+  es: Estas son las cabeceras de un correo que le ha llegado a la amiga. ¿Por cuántos servidores ha pasado?
+  en: These are the headers of an email the friend has received. How many servers has it passed through?
+figura:
+  codigo:
+    es: 'Received: from mx.correo.example by buzon.correo.example; Wed, 23 Dec 2026 10:15:09
+
+      Received: from smtp.universidad.example by mx.correo.example; Wed, 23 Dec 2026 10:15:07
+
+      Received: from portatil by smtp.universidad.example; Wed, 23 Dec 2026 10:15:04
+
+      From: estudiante@universidad.example
+
+      To: amiga@correo.example
+
+      Subject: Fotos
+
+      '
+    en: 'Received: from mx.correo.example by buzon.correo.example; Wed, 23 Dec 2026 10:15:09
+
+      Received: from smtp.universidad.example by mx.correo.example; Wed, 23 Dec 2026 10:15:07
+
+      Received: from portatil by smtp.universidad.example; Wed, 23 Dec 2026 10:15:04
+
+      From: estudiante@universidad.example
+
+      To: amiga@correo.example
+
+      Subject: Fotos'
+respuestas:
+  es:
+  - '3'
+  - 3 servidores
+  en:
+  - '3'
+  - 3 servers
+pistas:
+- es: Cada servidor añade una cabecera `Received`.
+  en: Each server adds a `Received` header.
+explicacion:
+  es: 'Hay tres `Received`: smtp.universidad.example, mx.correo.example y buzon.correo.example. Las cabeceras
+    del [[formato-del-mensaje|mensaje]] se leen de abajo arriba.'
+  en: 'There are three `Received`: smtp.universidad.example, mx.correo.example and buzon.correo.example.
+    The [[formato-del-mensaje|message]] headers are read from bottom to top.'

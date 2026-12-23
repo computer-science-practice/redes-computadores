@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mime
+enunciado:
+  es: Un correo lleva un texto y dos fotos adjuntas. Con MIME, ¿de qué tipo es el mensaje y cuántas partes
+    tiene?
+  en: An email carries a text and two attached photos. With MIME, what type is the message and how many
+    parts does it have?
+opciones:
+- texto:
+    es: image/jpeg, con 2 partes
+    en: image/jpeg, with 2 parts
+  porque:
+    es: Ese es el tipo de cada foto, no del mensaje.
+    en: That is each photo's type, not the message's.
+- texto:
+    es: multipart/mixed, con 3 partes
+    en: multipart/mixed, with 3 parts
+  correcta: true
+  porque:
+    es: El texto y una por foto.
+    en: The text and one per photo.
+- texto:
+    es: text/plain, con 1 parte
+    en: text/plain, with 1 part
+  porque:
+    es: Así no cabrían las fotos.
+    en: The photos would not fit like that.
+- texto:
+    es: multipart/mixed, con 2 partes
+    en: multipart/mixed, with 2 parts
+  porque:
+    es: El texto también es una parte.
+    en: The text is a part too.
+pistas:
+- es: Cada parte lleva su propio Content-Type.
+  en: Each part carries its own Content-Type.
+explicacion:
+  es: 'Con [[mime|MIME]], un mensaje con adjuntos es `multipart/mixed`: una parte de texto y una por adjunto,
+    cada una con su tipo.'
+  en: 'With [[mime|MIME]], a message with attachments is `multipart/mixed`: a text part and one per attachment,
+    each with its own type.'

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- smtp
+- servidor-de-correo
+enunciado:
+  es: El servidor de la universidad intenta entregar un correo y el de destino contesta `451`. ¿Qué hace?
+  en: The university server tries to deliver an email and the destination one answers `451`. What does
+    it do?
+opciones:
+- texto:
+    es: Lo da por entregado
+    en: It counts it as delivered
+  porque:
+    es: Solo un 250 lo acepta.
+    en: Only a 250 accepts it.
+- texto:
+    es: Lo envía a otro destinatario
+    en: It sends it to another recipient
+  porque:
+    es: El destinatario no cambia.
+    en: The recipient does not change.
+- texto:
+    es: Lo descarta y avisa enseguida al remitente
+    en: It drops it and tells the sender at once
+  porque:
+    es: Eso sería con un 5xx.
+    en: That would be with a 5xx.
+- texto:
+    es: Lo deja en la cola y lo vuelve a intentar más tarde
+    en: It leaves it in the queue and tries again later
+  correcta: true
+  porque:
+    es: 4xx es un fallo pasajero.
+    en: 4xx is a temporary failure.
+pistas:
+- es: La primera cifra dice si vale la pena reintentar.
+  en: The first digit says whether it is worth retrying.
+explicacion:
+  es: 'En [[smtp|SMTP]], 4xx es pasajero: el [[servidor-de-correo|servidor]] lo guarda en su cola y reintenta,
+    durante días si hace falta.'
+  en: 'In [[smtp|SMTP]], 4xx is temporary: the [[servidor-de-correo|server]] keeps it in its queue and
+    retries, for days if need be.'

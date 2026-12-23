@@ -1,0 +1,77 @@
+tipo: test
+dificultad: media
+conceptos:
+- smtp
+enunciado:
+  es: En la figura falta el protocolo con el que se pasan el correo los dos servidores. ¿Cuál es?
+  en: The protocol the two servers use to pass the email is missing in the figure. Which is it?
+figura:
+  diagrama:
+    tipo: mensajes
+    descripcion: 'El camino de un correo, con cuatro líneas: el agente de la estudiante, el servidor de
+      la universidad, el de correo.example y el agente de la amiga. Del agente al servidor de la universidad,
+      SMTP; entre los dos servidores, un protocolo marcado con una interrogación; del agente de la amiga
+      a su servidor y de vuelta, IMAP.|An email''s path, with four lines: the student''s agent, the university
+      server, the correo.example server and the friend''s agent. From the agent to the university server,
+      SMTP; between the two servers, a protocol marked with a question mark; from the friend''s agent
+      to her server and back, IMAP.'
+    separacion: 150
+    escala: 36
+    equipos:
+      a: Estudiante|Student
+      su: Universidad|University
+      sc: correo.example
+      b: Amiga|Friend
+    mensajes:
+    - de: a
+      a: su
+      sale: 0
+      llega: 0.8
+      texto: SMTP
+    - de: su
+      a: sc
+      sale: 1.1
+      llega: 1.9
+      texto: '?'
+    - de: b
+      a: sc
+      sale: 3.2
+      llega: 4
+      texto: IMAP
+    - de: sc
+      a: b
+      sale: 4.2
+      llega: 5
+      texto: IMAP
+opciones:
+- texto:
+    es: POP3
+    en: POP3
+  porque:
+    es: Servía para descargar el buzón.
+    en: It was for downloading the mailbox.
+- texto:
+    es: HTTP
+    en: HTTP
+  porque:
+    es: Es el de la web.
+    en: It is the web's.
+- texto:
+    es: IMAP
+    en: IMAP
+  porque:
+    es: Sirve para leer el buzón.
+    en: It is for reading the mailbox.
+- texto:
+    es: SMTP
+    en: SMTP
+  correcta: true
+  porque:
+    es: En el puerto 25.
+    en: On port 25.
+pistas:
+- es: Un servidor empuja el correo hacia el otro.
+  en: One server pushes the email to the other.
+explicacion:
+  es: Entre servidores, el correo va siempre por [[smtp|SMTP]].
+  en: Between servers, email always goes over [[smtp|SMTP]].

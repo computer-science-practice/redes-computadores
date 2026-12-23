@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- mime
+enunciado:
+  es: Un adjunto ocupa 4,5 MB. ¿Cuántos MB ocupa al enviarlo en base64?
+  en: An attachment takes 4.5 MB. How many MB does it take when sent in base64?
+respuestas:
+  es:
+  - '6'
+  - 6 MB
+  en:
+  - '6'
+  - 6 MB
+pistas:
+- es: Cada 3 bytes pasan a ser 4.
+  en: Every 3 bytes become 4.
+explicacion:
+  es: 4,5 × 4 / 3 = 6 MB, por la codificación base64 de [[mime|MIME]].
+  en: 4.5 × 4 / 3 = 6 MB, because of [[mime|MIME]]'s base64 encoding.

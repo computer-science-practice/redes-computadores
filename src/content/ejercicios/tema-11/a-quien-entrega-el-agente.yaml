@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- agente-de-usuario
+- servidor-de-correo
+enunciado:
+  es: La estudiante pulsa "Enviar" en su programa de correo. ¿A quién le entrega el programa el mensaje?
+  en: The student presses "Send" in her mail program. Whom does the program hand the message to?
+opciones:
+- texto:
+    es: Al portátil de la amiga
+    en: The friend's laptop
+  porque:
+    es: Podría estar apagado.
+    en: It might be off.
+- texto:
+    es: A un router, que lo reparte
+    en: A router, which delivers it
+  porque:
+    es: Los routers no entienden de correo.
+    en: Routers know nothing of email.
+- texto:
+    es: A su propio servidor de correo
+    en: Her own mail server
+  correcta: true
+  porque:
+    es: Él se encarga de hacerlo llegar.
+    en: It takes care of delivering it.
+- texto:
+    es: Al servidor de correo de la amiga, directamente
+    en: The friend's mail server, directly
+  porque:
+    es: Eso lo hace su servidor, no el agente.
+    en: Her server does that, not the agent.
+pistas:
+- es: El agente siempre habla con su servidor.
+  en: The agent always talks to its server.
+explicacion:
+  es: El [[agente-de-usuario|agente de usuario]] entrega el correo a su [[servidor-de-correo|servidor]],
+    que lo envía al del destinatario.
+  en: The [[agente-de-usuario|user agent]] hands the email to its [[servidor-de-correo|server]], which
+    sends it to the recipient's.

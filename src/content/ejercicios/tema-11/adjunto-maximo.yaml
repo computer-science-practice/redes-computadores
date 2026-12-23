@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- mime
+enunciado:
+  es: El servidor de la amiga no acepta correos de más de 10 MB. Sin contar el texto, ¿cuántos MB puede
+    ocupar como mucho un adjunto antes de codificarlo?
+  en: The friend's server does not accept emails over 10 MB. Not counting the text, how many MB can an
+    attachment take at most before encoding?
+respuestas:
+  es:
+  - 7,5
+  - '7.5'
+  - 7,5 MB
+  - 7.5 MB
+  en:
+  - 7,5
+  - '7.5'
+  - 7,5 MB
+  - 7.5 MB
+pistas:
+- es: Lo que viaja es el adjunto en base64.
+  en: What travels is the attachment in base64.
+explicacion:
+  es: En base64 ocupa 4/3, así que el original puede medir 10 × 3 / 4 = 7,5 MB. El límite cuenta lo que
+    viaja con [[mime|MIME]], no el archivo.
+  en: In base64 it takes 4/3, so the original can be 10 × 3 / 4 = 7.5 MB. The limit counts what travels
+    with [[mime|MIME]], not the file.

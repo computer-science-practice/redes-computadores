@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- smtp
+enunciado:
+  es: ¿Por qué el agente entrega el correo a su servidor en el puerto 587, con usuario y contraseña?
+  en: Why does the agent hand email to its server on port 587, with a username and password?
+opciones:
+- texto:
+    es: Porque por ese puerto los adjuntos se codifican en base64
+    en: Because on that port attachments are encoded in base64
+  porque:
+    es: Eso es cosa de MIME.
+    en: That is MIME's job.
+- texto:
+    es: Para que solo los usuarios del servidor puedan enviar por él
+    en: So that only the server's users can send through it
+  correcta: true
+  porque:
+    es: Si no, cualquiera lo usaría para enviar spam.
+    en: Otherwise anyone would use it to send spam.
+- texto:
+    es: Porque por el 587 el correo llega más rápido que por el 25
+    en: Because email arrives faster through 587 than through 25
+  porque:
+    es: El puerto no cambia la velocidad.
+    en: The port does not change the speed.
+- texto:
+    es: Porque el puerto 25 está reservado para leer el buzón
+    en: Because port 25 is reserved for reading the mailbox
+  porque:
+    es: El buzón se lee con IMAP.
+    en: The mailbox is read with IMAP.
+pistas:
+- es: ¿Quién podría usar el servidor si no pidiera contraseña?
+  en: Who could use the server if it asked for no password?
+explicacion:
+  es: '[[smtp|SMTP]] del agente a su servidor usa el 587 con TLS y autenticación; entre servidores, el
+    25.'
+  en: '[[smtp|SMTP]] from the agent to its server uses 587 with TLS and authentication; between servers,
+    25.'

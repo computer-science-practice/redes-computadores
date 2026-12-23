@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- smtp
+enunciado:
+  es: ¿Con qué orden SMTP dice el cliente a quién va el correo?
+  en: Which SMTP command does the client use to say whom the email is for?
+opciones:
+- texto:
+    es: DATA
+    en: DATA
+  porque:
+    es: Anuncia el mensaje.
+    en: It announces the message.
+- texto:
+    es: EHLO
+    en: EHLO
+  porque:
+    es: Presenta al cliente.
+    en: It introduces the client.
+- texto:
+    es: MAIL FROM
+    en: MAIL FROM
+  porque:
+    es: Dice quién lo envía.
+    en: It says who sends it.
+- texto:
+    es: RCPT TO
+    en: RCPT TO
+  correcta: true
+  porque:
+    es: Una por destinatario.
+    en: One per recipient.
+pistas:
+- es: Es el destinatario del sobre.
+  en: It is the envelope recipient.
+explicacion:
+  es: '`RCPT TO` da el destinatario en [[smtp|SMTP]]; puede repetirse.'
+  en: '`RCPT TO` gives the recipient in [[smtp|SMTP]]; it can be repeated.'

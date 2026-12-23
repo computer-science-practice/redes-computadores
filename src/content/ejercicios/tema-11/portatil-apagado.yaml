@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- servidor-de-correo
+enunciado:
+  es: La estudiante envía un correo a la amiga, que tiene el portátil y el móvil apagados. ¿Qué pasa?
+  en: The student sends an email to the friend, who has her laptop and phone off. What happens?
+opciones:
+- texto:
+    es: Vuelve a la estudiante con un error
+    en: It comes back to the student with an error
+  porque:
+    es: El servidor lo acepta sin problema.
+    en: The server accepts it without trouble.
+- texto:
+    es: Espera en el portátil de la estudiante hasta que la amiga encienda
+    en: It waits on the student's laptop until the friend switches on
+  porque:
+    es: Ya está en el servidor de la amiga.
+    en: It is already on the friend's server.
+- texto:
+    es: Se pierde
+    en: It is lost
+  porque:
+    es: El servidor de la amiga está siempre encendido.
+    en: The friend's server is always on.
+- texto:
+    es: Se queda en el buzón de la amiga, en su servidor
+    en: It stays in the friend's mailbox, on her server
+  correcta: true
+  porque:
+    es: Lo leerá al encender.
+    en: She will read it when she switches on.
+pistas:
+- es: ¿Quién guarda los buzones?
+  en: Who keeps the mailboxes?
+explicacion:
+  es: El [[servidor-de-correo|servidor de correo]] de la amiga está siempre encendido y guarda el mensaje
+    en su buzón.
+  en: The friend's [[servidor-de-correo|mail server]] is always on and keeps the message in her mailbox.

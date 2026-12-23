@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- correo-web
+enunciado:
+  es: La estudiante escribe un correo en la web de correo de la universidad, desde el navegador. ¿Con
+    qué protocolo llega el correo del navegador al servidor de correo web?
+  en: The student writes an email on the university's webmail site, from the browser. Which protocol takes
+    the email from the browser to the webmail server?
+opciones:
+- texto:
+    es: POP3
+    en: POP3
+  porque:
+    es: Es para descargar un buzón.
+    en: It is for downloading a mailbox.
+- texto:
+    es: HTTPS
+    en: HTTPS
+  correcta: true
+  porque:
+    es: El navegador habla HTTP sobre TLS.
+    en: The browser speaks HTTP over TLS.
+- texto:
+    es: SMTP
+    en: SMTP
+  porque:
+    es: Lo usará después el servidor, hacia los demás.
+    en: The server will use it afterwards, towards the others.
+- texto:
+    es: IMAP
+    en: IMAP
+  porque:
+    es: El navegador no habla IMAP.
+    en: The browser does not speak IMAP.
+pistas:
+- es: El agente de usuario es el navegador.
+  en: The user agent is the browser.
+explicacion:
+  es: Con el [[correo-web|correo web]], del navegador al servidor va HTTPS; del servidor a los demás,
+    SMTP.
+  en: With [[correo-web|webmail]], from the browser to the server it is HTTPS; from the server to the
+    others, SMTP.

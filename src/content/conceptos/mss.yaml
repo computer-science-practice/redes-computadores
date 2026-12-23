@@ -1,0 +1,24 @@
+nombre:
+  es: MSS
+  en: MSS
+tipo: definicion
+definicion:
+  es: 'Maximum Segment Size: el máximo de bytes de datos de un segmento, anunciado en el SYN. Sale del MTU, lo más grande que cabe en la carga útil de una trama: con Ethernet, 1500 − 20 − 20 = 1460.'
+  en: 'Maximum Segment Size: the maximum bytes of data in a segment, announced in the SYN. It comes from the MTU, the largest that fits in a frame''s payload: with Ethernet, 1500 − 20 − 20 = 1460.'
+ejemplo:
+  es: 1 000 000 de bytes con MSS 1460 son 685 segmentos.
+  en: 1,000,000 bytes with MSS 1460 is 685 segments.
+alias:
+  es:
+  - MTU
+  - tamaño máximo de segmento
+  en:
+  - MTU
+  - maximum segment size
+relacionados:
+- cabecera-tcp
+- establecimiento-en-tres-pasos
+- trama
+errores:
+- es: 'Contar las cabeceras dentro del MSS: es solo de datos.'
+  en: 'Counting the headers inside the MSS: it is data only.'

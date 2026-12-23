@@ -1,0 +1,24 @@
+nombre:
+  es: Servicio de transporte
+  en: Transport service
+tipo: definicion
+definicion:
+  es: 'Lo que da la capa de transporte: comunicación entre programas en marcha de dos equipos, como si hubiera un cable entre ellos. Solo funciona en los equipos finales. Puede añadir fiabilidad y orden, pero no garantizar retardo ni velocidad.'
+  en: 'What the transport layer provides: communication between running programs on two devices, as if there were a cable between them. It only runs on end devices. It can add reliability and order, but cannot guarantee delay or speed.'
+ejemplo:
+  es: El navegador del portátil habla con el programa servidor web sin ver los routers del camino.
+  en: The laptop's browser talks to the web server program without seeing the routers on the way.
+alias:
+  es:
+  - comunicación lógica
+  - entre procesos
+  en:
+  - logical communication
+  - process to process
+relacionados:
+- capa-de-transporte
+- multiplexacion
+- modelo-de-servicio
+errores:
+- es: 'Pensar que el transporte puede garantizar un retardo máximo: depende de la red, que no lo garantiza.'
+  en: 'Thinking transport can guarantee a maximum delay: it depends on the network, which does not guarantee it.'

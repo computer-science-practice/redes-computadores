@@ -1,0 +1,29 @@
+nombre:
+  es: TCP
+  en: TCP
+tipo: definicion
+definicion:
+  es: 'Transmission Control Protocol: un flujo de bytes fiable y en orden entre dos extremos, en los dos sentidos, orientado a conexión, con control de flujo (no desbordar al receptor) y de congestión (no llenar la red).'
+  en: 'Transmission Control Protocol: a reliable, in-order byte stream between two ends, in both directions, connection-oriented, with flow control (not overwhelming the receiver) and congestion control (not filling the network).'
+ejemplo:
+  es: 'La web y el correo van sobre TCP: una página no puede llegar con huecos.'
+  en: 'The web and email run over TCP: a page cannot arrive with gaps.'
+alias:
+  es:
+  - control de flujo
+  - control de congestión
+  - ventana
+  en:
+  - flow control
+  - congestion control
+  - window
+relacionados:
+- cabecera-tcp
+- numero-de-secuencia
+- establecimiento-en-tres-pasos
+- udp
+errores:
+- es: 'Pensar que TCP envía mensajes: envía bytes, y los corta en segmentos como le conviene.'
+  en: 'Thinking TCP sends messages: it sends bytes, and cuts them into segments as it sees fit.'
+- es: 'Confundir control de flujo y de congestión: uno protege al receptor; el otro, a la red.'
+  en: 'Mixing up flow and congestion control: one protects the receiver; the other, the network.'

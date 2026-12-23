@@ -1,0 +1,24 @@
+nombre:
+  es: Multiplexación y demultiplexación
+  en: Multiplexing and demultiplexing
+tipo: definicion
+definicion:
+  es: 'Multiplexar: en el emisor, juntar los datos de varios programas poniéndole a cada trozo su cabecera con los puertos. Demultiplexar: en el receptor, entregar cada segmento al programa por su puerto de destino.'
+  en: 'Multiplexing: at the sender, gathering the data of several programs and giving each piece its header with the ports. Demultiplexing: at the receiver, delivering each segment to the program by its destination port.'
+ejemplo:
+  es: 'Llegan al portátil segmentos para los puertos 50 100 y 50 101: van a dos pestañas distintas.'
+  en: 'Segments for ports 50,100 and 50,101 arrive at the laptop: they go to two different tabs.'
+alias:
+  es:
+  - multiplexar
+  - demultiplexar
+  en:
+  - multiplex
+  - demultiplex
+relacionados:
+- puerto
+- identificador-de-conexion
+- servicio-de-transporte
+errores:
+- es: Confundirla con la multiplexación de un enlace (tema 2), que reparte el enlace entre conversaciones.
+  en: Mixing it up with link multiplexing (topic 2), which shares the link among conversations.

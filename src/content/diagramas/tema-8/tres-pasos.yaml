@@ -1,0 +1,11 @@
+tipo: mensajes
+descripcion: "El establecimiento en tres pasos. El cliente envía SYN con número de secuencia x; el servidor contesta SYN-ACK con número de secuencia y y acuse x + 1; el cliente envía ACK con acuse y + 1, y ya puede llevar datos. Desde que sale el SYN hasta que llega el SYN-ACK pasa un RTT.|The three-way handshake. The client sends SYN with sequence number x; the server answers SYN-ACK with sequence number y and acknowledgement x + 1; the client sends ACK with acknowledgement y + 1, which can already carry data. One RTT passes from when the SYN leaves until the SYN-ACK arrives."
+separacion: 320
+escala: 45
+equipos: { cliente: Cliente|Client, servidor: Servidor|Server }
+mensajes:
+  - { de: cliente, a: servidor, sale: 0, llega: 1, texto: "SYN, sec = x|SYN, seq = x" }
+  - { de: servidor, a: cliente, sale: 1.4, llega: 2.4, texto: "SYN-ACK, sec = y, acuse = x + 1|SYN-ACK, seq = y, ack = x + 1" }
+  - { de: cliente, a: servidor, sale: 2.8, llega: 3.8, texto: "ACK, acuse = y + 1 (y datos)|ACK, ack = y + 1 (and data)" }
+intervalos:
+  - { equipo: cliente, desde: 0, hasta: 2.4, texto: RTT }

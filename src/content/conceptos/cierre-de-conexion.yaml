@@ -1,0 +1,23 @@
+nombre:
+  es: Cierre de una conexión
+  en: Closing a connection
+tipo: definicion
+definicion:
+  es: 'Cada extremo envía FIN cuando ha terminado de enviar, y el otro lo confirma con ACK: suelen ser cuatro segmentos. RST corta de golpe, y es la respuesta a un intento de conectar con un puerto sin nadie escuchando.'
+  en: 'Each end sends FIN when it has finished sending, and the other confirms it with ACK: usually four segments. RST cuts it off at once, and is the reply to an attempt to connect to a port where nobody is listening.'
+ejemplo:
+  es: El cliente envía FIN, recibe ACK, sigue recibiendo, y luego le llega el FIN del servidor, que confirma.
+  en: The client sends FIN, gets an ACK, keeps receiving, and then gets the server's FIN, which it confirms.
+alias:
+  es:
+  - FIN
+  - RST
+  en:
+  - FIN
+  - RST
+relacionados:
+- establecimiento-en-tres-pasos
+- cabecera-tcp
+errores:
+- es: 'Pensar que tras enviar FIN ya no se recibe nada: cada sentido se cierra por su cuenta.'
+  en: 'Thinking nothing is received after sending FIN: each direction closes on its own.'

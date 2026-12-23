@@ -1,0 +1,30 @@
+nombre:
+  es: Cabecera de TCP
+  en: TCP header
+tipo: definicion
+definicion:
+  es: '20 bytes sin opciones (hasta 60): puertos, número de secuencia, número de acuse, longitud de la cabecera, indicadores (SYN, ACK, FIN, RST…), ventana, suma de comprobación, puntero de urgentes y opciones.'
+  en: '20 bytes without options (up to 60): ports, sequence number, acknowledgement number, header length, flags (SYN, ACK, FIN, RST…), window, checksum, urgent pointer and options.'
+ejemplo:
+  es: Longitud de cabecera 5 = 5 × 4 = 20 bytes.
+  en: Header length 5 = 5 × 4 = 20 bytes.
+alias:
+  es:
+  - indicadores
+  - SYN
+  - ACK
+  - FIN
+  - RST
+  en:
+  - flags
+  - SYN
+  - ACK
+  - FIN
+  - RST
+relacionados:
+- tcp
+- numero-de-secuencia
+- mss
+errores:
+- es: 'Leer la longitud de cabecera en bytes: va en palabras de 32 bits, de 4 bytes.'
+  en: 'Reading the header length in bytes: it is in 32-bit words, of 4 bytes.'

@@ -1,0 +1,255 @@
+---
+title: 'Tema 8. La capa de transporte'
+description: Qué añade la capa de transporte a la de red. Servicio entre programas, puertos y multiplexación, puertos conocidos, cómo se identifica una conexión, UDP con su cabecera y su suma de comprobación, TCP con su cabecera, números de secuencia y acuses, retransmisión, el establecimiento en tres pasos, el MSS y el cierre de una conexión.
+sidebar:
+  label: '8. La capa de transporte'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+El portátil de la estudiante tiene abiertas tres pestañas del navegador, una videollamada y el correo.
+Todo lo que le llega trae la misma dirección IP de destino, la suya. Aun así, cada trozo acaba en el
+programa que toca, y la página que descarga llega entera y en orden aunque IP no prometa nada de eso. Las
+dos cosas son trabajo de la [[capa-de-transporte|capa de transporte]], que este tema abre por dentro.
+
+## Qué hace la capa de transporte
+
+<Explica concepto="servicio-de-transporte">
+
+La capa de red lleva datagramas de un equipo a otro. La capa de transporte da un **servicio entre
+programas**: un programa en marcha de un equipo envía datos a otro programa en marcha de otro equipo como
+si hubiera un cable entre los dos, sin ver los routers. Solo funciona en los equipos finales: los routers
+no miran la cabecera de transporte (salvo los que hacen NAT, tema 7).
+
+Encima del [[modelo-de-servicio|mejor esfuerzo]] de IP, el transporte puede añadir entrega fiable, en
+orden y sin desbordar al receptor ni a la red. Lo que no puede añadir es lo que IP no tiene: no puede
+garantizar un retardo máximo ni una velocidad mínima.
+
+</Explica>
+
+## Puertos y multiplexación
+
+<Explica concepto="multiplexacion">
+
+En el emisor, el transporte recoge los datos de varios programas y le pone a cada trozo su cabecera, con
+el [[puerto|puerto]] de origen y el de destino: es la **multiplexación**. En el receptor, mira el puerto de
+destino de cada segmento y se lo entrega al programa que escucha en él: es la **demultiplexación**. Así
+comparten una misma dirección IP el navegador, la videollamada y el correo.
+
+</Explica>
+
+<Explica concepto="puertos-conocidos">
+
+Los puertos se reparten en tres tramos:
+
+| Tramo | Nombre | Para qué |
+|---|---|---|
+| 0 a 1023 | **Puertos conocidos** | Los servicios de siempre, fijos para que los clientes sepan adónde ir |
+| 1024 a 49 151 | Registrados | Programas concretos que los han pedido |
+| 49 152 a 65 535 | Dinámicos | Los que elige el sistema para el lado cliente de una conexión |
+
+Algunos puertos conocidos: 22 (SSH, para entrar en otro equipo), 25 (SMTP, correo, tema 11), 53 (DNS,
+tema 12), 80 (HTTP, tema 10) y 443 (HTTPS, la web cifrada). El servidor escucha en el puerto conocido; el
+cliente usa uno cualquiera que tenga libre, normalmente alto, que solo dura lo que la conexión.
+
+</Explica>
+
+<Explica concepto="identificador-de-conexion">
+
+UDP y TCP no demultiplexan igual:
+
+- **UDP** solo mira la dirección IP y el puerto de destino. Si dos clientes envían al puerto 53 de un
+  servidor, los dos segmentos llegan al mismo programa, que sabe quién envió cada uno por el origen.
+- **TCP** identifica cada conexión con **cuatro valores**: dirección IP de origen, puerto de origen,
+  dirección IP de destino y puerto de destino. Un servidor web tiene miles de conexiones a la vez en su
+  puerto 443, y cada segmento va a la suya porque los cuatro valores no se repiten.
+
+</Explica>
+
+**Ejemplo.** Las dos pestañas del navegador abren dos conexiones con el mismo servidor web,
+`198.51.100.10`, puerto 443. El sistema del portátil, `192.168.1.10`, les da puertos distintos:
+
+| Conexión | IP de origen | Puerto de origen | IP de destino | Puerto de destino |
+|---|---|---|---|---|
+| Pestaña 1 | `192.168.1.10` | 50 100 | `198.51.100.10` | 443 |
+| Pestaña 2 | `192.168.1.10` | 50 101 | `198.51.100.10` | 443 |
+
+Las dos conexiones solo se distinguen por el puerto de origen, y basta.
+
+## UDP
+
+<Explica concepto="udp">
+
+**UDP** (*User Datagram Protocol*) es el transporte más sencillo: pone su cabecera y envía. No abre
+conexión, no comprueba que el segmento llegue, no ordena y no frena si la red se llena. Lo que añade a IP
+es poco: los puertos y una suma de comprobación.
+
+Se elige por eso mismo:
+
+- **No hay que esperar a abrir conexión**: el primer segmento ya lleva datos.
+- **El servidor no guarda nada** de cada cliente, y puede atender a muchos más.
+- **La cabecera es pequeña**: 8 bytes, frente a los 20 de TCP.
+- **El programa envía al ritmo que quiere**, sin que el transporte lo frene.
+
+Lo usan DNS (tema 12), DHCP (tema 6), las videollamadas y los juegos, que prefieren perder un trozo a
+esperar a que se repita. Si un programa sobre UDP necesita fiabilidad, la pone él.
+
+</Explica>
+
+<Explica concepto="cabecera-udp">
+
+La **cabecera de UDP** son cuatro campos de 16 bits, 8 bytes en total:
+
+- **Puerto de origen** y **puerto de destino**.
+- **Longitud**: los bytes del segmento entero, cabecera incluida.
+- **Suma de comprobación**, para detectar errores.
+
+</Explica>
+
+<Diagrama nombre="tema-8/udp" />
+
+<Explica concepto="suma-de-comprobacion">
+
+La **suma de comprobación** (*checksum*) sirve para que el receptor note si algún bit ha cambiado por el
+camino. El emisor parte el segmento en palabras de 16 bits y las suma; si la suma pasa de 16 bits, el bit
+que sobra se vuelve a sumar por la derecha. Luego invierte todos los bits del resultado (los unos pasan a
+ceros y al revés), y eso es la suma de comprobación.
+
+El receptor suma todas las palabras **con** la suma de comprobación. Si no ha cambiado nada, el resultado
+es todo unos, `ffff`; si sale otra cosa, hay un error, y el segmento se descarta.
+
+</Explica>
+
+**Ejemplo.** Un segmento muy corto con tres palabras, en hexadecimal: `6660`, `5555` y `8f0c`.
+
+1. `6660` + `5555` = `bbb5`.
+2. `bbb5` + `8f0c` = `14ac1`, que pasa de 16 bits: se quita el 1 de la izquierda y se suma por la
+   derecha, `4ac1` + 1 = `4ac2`.
+3. Se invierten los bits: `4ac2` es 0100 1010 1100 0010, que invertido es 1011 0101 0011 1101, `b53d`.
+
+El receptor suma `6660` + `5555` + `8f0c` + `b53d` con la misma regla y le sale `ffff`: no hay error.
+
+La suma no lo detecta todo: si cambian dos bits que se compensan, el resultado sigue siendo `ffff`.
+
+## TCP
+
+<Explica concepto="tcp">
+
+**TCP** (*Transmission Control Protocol*) da a los programas un **flujo de bytes fiable y en orden** entre
+dos equipos:
+
+- **Orientado a conexión.** Antes de enviar datos, los dos extremos se ponen de acuerdo (el
+  establecimiento en tres pasos, más abajo), y al acabar cierran.
+- **Fiable y en orden.** Lo que se pierde se vuelve a enviar, y lo que llega desordenado se ordena antes
+  de dárselo al programa.
+- **Flujo de bytes.** El programa escribe bytes, no mensajes; TCP los corta en segmentos como le
+  conviene.
+- **En los dos sentidos a la vez**, y siempre entre dos extremos.
+- **Control de flujo**: el receptor dice cuánto le cabe todavía (la ventana), y el emisor no envía más,
+  para no desbordarlo.
+- **Control de congestión**: si se pierden segmentos, el emisor entiende que la red está llena y frena.
+
+Lo usan la web (tema 10), el correo (tema 11) y casi todo lo que no puede perder datos.
+
+</Explica>
+
+<Explica concepto="cabecera-tcp">
+
+La **cabecera de TCP** mide 20 bytes sin opciones, y hasta 60 con ellas:
+
+- **Puertos** de origen y destino, de 16 bits cada uno.
+- **Número de secuencia** y **número de acuse**, de 32 bits cada uno.
+- **Longitud de la cabecera**, en palabras de 32 bits: 5 son 20 bytes.
+- **Indicadores**, un bit cada uno: **SYN** (abrir conexión), **ACK** (el número de acuse vale), **FIN**
+  (cerrar), **RST** (cortar de golpe) y otros.
+- **Ventana**: cuántos bytes más puede recibir el que envía el segmento.
+- **Suma de comprobación**, como la de UDP, y un **puntero de urgentes** que casi no se usa.
+- **Opciones**, como el MSS.
+
+</Explica>
+
+<Diagrama nombre="tema-8/tcp" />
+
+<Explica concepto="numero-de-secuencia">
+
+TCP numera **bytes**, no segmentos. El **número de secuencia** de un segmento es el número de su primer
+byte de datos. El **número de acuse** que envía el receptor es el del siguiente byte que espera: dice "he
+recibido todo hasta aquí, sin huecos" (el acuse es **acumulativo**).
+
+</Explica>
+
+**Ejemplo.** Un servidor envía tres segmentos de 1000 bytes, empezando en el byte 5000:
+
+| Segmento | Número de secuencia | Bytes que lleva |
+|---|---|---|
+| 1 | 5000 | 5000 a 5999 |
+| 2 | 6000 | 6000 a 6999 |
+| 3 | 7000 | 7000 a 7999 |
+
+Si llegan el primero y el segundo, el cliente contesta con acuse 7000. Si se pierde el segundo y llega el
+tercero, el acuse sigue siendo 6000: hay un hueco, y el acuse acumulativo no puede saltarlo.
+
+<Explica concepto="retransmision">
+
+Para que nada se pierda, el emisor guarda cada segmento hasta que le llega su acuse, y pone en marcha un
+**temporizador**. Si se acaba el tiempo sin acuse, lo vuelve a enviar: es la **retransmisión**. El tiempo
+de espera se calcula a partir del RTT que va midiendo, algo más largo, para no repetir segmentos que solo
+iban lentos. Si llegan varios acuses repetidos (el mismo número tres veces más), el emisor no espera al
+temporizador: entiende que se ha perdido el segmento que empieza ahí y lo repite enseguida.
+
+</Explica>
+
+## Abrir y cerrar una conexión
+
+<Explica concepto="establecimiento-en-tres-pasos">
+
+Una conexión TCP se abre con el **establecimiento en tres pasos** (*three-way handshake*):
+
+1. **SYN.** El cliente envía un segmento con el indicador SYN y su número de secuencia inicial, x, elegido
+   al azar.
+2. **SYN-ACK.** El servidor contesta con SYN y ACK: su propio número inicial, y, y acuse x + 1.
+3. **ACK.** El cliente confirma con acuse y + 1. Este segmento ya puede llevar datos.
+
+El SYN gasta un número de secuencia aunque no lleve datos: por eso los acuses son x + 1 e y + 1. Los
+números iniciales se eligen al azar para que un segmento viejo de una conexión anterior no se confunda con
+uno de la nueva.
+
+Abrir la conexión cuesta un RTT entero antes de que el cliente pueda pedir nada.
+
+</Explica>
+
+<Diagrama nombre="tema-8/tres-pasos" />
+
+<Explica concepto="mss">
+
+El **MSS** (*Maximum Segment Size*) es el máximo de bytes de **datos** que cabe en un segmento. Cada
+extremo anuncia el suyo en una opción del SYN. Se calcula a partir del **MTU**, lo más grande que cabe en
+la carga útil de una trama del enlace, para que el segmento no tenga que partirse: con Ethernet, el MTU
+es de 1500 bytes, y el MSS, 1500 − 20 (IP) − 20 (TCP) = 1460.
+
+</Explica>
+
+**Ejemplo.** Para enviar un archivo de 1 000 000 de bytes con MSS de 1460 hacen falta 1 000 000 / 1460 =
+684,9 segmentos, es decir, 685: 684 llenos y uno con los 1360 bytes que quedan.
+
+<Explica concepto="cierre-de-conexion">
+
+Para **cerrar**, cada extremo envía un segmento con **FIN** cuando ya no tiene más que enviar, y el otro lo
+confirma con un ACK. Como cada sentido se cierra por su cuenta, suelen ser cuatro segmentos: FIN, ACK,
+FIN, ACK. Un extremo puede seguir recibiendo después de enviar su FIN, hasta que el otro envía el suyo.
+
+Si algo va mal, un extremo puede cortar de golpe con **RST**, sin esperar respuesta. También se recibe un
+RST al intentar conectar con un puerto en el que no escucha nadie.
+
+</Explica>
+
+## Para practicar
+
+1. Un portátil tiene dos conexiones TCP con el mismo servidor en el puerto 443. ¿Qué valor las
+   distingue?
+2. ¿Por qué un juego en red prefiere UDP aunque se pierda algún segmento?
+3. Calcula la suma de comprobación de las palabras `1234` y `f00f`.
+4. Un cliente envía SYN con número de secuencia 300. ¿Qué acuse lleva el SYN-ACK?
+5. Llegan los bytes 0 a 999 y 2000 a 2999, pero no los de en medio. ¿Qué acuse envía el receptor?

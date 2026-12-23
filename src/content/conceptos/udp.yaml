@@ -1,0 +1,22 @@
+nombre:
+  es: UDP
+  en: UDP
+tipo: definicion
+definicion:
+  es: 'User Datagram Protocol: transporte sin conexión, sin fiabilidad, sin orden y sin freno; solo añade puertos y suma de comprobación. Se elige porque no espera a abrir conexión, no guarda estado, tiene 8 bytes de cabecera y deja enviar al ritmo del programa.'
+  en: 'User Datagram Protocol: transport with no connection, no reliability, no ordering and no throttling; it only adds ports and a checksum. It is chosen because it does not wait to open a connection, keeps no state, has an 8-byte header and lets the program send at its own pace.'
+ejemplo:
+  es: DNS, DHCP, las videollamadas y los juegos van sobre UDP.
+  en: DNS, DHCP, video calls and games run over UDP.
+alias:
+  es:
+  - datagrama UDP
+  en:
+  - UDP datagram
+relacionados:
+- cabecera-udp
+- tcp
+- suma-de-comprobacion
+errores:
+- es: 'Pensar que con UDP no se puede tener fiabilidad: la puede poner el propio programa.'
+  en: 'Thinking UDP rules out reliability: the program itself can add it.'

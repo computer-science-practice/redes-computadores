@@ -1,0 +1,255 @@
+---
+title: 'Topic 8. The transport layer'
+description: What the transport layer adds to the network layer. Service between programs, ports and multiplexing, well-known ports, how a connection is identified, UDP with its header and checksum, TCP with its header, sequence and acknowledgement numbers, retransmission, the three-way handshake, the MSS and closing a connection.
+sidebar:
+  label: '8. The transport layer'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+The student's laptop has three browser tabs open, a video call and email. Everything that reaches it
+carries the same destination IP address, its own. Even so, each piece ends up in the right program, and
+the page it downloads arrives whole and in order even though IP promises none of that. Both things are
+the work of the [[capa-de-transporte|transport layer]], which this topic opens up.
+
+## What the transport layer does
+
+<Explica concepto="servicio-de-transporte">
+
+The network layer carries datagrams from one device to another. The transport layer provides a **service
+between programs**: a running program on one device sends data to another running program on another
+device as if there were a cable between them, without seeing the routers. It only runs on end devices:
+routers do not look at the transport header (except those doing NAT, topic 7).
+
+On top of IP's [[modelo-de-servicio|best effort]], transport can add delivery that is reliable, in order
+and that overwhelms neither the receiver nor the network. What it cannot add is what IP lacks: it cannot
+guarantee a maximum delay or a minimum speed.
+
+</Explica>
+
+## Ports and multiplexing
+
+<Explica concepto="multiplexacion">
+
+At the sender, transport gathers the data of several programs and gives each piece its header, with the
+source and destination [[puerto|port]]: this is **multiplexing**. At the receiver, it looks at each
+segment's destination port and delivers it to the program listening on it: this is **demultiplexing**.
+That is how the browser, the video call and email share one IP address.
+
+</Explica>
+
+<Explica concepto="puertos-conocidos">
+
+Ports are split into three ranges:
+
+| Range | Name | What for |
+|---|---|---|
+| 0 to 1023 | **Well-known ports** | The standard services, fixed so that clients know where to go |
+| 1024 to 49,151 | Registered | Specific programs that have asked for them |
+| 49,152 to 65,535 | Dynamic | Those the system picks for the client side of a connection |
+
+Some well-known ports: 22 (SSH, for logging into another device), 25 (SMTP, email, topic 11), 53 (DNS,
+topic 12), 80 (HTTP, topic 10) and 443 (HTTPS, the encrypted web). The server listens on the well-known
+port; the client uses any free one, usually high, which lasts only as long as the connection.
+
+</Explica>
+
+<Explica concepto="identificador-de-conexion">
+
+UDP and TCP do not demultiplex the same way:
+
+- **UDP** only looks at the destination IP address and port. If two clients send to a server's port 53,
+  both segments reach the same program, which knows who sent each one from the source.
+- **TCP** identifies each connection by **four values**: source IP address, source port, destination IP
+  address and destination port. A web server has thousands of connections at once on its port 443, and
+  each segment goes to its own because the four values do not repeat.
+
+</Explica>
+
+**Example.** The browser's two tabs open two connections to the same web server, `198.51.100.10`, port
+443. The laptop's system, `192.168.1.10`, gives them different ports:
+
+| Connection | Source IP | Source port | Destination IP | Destination port |
+|---|---|---|---|---|
+| Tab 1 | `192.168.1.10` | 50,100 | `198.51.100.10` | 443 |
+| Tab 2 | `192.168.1.10` | 50,101 | `198.51.100.10` | 443 |
+
+The two connections differ only in the source port, and that is enough.
+
+## UDP
+
+<Explica concepto="udp">
+
+**UDP** (*User Datagram Protocol*) is the simplest transport: it adds its header and sends. It does not
+open a connection, does not check that the segment arrives, does not reorder and does not slow down if
+the network fills up. What it adds to IP is little: ports and a checksum.
+
+It is chosen for that very reason:
+
+- **No waiting to open a connection**: the first segment already carries data.
+- **The server keeps nothing** about each client, and can serve many more.
+- **The header is small**: 8 bytes, against TCP's 20.
+- **The program sends at the pace it wants**, without transport slowing it down.
+
+DNS (topic 12), DHCP (topic 6), video calls and games use it, since they would rather lose a piece than
+wait for it to be repeated. If a program over UDP needs reliability, it adds it itself.
+
+</Explica>
+
+<Explica concepto="cabecera-udp">
+
+The **UDP header** is four 16-bit fields, 8 bytes in total:
+
+- **Source port** and **destination port**.
+- **Length**: the bytes of the whole segment, header included.
+- **Checksum**, to detect errors.
+
+</Explica>
+
+<Diagrama nombre="tema-8/udp" />
+
+<Explica concepto="suma-de-comprobacion">
+
+The **checksum** lets the receiver notice whether any bit changed on the way. The sender splits the
+segment into 16-bit words and adds them; if the sum goes past 16 bits, the extra bit is added back on
+the right. Then it inverts every bit of the result (ones become zeros and vice versa), and that is the
+checksum.
+
+The receiver adds all the words **with** the checksum. If nothing changed, the result is all ones,
+`ffff`; if it gets anything else, there is an error, and the segment is dropped.
+
+</Explica>
+
+**Example.** A very short segment with three words, in hexadecimal: `6660`, `5555` and `8f0c`.
+
+1. `6660` + `5555` = `bbb5`.
+2. `bbb5` + `8f0c` = `14ac1`, which goes past 16 bits: the 1 on the left is removed and added on the
+   right, `4ac1` + 1 = `4ac2`.
+3. The bits are inverted: `4ac2` is 0100 1010 1100 0010, which inverted is 1011 0101 0011 1101, `b53d`.
+
+The receiver adds `6660` + `5555` + `8f0c` + `b53d` with the same rule and gets `ffff`: no error.
+
+The checksum does not catch everything: if two bits change in a way that cancels out, the result is still
+`ffff`.
+
+## TCP
+
+<Explica concepto="tcp">
+
+**TCP** (*Transmission Control Protocol*) gives programs a **reliable, in-order byte stream** between two
+devices:
+
+- **Connection-oriented.** Before sending data, the two ends agree (the three-way handshake, below), and
+  when they finish they close.
+- **Reliable and in order.** What is lost is sent again, and what arrives out of order is put in order
+  before handing it to the program.
+- **Byte stream.** The program writes bytes, not messages; TCP cuts them into segments as it sees fit.
+- **In both directions at once**, and always between two ends.
+- **Flow control**: the receiver says how much room it still has (the window), and the sender sends no
+  more, so as not to overwhelm it.
+- **Congestion control**: if segments are lost, the sender takes it that the network is full and slows
+  down.
+
+The web (topic 10), email (topic 11) and almost everything that cannot lose data use it.
+
+</Explica>
+
+<Explica concepto="cabecera-tcp">
+
+The **TCP header** is 20 bytes without options, and up to 60 with them:
+
+- Source and destination **ports**, 16 bits each.
+- **Sequence number** and **acknowledgement number**, 32 bits each.
+- **Header length**, in 32-bit words: 5 is 20 bytes.
+- **Flags**, one bit each: **SYN** (open a connection), **ACK** (the acknowledgement number is valid),
+  **FIN** (close), **RST** (cut off at once) and others.
+- **Window**: how many more bytes the sender of the segment can receive.
+- **Checksum**, like UDP's, and an **urgent pointer** that is hardly used.
+- **Options**, such as the MSS.
+
+</Explica>
+
+<Diagrama nombre="tema-8/tcp" />
+
+<Explica concepto="numero-de-secuencia">
+
+TCP numbers **bytes**, not segments. A segment's **sequence number** is the number of its first data
+byte. The **acknowledgement number** the receiver sends is that of the next byte it expects: it says "I
+have received everything up to here, with no gaps" (the acknowledgement is **cumulative**).
+
+</Explica>
+
+**Example.** A server sends three 1000-byte segments, starting at byte 5000:
+
+| Segment | Sequence number | Bytes it carries |
+|---|---|---|
+| 1 | 5000 | 5000 to 5999 |
+| 2 | 6000 | 6000 to 6999 |
+| 3 | 7000 | 7000 to 7999 |
+
+If the first and second arrive, the client replies with ack 7000. If the second is lost and the third
+arrives, the ack is still 6000: there is a gap, and the cumulative ack cannot skip it.
+
+<Explica concepto="retransmision">
+
+So that nothing is lost, the sender keeps each segment until its acknowledgement arrives, and starts a
+**timer**. If time runs out with no ack, it sends it again: this is **retransmission**. The timeout is
+computed from the RTT it keeps measuring, somewhat longer, so as not to repeat segments that were only
+slow. If several repeated acks arrive (the same number three more times), the sender does not wait for
+the timer: it takes it that the segment starting there was lost and repeats it at once.
+
+</Explica>
+
+## Opening and closing a connection
+
+<Explica concepto="establecimiento-en-tres-pasos">
+
+A TCP connection is opened with the **three-way handshake**:
+
+1. **SYN.** The client sends a segment with the SYN flag and its initial sequence number, x, chosen at
+   random.
+2. **SYN-ACK.** The server replies with SYN and ACK: its own initial number, y, and ack x + 1.
+3. **ACK.** The client confirms with ack y + 1. This segment can already carry data.
+
+The SYN uses up a sequence number even though it carries no data: that is why the acks are x + 1 and
+y + 1. The initial numbers are chosen at random so that an old segment from an earlier connection is not
+mistaken for one of the new one.
+
+Opening the connection costs a whole RTT before the client can ask for anything.
+
+</Explica>
+
+<Diagrama nombre="tema-8/tres-pasos" />
+
+<Explica concepto="mss">
+
+The **MSS** (*Maximum Segment Size*) is the maximum number of **data** bytes that fit in a segment. Each
+end announces its own in a SYN option. It is computed from the **MTU**, the largest that fits in the
+payload of a link frame, so that the segment does not have to be split: with Ethernet, the MTU is 1500
+bytes, and the MSS, 1500 − 20 (IP) − 20 (TCP) = 1460.
+
+</Explica>
+
+**Example.** Sending a 1,000,000-byte file with an MSS of 1460 takes 1,000,000 / 1460 = 684.9 segments,
+that is, 685: 684 full ones and one with the 1360 bytes left.
+
+<Explica concepto="cierre-de-conexion">
+
+To **close**, each end sends a segment with **FIN** when it has nothing more to send, and the other
+confirms it with an ACK. Since each direction closes on its own, there are usually four segments: FIN,
+ACK, FIN, ACK. An end can keep receiving after sending its FIN, until the other sends its own.
+
+If something goes wrong, an end can cut off at once with **RST**, without waiting for an answer. An RST
+is also received when trying to connect to a port where nobody is listening.
+
+</Explica>
+
+## Practice
+
+1. A laptop has two TCP connections to the same server on port 443. Which value tells them apart?
+2. Why does an online game prefer UDP even if some segment is lost?
+3. Work out the checksum of the words `1234` and `f00f`.
+4. A client sends SYN with sequence number 300. Which ack does the SYN-ACK carry?
+5. Bytes 0 to 999 and 2000 to 2999 arrive, but not those in between. Which ack does the receiver send?

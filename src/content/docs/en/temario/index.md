@@ -20,7 +20,7 @@ A full explanation of each topic in the subject. Topics are published one at a t
 5. [The network layer and the router](tema-5/)
 6. [IPv4 addresses](tema-6/)
 7. [NAT and IPv6](tema-7/)
-8. The transport layer: UDP and TCP
+8. [The transport layer: UDP and TCP](tema-8/)
 
 ## Internet applications
 

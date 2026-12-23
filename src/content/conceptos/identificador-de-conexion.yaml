@@ -1,0 +1,24 @@
+nombre:
+  es: Identificador de una conexión
+  en: Connection identifier
+tipo: definicion
+definicion:
+  es: 'TCP distingue cada conexión por cuatro valores: IP y puerto de origen, IP y puerto de destino. UDP solo mira la IP y el puerto de destino.'
+  en: 'TCP tells each connection apart by four values: source IP and port, destination IP and port. UDP only looks at the destination IP and port.'
+ejemplo:
+  es: Dos pestañas al mismo servidor, puerto 443, se distinguen solo por el puerto de origen.
+  en: Two tabs to the same server, port 443, are told apart only by the source port.
+alias:
+  es:
+  - cuatro valores
+  - cuádrupla
+  en:
+  - four-tuple
+  - 4-tuple
+relacionados:
+- multiplexacion
+- tcp
+- udp
+errores:
+- es: 'Pensar que un servidor solo puede tener una conexión por puerto: tiene miles en el mismo, distintas por el origen.'
+  en: 'Thinking a server can have only one connection per port: it has thousands on the same one, differing by the source.'

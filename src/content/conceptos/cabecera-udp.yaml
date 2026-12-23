@@ -1,0 +1,17 @@
+nombre:
+  es: Cabecera de UDP
+  en: UDP header
+tipo: definicion
+definicion:
+  es: 'Cuatro campos de 16 bits, 8 bytes: puerto de origen, puerto de destino, longitud (del segmento entero, cabecera incluida) y suma de comprobación.'
+  en: 'Four 16-bit fields, 8 bytes: source port, destination port, length (of the whole segment, header included) and checksum.'
+ejemplo:
+  es: Un segmento UDP con 100 bytes de datos tiene longitud 108.
+  en: A UDP segment with 100 bytes of data has length 108.
+relacionados:
+- udp
+- suma-de-comprobacion
+- puerto
+errores:
+- es: 'Poner en la longitud solo los datos: cuenta también los 8 bytes de cabecera.'
+  en: 'Putting only the data in the length: it also counts the 8 header bytes.'

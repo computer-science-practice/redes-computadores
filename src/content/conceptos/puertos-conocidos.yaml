@@ -1,0 +1,24 @@
+nombre:
+  es: Puertos conocidos
+  en: Well-known ports
+tipo: definicion
+definicion:
+  es: 'Los puertos de 0 a 1023, fijos para los servicios de siempre: 22 SSH, 25 SMTP, 53 DNS, 80 HTTP, 443 HTTPS. De 1024 a 49 151 son registrados, y de 49 152 a 65 535, dinámicos, para el lado cliente.'
+  en: 'Ports 0 to 1023, fixed for the standard services: 22 SSH, 25 SMTP, 53 DNS, 80 HTTP, 443 HTTPS. 1024 to 49,151 are registered, and 49,152 to 65,535, dynamic, for the client side.'
+ejemplo:
+  es: El servidor web escucha en el 443; el navegador sale de uno alto como el 50 100.
+  en: The web server listens on 443; the browser goes out from a high one such as 50,100.
+alias:
+  es:
+  - puerto bien conocido
+  - puerto efímero
+  - puertos dinámicos
+  en:
+  - ephemeral port
+  - dynamic ports
+relacionados:
+- puerto
+- multiplexacion
+errores:
+- es: 'Pensar que el cliente también usa un puerto conocido: usa uno libre cualquiera, que solo dura la conexión.'
+  en: 'Thinking the client also uses a well-known port: it uses any free one, lasting only for the connection.'

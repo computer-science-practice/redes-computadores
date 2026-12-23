@@ -1,0 +1,25 @@
+nombre:
+  es: Suma de comprobación
+  en: Checksum
+tipo: metodo
+definicion:
+  es: 'Se suman las palabras de 16 bits, volviendo a sumar por la derecha lo que pase de 16 bits, y se invierten los bits. El receptor suma todo con la suma de comprobación: si no sale ffff, hay error.'
+  en: 'The 16-bit words are added, adding back on the right whatever goes past 16 bits, and the bits are inverted. The receiver adds everything with the checksum: if it does not get ffff, there is an error.'
+ejemplo:
+  es: 6660 + 5555 + 8f0c = 14ac1 → 4ac2; invertido, b53d.
+  en: 6660 + 5555 + 8f0c = 14ac1 → 4ac2; inverted, b53d.
+alias:
+  es:
+  - checksum
+  - complemento a uno
+  en:
+  - checksum
+  - ones' complement
+relacionados:
+- cabecera-udp
+- cabecera-tcp
+errores:
+- es: Olvidar sumar el acarreo por la derecha.
+  en: Forgetting to add the carry back on the right.
+- es: 'Pensar que detecta todos los errores: dos cambios que se compensan pasan.'
+  en: 'Thinking it detects every error: two changes that cancel out get through.'

@@ -1,0 +1,22 @@
+tipo: campos
+descripcion: "La cabecera de TCP, en filas de 32 bits. Primera fila: puerto de origen y de destino, de 16 bits. Segunda: número de secuencia, 32 bits. Tercera: número de acuse, 32 bits. Cuarta: longitud de la cabecera (4 bits), 4 bits reservados, los indicadores (8 bits, entre ellos SYN, ACK y FIN) y la ventana (16 bits). Quinta: suma de comprobación y puntero de urgentes, de 16 bits. Después, las opciones y los datos. Sin opciones, 20 bytes.|The TCP header, in 32-bit rows. First row: source and destination port, 16 bits. Second: sequence number, 32 bits. Third: acknowledgement number, 32 bits. Fourth: header length (4 bits), 4 reserved bits, the flags (8 bits, among them SYN, ACK and FIN) and the window (16 bits). Fifth: checksum and urgent pointer, 16 bits. Then, the options and the data. Without options, 20 bytes."
+escala: 16
+filas:
+  - marcas: [{ desde: 0, hasta: 16, texto: 16 bits }, { desde: 16, hasta: 32, texto: 16 bits }]
+    campos:
+      - { texto: Puerto de origen|Source port, ancho: 16, tono: 1 }
+      - { texto: Puerto de destino|Destination port, ancho: 16, tono: 1 }
+  - campos:
+      - { texto: Número de secuencia|Sequence number, ancho: 32, tono: 2 }
+  - campos:
+      - { texto: Número de acuse|Acknowledgement number, ancho: 32, tono: 2 }
+  - campos:
+      - { texto: Long.|Len., ancho: 4, tono: 1 }
+      - { texto: "", ancho: 4 }
+      - { texto: Indicadores|Flags, ancho: 8, tono: 3 }
+      - { texto: Ventana|Window, ancho: 16, tono: 1 }
+  - campos:
+      - { texto: Suma de comprobación|Checksum, ancho: 16, tono: 1 }
+      - { texto: Puntero de urgentes|Urgent pointer, ancho: 16, tono: 1 }
+  - campos:
+      - { texto: Opciones (si hay)|Options (if any), ancho: 32 }

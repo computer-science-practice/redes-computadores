@@ -1,0 +1,27 @@
+nombre:
+  es: Establecimiento en tres pasos
+  en: Three-way handshake
+tipo: definicion
+definicion:
+  es: 'Cómo se abre una conexión TCP: SYN con secuencia x; SYN-ACK con secuencia y y acuse x + 1; ACK con acuse y + 1, que ya puede llevar datos. El SYN gasta un número. Cuesta un RTT antes de pedir nada.'
+  en: 'How a TCP connection is opened: SYN with sequence x; SYN-ACK with sequence y and ack x + 1; ACK with ack y + 1, which can already carry data. The SYN uses up one number. It costs one RTT before asking for anything.'
+ejemplo:
+  es: SYN con secuencia 300 → SYN-ACK con acuse 301.
+  en: SYN with sequence 300 → SYN-ACK with ack 301.
+alias:
+  es:
+  - three-way handshake
+  - SYN
+  - SYN-ACK
+  - apretón de manos
+  en:
+  - handshake
+  - SYN
+  - SYN-ACK
+relacionados:
+- tcp
+- numero-de-secuencia
+- cierre-de-conexion
+errores:
+- es: 'Poner acuse x en el SYN-ACK: el SYN cuenta como un byte, y el acuse es x + 1.'
+  en: 'Putting ack x in the SYN-ACK: the SYN counts as one byte, and the ack is x + 1.'

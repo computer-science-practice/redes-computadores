@@ -1,0 +1,29 @@
+nombre:
+  es: Número de secuencia y de acuse
+  en: Sequence and acknowledgement numbers
+tipo: definicion
+definicion:
+  es: 'TCP numera bytes. El número de secuencia de un segmento es el de su primer byte; el número de acuse es el del siguiente byte que el receptor espera, y es acumulativo: "todo hasta aquí, sin huecos".'
+  en: 'TCP numbers bytes. A segment''s sequence number is that of its first byte; the acknowledgement number is that of the next byte the receiver expects, and it is cumulative: "everything up to here, with no gaps".'
+ejemplo:
+  es: 'Segmentos de 1000 bytes desde el 5000: secuencias 5000, 6000, 7000; tras los dos primeros, acuse 7000.'
+  en: '1000-byte segments from 5000: sequences 5000, 6000, 7000; after the first two, ack 7000.'
+alias:
+  es:
+  - acuse
+  - ACK
+  - acuse acumulativo
+  - número de acuse
+  en:
+  - ack
+  - cumulative acknowledgement
+  - acknowledgement number
+relacionados:
+- retransmision
+- cabecera-tcp
+- establecimiento-en-tres-pasos
+errores:
+- es: 'Numerar segmentos (1, 2, 3): se numeran bytes.'
+  en: 'Numbering segments (1, 2, 3): bytes are numbered.'
+- es: 'Poner como acuse el último byte recibido: es el siguiente que se espera.'
+  en: 'Using the last byte received as the ack: it is the next one expected.'

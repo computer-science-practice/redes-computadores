@@ -1,0 +1,27 @@
+nombre:
+  es: Retransmisión
+  en: Retransmission
+tipo: definicion
+definicion:
+  es: El emisor guarda cada segmento hasta su acuse, con un temporizador algo más largo que el RTT. Si se acaba sin acuse, lo vuelve a enviar. Con tres acuses repetidos, lo repite sin esperar.
+  en: The sender keeps each segment until its ack, with a timer somewhat longer than the RTT. If it runs out with no ack, it sends it again. With three duplicate acks, it repeats it without waiting.
+ejemplo:
+  es: 'Se pierde el segmento 6000: llegan acuses 6000 repetidos y el emisor lo repite enseguida.'
+  en: 'Segment 6000 is lost: duplicate 6000 acks arrive and the sender repeats it at once.'
+alias:
+  es:
+  - temporizador
+  - acuses duplicados
+  - retransmisión rápida
+  en:
+  - timer
+  - timeout
+  - duplicate acks
+  - fast retransmit
+relacionados:
+- numero-de-secuencia
+- tcp
+- tiempo-de-ida-y-vuelta
+errores:
+- es: 'Poner un temporizador más corto que el RTT: repetiría segmentos que solo iban lentos.'
+  en: 'Setting a timer shorter than the RTT: it would repeat segments that were only slow.'

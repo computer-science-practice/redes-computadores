@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- denegacion-de-servicio
+enunciado:
+  es: En una inundación de SYN, ¿qué no llega nunca al servidor?
+  en: In a SYN flood, what never reaches the server?
+opciones:
+- texto:
+    es: El SYN
+    en: The SYN
+  porque:
+    es: Llegan miles.
+    en: Thousands arrive.
+- texto:
+    es: Los datagramas IP
+    en: The IP datagrams
+  porque:
+    es: Los SYN van en ellos.
+    en: The SYNs go in them.
+- texto:
+    es: El SYN-ACK
+    en: The SYN-ACK
+  porque:
+    es: Lo envía el servidor.
+    en: The server sends it.
+- texto:
+    es: El ACK final
+    en: The final ACK
+  correcta: true
+  porque:
+    es: La conexión queda a medias.
+    en: The connection stays half-open.
+pistas:
+- es: Recuerda los tres pasos del tema 8.
+  en: Remember the three steps from topic 8.
+explicacion:
+  es: 'El atacante envía SYN con direcciones falsas: el SYN-ACK del servidor va a otro sitio y el ACK
+    no llega. Cada conexión a medias ocupa la tabla: es una [[denegacion-de-servicio|denegación de servicio]].'
+  en: 'The attacker sends SYNs with fake addresses: the server''s SYN-ACK goes elsewhere and the ACK never
+    arrives. Each half-open connection takes up the table: it is a [[denegacion-de-servicio|denial of
+    service]].'

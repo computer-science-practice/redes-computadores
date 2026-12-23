@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- cifrado-cesar
+- ataques-al-cifrado
+enunciado:
+  es: Un intruso sabe que un mensaje cifrado con César empieza por `AULA`, y ve que empieza por `EYPE`.
+    ¿Cuál es la clave *k*?
+  en: An intruder knows a message encrypted with Caesar starts with `AULA`, and sees that it starts with
+    `EYPE`. What is the key *k*?
+respuestas:
+  es:
+  - '4'
+  en:
+  - '4'
+pistas:
+- es: ¿Cuántas posiciones hay de A a E?
+  en: How many positions are there from A to E?
+explicacion:
+  es: De A a E hay 4 posiciones, y las demás letras lo confirman. Es un ataque con texto en claro conocido,
+    uno de los [[ataques-al-cifrado|ataques al cifrado]], contra el [[cifrado-cesar|César]].
+  en: From A to E there are 4 positions, and the other letters confirm it. It is a known-plaintext attack,
+    one of the [[ataques-al-cifrado|attacks on encryption]], against [[cifrado-cesar|Caesar]].

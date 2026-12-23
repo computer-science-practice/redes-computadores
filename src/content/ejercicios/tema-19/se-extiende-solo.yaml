@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- malware
+enunciado:
+  es: Un programa malicioso entra en un servidor por un fallo de su servicio web y, desde ahí, busca otros
+    servidores con el mismo fallo, sin que nadie abra nada. ¿Qué es?
+  en: A malicious program gets into a server through a flaw in its web service and, from there, looks
+    for other servers with the same flaw, without anyone opening anything. What is it?
+opciones:
+- texto:
+    es: Un virus
+    en: A virus
+  porque:
+    es: Necesita que alguien abra un archivo.
+    en: It needs someone to open a file.
+- texto:
+    es: Spyware
+    en: Spyware
+  porque:
+    es: Espía al usuario.
+    en: It spies on the user.
+- texto:
+    es: Un troyano
+    en: A Trojan
+  porque:
+    es: Se hace pasar por un programa útil.
+    en: It passes as a useful program.
+- texto:
+    es: Un gusano
+    en: A worm
+  correcta: true
+  porque:
+    es: Se extiende solo por la red.
+    en: It spreads by itself over the network.
+pistas:
+- es: Nadie tiene que abrir nada.
+  en: Nobody has to open anything.
+explicacion:
+  es: Un gusano se extiende solo, aprovechando fallos; un virus necesita que alguien abra el archivo infectado.
+    Son tipos de [[malware|malware]].
+  en: A worm spreads by itself, exploiting flaws; a virus needs someone to open the infected file. They
+    are types of [[malware|malware]].

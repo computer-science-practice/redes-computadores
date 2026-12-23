@@ -1,0 +1,44 @@
+tipo: test
+dificultad: baja
+conceptos:
+- escuchas
+- propiedades-de-seguridad
+enunciado:
+  es: En la Wi-Fi de la biblioteca, alguien captura una contraseña que viaja sin cifrar. ¿Qué propiedad
+    se ha roto?
+  en: On the library Wi-Fi, someone captures a password travelling unencrypted. Which property has been
+    broken?
+opciones:
+- texto:
+    es: Autenticación
+    en: Authentication
+  porque:
+    es: Nadie se ha hecho pasar por otro todavía.
+    en: Nobody has passed as anyone else yet.
+- texto:
+    es: Disponibilidad
+    en: Availability
+  porque:
+    es: El servicio sigue funcionando.
+    en: The service keeps working.
+- texto:
+    es: Integridad
+    en: Integrity
+  porque:
+    es: El mensaje no ha cambiado.
+    en: The message has not changed.
+- texto:
+    es: Confidencialidad
+    en: Confidentiality
+  correcta: true
+  porque:
+    es: Alguien más ha leído el mensaje.
+    en: Someone else has read the message.
+pistas:
+- es: ¿Quién más ha podido leerlo?
+  en: Who else has been able to read it?
+explicacion:
+  es: Una [[escuchas|escucha]] rompe la confidencialidad, una de las [[propiedades-de-seguridad|propiedades
+    de una comunicación segura]]. La defensa es cifrar.
+  en: '[[escuchas|Eavesdropping]] breaks confidentiality, one of the [[propiedades-de-seguridad|properties
+    of a secure communication]]. The defence is encryption.'

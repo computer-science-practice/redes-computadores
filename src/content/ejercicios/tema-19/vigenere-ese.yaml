@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- cifrado-polialfabetico
+enunciado:
+  es: Cifra `ESE` con Vigenère y la clave `RED`.
+  en: Encrypt `ESE` with Vigenère and the key `RED`.
+respuestas:
+  es:
+  - VWH
+  - vwh
+  en:
+  - VWH
+  - vwh
+pistas:
+- es: La primera E se desplaza con R (17), la S con E (4) y la segunda E con D (3).
+  en: The first E is shifted with R (17), the S with E (4) and the second E with D (3).
+explicacion:
+  es: 'E + 17 → V, S + 4 → W, E + 3 → H: `VWH`. Las dos E salen distintas: el [[cifrado-polialfabetico|cifrado
+    polialfabético]] esconde las repeticiones.'
+  en: 'E + 17 → V, S + 4 → W, E + 3 → H: `VWH`. The two Es come out different: the [[cifrado-polialfabetico|polyalphabetic
+    cipher]] hides repetitions.'

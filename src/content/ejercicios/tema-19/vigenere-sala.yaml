@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- cifrado-polialfabetico
+enunciado:
+  es: Cifra `SALA` con Vigenère y la clave `RED` (A = 0, B = 1…).
+  en: Encrypt `SALA` with Vigenère and the key `RED` (A = 0, B = 1…).
+respuestas:
+  es:
+  - JEOR
+  - jeor
+  en:
+  - JEOR
+  - jeor
+pistas:
+- es: 'Desplazamientos: R = 17, E = 4, D = 3, y la clave se repite.'
+  en: 'Shifts: R = 17, E = 4, D = 3, and the key repeats.'
+explicacion:
+  es: 'S + R → J, A + E → E, L + D → O, A + R → R: `JEOR`. Las dos A salen distintas: es un [[cifrado-polialfabetico|cifrado
+    polialfabético]].'
+  en: 'S + R → J, A + E → E, L + D → O, A + R → R: `JEOR`. The two As come out different: it is a [[cifrado-polialfabetico|polyalphabetic
+    cipher]].'

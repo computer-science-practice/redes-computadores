@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ataques-al-cifrado
+enunciado:
+  es: Un intruso captura peticiones cifradas, y sabe que todas empiezan por `GET /aulas/`. ¿Qué tipo de
+    ataque puede intentar?
+  en: An intruder captures encrypted requests, and knows they all start with `GET /aulas/`. Which kind
+    of attack can they try?
+opciones:
+- texto:
+    es: Con texto en claro elegido
+    en: Chosen plaintext
+  porque:
+    es: No elige qué se cifra.
+    en: They do not choose what is encrypted.
+- texto:
+    es: Solo con texto cifrado
+    en: Ciphertext only
+  porque:
+    es: Sabe algo más que el cifrado.
+    en: They know more than the ciphertext.
+- texto:
+    es: Denegación de servicio
+    en: Denial of service
+  porque:
+    es: No quiere tumbar nada.
+    en: They do not want to bring anything down.
+- texto:
+    es: Con texto en claro conocido
+    en: Known plaintext
+  correcta: true
+  porque:
+    es: Sabe una parte del texto en claro.
+    en: They know part of the plaintext.
+pistas:
+- es: ¿Qué sabe, además del cifrado?
+  en: What do they know, besides the ciphertext?
+explicacion:
+  es: Saber parte del texto en claro de un cifrado capturado es un ataque con texto en claro conocido.
+    Un buen algoritmo, como AES, aguanta este y los demás [[ataques-al-cifrado|ataques al cifrado]].
+  en: Knowing part of the plaintext of a captured ciphertext is a known-plaintext attack. A good algorithm,
+    such as AES, withstands this and the other [[ataques-al-cifrado|attacks on encryption]].

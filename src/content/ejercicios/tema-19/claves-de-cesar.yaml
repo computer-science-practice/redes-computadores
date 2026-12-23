@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- cifrado-cesar
+- ataques-al-cifrado
+enunciado:
+  es: Con un alfabeto de 26 letras, ¿cuántas claves útiles tiene el cifrado César?
+  en: With a 26-letter alphabet, how many useful keys does the Caesar cipher have?
+respuestas:
+  es:
+  - '25'
+  en:
+  - '25'
+pistas:
+- es: La clave 0 y la 26 dejan el texto igual.
+  en: Keys 0 and 26 leave the text the same.
+explicacion:
+  es: 'Desplazar 1, 2… 25 posiciones: 25 claves. Se prueban todas a mano: la fuerza bruta, el más sencillo
+    de los [[ataques-al-cifrado|ataques al cifrado]], rompe el [[cifrado-cesar|César]].'
+  en: 'Shifting 1, 2… 25 positions: 25 keys. They are all tried by hand: brute force, the simplest of
+    the [[ataques-al-cifrado|attacks on encryption]], breaks [[cifrado-cesar|Caesar]].'

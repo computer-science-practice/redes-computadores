@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- aes
+- ataques-al-cifrado
+enunciado:
+  es: Si DES hubiera usado claves de 64 bits en lugar de 56, ¿cuántas veces más tardaría la fuerza bruta?
+  en: If DES had used 64-bit keys instead of 56, how many times longer would brute force take?
+respuestas:
+  es:
+  - '256'
+  en:
+  - '256'
+pistas:
+- es: Cada bit más duplica el número de claves.
+  en: Each extra bit doubles the number of keys.
+explicacion:
+  es: '8 bits más: 2⁸ = 256 veces más claves y más tiempo. Pasar de 56 a 128 bits, como en [[aes|AES]],
+    multiplica por 2⁷²: la fuerza bruta, el más sencillo de los [[ataques-al-cifrado|ataques al cifrado]],
+    deja de ser posible.'
+  en: '8 more bits: 2⁸ = 256 times more keys and time. Going from 56 to 128 bits, as in [[aes|AES]], multiplies
+    by 2⁷²: brute force, the simplest of the [[ataques-al-cifrado|attacks on encryption]], stops being
+    feasible.'

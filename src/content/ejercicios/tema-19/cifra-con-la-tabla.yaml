@@ -1,0 +1,32 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- cifrado-monoalfabetico
+enunciado:
+  es: Con esta tabla de cifrado monoalfabético, ¿cómo se cifra `CLAVE`?
+  en: With this monoalphabetic cipher table, how is `CLAVE` encrypted?
+figura:
+  codigo:
+    es: 'En claro:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+
+      Cifrado:   Q W E R T Y U I O P A S D F G H J K L Z X C V B N M
+
+      '
+    en: 'Plaintext:   A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+
+      Ciphertext:  Q W E R T Y U I O P A S D F G H J K L Z X C V B N M'
+respuestas:
+  es:
+  - ESQCT
+  - esqct
+  en:
+  - ESQCT
+  - esqct
+pistas:
+- es: Busca cada letra en la primera fila y toma la de debajo.
+  en: Find each letter in the first row and take the one below.
+explicacion:
+  es: 'C → E, L → S, A → Q, V → C, E → T: `ESQCT`. Cada letra se cifra siempre igual: es un [[cifrado-monoalfabetico|cifrado
+    monoalfabético]].'
+  en: 'C → E, L → S, A → Q, V → C, E → T: `ESQCT`. Each letter is always encrypted the same way: it is
+    a [[cifrado-monoalfabetico|monoalphabetic cipher]].'

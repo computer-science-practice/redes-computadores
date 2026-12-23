@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- suplantacion
+enunciado:
+  es: ¿Por qué un programa puede enviar un datagrama con una dirección IP de origen que no es la suya?
+  en: Why can a program send a datagram with a source IP address that is not its own?
+opciones:
+- texto:
+    es: Porque el router se la cambia
+    en: Because the router changes it
+  porque:
+    es: El router no cambia el origen.
+    en: The router does not change the source.
+- texto:
+    es: Porque DNS la asigna al enviar
+    en: Because DNS assigns it when sending
+  porque:
+    es: DNS traduce nombres.
+    en: DNS translates names.
+- texto:
+    es: 'No puede: los routers lo impiden'
+    en: 'It cannot: routers prevent it'
+  porque:
+    es: En general no lo comprueban.
+    en: In general they do not check it.
+- texto:
+    es: La escribe él y no se comprueba
+    en: It writes it and it is not checked
+  correcta: true
+  porque:
+    es: Reenvían por el destino.
+    en: They forward by the destination.
+pistas:
+- es: ¿Quién rellena la cabecera IP?
+  en: Who fills in the IP header?
+explicacion:
+  es: El emisor escribe la cabecera, y los routers, en general, reenvían mirando solo el destino. Es la
+    [[suplantacion|suplantación]] más sencilla.
+  en: The sender writes the header, and routers generally forward looking only at the destination. It
+    is the simplest [[suplantacion|spoofing]].

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- intermediario
+enunciado:
+  es: En la cafetería aparece una red Wi-Fi con el mismo nombre que la de siempre, montada por un intruso.
+    Quien se conecta navega con normalidad, pero todo su tráfico pasa por el equipo del intruso. ¿Qué
+    ataque es?
+  en: In the café, a Wi-Fi network appears with the usual name, set up by an intruder. Whoever connects
+    browses normally, but all their traffic goes through the intruder's machine. Which attack is it?
+opciones:
+- texto:
+    es: De intermediario
+    en: Man-in-the-middle
+  correcta: true
+  porque:
+    es: Está en medio y lo reenvía.
+    en: It is in between and forwards it.
+- texto:
+    es: Ransomware
+    en: Ransomware
+  porque:
+    es: No cifra archivos.
+    en: It does not encrypt files.
+- texto:
+    es: Inundación de SYN
+    en: SYN flood
+  porque:
+    es: No llena ninguna tabla.
+    en: It fills no table.
+- texto:
+    es: Denegación de servicio
+    en: Denial of service
+  porque:
+    es: El servicio funciona.
+    en: The service works.
+pistas:
+- es: ¿Dónde está el intruso?
+  en: Where is the intruder?
+explicacion:
+  es: 'El intruso se pone entre el usuario e Internet, lee y puede cambiar lo que pasa: un ataque de [[intermediario|intermediario]].'
+  en: 'The intruder sits between the user and the Internet, reads and can change what goes by: a [[intermediario|man-in-the-middle]]
+    attack.'

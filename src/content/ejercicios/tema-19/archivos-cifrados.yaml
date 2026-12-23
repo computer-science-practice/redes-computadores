@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- malware
+enunciado:
+  es: Al encender el ordenador, todos los documentos están cifrados y un mensaje pide un pago para recuperarlos.
+    ¿Qué tipo de malware es?
+  en: When the computer is switched on, all documents are encrypted and a message asks for a payment to
+    recover them. Which type of malware is it?
+opciones:
+- texto:
+    es: Spyware
+    en: Spyware
+  porque:
+    es: Espía sin que se note.
+    en: It spies unnoticed.
+- texto:
+    es: Botnet
+    en: Botnet
+  porque:
+    es: Es una red de equipos controlados.
+    en: It is a network of controlled machines.
+- texto:
+    es: Ransomware
+    en: Ransomware
+  correcta: true
+  porque:
+    es: Pide un rescate.
+    en: It demands a ransom.
+- texto:
+    es: Gusano
+    en: Worm
+  porque:
+    es: Describe cómo se extiende, no lo que hace aquí.
+    en: It describes how it spreads, not what it does here.
+pistas:
+- es: Ransom es "rescate".
+  en: A ransom is demanded.
+explicacion:
+  es: El ransomware cifra los archivos y pide un pago por la clave. Es uno de los tipos de [[malware|malware]].
+  en: Ransomware encrypts the files and demands payment for the key. It is one of the types of [[malware|malware]].

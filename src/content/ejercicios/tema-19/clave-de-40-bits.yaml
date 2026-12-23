@@ -1,0 +1,27 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- ataques-al-cifrado
+- aes
+enunciado:
+  es: Un cifrado tiene claves de 40 bits. Un atacante prueba 2³⁰ claves por segundo (unos mil millones).
+    ¿Cuántos segundos tarda de media en dar con la clave por fuerza bruta?
+  en: A cipher has 40-bit keys. An attacker tries 2³⁰ keys per second (about a billion). How many seconds
+    does brute force take on average to find the key?
+respuestas:
+  es:
+  - '512'
+  - 512 s
+  - 512 segundos
+  en:
+  - '512'
+  - 512 s
+  - 512 seconds
+pistas:
+- es: 2⁴⁰ claves; de media, la mitad.
+  en: 2⁴⁰ keys; on average, half.
+explicacion:
+  es: '2⁴⁰ / 2³⁰ = 2¹⁰ = 1024 s para todas; de media, la mitad: 512 s. Por eso los [[ataques-al-cifrado|ataques]]
+    de fuerza bruta obligan a claves largas como las de [[aes|AES]].'
+  en: '2⁴⁰ / 2³⁰ = 2¹⁰ = 1024 s for all of them; on average, half: 512 s. That is why brute-force [[ataques-al-cifrado|attacks]]
+    demand long keys like [[aes|AES]]''s.'

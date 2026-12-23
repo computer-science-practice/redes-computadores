@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- cifrado-cesar
+enunciado:
+  es: Cifra `RED` con el cifrado César y clave *k* = 5.
+  en: Encrypt `RED` with the Caesar cipher and key *k* = 5.
+respuestas:
+  es:
+  - WJI
+  - wji
+  en:
+  - WJI
+  - wji
+pistas:
+- es: Avanza cada letra 5 posiciones.
+  en: Move each letter 5 positions forward.
+explicacion:
+  es: 'R → W, E → J, D → I: `WJI`. Es el [[cifrado-cesar|cifrado César]].'
+  en: 'R → W, E → J, D → I: `WJI`. It is the [[cifrado-cesar|Caesar cipher]].'

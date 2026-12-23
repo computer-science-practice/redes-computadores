@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- cifrado-cesar
+enunciado:
+  es: 'Este texto se cifró con César y clave *k* = 7: `WSHGH`. ¿Cuál es el texto en claro?'
+  en: 'This text was encrypted with Caesar and key *k* = 7: `WSHGH`. What is the plaintext?'
+respuestas:
+  es:
+  - PLAZA
+  - plaza
+  en:
+  - PLAZA
+  - plaza
+pistas:
+- es: Para descifrar, retrocede 7 posiciones.
+  en: To decrypt, move 7 positions back.
+explicacion:
+  es: 'Retrocediendo 7 posiciones: W → P, S → L, H → A, G → Z, H → A. Es `PLAZA`. Descifrar el [[cifrado-cesar|César]]
+    es desplazar al revés.'
+  en: 'Moving 7 positions back: W → P, S → L, H → A, G → Z, H → A. It is `PLAZA`. Decrypting [[cifrado-cesar|Caesar]]
+    is shifting the other way.'

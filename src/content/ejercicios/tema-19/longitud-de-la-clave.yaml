@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cifrado-polialfabetico
+- analisis-de-frecuencias
+enunciado:
+  es: Un intruso averigua que un texto cifrado con Vigenère usa una clave de 3 letras. ¿Por qué eso le
+    permite romperlo?
+  en: An intruder finds out that a Vigenère ciphertext uses a 3-letter key. Why does that let them break
+    it?
+opciones:
+- texto:
+    es: Porque con 3 letras solo hay 3 claves
+    en: Because with 3 letters there are only 3 keys
+  porque:
+    es: Hay 26³.
+    en: There are 26³.
+- texto:
+    es: No le sirve de nada
+    en: It is of no use to them
+  porque:
+    es: Es justo el punto débil.
+    en: It is exactly the weak point.
+- texto:
+    es: Porque Vigenère es monoalfabético
+    en: Because Vigenère is monoalphabetic
+  porque:
+    es: Es polialfabético.
+    en: It is polyalphabetic.
+- texto:
+    es: Las letras 1, 4, 7… comparten César
+    en: Letters 1, 4, 7… share one Caesar
+  correcta: true
+  porque:
+    es: Cada grupo cae por frecuencias.
+    en: Each group falls to frequencies.
+pistas:
+- es: Mira qué letra de la clave le toca a cada posición.
+  en: See which key letter goes with each position.
+explicacion:
+  es: 'Con clave de 3, las posiciones 1, 4, 7… usan el mismo desplazamiento: cada grupo es un César, y
+    el [[analisis-de-frecuencias|análisis de frecuencias]] lo rompe. El [[cifrado-polialfabetico|polialfabético]]
+    esconde mejor, pero no del todo.'
+  en: 'With a 3-letter key, positions 1, 4, 7… use the same shift: each group is a Caesar cipher, and
+    [[analisis-de-frecuencias|frequency analysis]] breaks it. The [[cifrado-polialfabetico|polyalphabetic
+    cipher]] hides better, but not completely.'

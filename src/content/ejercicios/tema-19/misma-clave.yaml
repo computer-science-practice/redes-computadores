@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cifrado-simetrico
+enunciado:
+  es: ¿Verdadero o falso? En el cifrado simétrico, la misma clave sirve para cifrar y para descifrar.
+  en: True or false? In symmetric encryption, the same key is used to encrypt and to decrypt.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: 'Simétrico: igual en los dos sentidos.'
+  en: 'Symmetric: the same both ways.'
+explicacion:
+  es: En el [[cifrado-simetrico|cifrado simétrico]] los dos extremos comparten una clave secreta, y por
+    eso tienen que acordarla antes.
+  en: In [[cifrado-simetrico|symmetric encryption]] both ends share a secret key, which is why they have
+    to agree on it beforehand.

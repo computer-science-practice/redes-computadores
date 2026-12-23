@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cifrado-monoalfabetico
+- analisis-de-frecuencias
+enunciado:
+  es: Un cifrado monoalfabético tiene unas 4 × 10²⁶ claves, más que DES (7 × 10¹⁶). Aun así, se rompe
+    mucho antes. ¿Por qué?
+  en: A monoalphabetic cipher has about 4 × 10²⁶ keys, more than DES (7 × 10¹⁶). Even so, it is broken
+    much sooner. Why?
+opciones:
+- texto:
+    es: 'No es verdad: cuesta más que DES'
+    en: 'It is not true: it is harder than DES'
+  porque:
+    es: Se rompe a mano en minutos.
+    en: It is broken by hand in minutes.
+- texto:
+    es: Deja ver las frecuencias de las letras
+    en: It lets letter frequencies show
+  correcta: true
+  porque:
+    es: No hace falta probar claves.
+    en: No keys need to be tried.
+- texto:
+    es: Porque sus claves son más cortas
+    en: Because its keys are shorter
+  porque:
+    es: Tiene más claves que DES.
+    en: It has more keys than DES.
+- texto:
+    es: Porque su algoritmo es público
+    en: Because its algorithm is public
+  porque:
+    es: El de DES también lo es.
+    en: DES's is too.
+pistas:
+- es: ¿Hace falta probar las claves una a una?
+  en: Do the keys need to be tried one by one?
+explicacion:
+  es: El [[cifrado-monoalfabetico|monoalfabético]] cifra cada letra siempre igual, y el [[analisis-de-frecuencias|análisis
+    de frecuencias]] reconstruye la tabla sin fuerza bruta. Un cifrado necesita muchas claves y, además,
+    esconder los patrones del texto.
+  en: The [[cifrado-monoalfabetico|monoalphabetic cipher]] always encrypts each letter the same way, and
+    [[analisis-de-frecuencias|frequency analysis]] rebuilds the table without brute force. A cipher needs
+    many keys and, besides, to hide the text's patterns.

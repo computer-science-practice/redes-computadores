@@ -1,0 +1,100 @@
+tipo: test
+dificultad: media
+conceptos:
+- modo-ecb
+enunciado:
+  es: En la figura, ¿qué puede saber el intruso que ve el cifrado con ECB, sin conocer la clave?
+  en: In the figure, what can the intruder who sees the ECB ciphertext know, without knowing the key?
+figura:
+  diagrama:
+    tipo: campos
+    descripcion: 'Un mensaje de tres bloques en el que el primero y el tercero son iguales, cifrado de
+      dos formas. En claro: m1, m2 y m3, con m3 igual a m1. Con ECB, cada bloque se cifra solo: salen
+      c1, c2 y otra vez c1, y se ve que el primero y el tercero coinciden. Con CBC, delante va un vector
+      de inicialización elegido al azar; c1 es el cifrado de m1 XOR IV, c2 el de m2 XOR c1, y c3 el de
+      m3 XOR c2, y los tres bloques salen distintos.|A three-block message in which the first and the
+      third are equal, encrypted in two ways. In plaintext: m1, m2 and m3, with m3 equal to m1. With ECB,
+      each block is encrypted alone: out come c1, c2 and c1 again, and the first and third can be seen
+      to match. With CBC, an initialisation vector chosen at random goes in front; c1 is the encryption
+      of m1 XOR IV, c2 that of m2 XOR c1, and c3 that of m3 XOR c2, and the three blocks come out different.'
+    escala: 11
+    filas:
+    - titulo: En claro|Plaintext
+      desde: 8
+      campos:
+      - texto: m1
+        ancho: 8
+        tono: 1
+      - texto: m2
+        ancho: 8
+        tono: 2
+      - texto: m3
+        ancho: 8
+        tono: 1
+        debajo: = m1
+    - titulo: ECB
+      desde: 8
+      campos:
+      - texto: c1
+        ancho: 8
+        tono: 1
+        debajo: E(m1)
+      - texto: c2
+        ancho: 8
+        tono: 2
+        debajo: E(m2)
+      - texto: c1
+        ancho: 8
+        tono: 1
+        debajo: E(m3) = c1
+    - titulo: CBC
+      campos:
+      - texto: IV
+        ancho: 8
+        debajo: Al azar|Random
+      - texto: c1
+        ancho: 8
+        tono: 3
+        debajo: E(m1 ⊕ IV)
+      - texto: c2
+        ancho: 8
+        tono: 3
+        debajo: E(m2 ⊕ c1)
+      - texto: c3
+        ancho: 8
+        tono: 3
+        debajo: E(m3 ⊕ c2)
+opciones:
+- texto:
+    es: 'Nada: ECB lo esconde todo'
+    en: 'Nothing: ECB hides everything'
+  porque:
+    es: Deja ver las repeticiones.
+    en: It lets repetitions show.
+- texto:
+    es: La clave, comparando c1 con c1
+    en: The key, comparing c1 with c1
+  porque:
+    es: Repetir no da la clave.
+    en: Repeating does not give the key.
+- texto:
+    es: El contenido de m2
+    en: The content of m2
+  porque:
+    es: Sin clave no lo lee.
+    en: Without the key they cannot read it.
+- texto:
+    es: Que el bloque 1 y el 3 son iguales
+    en: That blocks 1 and 3 are equal
+  correcta: true
+  porque:
+    es: Tienen el mismo cifrado.
+    en: They have the same ciphertext.
+pistas:
+- es: Compara la fila de ECB bloque a bloque.
+  en: Compare the ECB row block by block.
+explicacion:
+  es: 'En [[modo-ecb|ECB]], bloques iguales dan cifrados iguales: el intruso ve que m1 = m3 aunque no
+    sepa qué dicen.'
+  en: 'In [[modo-ecb|ECB]], equal blocks give equal ciphertexts: the intruder sees that m1 = m3 even without
+    knowing what they say.'

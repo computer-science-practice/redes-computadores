@@ -1,0 +1,27 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- cifrado-por-bloques
+- cbc
+enunciado:
+  es: Se cifra un mensaje de 1000 bytes con AES (bloques de 16 bytes) en modo CBC. El último bloque se
+    completa con relleno, y el IV va delante. ¿Cuántos bytes se envían?
+  en: A 1000-byte message is encrypted with AES (16-byte blocks) in CBC mode. The last block is completed
+    with padding, and the IV goes in front. How many bytes are sent?
+respuestas:
+  es:
+  - '1024'
+  - 1024 bytes
+  - 1024 B
+  en:
+  - '1024'
+  - 1024 bytes
+  - 1024 B
+pistas:
+- es: ¿Cuántos bloques de 16 hacen falta para 1000 bytes? Y el IV es un bloque más.
+  en: How many 16-byte blocks are needed for 1000 bytes? And the IV is one more block.
+explicacion:
+  es: '1000 / 16 = 62,5: hacen falta 63 bloques (1008 bytes, con relleno). Con el IV, 1024 bytes. Así
+    trabaja un [[cifrado-por-bloques|cifrado por bloques]] en [[cbc|CBC]].'
+  en: '1000 / 16 = 62.5: 63 blocks are needed (1008 bytes, with padding). With the IV, 1024 bytes. That
+    is how a [[cifrado-por-bloques|block cipher]] works in [[cbc|CBC]].'

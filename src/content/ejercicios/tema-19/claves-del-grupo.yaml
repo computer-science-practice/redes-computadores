@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- cifrado-simetrico
+enunciado:
+  es: 12 personas quieren poder hablar de dos en dos en secreto, con cifrado simétrico y una clave distinta
+    por pareja. ¿Cuántas claves hacen falta?
+  en: 12 people want to be able to talk in pairs in secret, with symmetric encryption and a different
+    key per pair. How many keys are needed?
+respuestas:
+  es:
+  - '66'
+  en:
+  - '66'
+pistas:
+- es: Una por cada pareja posible.
+  en: One per possible pair.
+explicacion:
+  es: 12 × 11 / 2 = 66. Repartirlas todas en secreto es el problema del [[cifrado-simetrico|cifrado simétrico]].
+  en: 12 × 11 / 2 = 66. Distributing them all in secret is the problem of [[cifrado-simetrico|symmetric
+    encryption]].

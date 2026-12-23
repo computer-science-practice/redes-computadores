@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cbc
+enunciado:
+  es: Con CBC, un intruso cambia un bit de c1 por el camino. Al descifrar, ¿qué bloques en claro salen
+    mal?
+  en: With CBC, an intruder changes one bit of c1 along the way. On decrypting, which plaintext blocks
+    come out wrong?
+opciones:
+- texto:
+    es: m1 entero y un bit de m2
+    en: All of m1 and one bit of m2
+  correcta: true
+  porque:
+    es: c1 interviene en los dos.
+    en: c1 takes part in both.
+- texto:
+    es: 'Ninguno: el XOR lo corrige'
+    en: 'None: the XOR corrects it'
+  porque:
+    es: El XOR no corrige nada.
+    en: XOR corrects nothing.
+- texto:
+    es: m1 y todos los siguientes
+    en: m1 and all the following ones
+  porque:
+    es: m3 solo usa c2 y c3.
+    en: m3 only uses c2 and c3.
+- texto:
+    es: Solo m1
+    en: Only m1
+  porque:
+    es: m2 = D(c2) ⊕ c1 también usa c1.
+    en: m2 = D(c2) ⊕ c1 also uses c1.
+pistas:
+- es: m1 = D(c1) ⊕ IV y m2 = D(c2) ⊕ c1. ¿Dónde aparece c1?
+  en: m1 = D(c1) ⊕ IV and m2 = D(c2) ⊕ c1. Where does c1 appear?
+explicacion:
+  es: D(c1) cambia por completo, y m1 sale ilegible; en m2 = D(c2) ⊕ c1, el bit cambiado de c1 cambia
+    el mismo bit de m2. El resto, bien. Por eso [[cbc|CBC]] no basta para la integridad (tema 21).
+  en: D(c1) changes completely, and m1 comes out unreadable; in m2 = D(c2) ⊕ c1, the changed bit of c1
+    flips the same bit of m2. The rest, fine. That is why [[cbc|CBC]] is not enough for integrity (topic
+    21).

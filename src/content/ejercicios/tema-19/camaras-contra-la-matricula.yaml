@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- botnet
+- denegacion-de-servicio
+- propiedades-de-seguridad
+enunciado:
+  es: Cien mil cámaras infectadas envían tráfico a la vez a la web de matrícula hasta dejarla sin servicio.
+    ¿Qué propiedad atacan?
+  en: A hundred thousand infected cameras send traffic at once to the enrolment website until it is out
+    of service. Which property do they attack?
+opciones:
+- texto:
+    es: Disponibilidad
+    en: Availability
+  correcta: true
+  porque:
+    es: El servicio deja de funcionar.
+    en: The service stops working.
+- texto:
+    es: Integridad
+    en: Integrity
+  porque:
+    es: No cambian ningún mensaje.
+    en: They change no message.
+- texto:
+    es: Autenticación
+    en: Authentication
+  porque:
+    es: No se hacen pasar por nadie.
+    en: They pass as nobody.
+- texto:
+    es: Confidencialidad
+    en: Confidentiality
+  porque:
+    es: No leen ningún dato.
+    en: They read no data.
+pistas:
+- es: ¿Qué le pasa a la web?
+  en: What happens to the website?
+explicacion:
+  es: 'Es una [[denegacion-de-servicio|denegación de servicio]] distribuida desde una [[botnet|botnet]]:
+    ataca la disponibilidad, una de las [[propiedades-de-seguridad|propiedades de una comunicación segura]].'
+  en: 'It is a distributed [[denegacion-de-servicio|denial of service]] from a [[botnet|botnet]]: it attacks
+    availability, one of the [[propiedades-de-seguridad|properties of a secure communication]].'

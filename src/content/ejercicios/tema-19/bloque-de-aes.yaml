@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- aes
+- cifrado-por-bloques
+enunciado:
+  es: ¿De qué tamaño son los bloques de AES?
+  en: What size are AES blocks?
+opciones:
+- texto:
+    es: 64 bits
+    en: 64 bits
+  porque:
+    es: Son los de DES.
+    en: They are DES's.
+- texto:
+    es: 128 bits
+    en: 128 bits
+  correcta: true
+  porque:
+    es: Con claves de 128, 192 o 256.
+    en: With 128, 192 or 256-bit keys.
+- texto:
+    es: 56 bits
+    en: 56 bits
+  porque:
+    es: Es la clave de DES.
+    en: It is DES's key.
+- texto:
+    es: 256 bits
+    en: 256 bits
+  porque:
+    es: Es la clave más larga de AES.
+    en: It is AES's longest key.
+pistas:
+- es: No confundas el bloque con la clave.
+  en: Do not confuse the block with the key.
+explicacion:
+  es: '[[aes|AES]] cifra bloques de 128 bits; la clave puede ser de 128, 192 o 256. Es un [[cifrado-por-bloques|cifrado
+    por bloques]].'
+  en: '[[aes|AES]] encrypts 128-bit blocks; the key can be 128, 192 or 256 bits. It is a [[cifrado-por-bloques|block
+    cipher]].'

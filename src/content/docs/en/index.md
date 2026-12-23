@@ -63,7 +63,7 @@ order.
 
 ### Security
 
-19. [Threats and encryption](temario/tema-19/) · [summary](resumen/tema-19/)
+19. [Threats and encryption](temario/tema-19/) · [summary](resumen/tema-19/) · [exercises](ejercicios/tema-19/) · [exam](ejercicios/tema-19/examen/)
 20. Public-key cryptography
 21. Integrity and authentication
 22. Secure protocols: PGP, TLS and IPsec

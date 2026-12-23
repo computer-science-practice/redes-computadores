@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- analisis-de-frecuencias
+- cifrado-monoalfabetico
+enunciado:
+  es: Un texto largo en español está cifrado con una tabla monoalfabética. En el texto cifrado, la letra
+    más frecuente es la `T`. ¿Qué es lo más probable?
+  en: A long Spanish text is encrypted with a monoalphabetic table. In the ciphertext, the most frequent
+    letter is `T`. What is most likely?
+opciones:
+- texto:
+    es: Que la T sea la cifra de la E o de la A
+    en: That T is the encryption of E or A
+  correcta: true
+  porque:
+    es: Las más comunes en español.
+    en: The most common in Spanish.
+- texto:
+    es: Que la T sea la cifra de la T
+    en: That T is the encryption of T
+  porque:
+    es: La tabla no tiene por qué dejarla igual.
+    en: The table need not leave it the same.
+- texto:
+    es: Que la T sea la cifra de la W
+    en: That T is the encryption of W
+  porque:
+    es: La W casi no sale en español.
+    en: W hardly appears in Spanish.
+- texto:
+    es: 'Nada: la frecuencia no dice nada'
+    en: 'Nothing: frequency says nothing'
+  porque:
+    es: Es justo lo que delata la tabla.
+    en: It is exactly what gives the table away.
+pistas:
+- es: ¿Qué letras salen más en español?
+  en: Which letters appear most in Spanish?
+explicacion:
+  es: 'Con un [[cifrado-monoalfabetico|cifrado monoalfabético]], cada letra se cifra siempre igual y conserva
+    su frecuencia: es la base del [[analisis-de-frecuencias|análisis de frecuencias]].'
+  en: 'With a [[cifrado-monoalfabetico|monoalphabetic cipher]], each letter is always encrypted the same
+    way and keeps its frequency: it is the basis of [[analisis-de-frecuencias|frequency analysis]].'

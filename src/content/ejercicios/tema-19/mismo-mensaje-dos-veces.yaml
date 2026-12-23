@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cbc
+- modo-ecb
+enunciado:
+  es: La aplicación de aulas envía cada mañana el mismo mensaje cifrado con la misma clave. ¿Qué ve el
+    intruso que captura los envíos?
+  en: The classroom application sends the same encrypted message every morning with the same key. What
+    does the intruder capturing the messages see?
+opciones:
+- texto:
+    es: Con CBC, que se repite; con ECB, no
+    en: With CBC, that it repeats; with ECB, not
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Con ECB, que se repite; con CBC, no
+    en: With ECB, that it repeats; with CBC, not
+  correcta: true
+  porque:
+    es: CBC usa un IV nuevo cada vez.
+    en: CBC uses a new IV each time.
+- texto:
+    es: Con ninguno, porque la clave es secreta
+    en: With neither, because the key is secret
+  porque:
+    es: ECB da siempre lo mismo.
+    en: ECB always gives the same.
+- texto:
+    es: Con los dos, que se repite
+    en: With both, that it repeats
+  porque:
+    es: Con CBC cambia el IV.
+    en: With CBC the IV changes.
+pistas:
+- es: ¿Qué cambia de un envío a otro en cada modo?
+  en: What changes from one message to the next in each mode?
+explicacion:
+  es: Con [[modo-ecb|ECB]], el mismo texto y la misma clave dan el mismo cifrado. Con [[cbc|CBC]], cada
+    envío lleva un IV al azar, y el cifrado sale distinto.
+  en: With [[modo-ecb|ECB]], the same text and the same key give the same ciphertext. With [[cbc|CBC]],
+    each message carries a random IV, and the ciphertext comes out different.

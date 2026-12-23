@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- eleccion-de-transporte
+- tcp
+enunciado:
+  es: Un programa sube cada noche una copia de seguridad de 20 GB a un servidor. ¿Qué transporte le conviene?
+  en: A program uploads a 20 GB backup to a server every night. Which transport suits it?
+opciones:
+- texto:
+    es: 'UDP: así no frena si la red se llena'
+    en: 'UDP: that way it does not slow down if the network fills up'
+  porque:
+    es: Frenar es lo que evita llenar la red.
+    en: Slowing down is what keeps the network from filling up.
+- texto:
+    es: 'TCP: no puede perder ni un byte, y tiene tiempo'
+    en: 'TCP: it cannot lose a byte, and it has time'
+  correcta: true
+  porque:
+    es: Es elástica y necesita fiabilidad.
+    en: It is elastic and needs reliability.
+- texto:
+    es: 'UDP: es más rápido porque no abre conexión'
+    en: 'UDP: it is faster because it opens no connection'
+  porque:
+    es: Un RTT de más no importa en una copia de horas.
+    en: One extra RTT does not matter in a backup lasting hours.
+- texto:
+    es: 'TCP: así llega en un tiempo fijo'
+    en: 'TCP: that way it arrives in a fixed time'
+  porque:
+    es: TCP no garantiza tiempos.
+    en: TCP does not guarantee timing.
+pistas:
+- es: ¿Qué pasa si se pierde un trozo de la copia?
+  en: What happens if a piece of the backup is lost?
+explicacion:
+  es: En la [[eleccion-de-transporte|elección de transporte]], lo que no puede perder nada va por [[tcp|TCP]].
+  en: In [[eleccion-de-transporte|choosing a transport]], what cannot lose anything goes over [[tcp|TCP]].

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- eleccion-de-transporte
+- udp
+enunciado:
+  es: Un juego en línea envía 30 veces por segundo la posición de cada jugador. ¿Qué transporte le conviene?
+  en: An online game sends each player's position 30 times a second. Which transport suits it?
+opciones:
+- texto:
+    es: 'UDP: cifra las posiciones'
+    en: 'UDP: it encrypts the positions'
+  porque:
+    es: UDP no cifra.
+    en: UDP does not encrypt.
+- texto:
+    es: 'TCP: garantiza que lleguen en menos de 30 ms'
+    en: 'TCP: it guarantees they arrive within 30 ms'
+  porque:
+    es: TCP no garantiza tiempos.
+    en: TCP does not guarantee timing.
+- texto:
+    es: 'TCP: así llegan todas las posiciones'
+    en: 'TCP: that way every position arrives'
+  porque:
+    es: Repetir una vieja retrasa las nuevas.
+    en: Repeating an old one delays the new ones.
+- texto:
+    es: 'UDP: una posición vieja ya no sirve'
+    en: 'UDP: an old position is no use'
+  correcta: true
+  porque:
+    es: Mejor la siguiente que esperar a repetir la perdida.
+    en: Better the next one than waiting to repeat the lost one.
+pistas:
+- es: ¿Sirve de algo la posición de hace medio segundo?
+  en: Is the position from half a second ago any use?
+explicacion:
+  es: En la [[eleccion-de-transporte|elección de transporte]], si importa llegar pronto y un dato perdido
+    ya no sirve, conviene [[udp|UDP]].
+  en: In [[eleccion-de-transporte|choosing a transport]], if arriving early matters and a lost piece of
+    data is already useless, [[udp|UDP]] suits.

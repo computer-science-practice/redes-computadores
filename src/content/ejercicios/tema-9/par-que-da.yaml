@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- p2p
+- proceso
+enunciado:
+  es: En una red P2P, un par le envía a otro un trozo de un archivo que este le ha pedido. En esa conversación,
+    ¿qué es el primero?
+  en: In a P2P network, a peer sends another a piece of a file the latter asked for. In that conversation,
+    what is the first one?
+opciones:
+- texto:
+    es: 'Ninguno: en P2P no hay clientes ni servidores'
+    en: 'Neither: there are no clients or servers in P2P'
+  porque:
+    es: Cada par hace de los dos, según la conversación.
+    en: Each peer plays both, depending on the conversation.
+- texto:
+    es: Un router
+    en: A router
+  porque:
+    es: Los pares son equipos de usuarios.
+    en: Peers are users' devices.
+- texto:
+    es: El servidor
+    en: The server
+  correcta: true
+  porque:
+    es: Espera la petición y responde.
+    en: It waits for the request and replies.
+- texto:
+    es: El cliente
+    en: The client
+  porque:
+    es: El cliente es el que pidió.
+    en: The client is the one that asked.
+pistas:
+- es: ¿Quién empezó esa conversación?
+  en: Who started that conversation?
+explicacion:
+  es: 'En [[p2p|P2P]], el par que da hace de servidor y el que pide, de cliente: los papeles de [[proceso|proceso]]
+    van por conversación.'
+  en: 'In [[p2p|P2P]], the giving peer acts as server and the asking one as client: [[proceso|process]]
+    roles go by conversation.'

@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- tasa-de-transferencia
+enunciado:
+  es: Un servidor sale a Internet a 1 Gbit/s, y cada cliente le llega por un Wi-Fi de 120 Mbit/s; el resto
+    va sobrado. Si hay N descargas iguales a la vez, ¿a partir de qué N deja de ser el Wi-Fi el cuello
+    de botella?
+  en: A server goes out to the Internet at 1 Gbit/s, and each client reaches it over a 120 Mbit/s Wi-Fi;
+    the rest has plenty. With N equal downloads at once, from which N does the Wi-Fi stop being the bottleneck?
+respuestas:
+  es:
+  - '9'
+  - 9 descargas
+  en:
+  - '9'
+  - 9 downloads
+pistas:
+- es: Cada descarga recibe 1000 / N del servidor. ¿Cuándo es eso menos que 120?
+  en: Each download gets 1000 / N from the server. When is that less than 120?
+explicacion:
+  es: '1000 / N < 120 cuando N > 8,33, es decir, desde N = 9: 1000 / 9 = 111,1 Mbit/s. Con 8, cada una
+    tendría 125, más que el Wi-Fi. La [[tasa-de-transferencia|tasa de transferencia]] la marca entonces
+    el servidor.'
+  en: '1000 / N < 120 when N > 8,33, that is, from N = 9: 1000 / 9 = 111,1 Mbit/s. With 8, each would
+    get 125, more than the Wi-Fi. The [[tasa-de-transferencia|throughput]] is then set by the server.'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- proceso
+- puerto
+enunciado:
+  es: ¿Qué hace falta para enviar algo a un proceso de otro equipo?
+  en: What is needed to send something to a process on another device?
+opciones:
+- texto:
+    es: La dirección MAC y el nombre del programa
+    en: The MAC address and the program's name
+  porque:
+    es: La MAC no sirve fuera del enlace.
+    en: The MAC does not work outside the link.
+- texto:
+    es: Solo la dirección IP
+    en: Only the IP address
+  porque:
+    es: En el equipo hay muchos procesos.
+    en: There are many processes on the device.
+- texto:
+    es: La dirección IP del equipo y el puerto del proceso
+    en: The device's IP address and the process's port
+  correcta: true
+  porque:
+    es: La IP llega al equipo; el puerto, al proceso.
+    en: The IP reaches the device; the port, the process.
+- texto:
+    es: Solo el puerto
+    en: Only the port
+  porque:
+    es: Sin IP no se sabe a qué equipo ir.
+    en: Without the IP, it is not known which device to go to.
+pistas:
+- es: Un equipo tiene muchos procesos.
+  en: A device has many processes.
+explicacion:
+  es: Un [[proceso|proceso]] se alcanza con la dirección IP de su equipo y su [[puerto|puerto]].
+  en: A [[proceso|process]] is reached with its device's IP address and its [[puerto|port]].

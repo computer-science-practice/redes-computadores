@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- tasa-de-transferencia
+enunciado:
+  es: En el piso, dos portátiles bajan a la vez un archivo cada uno del mismo servidor. El servidor sale
+    a 1 Gbit/s y tiene 10 descargas en total; la fibra del piso es de 300 Mbit/s, y los dos portátiles
+    comparten un Wi-Fi de 120 Mbit/s. ¿Qué tasa de transferencia tiene cada portátil?
+  en: In the flat, two laptops download a file each from the same server at once. The server goes out
+    at 1 Gbit/s and has 10 downloads in total; the flat's fibre is 300 Mbit/s, and both laptops share
+    a 120 Mbit/s Wi-Fi. What throughput does each laptop get?
+respuestas:
+  es:
+  - '60'
+  - 60 Mbit/s
+  en:
+  - '60'
+  - 60 Mbit/s
+pistas:
+- es: Reparte cada enlace entre los que lo usan y toma el menor.
+  en: Share each link among those using it and take the smallest.
+explicacion:
+  es: 'Servidor: 1000 / 10 = 100; fibra: 300 / 2 = 150; Wi-Fi: 120 / 2 = 60 Mbit/s. El cuello de botella
+    es el Wi-Fi compartido: 60 Mbit/s de [[tasa-de-transferencia|tasa de transferencia]] para cada uno.'
+  en: 'Server: 1000 / 10 = 100; fibre: 300 / 2 = 150; Wi-Fi: 120 / 2 = 60 Mbit/s. The bottleneck is the
+    shared Wi-Fi: 60 Mbit/s of [[tasa-de-transferencia|throughput]] each.'

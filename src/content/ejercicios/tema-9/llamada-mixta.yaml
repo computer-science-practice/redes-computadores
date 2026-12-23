@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- cliente-servidor
+- p2p
+enunciado:
+  es: Una aplicación de videollamadas usa un servidor para encontrar al otro usuario y, después, envía
+    el vídeo directamente de un equipo al otro. ¿Qué arquitectura usa?
+  en: A video call app uses a server to find the other user and then sends the video straight from one
+    device to the other. Which architecture does it use?
+opciones:
+- texto:
+    es: Las dos, una en cada fase
+    en: Both, one in each phase
+  correcta: true
+  porque:
+    es: Muchas aplicaciones mezclan.
+    en: Many applications mix them.
+- texto:
+    es: Solo P2P, porque el vídeo va directo
+    en: Only P2P, because the video goes direct
+  porque:
+    es: Para encontrarse usa un servidor.
+    en: It uses a server to find each other.
+- texto:
+    es: Solo cliente-servidor, porque hay un servidor
+    en: Only client-server, because there is a server
+  porque:
+    es: El vídeo no pasa por él.
+    en: The video does not go through it.
+- texto:
+    es: 'Ninguna de las dos: es difusión'
+    en: 'Neither of them: it is broadcast'
+  porque:
+    es: Cada vídeo va a un solo equipo.
+    en: Each video goes to a single device.
+pistas:
+- es: Hay dos fases.
+  en: There are two phases.
+explicacion:
+  es: Para encontrarse se usa [[cliente-servidor|cliente-servidor]]; para el vídeo, [[p2p|P2P]].
+  en: '[[cliente-servidor|Client-server]] is used to find each other; [[p2p|P2P]] for the video.'

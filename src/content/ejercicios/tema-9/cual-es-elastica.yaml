@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- necesidades-de-una-aplicacion
+enunciado:
+  es: ¿Cuál de estas aplicaciones es elástica?
+  en: Which of these applications is elastic?
+opciones:
+- texto:
+    es: Una llamada de voz
+    en: A voice call
+  porque:
+    es: Necesita una velocidad mínima y poco retardo.
+    en: It needs a minimum speed and low delay.
+- texto:
+    es: Ver un partido en directo
+    en: Watching a live match
+  porque:
+    es: Necesita una velocidad mínima.
+    en: It needs a minimum speed.
+- texto:
+    es: Descargar un archivo
+    en: Downloading a file
+  correcta: true
+  porque:
+    es: Usa la velocidad que haya; con poca, solo tarda más.
+    en: It uses whatever speed there is; with little, it just takes longer.
+- texto:
+    es: Una videollamada
+    en: A video call
+  porque:
+    es: Por debajo de una velocidad, se corta.
+    en: Below a certain speed, it stalls.
+pistas:
+- es: 'Elástica: funciona con poca tasa de transferencia, solo más despacio.'
+  en: 'Elastic: it works with little throughput, just more slowly.'
+explicacion:
+  es: 'Entre las [[necesidades-de-una-aplicacion|necesidades]], las elásticas no piden tasa mínima: una
+    descarga acaba antes o después, pero acaba.'
+  en: 'Among [[necesidades-de-una-aplicacion|needs]], elastic ones ask for no minimum throughput: a download
+    finishes sooner or later, but it finishes.'

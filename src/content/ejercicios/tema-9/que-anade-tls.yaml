@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tls
+enunciado:
+  es: ¿Qué añade TLS a una conexión TCP?
+  en: What does TLS add to a TCP connection?
+opciones:
+- texto:
+    es: Fiabilidad y entrega en orden
+    en: Reliability and in-order delivery
+  porque:
+    es: Eso ya lo da TCP.
+    en: TCP already gives that.
+- texto:
+    es: Cifrado, integridad y autenticación
+    en: Encryption, integrity and authentication
+  correcta: true
+  porque:
+    es: Lo que TCP no tiene.
+    en: What TCP lacks.
+- texto:
+    es: Un retardo máximo garantizado
+    en: A guaranteed maximum delay
+  porque:
+    es: Nada por encima de IP puede garantizarlo.
+    en: Nothing above IP can guarantee it.
+- texto:
+    es: Más velocidad en la descarga
+    en: More download speed
+  porque:
+    es: Cifrar no acelera nada.
+    en: Encrypting speeds nothing up.
+pistas:
+- es: TCP no cifra.
+  en: TCP does not encrypt.
+explicacion:
+  es: '[[tls|TLS]] cifra, detecta cambios y comprueba con un certificado que el servidor es quien dice
+    ser.'
+  en: '[[tls|TLS]] encrypts, detects changes and checks with a certificate that the server is who it claims
+    to be.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tasa-de-transferencia
+enunciado:
+  es: ¿Cuánto tarda, como poco, en bajar un archivo de 1 GB por un camino cuyo enlace más lento es de
+    100 Mbit/s?
+  en: How long does it take, at least, to get a 1 GB file over a path whose slowest link is 100 Mbit/s?
+opciones:
+- texto:
+    es: 10 s
+    en: 10 s
+  porque:
+    es: Olvida pasar los bytes a bits.
+    en: It forgets to convert bytes to bits.
+- texto:
+    es: 800 s
+    en: 800 s
+  porque:
+    es: 'Hay un cero de más: 1 GB son 8000 Mbit, no 80 000.'
+    en: 'There is one zero too many: 1 GB is 8000 Mbit, not 80,000.'
+- texto:
+    es: 80 s
+    en: 80 s
+  correcta: true
+  porque:
+    es: 1 GB = 1000 MB = 8000 Mbit; 8000 / 100 = 80.
+    en: 1 GB = 1000 MB = 8000 Mbit; 8000 / 100 = 80.
+- texto:
+    es: 0,08 s
+    en: 0.08 s
+  porque:
+    es: Toma el GB como si fuera un Mbit.
+    en: It takes the GB as if it were a Mbit.
+pistas:
+- es: Pasa GB a MB y luego a Mbit.
+  en: Convert GB to MB and then to Mbit.
+explicacion:
+  es: 1 GB = 1000 MB = 8000 Mbit, y a 100 Mbit/s son 80 s. La [[tasa-de-transferencia|tasa de transferencia]]
+    va en bits; los archivos, en bytes.
+  en: 1 GB = 1000 MB = 8000 Mbit, and at 100 Mbit/s that is 80 s. [[tasa-de-transferencia|Throughput]]
+    is in bits; files, in bytes.

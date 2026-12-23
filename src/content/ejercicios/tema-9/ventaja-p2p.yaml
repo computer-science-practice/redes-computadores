@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- p2p
+enunciado:
+  es: ¿Cuál es la gran ventaja de la arquitectura P2P?
+  en: What is the great advantage of the P2P architecture?
+opciones:
+- texto:
+    es: Es más fácil de gestionar
+    en: It is easier to manage
+  porque:
+    es: 'Es más difícil: los pares van y vienen.'
+    en: 'It is harder: peers come and go.'
+- texto:
+    es: Cada par nuevo aporta capacidad
+    en: Each new peer adds capacity
+  correcta: true
+  porque:
+    es: Pide, pero también ofrece.
+    en: It asks, but it also offers.
+- texto:
+    es: Funciona mejor tras NAT
+    en: It works better behind NAT
+  porque:
+    es: NAT le complica conectar a los pares.
+    en: NAT makes it hard for peers to connect.
+- texto:
+    es: Los pares tienen dirección fija
+    en: Peers have a fixed address
+  porque:
+    es: Son equipos de usuarios, que cambian de dirección.
+    en: They are users' devices, which change address.
+pistas:
+- es: ¿Qué hace cada par además de pedir?
+  en: What does each peer do besides asking?
+explicacion:
+  es: En [[p2p|P2P]], cada par que llega ofrece también lo que tiene, así que la capacidad crece con los
+    usuarios.
+  en: In [[p2p|P2P]], each peer that arrives also offers what it has, so capacity grows with the users.

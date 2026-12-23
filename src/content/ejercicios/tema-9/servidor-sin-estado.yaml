@@ -1,0 +1,33 @@
+tipo: test
+dificultad: alta
+conceptos:
+- udp
+- cliente-servidor
+enunciado:
+  es: ¿Verdadero o falso? Un servidor UDP puede atender a más clientes a la vez que uno TCP con la misma
+    máquina, porque no guarda nada de cada cliente entre mensajes.
+  en: True or false? A UDP server can serve more clients at once than a TCP one on the same machine, because
+    it keeps nothing about each client between messages.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Qué guarda TCP de cada conexión?
+  en: What does TCP keep about each connection?
+explicacion:
+  es: TCP guarda por cada conexión números de secuencia, ventana y lo que falta por confirmar. [[udp|UDP]]
+    no guarda nada, y un [[cliente-servidor|servidor]] como DNS atiende así a muchísimos clientes.
+  en: TCP keeps sequence numbers, window and what is yet to be acknowledged for each connection. [[udp|UDP]]
+    keeps nothing, and a [[cliente-servidor|server]] such as DNS serves a huge number of clients that
+    way.

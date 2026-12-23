@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- protocolo-de-aplicacion
+enunciado:
+  es: Un navegador de una empresa abre sin problema las páginas de un servidor web de otra. En cambio,
+    desde una aplicación de mensajería no se puede escribir a alguien que usa otra. ¿Por qué?
+  en: A browser from one company opens a web server's pages from another company without trouble. Yet
+    from one messaging app you cannot write to someone using another. Why?
+opciones:
+- texto:
+    es: HTTP es abierto; los de mensajería, propios
+    en: HTTP is open; messaging ones, proprietary
+  correcta: true
+  porque:
+    es: Con un protocolo publicado, cualquiera hace programas compatibles.
+    en: With a published protocol, anyone can write compatible programs.
+- texto:
+    es: La web va sobre TCP y la mensajería sobre UDP
+    en: The web runs over TCP and messaging over UDP
+  porque:
+    es: El transporte no decide si dos programas se entienden.
+    en: Transport does not decide whether two programs understand each other.
+- texto:
+    es: Los routers bloquean la mensajería entre empresas
+    en: Routers block messaging between companies
+  porque:
+    es: Los routers no miran la aplicación.
+    en: Routers do not look at the application.
+- texto:
+    es: La mensajería es P2P y la web cliente-servidor
+    en: Messaging is P2P and the web client-server
+  porque:
+    es: La arquitectura no impide entenderse.
+    en: The architecture does not prevent understanding.
+pistas:
+- es: ¿Quién puede hacer un programa que hable cada protocolo?
+  en: Who can write a program that speaks each protocol?
+explicacion:
+  es: Un [[protocolo-de-aplicacion|protocolo de aplicación]] abierto, como HTTP, está publicado y cualquiera
+    lo implementa; uno propio solo lo habla el programa de su empresa.
+  en: An open [[protocolo-de-aplicacion|application protocol]], like HTTP, is published and anyone implements
+    it; a proprietary one is only spoken by its company's program.

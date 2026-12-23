@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tls
+enunciado:
+  es: En el Wi-Fi de una cafetería, alguien captura todo lo que envía un portátil mientras visita una
+    web con HTTPS. ¿Qué puede ver?
+  en: On a café's Wi-Fi, someone captures everything a laptop sends while it visits a website over HTTPS.
+    What can they see?
+opciones:
+- texto:
+    es: 'Nada: HTTPS oculta hasta las direcciones'
+    en: 'Nothing: HTTPS hides even the addresses'
+  porque:
+    es: Las cabeceras de red y transporte van en claro para que los routers lleguen.
+    en: Network and transport headers travel in the clear so routers can deliver.
+- texto:
+    es: Todo, porque el Wi-Fi es público
+    en: Everything, because the Wi-Fi is public
+  porque:
+    es: El contenido va cifrado de extremo a extremo.
+    en: The content is encrypted end to end.
+- texto:
+    es: Las direcciones y puertos, no el contenido
+    en: Addresses and ports, not the content
+  correcta: true
+  porque:
+    es: TLS cifra los datos, no las cabeceras de TCP e IP.
+    en: TLS encrypts the data, not the TCP and IP headers.
+- texto:
+    es: Solo las contraseñas, que van aparte
+    en: Only the passwords, which go separately
+  porque:
+    es: Las contraseñas van dentro, cifradas.
+    en: Passwords go inside, encrypted.
+pistas:
+- es: ¿Qué cabeceras necesitan leer los routers?
+  en: Which headers do routers need to read?
+explicacion:
+  es: '[[tls|TLS]] va sobre TCP: cifra lo que le da la aplicación, pero las cabeceras de TCP e IP siguen
+    en claro.'
+  en: '[[tls|TLS]] runs over TCP: it encrypts what the application gives it, but the TCP and IP headers
+    stay in the clear.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- proceso
+enunciado:
+  es: En una conversación por la red, ¿cuál de los dos procesos es el cliente?
+  en: In a conversation over the network, which of the two processes is the client?
+opciones:
+- texto:
+    es: El que usa UDP
+    en: The one using UDP
+  porque:
+    es: Hay clientes y servidores con TCP y con UDP.
+    en: There are clients and servers with TCP and with UDP.
+- texto:
+    es: El que está en el equipo más potente
+    en: The one on the more powerful device
+  porque:
+    es: No depende del equipo.
+    en: It does not depend on the device.
+- texto:
+    es: El que tiene más datos que enviar
+    en: The one with more data to send
+  porque:
+    es: El que envía más suele ser el servidor.
+    en: The one sending more is usually the server.
+- texto:
+    es: El que empieza la conversación
+    en: The one that starts the conversation
+  correcta: true
+  porque:
+    es: El servidor espera a que lo llamen.
+    en: The server waits to be called.
+pistas:
+- es: ¿Quién llama y quién espera?
+  en: Who calls and who waits?
+explicacion:
+  es: El [[proceso|proceso]] cliente es el que empieza; el servidor, el que espera.
+  en: The client [[proceso|process]] is the one that starts; the server, the one that waits.

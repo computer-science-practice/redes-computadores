@@ -1,0 +1,33 @@
+tipo: test
+dificultad: media
+conceptos:
+- eleccion-de-transporte
+- tcp
+enunciado:
+  es: ¿Verdadero o falso? TCP garantiza que una página web llegue en menos de un segundo si el servidor
+    está cerca.
+  en: True or false? TCP guarantees a web page arrives in under a second if the server is nearby.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué garantiza IP sobre el tiempo?
+  en: What does IP guarantee about timing?
+explicacion:
+  es: '[[tcp|TCP]] garantiza que llegue todo y en orden, pero no cuándo: si la red está llena, las colas
+    y las retransmisiones lo retrasan. Ningún transporte de Internet garantiza tiempos ([[eleccion-de-transporte|elección
+    de transporte]]).'
+  en: '[[tcp|TCP]] guarantees everything arrives in order, but not when: if the network is full, queues
+    and retransmissions delay it. No Internet transport guarantees timing ([[eleccion-de-transporte|choosing
+    a transport]]).'

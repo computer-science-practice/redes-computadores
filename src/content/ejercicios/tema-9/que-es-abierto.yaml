@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- protocolo-de-aplicacion
+- rfc
+enunciado:
+  es: ¿Qué hace que un protocolo de aplicación sea abierto?
+  en: What makes an application protocol open?
+opciones:
+- texto:
+    es: Que lo usa mucha gente
+    en: That many people use it
+  porque:
+    es: Muchos propios los usa mucha gente.
+    en: Many proprietary ones are widely used.
+- texto:
+    es: Que está publicado en un RFC
+    en: That it is published in an RFC
+  correcta: true
+  porque:
+    es: Como HTTP o SMTP.
+    en: Like HTTP or SMTP.
+- texto:
+    es: Que no cifra los datos
+    en: That it does not encrypt data
+  porque:
+    es: Abierto no quiere decir sin cifrar.
+    en: Open does not mean unencrypted.
+- texto:
+    es: Que va sobre UDP
+    en: That it runs over UDP
+  porque:
+    es: El transporte no tiene que ver.
+    en: Transport has nothing to do with it.
+pistas:
+- es: Se refiere a quién puede hacer programas que lo hablen.
+  en: It is about who can write programs that speak it.
+explicacion:
+  es: Un [[protocolo-de-aplicacion|protocolo abierto]] está publicado, normalmente en un [[rfc|RFC]],
+    y cualquiera puede hacer un programa compatible.
+  en: An [[protocolo-de-aplicacion|open protocol]] is published, usually in an [[rfc|RFC]], and anyone
+    can write a compatible program.

@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- tasa-de-transferencia
+enunciado:
+  es: Un servidor sale a Internet por un enlace de 1 Gbit/s, y lo usan a la vez 25 descargas iguales.
+    El resto de cada camino va a más de 100 Mbit/s. ¿Cuántos segundos tarda cada una en bajar 200 MB?
+  en: A server goes out to the Internet over a 1 Gbit/s link, and 25 equal downloads use it at once. The
+    rest of each path runs at over 100 Mbit/s. How many seconds does each take to get 200 MB?
+respuestas:
+  es:
+  - '40'
+  - 40 s
+  - 40 segundos
+  en:
+  - '40'
+  - 40 s
+  - 40 seconds
+pistas:
+- es: Reparte el enlace del servidor entre las descargas.
+  en: Share the server's link among the downloads.
+explicacion:
+  es: '1000 / 25 = 40 Mbit/s para cada una, menos que el resto del camino: es el cuello de botella. 200
+    × 8 / 40 = 40 s. Así se reparte la [[tasa-de-transferencia|tasa de transferencia]].'
+  en: '1000 / 25 = 40 Mbit/s each, less than the rest of the path: it is the bottleneck. 200 × 8 / 40
+    = 40 s. That is how [[tasa-de-transferencia|throughput]] is shared.'

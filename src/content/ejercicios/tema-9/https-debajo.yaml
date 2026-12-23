@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tls
+- tcp
+enunciado:
+  es: ¿Sobre qué transporte va HTTPS?
+  en: Which transport does HTTPS run over?
+opciones:
+- texto:
+    es: TCP, con TLS por encima
+    en: TCP, with TLS on top
+  correcta: true
+  porque:
+    es: HTTPS es HTTP sobre TLS, sobre TCP.
+    en: HTTPS is HTTP over TLS, over TCP.
+- texto:
+    es: Sobre TLS, que sustituye a TCP
+    en: Over TLS, which replaces TCP
+  porque:
+    es: 'TLS no sustituye a TCP: va encima.'
+    en: 'TLS does not replace TCP: it goes on top.'
+- texto:
+    es: UDP, con TLS por encima
+    en: UDP, with TLS on top
+  porque:
+    es: TLS va sobre TCP.
+    en: TLS runs over TCP.
+- texto:
+    es: Directamente sobre IP
+    en: Directly over IP
+  porque:
+    es: Hacen falta puertos y fiabilidad.
+    en: Ports and reliability are needed.
+pistas:
+- es: Una página no puede perder datos.
+  en: A page cannot lose data.
+explicacion:
+  es: HTTPS es HTTP sobre [[tls|TLS]], y TLS va sobre [[tcp|TCP]], en el puerto 443.
+  en: HTTPS is HTTP over [[tls|TLS]], and TLS runs over [[tcp|TCP]], on port 443.

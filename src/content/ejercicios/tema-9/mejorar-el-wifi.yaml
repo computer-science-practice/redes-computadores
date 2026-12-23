@@ -1,0 +1,70 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- tasa-de-transferencia
+enunciado:
+  es: En la figura, la estudiante cambia el Wi-Fi por uno de 600 Mbit/s, el doble de rápido que la fibra.
+    ¿Cuántos segundos tarda ahora, como poco, en bajar 1500 MB?
+  en: In the figure, the student switches to a 600 Mbit/s Wi-Fi, twice as fast as the fibre. How many
+    seconds does it now take, at least, to get 1500 MB?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: 'El camino de una descarga: el servidor sale a Internet por un enlace de 1 Gbit/s; de
+      Internet al router del piso hay una fibra de 300 Mbit/s, y del router al portátil, un Wi-Fi de 600
+      Mbit/s.|A download''s path: the server goes out to the Internet over a 1 Gbit/s link; from the Internet
+      to the flat''s router there is a 300 Mbit/s fibre, and from the router to the laptop, a 600 Mbit/s
+      Wi-Fi.'
+    equipos:
+      srv:
+        tipo: servidor
+        nombre: Servidor|Server
+        en:
+        - 0
+        - 0
+      internet:
+        tipo: nube
+        nombre: Internet
+        en:
+        - 0.95
+        - 0
+      casa:
+        tipo: router
+        nombre: Router del piso|Flat's router
+        en:
+        - 1.9
+        - 0
+      pc:
+        tipo: portatil
+        nombre: Portátil|Laptop
+        en:
+        - 2.8
+        - 0
+    enlaces:
+    - de: srv
+      a: internet
+      texto: 1 Gbit/s
+    - de: internet
+      a: casa
+      texto: 300 Mbit/s
+    - de: casa
+      a: pc
+      texto: 600 Mbit/s
+      inalambrico: true
+respuestas:
+  es:
+  - '40'
+  - 40 s
+  - 40 segundos
+  en:
+  - '40'
+  - 40 s
+  - 40 seconds
+pistas:
+- es: El Wi-Fi ya no es el más lento.
+  en: The Wi-Fi is no longer the slowest.
+explicacion:
+  es: 'Ahora el cuello de botella es la fibra, 300 Mbit/s: 1500 × 8 / 300 = 40 s. Mejorar un enlace que
+    no es el más lento no acelera la [[tasa-de-transferencia|tasa de transferencia]].'
+  en: 'Now the bottleneck is the fibre, 300 Mbit/s: 1500 × 8 / 300 = 40 s. Improving a link that is not
+    the slowest does not speed up the [[tasa-de-transferencia|throughput]].'

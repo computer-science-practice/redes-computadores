@@ -1,0 +1,67 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- tasa-de-transferencia
+enunciado:
+  es: En la figura, ¿cuál es la tasa de transferencia de una descarga del servidor al portátil, si no
+    hay más tráfico?
+  en: In the figure, what is the throughput of a download from the server to the laptop, if there is no
+    other traffic?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: 'El camino de una descarga: el servidor sale a Internet por un enlace de 1 Gbit/s; de
+      Internet al router del piso hay una fibra de 600 Mbit/s, y del router al portátil, un Wi-Fi de 250
+      Mbit/s.|A download''s path: the server goes out to the Internet over a 1 Gbit/s link; from the Internet
+      to the flat''s router there is a 600 Mbit/s fibre, and from the router to the laptop, a 250 Mbit/s
+      Wi-Fi.'
+    equipos:
+      srv:
+        tipo: servidor
+        nombre: Servidor|Server
+        en:
+        - 0
+        - 0
+      internet:
+        tipo: nube
+        nombre: Internet
+        en:
+        - 0.95
+        - 0
+      casa:
+        tipo: router
+        nombre: Router del piso|Flat's router
+        en:
+        - 1.9
+        - 0
+      pc:
+        tipo: portatil
+        nombre: Portátil|Laptop
+        en:
+        - 2.8
+        - 0
+    enlaces:
+    - de: srv
+      a: internet
+      texto: 1 Gbit/s
+    - de: internet
+      a: casa
+      texto: 600 Mbit/s
+    - de: casa
+      a: pc
+      texto: 250 Mbit/s
+      inalambrico: true
+respuestas:
+  es:
+  - '250'
+  - 250 Mbit/s
+  en:
+  - '250'
+  - 250 Mbit/s
+pistas:
+- es: Busca el enlace más lento.
+  en: Find the slowest link.
+explicacion:
+  es: 'La [[tasa-de-transferencia|tasa de transferencia]] es la del cuello de botella: el Wi-Fi, a 250
+    Mbit/s.'
+  en: 'The [[tasa-de-transferencia|throughput]] is that of the bottleneck: the Wi-Fi, at 250 Mbit/s.'

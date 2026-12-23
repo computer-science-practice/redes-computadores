@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cliente-servidor
+enunciado:
+  es: ¿Qué arquitectura usa la web?
+  en: Which architecture does the web use?
+opciones:
+- texto:
+    es: 'Ninguna: los routers sirven las páginas'
+    en: 'None: routers serve the pages'
+  porque:
+    es: Los routers no ejecutan aplicaciones.
+    en: Routers do not run applications.
+- texto:
+    es: P2P
+    en: P2P
+  porque:
+    es: Los navegadores no hablan entre sí.
+    en: Browsers do not talk to each other.
+- texto:
+    es: Cliente-servidor
+    en: Client-server
+  correcta: true
+  porque:
+    es: El navegador pide y el servidor web responde.
+    en: The browser asks and the web server answers.
+- texto:
+    es: 'Difusión: el servidor envía a todos'
+    en: 'Broadcast: the server sends to everyone'
+  porque:
+    es: Cada página va al cliente que la pide.
+    en: Each page goes to the client that asks for it.
+pistas:
+- es: ¿Hay un equipo siempre encendido con dirección conocida?
+  en: Is there an always-on device with a known address?
+explicacion:
+  es: 'La web es [[cliente-servidor|cliente-servidor]]: servidores siempre encendidos y clientes que no
+    hablan entre sí.'
+  en: 'The web is [[cliente-servidor|client-server]]: always-on servers and clients that do not talk to
+    each other.'

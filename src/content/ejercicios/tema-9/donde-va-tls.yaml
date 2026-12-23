@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- tls
+- socket
+enunciado:
+  es: ¿Dónde va TLS?
+  en: Where does TLS sit?
+opciones:
+- texto:
+    es: En el sistema, entre TCP e IP
+    en: In the system, between TCP and IP
+  porque:
+    es: No es una capa del sistema.
+    en: It is not a system layer.
+- texto:
+    es: En los routers del camino
+    en: In the routers on the path
+  porque:
+    es: Los routers no tocan el transporte ni la aplicación.
+    en: Routers touch neither transport nor the application.
+- texto:
+    es: En la aplicación, sobre el socket TCP
+    en: In the application, above the TCP socket
+  correcta: true
+  porque:
+    es: Recibe los datos en claro y se los da cifrados a TCP.
+    en: It receives the data in the clear and hands it encrypted to TCP.
+- texto:
+    es: En la tarjeta Wi-Fi
+    en: In the Wi-Fi card
+  porque:
+    es: Eso sería cifrar el enlace, otra cosa.
+    en: That would be encrypting the link, something else.
+pistas:
+- es: La aplicación elige usarlo.
+  en: The application chooses to use it.
+explicacion:
+  es: '[[tls|TLS]] es una biblioteca de la aplicación, por encima del [[socket|socket]]: el sistema sigue
+    viendo TCP normal.'
+  en: '[[tls|TLS]] is an application library, above the [[socket|socket]]: the system still sees ordinary
+    TCP.'

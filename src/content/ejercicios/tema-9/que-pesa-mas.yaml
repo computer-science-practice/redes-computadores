@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tasa-de-transferencia
+- tiempo-de-ida-y-vuelta
+enunciado:
+  es: Un navegador pide un archivo de 10 kB a un servidor a 30 ms de RTT, por un camino de 100 Mbit/s.
+    ¿Qué pesa más en lo que tarda?
+  en: A browser asks a server 30 ms of RTT away for a 10 kB file, over a 100 Mbit/s path. What weighs
+    more in how long it takes?
+opciones:
+- texto:
+    es: Los dos pesan igual
+    en: Both weigh the same
+  porque:
+    es: 30 ms frente a 0,8 ms.
+    en: 30 ms against 0,8 ms.
+- texto:
+    es: 'La tasa de transferencia: 100 Mbit/s es poco'
+    en: 'The throughput: 100 Mbit/s is little'
+  porque:
+    es: Para 10 kB es de sobra.
+    en: For 10 kB it is plenty.
+- texto:
+    es: 'Ninguno: lo que cuesta es cifrar'
+    en: 'Neither: what costs is encrypting'
+  porque:
+    es: Cifrar unos kB es casi instantáneo.
+    en: Encrypting a few kB is almost instant.
+- texto:
+    es: 'El RTT: enviar el archivo solo cuesta 0,8 ms'
+    en: 'The RTT: sending the file only takes 0,8 ms'
+  correcta: true
+  porque:
+    es: Un archivo pequeño se envía en nada; lo que cuesta es ir y volver.
+    en: A small file is sent in no time; what costs is going and coming back.
+pistas:
+- es: Calcula lo que tarda en pasar el archivo a 100 Mbit/s.
+  en: Work out how long the file takes to get through at 100 Mbit/s.
+explicacion:
+  es: 10 kB = 80000 bits; a 100 Mbit/s son 0,8 ms, mucho menos que un [[tiempo-de-ida-y-vuelta|RTT]] de
+    30 ms. Con archivos pequeños manda el RTT, no la [[tasa-de-transferencia|tasa de transferencia]].
+  en: 10 kB = 80000 bits; at 100 Mbit/s that is 0,8 ms, far less than a 30 ms [[tiempo-de-ida-y-vuelta|RTT]].
+    With small files the RTT rules, not the [[tasa-de-transferencia|throughput]].

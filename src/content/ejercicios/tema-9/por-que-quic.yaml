@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- eleccion-de-transporte
+- udp
+enunciado:
+  es: HTTP/3 usa QUIC, que va sobre UDP, aunque una página no puede perder datos. ¿Cómo es posible?
+  en: HTTP/3 uses QUIC, which runs over UDP, even though a page cannot lose data. How is that possible?
+opciones:
+- texto:
+    es: Los routers repiten lo que se pierde
+    en: Routers repeat what is lost
+  porque:
+    es: Los routers no retransmiten.
+    en: Routers do not retransmit.
+- texto:
+    es: QUIC pone su propia fiabilidad encima de UDP
+    en: QUIC adds its own reliability on top of UDP
+  correcta: true
+  porque:
+    es: UDP solo le da los puertos; el resto lo hace QUIC.
+    en: UDP only gives it the ports; QUIC does the rest.
+- texto:
+    es: Las páginas con HTTP/3 aguantan perder datos
+    en: Pages with HTTP/3 tolerate losing data
+  porque:
+    es: Una página sigue sin poder perder nada.
+    en: A page still cannot lose anything.
+- texto:
+    es: UDP sí es fiable si la red no está llena
+    en: UDP is reliable if the network is not full
+  porque:
+    es: UDP no repite nada, haya o no tráfico.
+    en: UDP repeats nothing, traffic or not.
+pistas:
+- es: Un programa sobre UDP puede añadir lo que le falte.
+  en: A program over UDP can add what it lacks.
+explicacion:
+  es: En la [[eleccion-de-transporte|elección de transporte]], QUIC va sobre [[udp|UDP]] y pone a su manera
+    la fiabilidad que haría TCP.
+  en: In [[eleccion-de-transporte|choosing a transport]], QUIC runs over [[udp|UDP]] and adds, its own
+    way, the reliability TCP would provide.

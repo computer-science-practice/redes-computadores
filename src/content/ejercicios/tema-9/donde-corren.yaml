@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- protocolo-de-aplicacion
+enunciado:
+  es: ¿Dónde se ejecutan los programas de una aplicación de red?
+  en: Where do the programs of a network application run?
+opciones:
+- texto:
+    es: En los routers del camino
+    en: In the routers on the path
+  porque:
+    es: Los routers no ejecutan aplicaciones.
+    en: Routers do not run applications.
+- texto:
+    es: En los equipos finales
+    en: On the end devices
+  correcta: true
+  porque:
+    es: Por eso se puede crear una sin tocar el núcleo.
+    en: That is why one can be created without touching the core.
+- texto:
+    es: En los enlaces
+    en: In the links
+  porque:
+    es: Los enlaces solo llevan bits.
+    en: Links only carry bits.
+- texto:
+    es: En los switches de cada red
+    en: In each network's switches
+  porque:
+    es: Los switches solo pasan tramas.
+    en: Switches only pass frames on.
+pistas:
+- es: ¿Hay que cambiar algún router para inventar una aplicación nueva?
+  en: Does any router have to change to invent a new application?
+explicacion:
+  es: Las aplicaciones y sus [[protocolo-de-aplicacion|protocolos]] viven en los equipos finales; la red
+    solo lleva sus datos.
+  en: Applications and their [[protocolo-de-aplicacion|protocols]] live on end devices; the network only
+    carries their data.

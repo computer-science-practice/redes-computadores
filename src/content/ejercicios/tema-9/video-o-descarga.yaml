@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- necesidades-de-una-aplicacion
+- tasa-de-transferencia
+enunciado:
+  es: Un vídeo en directo necesita 5 Mbit/s, y una descarga lleva un rato en marcha. De pronto, la tasa
+    de transferencia baja a 3 Mbit/s para cada uno. ¿Qué pasa?
+  en: A live video needs 5 Mbit/s, and a download has been running for a while. Suddenly, the throughput
+    drops to 3 Mbit/s for each. What happens?
+opciones:
+- texto:
+    es: La descarga se para y el vídeo sigue
+    en: The download stops and the video carries on
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: El vídeo se corta; la descarga va más lenta
+    en: The video stalls; the download goes slower
+  correcta: true
+  porque:
+    es: La descarga es elástica; el vídeo, no.
+    en: The download is elastic; the video is not.
+- texto:
+    es: Los dos se cortan
+    en: Both stall
+  porque:
+    es: La descarga funciona con cualquier tasa.
+    en: The download works with any rate.
+- texto:
+    es: Los dos van igual de bien, solo más lentos
+    en: Both go just as well, only slower
+  porque:
+    es: El vídeo en directo no puede ir más lento que el directo.
+    en: A live video cannot go slower than live.
+pistas:
+- es: ¿Cuál de las dos es elástica?
+  en: Which of the two is elastic?
+explicacion:
+  es: 'Entre las [[necesidades-de-una-aplicacion|necesidades]], el vídeo pide una [[tasa-de-transferencia|tasa]]
+    mínima; la descarga, no: usa la que haya.'
+  en: 'Among the [[necesidades-de-una-aplicacion|needs]], the video asks for a minimum [[tasa-de-transferencia|rate]];
+    the download does not: it uses whatever there is.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- necesidades-de-una-aplicacion
+enunciado:
+  es: ¿Qué es lo que más necesita una llamada de voz por Internet?
+  en: What does a voice call over the Internet need most?
+opciones:
+- texto:
+    es: Poco retardo
+    en: Low delay
+  correcta: true
+  porque:
+    es: Con más de unas décimas, la conversación se pisa.
+    en: With more than a few tenths, the conversation overlaps.
+- texto:
+    es: Una tasa de transferencia muy alta
+    en: A very high throughput
+  porque:
+    es: La voz necesita poca.
+    en: Voice needs little.
+- texto:
+    es: Que sea elástica
+    en: Being elastic
+  porque:
+    es: Necesita una tasa mínima, aunque pequeña.
+    en: It needs a minimum rate, however small.
+- texto:
+    es: No perder ni un byte
+    en: Losing not a single byte
+  porque:
+    es: Un trozo perdido apenas se nota.
+    en: A lost piece is barely noticeable.
+pistas:
+- es: Piensa en una conversación con eco o con silencios largos.
+  en: Think of a conversation with echo or long silences.
+explicacion:
+  es: De las [[necesidades-de-una-aplicacion|necesidades]], la llamada aguanta pérdidas y pide poca velocidad,
+    pero no aguanta el retardo.
+  en: Of the [[necesidades-de-una-aplicacion|needs]], a call tolerates losses and asks for little speed,
+    but does not tolerate delay.

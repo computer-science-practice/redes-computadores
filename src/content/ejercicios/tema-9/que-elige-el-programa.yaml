@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- socket
+enunciado:
+  es: Un programa crea un socket para hablar por la red. ¿Qué puede decidir sobre lo que pasa por debajo?
+  en: A program creates a socket to talk over the network. What can it decide about what happens below?
+opciones:
+- texto:
+    es: 'Solo el transporte: TCP o UDP'
+    en: 'Only the transport: TCP or UDP'
+  correcta: true
+  porque:
+    es: El resto lo hace el sistema.
+    en: The system does the rest.
+- texto:
+    es: Cuándo se retransmite un segmento TCP
+    en: When a TCP segment is retransmitted
+  porque:
+    es: Lo decide TCP, en el sistema.
+    en: TCP decides it, in the system.
+- texto:
+    es: El tamaño de cada trama Wi-Fi
+    en: The size of each Wi-Fi frame
+  porque:
+    es: Lo decide la capa de enlace.
+    en: The link layer decides it.
+- texto:
+    es: La ruta que siguen los datagramas
+    en: The route datagrams follow
+  porque:
+    es: La deciden los routers.
+    en: Routers decide it.
+pistas:
+- es: El socket es la frontera entre la aplicación y el transporte.
+  en: The socket is the boundary between the application and transport.
+explicacion:
+  es: Bajo el [[socket|socket]] todo lo hace el sistema; el programa solo elige el transporte y algunos
+    ajustes.
+  en: Below the [[socket|socket]] the system does everything; the program only chooses the transport and
+    a few settings.

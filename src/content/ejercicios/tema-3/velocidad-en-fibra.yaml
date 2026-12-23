@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- retardo-de-propagacion
+enunciado:
+  es: ¿A qué velocidad, más o menos, avanza la señal por una fibra óptica?
+  en: At roughly what speed does the signal travel along an optical fibre?
+opciones:
+- texto:
+    es: Unos 340 metros por segundo
+    en: About 340 metres per second
+  porque:
+    es: Es la velocidad del sonido.
+    en: That is the speed of sound.
+- texto:
+    es: A la velocidad contratada, por ejemplo 600 Mbit/s
+    en: At the contracted rate, for example 600 Mbit/s
+  porque:
+    es: Eso es cuántos bits salen por segundo, no a qué velocidad avanzan.
+    en: That is how many bits leave per second, not how fast they travel.
+- texto:
+    es: Unos 200 000 km por segundo
+    en: About 200 000 km per second
+  correcta: true
+  porque:
+    es: Unos 2 · 10⁸ m/s, dos tercios de la luz en el vacío.
+    en: About 2 · 10⁸ m/s, two thirds of light in a vacuum.
+- texto:
+    es: Unos 300 000 km por segundo
+    en: About 300 000 km per second
+  porque:
+    es: Es la velocidad de la luz en el vacío, y casi la del aire.
+    en: It is the speed of light in a vacuum, and almost that of air.
+pistas:
+- es: Algo menos que la luz en el vacío.
+  en: Somewhat less than light in a vacuum.
+explicacion:
+  es: En fibra y cobre la señal va a unos 2 · 10⁸ m/s; es la s del [[retardo-de-propagacion|retardo de
+    propagación]] d / s.
+  en: In fibre and copper the signal travels at about 2 · 10⁸ m/s; it is the s in the [[retardo-de-propagacion|propagation
+    delay]] d / s.

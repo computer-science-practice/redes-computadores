@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- perdida-de-paquetes
+- retardo-de-cola
+enunciado:
+  es: Un router pierde paquetes en las horas punta. Su fabricante le pone colas diez veces más grandes.
+    ¿Qué es lo esperable?
+  en: A router loses packets at peak times. Its manufacturer gives it queues ten times larger. What is
+    to be expected?
+opciones:
+- texto:
+    es: Pierde más paquetes, porque las colas grandes son más lentas
+    en: It loses more packets, because large queues are slower
+  porque:
+    es: Una cola mayor no pierde más.
+    en: A larger queue does not lose more.
+- texto:
+    es: Pierde menos paquetes, pero los que esperan tardan más
+    en: It loses fewer packets, but those waiting take longer
+  correcta: true
+  porque:
+    es: Más sitio para guardar, más paquetes delante.
+    en: More room to store, more packets ahead.
+- texto:
+    es: No cambia nada
+    en: Nothing changes
+  porque:
+    es: Cambia cuánto se pierde y cuánto se espera.
+    en: It changes how much is lost and how long the wait is.
+- texto:
+    es: Deja de perder paquetes y no tarda más
+    en: It stops losing packets and takes no longer
+  porque:
+    es: Si la intensidad pasa de 1, la cola acaba llena igual.
+    en: If intensity exceeds 1, the queue ends up full anyway.
+pistas:
+- es: ¿Qué gana y qué pierde una cola más grande?
+  en: What does a larger queue gain and lose?
+explicacion:
+  es: Una cola mayor reduce la [[perdida-de-paquetes|pérdida de paquetes]], pero aumenta el [[retardo-de-cola|retardo
+    de cola]] de los que esperan.
+  en: A larger queue reduces [[perdida-de-paquetes|packet loss]], but increases the [[retardo-de-cola|queuing
+    delay]] of those waiting.

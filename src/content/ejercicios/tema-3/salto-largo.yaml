@@ -1,0 +1,70 @@
+tipo: test
+dificultad: media
+conceptos:
+- traceroute
+- retardo-de-propagacion
+enunciado:
+  es: Este es el traceroute desde un piso hasta un servidor. ¿Entre qué dos saltos hay, probablemente,
+    un enlace muy largo?
+  en: This is the traceroute from a flat to a server. Between which two hops is there probably a very
+    long link?
+figura:
+  codigo:
+    es: '1  192.168.1.1         0,8 ms   1,1 ms   0,9 ms
+
+      2  10.0.0.1            2,9 ms   3,3 ms   3,0 ms
+
+      3  203.0.113.5         3,8 ms   4,1 ms   3,6 ms
+
+      4  203.0.113.66        4,5 ms   4,2 ms   4,9 ms
+
+      5  198.51.100.3       31,2 ms  30,7 ms  31,5 ms
+
+      6  198.51.100.40      32,0 ms  31,6 ms  32,4 ms
+
+      '
+    en: '1  192.168.1.1         0,8 ms   1,1 ms   0,9 ms
+
+      2  10.0.0.1            2,9 ms   3,3 ms   3,0 ms
+
+      3  203.0.113.5         3,8 ms   4,1 ms   3,6 ms
+
+      4  203.0.113.66        4,5 ms   4,2 ms   4,9 ms
+
+      5  198.51.100.3       31,2 ms  30,7 ms  31,5 ms
+
+      6  198.51.100.40      32,0 ms  31,6 ms  32,4 ms'
+opciones:
+- texto:
+    es: Entre el 1 y el 2
+    en: Between 1 and 2
+  porque:
+    es: 'Sube unos 2 ms: un enlace corto.'
+    en: 'It rises about 2 ms: a short link.'
+- texto:
+    es: Entre el 3 y el 4
+    en: Between 3 and 4
+  porque:
+    es: Casi no cambia.
+    en: It hardly changes.
+- texto:
+    es: Entre el 4 y el 5
+    en: Between 4 and 5
+  correcta: true
+  porque:
+    es: El tiempo sube de unos 4,5 ms a unos 31 ms de golpe.
+    en: The time jumps from about 4,5 ms to about 31 ms.
+- texto:
+    es: Entre el 5 y el 6
+    en: Between 5 and 6
+  porque:
+    es: Solo sube algo menos de 1 ms.
+    en: It only rises a little under 1 ms.
+pistas:
+- es: Busca el salto donde el tiempo de ida y vuelta cambia mucho.
+  en: Look for the hop where the round-trip time changes a lot.
+explicacion:
+  es: 'En un [[traceroute|traceroute]], un salto que sube mucho el tiempo de ida y vuelta suele ser un
+    enlace largo: más [[retardo-de-propagacion|propagación]], de ida y de vuelta.'
+  en: 'In a [[traceroute|traceroute]], a hop that raises the round-trip time a lot is usually a long link:
+    more [[retardo-de-propagacion|propagation]], going and coming back.'

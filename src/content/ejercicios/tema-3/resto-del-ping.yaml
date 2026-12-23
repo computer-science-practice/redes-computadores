@@ -1,0 +1,29 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- tiempo-de-ida-y-vuelta
+- retardo-de-propagacion
+enunciado:
+  es: Un ping a un servidor que está a 1500 km de fibra da 30 ms. ¿Cuántos milisegundos de ese tiempo
+    no son propagación?
+  en: A ping to a server 1500 km of fibre away gives 30 ms. How many milliseconds of that time are not
+    propagation?
+respuestas:
+  es:
+  - '15'
+  - 15 ms
+  - 15 milisegundos
+  en:
+  - '15'
+  - 15 ms
+  - 15 milliseconds
+pistas:
+- es: 'La propagación cuenta dos veces: ida y vuelta.'
+  en: 'Propagation counts twice: there and back.'
+explicacion:
+  es: 'Propagación de ida: 1500000 / (2 · 10⁸) = 7,5 ms; de ida y vuelta, 15 ms. El resto, 30 − 15 = 15
+    ms, son transmisión, procesado, colas y lo que tarda el servidor en contestar. El [[tiempo-de-ida-y-vuelta|tiempo
+    de ida y vuelta]] no es solo [[retardo-de-propagacion|propagación]].'
+  en: 'One-way propagation: 1500000 / (2 · 10⁸) = 7,5 ms; there and back, 15 ms. The rest, 30 − 15 = 15
+    ms, is transmission, processing, queues and how long the server takes to answer. The [[tiempo-de-ida-y-vuelta|round-trip
+    time]] is not just [[retardo-de-propagacion|propagation]].'

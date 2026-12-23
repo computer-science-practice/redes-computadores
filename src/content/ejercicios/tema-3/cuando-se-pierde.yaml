@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- perdida-de-paquetes
+enunciado:
+  es: ¿Cuándo pierde un router un paquete por falta de sitio?
+  en: When does a router lose a packet for lack of room?
+opciones:
+- texto:
+    es: Cuando el paquete viene de muy lejos
+    en: When the packet comes from very far away
+  porque:
+    es: La distancia añade propagación, no pérdidas.
+    en: Distance adds propagation, not losses.
+- texto:
+    es: Cuando el paquete es más grande que los demás
+    en: When the packet is larger than the others
+  porque:
+    es: Tarda más en transmitirse, pero no se pierde por eso.
+    en: It takes longer to transmit, but is not lost because of that.
+- texto:
+    es: Cuando llega y la cola del enlace de salida está llena
+    en: When it arrives and the outgoing link's queue is full
+  correcta: true
+  porque:
+    es: No hay dónde guardarlo.
+    en: There is nowhere to keep it.
+- texto:
+    es: Cuando el enlace de salida es más lento que el de entrada
+    en: When the outgoing link is slower than the incoming one
+  porque:
+    es: Si hay sitio en la cola, espera.
+    en: If there is room in the queue, it waits.
+pistas:
+- es: ¿Dónde espera un paquete? ¿Y si no cabe?
+  en: Where does a packet wait? And if it does not fit?
+explicacion:
+  es: 'Hay [[perdida-de-paquetes|pérdida de paquetes]] cuando llega uno a una cola llena: el router lo
+    descarta.'
+  en: 'There is [[perdida-de-paquetes|packet loss]] when one arrives at a full queue: the router drops
+    it.'

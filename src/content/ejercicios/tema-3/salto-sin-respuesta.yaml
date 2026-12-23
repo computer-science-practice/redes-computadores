@@ -1,0 +1,63 @@
+tipo: test
+dificultad: media
+conceptos:
+- traceroute
+enunciado:
+  es: En este traceroute, ¿qué quiere decir la línea del salto 3?
+  en: In this traceroute, what does hop 3's line mean?
+figura:
+  codigo:
+    es: '1  192.168.0.1         1,2 ms   1,0 ms   1,1 ms
+
+      2  10.8.0.1            4,1 ms   3,8 ms   4,4 ms
+
+      3  * * *
+
+      4  198.51.100.21       9,7 ms   9,9 ms   9,5 ms
+
+      5  198.51.100.90      10,4 ms  10,1 ms  10,8 ms
+
+      '
+    en: '1  192.168.0.1         1,2 ms   1,0 ms   1,1 ms
+
+      2  10.8.0.1            4,1 ms   3,8 ms   4,4 ms
+
+      3  * * *
+
+      4  198.51.100.21       9,7 ms   9,9 ms   9,5 ms
+
+      5  198.51.100.90      10,4 ms  10,1 ms  10,8 ms'
+opciones:
+- texto:
+    es: El router 3 no avisa, pero los paquetes pasan por él
+    en: Router 3 does not warn, but packets go through it
+  correcta: true
+  porque:
+    es: Si no pasaran, no contestarían los saltos 4 y 5.
+    en: If they did not, hops 4 and 5 would not answer.
+- texto:
+    es: El router 3 está tan lejos que no se puede medir
+    en: Router 3 is so far away it cannot be measured
+  porque:
+    es: Los saltos siguientes tardan menos de 10 ms.
+    en: The following hops take under 10 ms.
+- texto:
+    es: La conexión se corta en el salto 3 y no sigue
+    en: The connection is cut at hop 3 and goes no further
+  porque:
+    es: 'Los saltos 4 y 5 contestan: los paquetes siguen.'
+    en: 'Hops 4 and 5 answer: packets carry on.'
+- texto:
+    es: El salto 3 es el equipo de destino
+    en: Hop 3 is the destination device
+  porque:
+    es: El destino es el último salto que contesta.
+    en: The destination is the last hop that answers.
+pistas:
+- es: ¿Contestan los saltos que van detrás?
+  en: Do the hops after it answer?
+explicacion:
+  es: En [[traceroute|traceroute]], `* * *` es un router que no avisa (o tarda demasiado). Si los saltos
+    siguientes contestan, los paquetes pasan por él.
+  en: In [[traceroute|traceroute]], `* * *` is a router that does not warn (or takes too long). If the
+    following hops answer, packets go through it.

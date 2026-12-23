@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- traceroute
+enunciado:
+  es: ¿Qué muestra traceroute?
+  en: What does traceroute show?
+opciones:
+- texto:
+    es: La dirección MAC de cada router del camino
+    en: The MAC address of each router on the path
+  porque:
+    es: Muestra direcciones IP; la MAC solo vale en la red local.
+    en: It shows IP addresses; the MAC only works on the local network.
+- texto:
+    es: Los routers hasta un destino y el tiempo de ida y vuelta a cada uno
+    en: The routers on the way to a destination and the round-trip time to each
+  correcta: true
+  porque:
+    es: Una línea por salto.
+    en: One line per hop.
+- texto:
+    es: La velocidad en Mbit/s de cada enlace del camino
+    en: The rate in Mbit/s of each link on the path
+  porque:
+    es: No mide velocidades.
+    en: It does not measure rates.
+- texto:
+    es: Los paquetes que se han perdido en la cola de cada router
+    en: The packets lost in each router's queue
+  porque:
+    es: No cuenta pérdidas de cada cola.
+    en: It does not count each queue's losses.
+pistas:
+- es: 'Trace route: seguir la ruta.'
+  en: 'Trace route: follow the route.'
+explicacion:
+  es: '[[traceroute|Traceroute]] muestra los saltos hasta un destino y el tiempo de ida y vuelta a cada
+    router.'
+  en: '[[traceroute|Traceroute]] shows the hops to a destination and the round-trip time to each router.'

@@ -1,0 +1,27 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- retardo-de-transmision
+- retardo-de-propagacion
+enunciado:
+  es: Por un enlace de fibra de 50 Mbit/s salen paquetes de 1250 bytes. ¿Cuántos kilómetros tendría que
+    medir el enlace para que la propagación durase lo mismo que la transmisión?
+  en: Packets of 1250 bytes leave on a 50 Mbit/s fibre link. How many kilometres long would the link have
+    to be for propagation to last as long as transmission?
+respuestas:
+  es:
+  - '40'
+  - 40 km
+  - 40 kilómetros
+  en:
+  - '40'
+  - 40 km
+  - 40 kilometres
+pistas:
+- es: Calcula la transmisión y busca la distancia con d = s · tiempo.
+  en: Work out the transmission and find the distance with d = s · time.
+explicacion:
+  es: '[[retardo-de-transmision|Transmisión]]: 10000 / 50000000 = 0,2 ms. Para que la [[retardo-de-propagacion|propagación]]
+    sea igual: d = 2 · 10⁸ × 0 = 40000 m = 40 km.'
+  en: '[[retardo-de-transmision|Transmission]]: 10000 / 50000000 = 0,2 ms. For [[retardo-de-propagacion|propagation]]
+    to be equal: d = 2 · 10⁸ × 0 = 40000 m = 40 km.'

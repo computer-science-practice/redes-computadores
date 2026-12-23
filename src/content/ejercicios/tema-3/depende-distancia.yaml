@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- retardo-de-propagacion
+enunciado:
+  es: ¿Cuál de los cuatro retardos de un salto crece con la longitud del enlace?
+  en: Which of the four delays of a hop grows with the length of the link?
+opciones:
+- texto:
+    es: El de cola
+    en: Queuing
+  porque:
+    es: Depende del tráfico.
+    en: It depends on traffic.
+- texto:
+    es: El de propagación
+    en: Propagation
+  correcta: true
+  porque:
+    es: 'Es d / s: más metros, más tiempo.'
+    en: 'It is d / s: more metres, more time.'
+- texto:
+    es: El de procesado
+    en: Processing
+  porque:
+    es: Es lo que tarda el router en leer la cabecera.
+    en: It is how long the router takes to read the header.
+- texto:
+    es: El de transmisión
+    en: Transmission
+  porque:
+    es: Depende del tamaño del paquete y de la velocidad, no de la distancia.
+    en: It depends on packet size and rate, not on distance.
+pistas:
+- es: ¿Cuál es lo que tarda un bit en recorrer el enlace?
+  en: Which is how long a bit takes to travel the link?
+explicacion:
+  es: 'El [[retardo-de-propagacion|retardo de propagación]] es d / s: crece con la longitud del enlace.'
+  en: 'The [[retardo-de-propagacion|propagation delay]] is d / s: it grows with the length of the link.'

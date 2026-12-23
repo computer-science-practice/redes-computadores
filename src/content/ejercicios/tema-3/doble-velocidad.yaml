@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- retardo-de-transmision
+- retardo-de-propagacion
+enunciado:
+  es: Un proveedor cambia un enlace de 1 Gbit/s por otro de 10 Gbit/s de la misma longitud. ¿Qué cambia
+    para cada paquete?
+  en: A provider replaces a 1 Gbit/s link with a 10 Gbit/s one of the same length. What changes for each
+    packet?
+opciones:
+- texto:
+    es: Ninguna cambia; solo cambia la cola
+    en: Neither changes; only queuing changes
+  porque:
+    es: La transmisión depende de R.
+    en: Transmission depends on R.
+- texto:
+    es: La propagación se divide entre 10; la transmisión no cambia
+    en: Propagation is divided by 10; transmission does not change
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Las dos se dividen entre 10
+    en: Both are divided by 10
+  porque:
+    es: La señal no avanza más deprisa por ir a más bit/s.
+    en: The signal does not travel faster because of more bit/s.
+- texto:
+    es: La transmisión se divide entre 10; la propagación no cambia
+    en: Transmission is divided by 10; propagation does not change
+  correcta: true
+  porque:
+    es: L / R baja; d / s sigue igual.
+    en: L / R drops; d / s stays the same.
+pistas:
+- es: ¿Cuál de los dos lleva R en la fórmula?
+  en: Which of the two has R in its formula?
+explicacion:
+  es: El [[retardo-de-transmision|retardo de transmisión]] es L / R y baja con R; el de [[retardo-de-propagacion|propagación]],
+    d / s, solo depende de la distancia.
+  en: The [[retardo-de-transmision|transmission delay]] is L / R and drops with R; [[retardo-de-propagacion|propagation]],
+    d / s, only depends on distance.

@@ -1,0 +1,32 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- retardo-de-extremo-a-extremo
+enunciado:
+  es: Un paquete de 1250 bytes cruza 3 enlaces de fibra iguales, de 100 Mbit/s y 200 km cada uno, sin
+    colas y con 5 µs de procesado en cada salto. ¿Cuántos milisegundos tarda de extremo a extremo?
+  en: A 1250-byte packet crosses 3 identical fibre links, of 100 Mbit/s and 200 km each, with no queues
+    and 5 µs of processing at each hop. How many milliseconds does it take end to end?
+respuestas:
+  es:
+  - 3,315
+  - '3.315'
+  - 3,315 ms
+  - 3,315 milisegundos
+  - 3.315 ms
+  - 3.315 milisegundos
+  en:
+  - 3,315
+  - '3.315'
+  - 3,315 ms
+  - 3,315 milliseconds
+  - 3.315 ms
+  - 3.315 milliseconds
+pistas:
+- es: Calcula un salto (procesado + transmisión + propagación) y multiplica por 3.
+  en: Work out one hop (processing + transmission + propagation) and multiply by 3.
+explicacion:
+  es: 'Un salto: 5 µs + 100 µs + 1000 µs = 1105 µs. Por 3: 3315 µs = 3,315 ms. Es el [[retardo-de-extremo-a-extremo|retardo
+    de extremo a extremo]] sin colas.'
+  en: 'One hop: 5 µs + 100 µs + 1000 µs = 1105 µs. Times 3: 3315 µs = 3,315 ms. It is the [[retardo-de-extremo-a-extremo|end-to-end
+    delay]] with no queues.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- retardo-nodal
+enunciado:
+  es: ¿Qué retardos suma un paquete en cada salto?
+  en: Which delays does a packet add up in each hop?
+opciones:
+- texto:
+    es: Procesado, transmisión y tiempo de ida y vuelta
+    en: Processing, transmission and round-trip time
+  porque:
+    es: El tiempo de ida y vuelta no es de un salto.
+    en: The round-trip time is not for a single hop.
+- texto:
+    es: Cola, compresión y propagación
+    en: Queuing, compression and propagation
+  porque:
+    es: Los routers no comprimen.
+    en: Routers do not compress.
+- texto:
+    es: Procesado, cola, transmisión y propagación
+    en: Processing, queuing, transmission and propagation
+  correcta: true
+  porque:
+    es: Son los cuatro del retardo nodal.
+    en: They are the four of the nodal delay.
+- texto:
+    es: Solo transmisión y propagación
+    en: Only transmission and propagation
+  porque:
+    es: Faltan el procesado y la cola.
+    en: Processing and queuing are missing.
+pistas:
+- es: Son cuatro.
+  en: There are four.
+explicacion:
+  es: El [[retardo-nodal|retardo nodal]] es procesado + cola + transmisión + propagación.
+  en: The [[retardo-nodal|nodal delay]] is processing + queuing + transmission + propagation.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- retardo-de-cola
+enunciado:
+  es: ¿Cuál de los cuatro retardos depende del tráfico que haya en ese momento?
+  en: Which of the four delays depends on the traffic at that moment?
+opciones:
+- texto:
+    es: El de propagación
+    en: Propagation
+  porque:
+    es: Depende de la distancia.
+    en: It depends on distance.
+- texto:
+    es: El de procesado
+    en: Processing
+  porque:
+    es: Es casi fijo y muy pequeño.
+    en: It is almost fixed and very small.
+- texto:
+    es: El de cola
+    en: Queuing
+  correcta: true
+  porque:
+    es: Depende de cuántos paquetes haya delante.
+    en: It depends on how many packets are ahead.
+- texto:
+    es: El de transmisión
+    en: Transmission
+  porque:
+    es: Depende del tamaño y de la velocidad del enlace.
+    en: It depends on size and link rate.
+pistas:
+- es: ¿Cuál cambia entre dos paquetes iguales por el mismo router?
+  en: Which changes between two identical packets through the same router?
+explicacion:
+  es: 'El [[retardo-de-cola|retardo de cola]] depende de cuántos paquetes tenga delante el nuestro: del
+    tráfico de ese momento.'
+  en: 'The [[retardo-de-cola|queuing delay]] depends on how many packets are ahead of ours: on the traffic
+    at that moment.'

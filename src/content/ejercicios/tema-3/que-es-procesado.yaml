@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- retardo-de-procesado
+enunciado:
+  es: ¿Qué es el retardo de procesado?
+  en: What is the processing delay?
+opciones:
+- texto:
+    es: Lo que tarda el equipo de destino en juntar los paquetes
+    en: How long the destination device takes to put the packets together
+  porque:
+    es: No es un retardo de cada salto.
+    en: It is not a delay of each hop.
+- texto:
+    es: Lo que tarda el router en leer la cabecera, comprobarla y elegir el enlace de salida
+    en: How long the router takes to read the header, check it and choose the outgoing link
+  correcta: true
+  porque:
+    es: Suele ser de microsegundos.
+    en: It is usually microseconds.
+- texto:
+    es: Lo que espera el paquete hasta que le toca salir por el enlace
+    en: How long the packet waits until its turn to leave on the link
+  porque:
+    es: Eso es la cola.
+    en: That is queuing.
+- texto:
+    es: Lo que tarda cada bit en recorrer el enlace hasta el siguiente router
+    en: How long each bit takes to travel the link to the next router
+  porque:
+    es: Eso es la propagación.
+    en: That is propagation.
+pistas:
+- es: Pasa dentro del router, antes de salir.
+  en: It happens inside the router, before leaving.
+explicacion:
+  es: El [[retardo-de-procesado|retardo de procesado]] es lo que el router tarda en leer y comprobar la
+    cabecera y decidir adónde va el paquete.
+  en: The [[retardo-de-procesado|processing delay]] is how long the router takes to read and check the
+    header and decide where the packet goes.

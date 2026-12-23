@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- retardo-de-propagacion
+enunciado:
+  es: Un enlace de fibra une dos ciudades a 1800 km. ¿Cuántos milisegundos tarda un bit en recorrerlo?
+  en: A fibre link joins two cities 1800 km apart. How many milliseconds does a bit take to travel it?
+respuestas:
+  es:
+  - '9'
+  - 9 ms
+  - 9 milisegundos
+  en:
+  - '9'
+  - 9 ms
+  - 9 milliseconds
+pistas:
+- es: En fibra, la señal va a unos 2 · 10⁸ m/s.
+  en: In fibre, the signal travels at about 2 · 10⁸ m/s.
+explicacion:
+  es: 1800 km = 1800000 m; 1800000 / (2 · 10⁸) = 0,009 s = 9 ms. Es el [[retardo-de-propagacion|retardo
+    de propagación]], d / s, y no depende de la velocidad del enlace.
+  en: 1800 km = 1800000 m; 1800000 / (2 · 10⁸) = 0,009 s = 9 ms. It is the [[retardo-de-propagacion|propagation
+    delay]], d / s, and it does not depend on the link rate.

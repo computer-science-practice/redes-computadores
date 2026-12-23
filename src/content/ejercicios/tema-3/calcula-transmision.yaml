@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- retardo-de-transmision
+enunciado:
+  es: ¿Cuántos milisegundos cuesta transmitir un paquete de 1000 bytes por un enlace de 8 Mbit/s?
+  en: How many milliseconds does it take to transmit a 1000-byte packet over a 8 Mbit/s link?
+respuestas:
+  es:
+  - '1'
+  - 1 ms
+  - 1 milisegundos
+  en:
+  - '1'
+  - 1 ms
+  - 1 milliseconds
+pistas:
+- es: Pasa los bytes a bits y divide entre la velocidad en bit/s.
+  en: Convert bytes to bits and divide by the rate in bit/s.
+explicacion:
+  es: 1000 × 8 = 8000 bits; 8000 / 8000000 = 0,001 s = 1 ms. Es el [[retardo-de-transmision|retardo de
+    transmisión]], L / R.
+  en: 1000 × 8 = 8000 bits; 8000 / 8000000 = 0,001 s = 1 ms. It is the [[retardo-de-transmision|transmission
+    delay]], L / R.

@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- retardo-de-propagacion
+- tiempo-de-ida-y-vuelta
+enunciado:
+  es: Un jugador tiene 600 Mbit/s y nota retraso contra un servidor de otro continente, pero no contra
+    uno de su ciudad. ¿Qué le ayudaría?
+  en: A gamer has 600 Mbit/s and notices delay against a server on another continent, but not against
+    one in his city. What would help him?
+opciones:
+- texto:
+    es: Cambiar el Wi-Fi por un cable
+    en: Swapping the Wi-Fi for a cable
+  porque:
+    es: Puede ayudar un poco, pero no explica la diferencia entre servidores.
+    en: It may help a little, but does not explain the difference between servers.
+- texto:
+    es: Contratar 1 Gbit/s
+    en: Paying for 1 Gbit/s
+  porque:
+    es: Más velocidad acorta la transmisión, que ya es mínima.
+    en: More rate shortens transmission, which is already minimal.
+- texto:
+    es: Usar paquetes más grandes
+    en: Using larger packets
+  porque:
+    es: Tardarían más en transmitirse, no menos.
+    en: They would take longer to transmit, not less.
+- texto:
+    es: Jugar contra un servidor más cercano
+    en: Playing against a closer server
+  correcta: true
+  porque:
+    es: Lo que pesa es la propagación, que depende de la distancia.
+    en: What weighs is propagation, which depends on distance.
+pistas:
+- es: ¿Qué cambia entre un servidor y otro?
+  en: What changes from one server to the other?
+explicacion:
+  es: 'La diferencia es la distancia: más [[retardo-de-propagacion|propagación]] y, por tanto, más [[tiempo-de-ida-y-vuelta|tiempo
+    de ida y vuelta]]. Más Mbit/s no la reducen.'
+  en: 'The difference is distance: more [[retardo-de-propagacion|propagation]] and so more [[tiempo-de-ida-y-vuelta|round-trip
+    time]]. More Mbit/s do not reduce it.'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- retardo-de-transmision
+enunciado:
+  es: Un paquete de L bits sale por un enlace de R bit/s. ¿Cuál es su retardo de transmisión?
+  en: A packet of L bits leaves on a link of R bit/s. What is its transmission delay?
+opciones:
+- texto:
+    es: R / L
+    en: R / L
+  porque:
+    es: Al revés daría unidades de "por segundo".
+    en: The other way round would give units of "per second".
+- texto:
+    es: L / R
+    en: L / R
+  correcta: true
+  porque:
+    es: 'Bits entre bits por segundo: segundos.'
+    en: 'Bits divided by bits per second: seconds.'
+- texto:
+    es: L · R
+    en: L · R
+  porque:
+    es: Más velocidad tendría que dar menos tiempo, no más.
+    en: More rate should give less time, not more.
+- texto:
+    es: La longitud entre la velocidad de la señal
+    en: The length divided by the signal speed
+  porque:
+    es: Eso es la propagación.
+    en: That is propagation.
+pistas:
+- es: ¿Qué pasa con el tiempo si el enlace va el doble de rápido?
+  en: What happens to the time if the link is twice as fast?
+explicacion:
+  es: 'El [[retardo-de-transmision|retardo de transmisión]] es L / R: se reduce a la mitad si el enlace
+    va el doble de rápido.'
+  en: 'The [[retardo-de-transmision|transmission delay]] is L / R: it halves if the link is twice as fast.'

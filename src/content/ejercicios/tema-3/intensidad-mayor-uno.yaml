@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- intensidad-de-trafico
+enunciado:
+  es: Si la intensidad de tráfico de un enlace es mayor que 1, ¿qué pasa con su cola?
+  en: If a link's traffic intensity is greater than 1, what happens to its queue?
+opciones:
+- texto:
+    es: Se queda siempre igual
+    en: It always stays the same
+  porque:
+    es: Cada segundo sobran bits que se acumulan.
+    en: Every second there are bits left over that build up.
+- texto:
+    es: Se reparte con otros routers
+    en: It is shared with other routers
+  porque:
+    es: Cada router tiene sus colas.
+    en: Each router has its own queues.
+- texto:
+    es: Crece sin parar hasta llenarse
+    en: It grows without stopping until it is full
+  correcta: true
+  porque:
+    es: Llegan más bits de los que salen.
+    en: More bits arrive than leave.
+- texto:
+    es: Se vacía enseguida
+    en: It empties at once
+  porque:
+    es: Para vaciarse tendría que salir más de lo que llega.
+    en: To empty, more would have to leave than arrives.
+pistas:
+- es: Compara lo que llega con lo que sale.
+  en: Compare what arrives with what leaves.
+explicacion:
+  es: 'Con [[intensidad-de-trafico|intensidad de tráfico]] mayor que 1 llegan más bits de los que el enlace
+    puede enviar: la cola crece hasta llenarse y empiezan las pérdidas.'
+  en: 'With [[intensidad-de-trafico|traffic intensity]] greater than 1 more bits arrive than the link
+    can send: the queue grows until it is full and losses begin.'

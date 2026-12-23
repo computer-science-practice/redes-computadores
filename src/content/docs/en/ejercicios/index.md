@@ -13,3 +13,4 @@ checked instantly. Many are about a short case, a calculation or a message.
 
 1. [What the Internet is](tema-1/) · [exam](tema-1/examen/)
 2. [The network core](tema-2/) · [exam](tema-2/examen/)
+3. [Delay and loss](tema-3/) · [exam](tema-3/examen/)

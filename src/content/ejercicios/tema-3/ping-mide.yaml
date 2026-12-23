@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tiempo-de-ida-y-vuelta
+enunciado:
+  es: ¿Qué mide la orden ping?
+  en: What does the ping command measure?
+opciones:
+- texto:
+    es: El retardo de propagación de un enlace
+    en: The propagation delay of a link
+  porque:
+    es: Lo incluye, pero también los demás retardos, de ida y de vuelta.
+    en: It includes it, but also the other delays, going and coming back.
+- texto:
+    es: Cuántos routers hay hasta el destino
+    en: How many routers there are to the destination
+  porque:
+    es: Eso lo muestra traceroute.
+    en: Traceroute shows that.
+- texto:
+    es: El tiempo de ida y vuelta hasta un equipo
+    en: The round-trip time to a device
+  correcta: true
+  porque:
+    es: Desde que sale el paquete hasta que vuelve la respuesta.
+    en: From when the packet leaves until the answer comes back.
+- texto:
+    es: La velocidad de subida de la conexión
+    en: The connection's upload rate
+  porque:
+    es: Eso lo mide un test de velocidad.
+    en: A speed test measures that.
+pistas:
+- es: Envía un paquete pequeño y espera la respuesta.
+  en: It sends a small packet and waits for the answer.
+explicacion:
+  es: Ping mide el [[tiempo-de-ida-y-vuelta|tiempo de ida y vuelta]] (RTT).
+  en: Ping measures the [[tiempo-de-ida-y-vuelta|round-trip time]] (RTT).

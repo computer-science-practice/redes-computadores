@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- intensidad-de-trafico
+- retardo-de-cola
+enunciado:
+  es: ¿Cuáles de estas afirmaciones sobre un enlace con intensidad de tráfico 0,95 son correctas?
+  en: Which of these statements about a link with traffic intensity 0,95 are correct?
+opciones:
+- texto:
+    es: Llega menos de lo que el enlace puede enviar
+    en: Less arrives than the link can send
+  correcta: true
+  porque:
+    es: 0,95 es menor que 1.
+    en: 0,95 is less than 1.
+- texto:
+    es: Su retardo de cola será casi cero
+    en: Its queuing delay will be almost zero
+  porque:
+    es: Eso pasa lejos de 1.
+    en: That happens far from 1.
+- texto:
+    es: La cola crecerá sin parar hasta llenarse
+    en: The queue will grow without stopping until it is full
+  porque:
+    es: Eso pasa por encima de 1.
+    en: That happens above 1.
+- texto:
+    es: Aun así, las colas serán largas a ratos
+    en: Even so, queues will be long at times
+  correcta: true
+  porque:
+    es: El tráfico llega a rachas, y cerca de 1 el retardo de cola crece mucho.
+    en: Traffic arrives in bursts, and close to 1 the queuing delay grows a lot.
+pistas:
+- es: Menor que 1, pero muy cerca.
+  en: Less than 1, but very close.
+explicacion:
+  es: Con [[intensidad-de-trafico|intensidad de tráfico]] 0,95 el enlace da abasto de media, pero las
+    rachas forman colas largas y un [[retardo-de-cola|retardo de cola]] grande.
+  en: With [[intensidad-de-trafico|traffic intensity]] 0,95 the link copes on average, but bursts build
+    long queues and a large [[retardo-de-cola|queuing delay]].

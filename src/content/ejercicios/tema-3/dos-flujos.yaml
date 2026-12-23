@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- intensidad-de-trafico
+enunciado:
+  es: 'A un enlace de 100 Mbit/s llegan dos flujos: 5000 paquetes por segundo de 1500 bytes y 4000 paquetes
+    por segundo de 500 bytes. ¿Cuál es su intensidad de tráfico?'
+  en: 'Two flows arrive at a 100 Mbit/s link: 5000 packets per second of 1500 bytes and 4000 packets per
+    second of 500 bytes. What is its traffic intensity?'
+respuestas:
+  es:
+  - 0,76
+  - '0.76'
+  en:
+  - 0,76
+  - '0.76'
+pistas:
+- es: Suma los bits por segundo de los dos flujos.
+  en: Add up the bits per second of the two flows.
+explicacion:
+  es: '12000 × 5000 + 4000 × 4000 = 76000000 bit/s; entre 100000000, 0,76. Una [[intensidad-de-trafico|intensidad
+    de tráfico]] mayor que 1: la cola se llenará y habrá pérdidas.'
+  en: '12000 × 5000 + 4000 × 4000 = 76000000 bit/s; divided by 100000000, 0,76. A [[intensidad-de-trafico|traffic
+    intensity]] above 1: the queue will fill and there will be losses.'

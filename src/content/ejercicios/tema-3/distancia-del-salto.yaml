@@ -1,0 +1,55 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- traceroute
+- retardo-de-propagacion
+enunciado:
+  es: En el traceroute de la figura, el tiempo de ida y vuelta sube unos 26,5 ms entre los saltos 4 y
+    5. Si toda esa subida fuera propagación por fibra, ¿cuántos kilómetros, como mucho, mediría ese enlace?
+  en: In the traceroute in the figure, the round-trip time rises about 26,5 ms between hops 4 and 5. If
+    all that rise were propagation over fibre, how many kilometres, at most, would that link be?
+figura:
+  codigo:
+    es: '1  192.168.1.1         0,8 ms   1,1 ms   0,9 ms
+
+      2  10.0.0.1            2,9 ms   3,3 ms   3,0 ms
+
+      3  203.0.113.5         3,8 ms   4,1 ms   3,6 ms
+
+      4  203.0.113.66        4,5 ms   4,2 ms   4,9 ms
+
+      5  198.51.100.3       31,2 ms  30,7 ms  31,5 ms
+
+      6  198.51.100.40      32,0 ms  31,6 ms  32,4 ms
+
+      '
+    en: '1  192.168.1.1         0,8 ms   1,1 ms   0,9 ms
+
+      2  10.0.0.1            2,9 ms   3,3 ms   3,0 ms
+
+      3  203.0.113.5         3,8 ms   4,1 ms   3,6 ms
+
+      4  203.0.113.66        4,5 ms   4,2 ms   4,9 ms
+
+      5  198.51.100.3       31,2 ms  30,7 ms  31,5 ms
+
+      6  198.51.100.40      32,0 ms  31,6 ms  32,4 ms'
+respuestas:
+  es:
+  - '2650'
+  - 2650 km
+  - 2650 kilómetros
+  en:
+  - '2650'
+  - 2650 km
+  - 2650 kilometres
+pistas:
+- es: El tiempo de ida y vuelta cuenta el enlace dos veces.
+  en: The round-trip time counts the link twice.
+- es: Usa d = s · tiempo, con s = 2 · 10⁸ m/s.
+  en: Use d = s · time, with s = 2 · 10⁸ m/s.
+explicacion:
+  es: 'Ida: 26,5 / 2 = 13,25 ms. d = 2 · 10⁸ × 0,013 s = 2650 km. Es un máximo: parte de la subida puede
+    ser cola o procesado, no solo [[retardo-de-propagacion|propagación]].'
+  en: 'One way: 26,5 / 2 = 13,25 ms. d = 2 · 10⁸ × 0,013 s = 2650 km. It is a maximum: part of the rise
+    may be queuing or processing, not only [[retardo-de-propagacion|propagation]].'

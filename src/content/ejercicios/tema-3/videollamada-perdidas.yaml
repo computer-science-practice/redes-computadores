@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- perdida-de-paquetes
+enunciado:
+  es: En una videollamada se pierde un paquete con un trozo de imagen. ¿Por qué no suele merecer la pena
+    volver a enviarlo?
+  en: In a video call a packet with part of the image is lost. Why is it usually not worth sending it
+    again?
+opciones:
+- texto:
+    es: Porque los paquetes perdidos no se pueden reenviar nunca
+    en: Because lost packets can never be resent
+  porque:
+    es: Se puede, y en una descarga se hace.
+    en: It can be done, and in a download it is.
+- texto:
+    es: Porque volvería a perderse seguro
+    en: Because it would surely be lost again
+  porque:
+    es: No tiene por qué perderse otra vez.
+    en: It need not be lost again.
+- texto:
+    es: 'Llegaría tarde: la imagen ya habría pasado'
+    en: 'It would arrive late: the image would already have gone by'
+  correcta: true
+  porque:
+    es: Una videollamada necesita que los datos lleguen a tiempo.
+    en: A video call needs data to arrive on time.
+- texto:
+    es: Porque las videollamadas usan circuitos
+    en: Because video calls use circuits
+  porque:
+    es: Van por Internet, con paquetes.
+    en: They go over the Internet, with packets.
+pistas:
+- es: ¿Para qué sirve un trozo de imagen que llega medio segundo tarde?
+  en: What use is a piece of image that arrives half a second late?
+explicacion:
+  es: Ante una [[perdida-de-paquetes|pérdida de paquetes]], una descarga vuelve a pedir lo perdido; una
+    videollamada prefiere seguir, porque lo reenviado llegaría tarde.
+  en: Faced with [[perdida-de-paquetes|packet loss]], a download asks again for what was lost; a video
+    call prefers to carry on, because what is resent would arrive late.

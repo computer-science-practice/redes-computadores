@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- intensidad-de-trafico
+enunciado:
+  es: A un enlace de 20 Mbit/s llegan 2000 paquetes de 1000 bytes por segundo. ¿Cuál es su intensidad
+    de tráfico?
+  en: 2000 packets of 1000 bytes per second arrive at a 20 Mbit/s link. What is its traffic intensity?
+respuestas:
+  es:
+  - 0,8
+  - '0.8'
+  en:
+  - 0,8
+  - '0.8'
+pistas:
+- es: L · a / R, con L en bits.
+  en: L · a / R, with L in bits.
+explicacion:
+  es: '8000 × 2000 / 20000000 = 0,8. La [[intensidad-de-trafico|intensidad de tráfico]] está cerca de
+    1: la cola será larga a ratos.'
+  en: '8000 × 2000 / 20000000 = 0,8. The [[intensidad-de-trafico|traffic intensity]] is close to 1: the
+    queue will be long at times.'

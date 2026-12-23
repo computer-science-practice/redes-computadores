@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- retardo-de-transmision
+- retardo-de-propagacion
+enunciado:
+  es: ¿Cuáles de estas afirmaciones son correctas?
+  en: Which of these statements are correct?
+opciones:
+- texto:
+    es: El vídeo tardaría lo mismo con una conexión diez veces más rápida
+    en: The video would take the same with a connection ten times faster
+  porque:
+    es: La transmisión se dividiría entre 10.
+    en: Transmission would be divided by 10.
+- texto:
+    es: Con una fibra más rápida, la partida contra el otro continente iría sin retraso
+    en: With faster fibre, the game against the other continent would have no delay
+  porque:
+    es: Más velocidad no acorta la propagación.
+    en: More rate does not shorten propagation.
+- texto:
+    es: Subir un vídeo de 2 GB por una conexión lenta depende sobre todo de la transmisión
+    en: Uploading a 2 GB video over a slow connection depends mostly on transmission
+  correcta: true
+  porque:
+    es: Muchos bits entre pocos bit/s.
+    en: Many bits over few bit/s.
+- texto:
+    es: Una partida contra un servidor de otro continente depende sobre todo de la propagación
+    en: A game against a server on another continent depends mostly on propagation
+  correcta: true
+  porque:
+    es: Paquetes pequeños, pero miles de kilómetros.
+    en: Small packets, but thousands of kilometres.
+pistas:
+- es: ¿Qué depende del tamaño y qué de la distancia?
+  en: What depends on size and what on distance?
+explicacion:
+  es: 'Muchos bits por un enlace lento: manda la [[retardo-de-transmision|transmisión]]. Pocos bits muy
+    lejos: manda la [[retardo-de-propagacion|propagación]].'
+  en: 'Many bits over a slow link: [[retardo-de-transmision|transmission]] dominates. Few bits very far:
+    [[retardo-de-propagacion|propagation]] dominates.'

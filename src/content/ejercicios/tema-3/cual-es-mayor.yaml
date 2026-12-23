@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- retardo-de-transmision
+- retardo-de-propagacion
+enunciado:
+  es: Un paquete de 1500 bytes sale por un enlace de fibra de 1000 Mbit/s y 50 km. ¿Qué retardo es mayor
+    en ese enlace?
+  en: A 1500-byte packet leaves on a fibre link of 1000 Mbit/s and 50 km. Which delay is larger on that
+    link?
+opciones:
+- texto:
+    es: El de transmisión
+    en: Transmission
+  porque:
+    es: 12000 / 1000000000 s son solo 12 µs.
+    en: 12000 / 1000000000 s is only 12 µs.
+- texto:
+    es: No se puede saber sin conocer el tráfico
+    en: It cannot be known without the traffic
+  porque:
+    es: El tráfico solo afecta a la cola.
+    en: Traffic only affects queuing.
+- texto:
+    es: El de propagación
+    en: Propagation
+  correcta: true
+  porque:
+    es: 250 µs frente a 12 µs de transmisión.
+    en: 250 µs against 12 µs of transmission.
+- texto:
+    es: Son iguales
+    en: They are equal
+  porque:
+    es: Uno es 12 µs y el otro 250 µs.
+    en: One is 12 µs and the other 250 µs.
+pistas:
+- es: Calcula L / R y d / s y compáralos.
+  en: Work out L / R and d / s and compare them.
+explicacion:
+  es: '[[retardo-de-transmision|Transmisión]]: 12000 / 1000000000 s = 12 µs. [[retardo-de-propagacion|Propagación]]:
+    50000 / (2 · 10⁸) s = 250 µs. Con enlaces rápidos y largos, manda la propagación.'
+  en: '[[retardo-de-transmision|Transmission]]: 12000 / 1000000000 s = 12 µs. [[retardo-de-propagacion|Propagation]]:
+    50000 / (2 · 10⁸) s = 250 µs. With fast, long links, propagation dominates.'

@@ -1,0 +1,51 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- retardo-de-extremo-a-extremo
+- retardo-nodal
+enunciado:
+  es: Un paquete de 1500 bytes cruza el Wi-Fi (50 Mbit/s, 15 m), la fibra de acceso (500 Mbit/s, 6 km)
+    y un enlace del núcleo (10 Gbit/s, 900 km), sin colas y con 3 µs de procesado en cada salto. ¿Cuántos
+    milisegundos tarda de extremo a extremo? Redondea a dos decimales.
+  en: A 1500-byte packet crosses the Wi-Fi (50 Mbit/s, 15 m), the access fibre (500 Mbit/s, 6 km) and
+    a core link (10 Gbit/s, 900 km), with no queues and 3 µs of processing at each hop. How many milliseconds
+    does it take end to end? Round to two decimals.
+respuestas:
+  es:
+  - 4,8
+  - 4,80
+  - '4.8'
+  - '4.80'
+  - 4,8 ms
+  - 4,8 milisegundos
+  - 4,80 ms
+  - 4,80 milisegundos
+  - 4.8 ms
+  - 4.8 milisegundos
+  - 4.80 ms
+  - 4.80 milisegundos
+  en:
+  - 4,8
+  - 4,80
+  - '4.8'
+  - '4.80'
+  - 4,8 ms
+  - 4,8 milliseconds
+  - 4,80 ms
+  - 4,80 milliseconds
+  - 4.8 ms
+  - 4.8 milliseconds
+  - 4.80 ms
+  - 4.80 milliseconds
+pistas:
+- es: 'Haz una tabla: transmisión, propagación y procesado de cada enlace.'
+  en: 'Make a table: transmission, propagation and processing of each link.'
+- es: Por el aire, 3 · 10⁸ m/s; por fibra, 2 · 10⁸ m/s.
+  en: Through the air, 3 · 10⁸ m/s; through fibre, 2 · 10⁸ m/s.
+explicacion:
+  es: 'Transmisión: 240 + 24 + 1,2 µs. Propagación: 0,05 + 30 + 4500 µs. Procesado: 3 × 3 µs. Total: 4804,25
+    µs ≈ 4,8 ms. En el [[retardo-de-extremo-a-extremo|retardo de extremo a extremo]] se suma el [[retardo-nodal|retardo
+    nodal]] de cada enlace con sus números.'
+  en: 'Transmission: 240 + 24 + 1,2 µs. Propagation: 0,05 + 30 + 4500 µs. Processing: 3 × 3 µs. Total:
+    4804,25 µs ≈ 4,8 ms. In the [[retardo-de-extremo-a-extremo|end-to-end delay]] each link''s [[retardo-nodal|nodal
+    delay]] is added with its own numbers.'

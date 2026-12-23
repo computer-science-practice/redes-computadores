@@ -1,0 +1,10 @@
+tipo: mensajes
+descripcion: "Un GET condicional. El navegador pide un objeto a la caché, que tiene una copia del 14 de diciembre. La caché envía al servidor un GET con If-Modified-Since de esa fecha; el servidor contesta 304 Not Modified, sin cuerpo, y la caché devuelve su copia al navegador con 200 OK.|A conditional GET. The browser asks the cache for an object, which has a copy from 14 December. The cache sends the server a GET with If-Modified-Since that date; the server answers 304 Not Modified, with no body, and the cache returns its copy to the browser with 200 OK."
+separacion: 205
+escala: 40
+equipos: { navegador: Navegador|Browser, cache: Caché|Cache, servidor: Servidor|Server }
+mensajes:
+  - { de: navegador, a: cache, sale: 0, llega: 0.6, texto: GET }
+  - { de: cache, a: servidor, sale: 0.8, llega: 2, texto: "GET, If-Modified-Since: 14 dic.|GET, If-Modified-Since: 14 Dec" }
+  - { de: servidor, a: cache, sale: 2.2, llega: 3.4, texto: 304 Not Modified }
+  - { de: cache, a: navegador, sale: 3.6, llega: 4.2, texto: "200 OK + copia|200 OK + copy" }

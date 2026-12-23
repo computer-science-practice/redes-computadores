@@ -1,0 +1,24 @@
+nombre:
+  es: HTTP
+  en: HTTP
+tipo: definicion
+definicion:
+  es: 'HyperText Transfer Protocol: el protocolo de la web, cliente-servidor, con peticiones y respuestas, sobre TCP o QUIC. Es sin estado: el servidor no recuerda las peticiones anteriores.'
+  en: 'HyperText Transfer Protocol: the web''s protocol, client-server, with requests and responses, over TCP or QUIC. It is stateless: the server does not remember earlier requests.'
+ejemplo:
+  es: El navegador envía GET /redes.html y el servidor responde 200 OK con el HTML.
+  en: The browser sends GET /redes.html and the server answers 200 OK with the HTML.
+alias:
+  es:
+  - sin estado
+  - HTTPS
+  en:
+  - stateless
+  - HTTPS
+relacionados:
+- peticion-http
+- respuesta-http
+- cookie
+errores:
+- es: 'Pensar que el servidor recuerda al usuario por HTTP: lo recuerda con cookies, que van aparte.'
+  en: 'Thinking the server remembers the user through HTTP: it remembers via cookies, which are separate.'

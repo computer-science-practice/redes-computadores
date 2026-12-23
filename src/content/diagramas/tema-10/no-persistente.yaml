@@ -1,0 +1,13 @@
+tipo: mensajes
+descripcion: "Un objeto con una conexión no persistente. El navegador envía SYN y recibe SYN-ACK: un RTT. Después envía el ACK con la petición GET y recibe la respuesta: otro RTT. El objeto empieza a llegar a los 2 RTT.|One object over a non-persistent connection. The browser sends SYN and receives SYN-ACK: one RTT. Then it sends the ACK with the GET request and receives the response: another RTT. The object starts arriving after 2 RTT."
+separacion: 320
+escala: 40
+equipos: { navegador: Navegador|Browser, servidor: Servidor|Server }
+mensajes:
+  - { de: navegador, a: servidor, sale: 0, llega: 1, texto: SYN }
+  - { de: servidor, a: navegador, sale: 1.2, llega: 2.2, texto: SYN-ACK }
+  - { de: navegador, a: servidor, sale: 2.4, llega: 3.4, texto: "ACK + GET /redes.html" }
+  - { de: servidor, a: navegador, sale: 3.6, llega: 4.6, texto: "200 OK + objeto|200 OK + object" }
+intervalos:
+  - { equipo: navegador, desde: 0, hasta: 2.2, texto: RTT }
+  - { equipo: navegador, desde: 2.4, hasta: 4.6, texto: RTT }

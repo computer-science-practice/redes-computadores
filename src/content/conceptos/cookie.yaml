@@ -1,0 +1,22 @@
+nombre:
+  es: Cookie
+  en: Cookie
+tipo: definicion
+definicion:
+  es: Un identificador que el servidor da con Set-Cookie, el navegador guarda y devuelve con Cookie en cada petición a ese servidor. Así se recuerda al usuario aunque HTTP no tenga estado.
+  en: An identifier the server gives with Set-Cookie, which the browser stores and sends back with Cookie on each request to that server. That way the user is remembered even though HTTP is stateless.
+ejemplo:
+  es: 'Set-Cookie: id=7f3a2c; luego, Cookie: id=7f3a2c en cada petición.'
+  en: 'Set-Cookie: id=7f3a2c; then Cookie: id=7f3a2c on each request.'
+alias:
+  es:
+  - Set-Cookie
+  - sesión
+  en:
+  - Set-Cookie
+  - session
+relacionados:
+- http
+errores:
+- es: 'Pensar que la cookie guarda los datos del usuario: suele guardar un identificador; los datos están en el servidor.'
+  en: 'Thinking the cookie stores the user''s data: it usually stores an identifier; the data is on the server.'

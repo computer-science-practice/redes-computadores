@@ -1,0 +1,29 @@
+nombre:
+  es: Códigos de estado
+  en: Status codes
+tipo: definicion
+definicion:
+  es: 'Tres cifras en la línea de estado; la primera da la clase: 1xx información, 2xx éxito (200), 3xx redirección (301, 304), 4xx error del cliente (400, 404), 5xx error del servidor (500, 503).'
+  en: 'Three digits in the status line; the first gives the class: 1xx information, 2xx success (200), 3xx redirection (301, 304), 4xx client error (400, 404), 5xx server error (500, 503).'
+ejemplo:
+  es: Una ruta que no existe da 404 Not Found.
+  en: A path that does not exist gives 404 Not Found.
+alias:
+  es:
+  - '200'
+  - '301'
+  - '304'
+  - '404'
+  - '500'
+  en:
+  - '200'
+  - '301'
+  - '304'
+  - '404'
+  - '500'
+relacionados:
+- respuesta-http
+- get-condicional
+errores:
+- es: 'Pensar que 304 es un error: es una redirección a la copia que ya se tiene.'
+  en: 'Thinking 304 is an error: it is a redirection to the copy already held.'

@@ -1,0 +1,26 @@
+nombre:
+  es: Mensaje de petición
+  en: Request message
+tipo: definicion
+definicion:
+  es: Línea de petición (método, ruta, versión), cabeceras (Host, User-Agent, Accept-Language, Connection…), una línea en blanco y un cuerpo, vacío en un GET.
+  en: Request line (method, path, version), headers (Host, User-Agent, Accept-Language, Connection…), a blank line and a body, empty in a GET.
+ejemplo:
+  es: 'GET /asignaturas/redes.html HTTP/1.1 / Host: www.universidad.example'
+  en: 'GET /asignaturas/redes.html HTTP/1.1 / Host: www.universidad.example'
+alias:
+  es:
+  - línea de petición
+  - cabecera Host
+  - petición HTTP
+  en:
+  - request line
+  - Host header
+  - HTTP request
+relacionados:
+- metodos-http
+- respuesta-http
+- url
+errores:
+- es: 'Poner la URL entera en la línea de petición: va la ruta; el servidor va en Host.'
+  en: 'Putting the whole URL in the request line: the path goes there; the server goes in Host.'

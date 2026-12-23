@@ -25,7 +25,7 @@ A condensed version of each topic, for revision.
 ## Internet applications
 
 9. [Networked applications](tema-9/)
-10. The web and HTTP
+10. [The web and HTTP](tema-10/)
 11. Email
 12. DNS
 13. P2P and video over the Internet

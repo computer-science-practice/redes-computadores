@@ -25,7 +25,7 @@ Versión condensada de cada tema, pensada para repasar.
 ## Aplicaciones de Internet
 
 9. [Aplicaciones en red](tema-9/)
-10. La web y HTTP
+10. [La web y HTTP](tema-10/)
 11. Correo electrónico
 12. DNS
 13. P2P y vídeo por Internet

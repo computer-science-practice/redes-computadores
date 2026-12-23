@@ -1,0 +1,21 @@
+nombre:
+  es: HTTP/3
+  en: HTTP/3
+tipo: definicion
+definicion:
+  es: 'Versión de 2022 sobre QUIC, sobre UDP: recupera pérdidas por flujo (sin bloqueo en cabeza de cola), une conexión y cifrado en 1 RTT y sobrevive a un cambio de red.'
+  en: '2022 version over QUIC, over UDP: it recovers losses per stream (no head-of-line blocking), combines connection and encryption in 1 RTT and survives a network change.'
+ejemplo:
+  es: 'Se pierde un trozo de una imagen: solo espera esa imagen; las demás siguen.'
+  en: 'A piece of one image is lost: only that image waits; the others carry on.'
+alias:
+  es:
+  - QUIC
+  en:
+  - QUIC
+relacionados:
+- http2
+- eleccion-de-transporte
+errores:
+- es: 'Pensar que HTTP/3 no es fiable por ir sobre UDP: QUIC pone la fiabilidad.'
+  en: 'Thinking HTTP/3 is unreliable because it runs over UDP: QUIC provides the reliability.'

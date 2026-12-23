@@ -1,0 +1,25 @@
+nombre:
+  es: HTTP/2
+  en: HTTP/2
+tipo: definicion
+definicion:
+  es: 'Versión de 2015: mensajes binarios en tramas, muchas peticiones a la vez por una sola conexión TCP (flujos), cabeceras comprimidas y prioridades. Sufre el bloqueo en cabeza de cola: una pérdida TCP hace esperar a todos los flujos.'
+  en: '2015 version: binary messages in frames, many requests at once over a single TCP connection (streams), compressed headers and priorities. It suffers head-of-line blocking: one TCP loss makes every stream wait.'
+ejemplo:
+  es: Las diez imágenes de una página van intercaladas por la misma conexión.
+  en: A page's ten images travel interleaved over the same connection.
+alias:
+  es:
+  - flujo
+  - bloqueo en cabeza de cola
+  - multiplexación de flujos
+  en:
+  - stream
+  - head-of-line blocking
+  - stream multiplexing
+relacionados:
+- http3
+- conexion-persistente
+errores:
+- es: 'Pensar que HTTP/2 cambia los métodos o los códigos: son los mismos; cambia cómo viajan.'
+  en: 'Thinking HTTP/2 changes methods or codes: they are the same; how they travel changes.'

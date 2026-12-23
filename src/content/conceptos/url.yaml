@@ -1,0 +1,27 @@
+nombre:
+  es: URL
+  en: URL
+tipo: definicion
+definicion:
+  es: 'Uniform Resource Locator: dice cómo y dónde pedir un objeto. Esquema (https), nombre del servidor y ruta dentro de él. Sin puerto, se usa el del esquema: 443 o 80.'
+  en: 'Uniform Resource Locator: it says how and where to request an object. Scheme (https), server name and path within it. With no port, the scheme''s is used: 443 or 80.'
+ejemplo:
+  es: 'https://www.universidad.example/asignaturas/redes.html: esquema https, servidor www.universidad.example, ruta /asignaturas/redes.html.'
+  en: 'https://www.universidad.example/asignaturas/redes.html: scheme https, server www.universidad.example, path /asignaturas/redes.html.'
+alias:
+  es:
+  - dirección web
+  - ruta
+  - esquema
+  - objeto
+  en:
+  - web address
+  - path
+  - scheme
+  - object
+relacionados:
+- http
+- peticion-http
+errores:
+- es: 'Pensar que una página es un solo archivo: es un HTML que cita otros objetos, cada uno con su URL.'
+  en: 'Thinking a page is a single file: it is an HTML that references other objects, each with its URL.'

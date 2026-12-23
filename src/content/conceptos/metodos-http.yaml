@@ -1,0 +1,28 @@
+nombre:
+  es: Métodos HTTP
+  en: HTTP methods
+tipo: definicion
+definicion:
+  es: 'Qué se quiere hacer con el objeto: GET pedirlo; POST enviar datos en el cuerpo; HEAD solo las cabeceras; PUT subirlo a una ruta; DELETE borrarlo.'
+  en: 'What is to be done with the object: GET request it; POST send data in the body; HEAD only the headers; PUT upload it to a path; DELETE delete it.'
+ejemplo:
+  es: Un formulario de acceso envía usuario y contraseña con POST.
+  en: A login form sends username and password with POST.
+alias:
+  es:
+  - GET
+  - POST
+  - HEAD
+  - PUT
+  - DELETE
+  en:
+  - GET
+  - POST
+  - HEAD
+  - PUT
+  - DELETE
+relacionados:
+- peticion-http
+errores:
+- es: 'Pensar que GET no puede enviar datos: puede, en la URL (?q=redes).'
+  en: 'Thinking GET cannot send data: it can, in the URL (?q=redes).'

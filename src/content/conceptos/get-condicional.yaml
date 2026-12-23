@@ -1,0 +1,27 @@
+nombre:
+  es: GET condicional
+  en: Conditional GET
+tipo: definicion
+definicion:
+  es: 'Un GET con If-Modified-Since (o If-None-Match con la ETag) para comprobar una copia guardada: si no ha cambiado, 304 Not Modified sin cuerpo; si ha cambiado, 200 con el objeto nuevo.'
+  en: 'A GET with If-Modified-Since (or If-None-Match with the ETag) to check a stored copy: if unchanged, 304 Not Modified with no body; if changed, 200 with the new object.'
+ejemplo:
+  es: 'La caché pregunta por su copia del 14 de diciembre y recibe 304: la usa.'
+  en: 'The cache asks about its 14 December copy and gets 304: it uses it.'
+alias:
+  es:
+  - If-Modified-Since
+  - '304'
+  - ETag
+  - Cache-Control
+  en:
+  - If-Modified-Since
+  - '304'
+  - ETag
+  - Cache-Control
+relacionados:
+- cache-web
+- codigos-de-estado
+errores:
+- es: 'Pensar que un 304 trae el objeto: no trae cuerpo; se usa la copia.'
+  en: 'Thinking a 304 brings the object: it has no body; the copy is used.'

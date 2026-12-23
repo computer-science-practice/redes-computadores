@@ -1,0 +1,25 @@
+nombre:
+  es: Caché web
+  en: Web cache
+tipo: definicion
+definicion:
+  es: 'Un servidor cerca de los usuarios que guarda copias de los objetos que se piden por él: lo que tiene lo sirve antes y sin ocupar el enlace a Internet. La tasa de acierto es la parte que responde ella sola.'
+  en: 'A server near users that keeps copies of the objects requested through it: what it has it serves sooner and without using the Internet link. The hit rate is the share it answers on its own.'
+ejemplo:
+  es: 'Acierto del 40 %, 5 ms en caché y 200 ms fuera: 0,4 × 5 + 0,6 × 200 = 122 ms de media.'
+  en: 'Hit rate of 40%, 5 ms in the cache and 200 ms outside: 0.4 × 5 + 0.6 × 200 = 122 ms on average.'
+alias:
+  es:
+  - proxy
+  - tasa de acierto
+  - servidor intermediario
+  en:
+  - proxy
+  - hit rate
+  - proxy server
+relacionados:
+- get-condicional
+- http
+errores:
+- es: 'Pensar que la caché solo acelera: también quita tráfico del enlace a Internet.'
+  en: 'Thinking the cache only speeds things up: it also takes traffic off the Internet link.'

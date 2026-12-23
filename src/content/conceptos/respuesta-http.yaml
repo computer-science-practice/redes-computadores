@@ -1,0 +1,23 @@
+nombre:
+  es: Mensaje de respuesta
+  en: Response message
+tipo: definicion
+definicion:
+  es: Línea de estado (versión, código y frase), cabeceras (Date, Server, Last-Modified, Content-Length, Content-Type…), una línea en blanco y el cuerpo con el objeto.
+  en: Status line (version, code and phrase), headers (Date, Server, Last-Modified, Content-Length, Content-Type…), a blank line and the body with the object.
+ejemplo:
+  es: 'HTTP/1.1 200 OK / Content-Length: 5120 / Content-Type: text/html'
+  en: 'HTTP/1.1 200 OK / Content-Length: 5120 / Content-Type: text/html'
+alias:
+  es:
+  - línea de estado
+  - respuesta HTTP
+  en:
+  - status line
+  - HTTP response
+relacionados:
+- codigos-de-estado
+- peticion-http
+errores:
+- es: 'Pensar que Content-Length cuenta las cabeceras: cuenta solo el cuerpo.'
+  en: 'Thinking Content-Length counts the headers: it counts only the body.'

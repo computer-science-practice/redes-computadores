@@ -1,0 +1,24 @@
+nombre:
+  es: Conexión persistente
+  en: Persistent connection
+tipo: definicion
+definicion:
+  es: 'Una conexión TCP que queda abierta para varios objetos del mismo servidor. No persistente: 2 RTT por objeto. Persistente: el primero 2 RTT y cada uno de los demás 1; con peticiones seguidas, todos en 1 RTT más.'
+  en: 'A TCP connection kept open for several objects from the same server. Non-persistent: 2 RTT per object. Persistent: the first 2 RTT and each of the rest 1; with back-to-back requests, all in 1 more RTT.'
+ejemplo:
+  es: 'HTML y 10 imágenes a 20 ms: 440 ms no persistente, 240 persistente, 60 con peticiones seguidas.'
+  en: 'HTML and 10 images at 20 ms: 440 ms non-persistent, 240 persistent, 60 with back-to-back requests.'
+alias:
+  es:
+  - conexión no persistente
+  - keep-alive
+  en:
+  - non-persistent connection
+  - keep-alive
+relacionados:
+- establecimiento-en-tres-pasos
+- http
+- http2
+errores:
+- es: 'Contar 1 RTT por objeto sin conexión persistente: cada conexión nueva paga el establecimiento.'
+  en: 'Counting 1 RTT per object without persistent connections: each new connection pays the handshake.'

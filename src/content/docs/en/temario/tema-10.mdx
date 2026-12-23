@@ -1,0 +1,250 @@
+---
+title: 'Topic 10. The web and HTTP'
+description: How the web works inside. Pages, objects and URLs; HTTP, its request and response messages, methods and status codes; persistent and non-persistent connections; cookies; web caches and conditional GET; and what HTTP/2 and HTTP/3 change.
+sidebar:
+  label: '10. The web and HTTP'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+The student opens her course page on the university website. In under a second, the browser has
+requested a dozen files, remembered that she had been there before and reused what it had stored. It
+does all this with HTTP, the web's protocol, which this topic looks at message by message.
+
+## Pages, objects and URLs
+
+A web page is not a single file: it is an **HTML** file with the text and structure, which references
+other **objects**: images, style sheets, JavaScript programs, videos. The browser first requests the HTML
+and, as it reads it, requests the objects it references. A page with one HTML and ten images is eleven
+objects.
+
+<Explica concepto="url">
+
+Each object has a **URL** (*Uniform Resource Locator*), which says how and where to request it:
+
+`https://www.universidad.example/asignaturas/redes.html`
+
+- `https`: the **scheme**, the protocol it is requested with (HTTP over TLS).
+- `www.universidad.example`: the **server name**, which DNS (topic 12) turns into an IP address.
+- `/asignaturas/redes.html`: the object's **path** within the server.
+
+If no port is given, the scheme's is used: 443 for `https` and 80 for `http`.
+
+</Explica>
+
+## HTTP
+
+<Explica concepto="http">
+
+**HTTP** (*HyperText Transfer Protocol*) is the web's [[protocolo-de-aplicacion|application protocol]].
+It is [[cliente-servidor|client-server]]: the browser sends a **request** and the server answers with a
+**response**. It runs over TCP (HTTP/1.1 and HTTP/2) or over QUIC (HTTP/3), usually with TLS.
+
+HTTP is **stateless**: the server remembers nothing of a client's earlier requests. Each request is
+handled as if it were the first. That makes it simple and lets it serve a huge number of clients, but it
+means other means, such as cookies, are needed to remember who is who.
+
+</Explica>
+
+<Explica concepto="peticion-http">
+
+An HTTP/1.1 **request message** is text, line by line:
+
+```http
+GET /asignaturas/redes.html HTTP/1.1
+Host: www.universidad.example
+User-Agent: Navegador/1.0
+Accept-Language: es
+Connection: keep-alive
+
+```
+
+- The **request line**: the method (`GET`), the object's path and the version.
+- The **headers**, one per line, with a name and a value: `Host` gives the server (one server can host
+  several websites), `User-Agent` the browser, `Accept-Language` the preferred language and `Connection`
+  whether to keep the connection open.
+- A **blank line**, which marks the end of the headers.
+- A **body**, empty in a `GET` and with data in a `POST`.
+
+</Explica>
+
+<Explica concepto="metodos-http">
+
+The **method** says what is to be done with the object:
+
+| Method | What for |
+|---|---|
+| `GET` | Request an object. A search engine's data can go in the URL: `/buscar?q=redes` |
+| `POST` | Send data to the server in the body, such as a form |
+| `HEAD` | Like `GET`, but the response brings only the headers, without the object |
+| `PUT` | Upload an object to a path, replacing whatever was there |
+| `DELETE` | Delete the object at a path |
+
+</Explica>
+
+<Explica concepto="respuesta-http">
+
+A **response message** has the same shape:
+
+```http
+HTTP/1.1 200 OK
+Date: Wed, 23 Dec 2026 10:15:00 GMT
+Server: Servidor/2.4
+Last-Modified: Mon, 14 Dec 2026 09:00:00 GMT
+Content-Length: 5120
+Content-Type: text/html
+
+<!DOCTYPE html> … (the object)
+```
+
+- The **status line**: the version, a status code and its phrase (`200 OK`).
+- The **headers**: `Date` when it is sent, `Server` the server program, `Last-Modified` when the object
+  last changed, `Content-Length` how many bytes the body is and `Content-Type` what it is.
+- A blank line and the **body**, with the object.
+
+</Explica>
+
+<Explica concepto="codigos-de-estado">
+
+The **status code** is a three-digit number; the first digit gives the class:
+
+| Class | Means | Examples |
+|---|---|---|
+| 1xx | Information | Rarely used |
+| 2xx | Success | `200 OK` |
+| 3xx | Redirection: the object is elsewhere, or has not changed | `301 Moved Permanently` (with the new URL in `Location`), `304 Not Modified` |
+| 4xx | Client error | `400 Bad Request` (the server does not understand the request), `404 Not Found` (there is nothing at that path) |
+| 5xx | Server error | `500 Internal Server Error`, `503 Service Unavailable` |
+
+</Explica>
+
+## Persistent and non-persistent connections
+
+<Explica concepto="conexion-persistente">
+
+With a **non-persistent connection**, each object goes over its own TCP connection: it is opened, the
+object is requested, it arrives and the connection is closed. Each object costs **2 RTT** before it
+starts to arrive: one for the [[establecimiento-en-tres-pasos|handshake]] and another for the request and
+the response.
+
+With a **persistent connection**, the connection stays open and all objects from the same server go over
+it. Only the first pays for the handshake: the others cost **1 RTT** each. This has been the norm since
+HTTP/1.1. If, on top of that, the browser sends the requests back to back, without waiting for each
+response, all the referenced objects can arrive in just one more RTT.
+
+</Explica>
+
+<Diagrama nombre="tema-10/no-persistente" />
+
+**Example.** A page with one HTML and ten images, from the same server, 20 ms of RTT away. Not counting
+transmission, and requesting the images one after another:
+
+| Way | Count | Time |
+|---|---|---|
+| Non-persistent | 11 objects × 2 RTT = 22 RTT | 440 ms |
+| Persistent, one request after another | 2 RTT (HTML) + 10 × 1 RTT = 12 RTT | 240 ms |
+| Persistent, back-to-back requests | 2 RTT (HTML) + 1 RTT (all ten) = 3 RTT | 60 ms |
+
+Browsers also open several connections at once, which shares the objects among them.
+
+## Cookies
+
+<Explica concepto="cookie">
+
+Since HTTP has no state, **cookies** are used to remember a user:
+
+1. The first time, the server responds with a `Set-Cookie: id=7f3a2c` header, and stores in its database
+   what it knows about that identifier.
+2. The browser stores the cookie, associated with that server.
+3. On each following request to the same server, the browser sends it: `Cookie: id=7f3a2c`. The server
+   looks up the identifier and knows who it is.
+
+They are used to keep a session logged in, a shop's basket or preferences. Also to track a user from one
+website to another, when many websites include objects from the same ad server: that is why privacy laws
+require asking for permission for some of them.
+
+</Explica>
+
+## Caches and conditional GET
+
+<Explica concepto="cache-web">
+
+A **web cache** (or *proxy*) is a server that keeps copies of the objects requested through it. The
+browser sends it its requests; if it has the object, it returns it itself, and if not, it requests it
+from the origin server, keeps a copy and gives it to the browser. It acts as a server for the browser and
+as a client for the origin server.
+
+Universities, companies and operators set them up, closer to users than the origin servers:
+
+- The responses it holds arrive **sooner**.
+- What the cache serves **does not use the link** to the Internet, which stays free for everything else.
+
+The **hit rate** is the share of requests the cache answers on its own. The browser also has its own
+cache, on the device's disk.
+
+</Explica>
+
+**Example.** On the university network, the cache answers in 5 ms, and what goes to the origin server
+takes 200 ms. With a hit rate of 40%, the average time is 0.4 × 5 + 0.6 × 200 = 122 ms, against 200 ms
+without a cache. Also, the university's link to the Internet carries 40% less web traffic.
+
+<Explica concepto="get-condicional">
+
+A stored copy may be **stale** if the object has changed on the server. So as not to fetch it whole every
+time, the cache does a **conditional GET**: a `GET` with the `If-Modified-Since` header, with its copy's
+date.
+
+- If the object has not changed since that date, the server answers `304 Not Modified`, **with no body**,
+  and the cache uses its copy.
+- If it has changed, it answers `200 OK` with the new object.
+
+So checking a copy costs an RTT, but not the object's transmission. Other ways of doing the same: the
+`ETag` header, a tag that changes with each version of the object, checked with `If-None-Match`; and
+`Cache-Control: max-age=3600`, with which the server says the copy is good for an hour without asking.
+
+</Explica>
+
+<Diagrama nombre="tema-10/get-condicional" />
+
+## HTTP/2 and HTTP/3
+
+<Explica concepto="http2">
+
+**HTTP/2** (2015) keeps the methods, headers and codes, but changes how they travel:
+
+- Messages go in **binary**, split into **frames**, not as text.
+- Over **a single TCP connection** many requests and responses travel at once, each in its own
+  **stream**, with the frames interleaved. A large object no longer makes the small ones behind it wait.
+- **Headers are compressed**, because they repeat a lot from one request to the next.
+- The client can say which objects it needs most **urgently**.
+
+One problem remains: **head-of-line blocking**. If a TCP segment is lost, TCP delivers nothing that
+arrives after it until it is recovered, even if it belongs to other streams. Everything waits for one.
+
+</Explica>
+
+<Explica concepto="http3">
+
+**HTTP/3** (2022) runs over **QUIC**, which runs over UDP and provides its own reliability
+([[eleccion-de-transporte|topic 9]]):
+
+- QUIC recovers losses **per stream**: if something from one image is lost, only that image waits.
+  Head-of-line blocking is gone.
+- QUIC carries TLS encryption inside: setting up the connection and the encryption costs **1 RTT** in
+  total, instead of TCP's RTT plus TLS's. With a server it has connected to before, it can send the
+  request in the very first message.
+- Since the connection does not depend on IP addresses, it survives a network change, such as moving
+  from Wi-Fi to mobile data.
+
+</Explica>
+
+## Practice
+
+1. How many objects does a page with one HTML, one style sheet and six images have?
+2. Which method and path does the request line for `https://www.universidad.example/notas?curso=2` have?
+3. Which code does the server return if the path does not exist? And if the object has not changed since
+   the `If-Modified-Since` date?
+4. Repeat the connections example with 5 images and 30 ms of RTT.
+5. Why does HTTP/3 not suffer HTTP/2's head-of-line blocking?

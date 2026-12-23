@@ -1,0 +1,249 @@
+---
+title: 'Tema 10. La web y HTTP'
+description: Cómo funciona la web por dentro. Páginas, objetos y URL; HTTP, sus mensajes de petición y respuesta, métodos y códigos de estado; conexiones persistentes y no persistentes; cookies; cachés web y GET condicional; y qué cambian HTTP/2 y HTTP/3.
+sidebar:
+  label: '10. La web y HTTP'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+La estudiante abre la página de su asignatura en la web de la universidad. En menos de un segundo, el
+navegador ha pedido una docena de archivos, ha recordado que ya había entrado antes y ha reutilizado lo que
+tenía guardado. Todo eso lo hace con HTTP, el protocolo de la web, que este tema mira mensaje a mensaje.
+
+## Páginas, objetos y URL
+
+Una página web no es un solo archivo: es un archivo **HTML** con el texto y la estructura, que cita otros
+**objetos**: imágenes, hojas de estilo, programas en JavaScript, vídeos. El navegador pide primero el HTML
+y, al leerlo, va pidiendo los objetos que cita. Una página con un HTML y diez imágenes son once objetos.
+
+<Explica concepto="url">
+
+Cada objeto tiene una **URL** (*Uniform Resource Locator*), que dice cómo y dónde pedirlo:
+
+`https://www.universidad.example/asignaturas/redes.html`
+
+- `https`: el **esquema**, el protocolo con el que se pide (HTTP sobre TLS).
+- `www.universidad.example`: el **nombre del servidor**, que DNS (tema 12) convierte en dirección IP.
+- `/asignaturas/redes.html`: la **ruta** del objeto dentro del servidor.
+
+Si no se dice el puerto, se usa el del esquema: 443 para `https` y 80 para `http`.
+
+</Explica>
+
+## HTTP
+
+<Explica concepto="http">
+
+**HTTP** (*HyperText Transfer Protocol*) es el [[protocolo-de-aplicacion|protocolo de aplicación]] de la
+web. Es [[cliente-servidor|cliente-servidor]]: el navegador envía una **petición** y el servidor contesta
+con una **respuesta**. Va sobre TCP (HTTP/1.1 y HTTP/2) o sobre QUIC (HTTP/3), normalmente con TLS.
+
+HTTP es **sin estado**: el servidor no recuerda nada de las peticiones anteriores de un cliente. Cada
+petición se atiende como si fuera la primera. Eso lo hace sencillo y le permite atender a muchísimos
+clientes, pero obliga a usar otros medios, como las cookies, para recordar quién es quién.
+
+</Explica>
+
+<Explica concepto="peticion-http">
+
+Un **mensaje de petición** HTTP/1.1 es texto, línea a línea:
+
+```http
+GET /asignaturas/redes.html HTTP/1.1
+Host: www.universidad.example
+User-Agent: Navegador/1.0
+Accept-Language: es
+Connection: keep-alive
+
+```
+
+- La **línea de petición**: el método (`GET`), la ruta del objeto y la versión.
+- Las **cabeceras**, una por línea, con un nombre y un valor: `Host` dice el servidor (uno mismo puede
+  servir varias webs), `User-Agent` el navegador, `Accept-Language` el idioma preferido y `Connection` si
+  se quiere mantener la conexión.
+- Una **línea en blanco**, que marca el final de las cabeceras.
+- Un **cuerpo**, vacío en un `GET` y con datos en un `POST`.
+
+</Explica>
+
+<Explica concepto="metodos-http">
+
+El **método** dice qué se quiere hacer con el objeto:
+
+| Método | Para qué |
+|---|---|
+| `GET` | Pedir un objeto. Los datos de un buscador pueden ir en la URL: `/buscar?q=redes` |
+| `POST` | Enviar datos al servidor en el cuerpo, como un formulario |
+| `HEAD` | Como `GET`, pero la respuesta trae solo las cabeceras, sin el objeto |
+| `PUT` | Subir un objeto a una ruta, sustituyendo el que hubiera |
+| `DELETE` | Borrar el objeto de una ruta |
+
+</Explica>
+
+<Explica concepto="respuesta-http">
+
+Un **mensaje de respuesta** tiene la misma forma:
+
+```http
+HTTP/1.1 200 OK
+Date: Wed, 23 Dec 2026 10:15:00 GMT
+Server: Servidor/2.4
+Last-Modified: Mon, 14 Dec 2026 09:00:00 GMT
+Content-Length: 5120
+Content-Type: text/html
+
+<!DOCTYPE html> … (el objeto)
+```
+
+- La **línea de estado**: la versión, un código de estado y su frase (`200 OK`).
+- Las **cabeceras**: `Date` cuándo se envía, `Server` el programa servidor, `Last-Modified` cuándo cambió
+  el objeto por última vez, `Content-Length` cuántos bytes mide el cuerpo y `Content-Type` qué es.
+- Una línea en blanco y el **cuerpo**, con el objeto.
+
+</Explica>
+
+<Explica concepto="codigos-de-estado">
+
+El **código de estado** es un número de tres cifras; la primera dice la clase:
+
+| Clase | Significa | Ejemplos |
+|---|---|---|
+| 1xx | Información | Poco usados |
+| 2xx | Éxito | `200 OK` |
+| 3xx | Redirección: el objeto está en otro sitio, o no ha cambiado | `301 Moved Permanently` (con la nueva URL en `Location`), `304 Not Modified` |
+| 4xx | Error del cliente | `400 Bad Request` (el servidor no entiende la petición), `404 Not Found` (no hay nada en esa ruta) |
+| 5xx | Error del servidor | `500 Internal Server Error`, `503 Service Unavailable` |
+
+</Explica>
+
+## Conexiones persistentes y no persistentes
+
+<Explica concepto="conexion-persistente">
+
+Con una **conexión no persistente**, cada objeto va por su propia conexión TCP: se abre, se pide el
+objeto, llega y se cierra. Cada objeto cuesta **2 RTT** antes de empezar a llegar: uno para el
+[[establecimiento-en-tres-pasos|establecimiento]] y otro para la petición y la respuesta.
+
+Con una **conexión persistente**, la conexión queda abierta y por ella van todos los objetos del mismo
+servidor. Solo el primero paga el establecimiento: los demás cuestan **1 RTT** cada uno. Es lo normal desde
+HTTP/1.1. Si además el navegador envía las peticiones seguidas, sin esperar cada respuesta, todos los
+objetos citados pueden llegar en un solo RTT más.
+
+</Explica>
+
+<Diagrama nombre="tema-10/no-persistente" />
+
+**Ejemplo.** Una página con un HTML y diez imágenes, del mismo servidor, a 20 ms de RTT. Sin contar la
+transmisión, y pidiendo las imágenes una tras otra:
+
+| Forma | Cuenta | Tiempo |
+|---|---|---|
+| No persistente | 11 objetos × 2 RTT = 22 RTT | 440 ms |
+| Persistente, una petición tras otra | 2 RTT (HTML) + 10 × 1 RTT = 12 RTT | 240 ms |
+| Persistente, peticiones seguidas | 2 RTT (HTML) + 1 RTT (las diez) = 3 RTT | 60 ms |
+
+Los navegadores también abren varias conexiones a la vez, lo que reparte los objetos entre ellas.
+
+## Cookies
+
+<Explica concepto="cookie">
+
+Como HTTP no tiene estado, para recordar a un usuario se usan **cookies**:
+
+1. La primera vez, el servidor responde con una cabecera `Set-Cookie: id=7f3a2c`, y guarda en su base de
+   datos lo que sabe de ese identificador.
+2. El navegador guarda la cookie, asociada a ese servidor.
+3. En cada petición siguiente al mismo servidor, el navegador la envía: `Cookie: id=7f3a2c`. El servidor
+   busca el identificador y sabe quién es.
+
+Sirven para mantener la sesión iniciada, el carrito de una tienda o las preferencias. También para seguir
+a un usuario de una web a otra, cuando muchas webs incluyen objetos del mismo servidor de anuncios: por eso
+las leyes de privacidad obligan a pedir permiso para algunas.
+
+</Explica>
+
+## Cachés y GET condicional
+
+<Explica concepto="cache-web">
+
+Una **caché web** (o *proxy*) es un servidor que guarda copias de los objetos que se piden a través de él.
+El navegador le envía las peticiones; si tiene el objeto, lo devuelve él mismo, y si no, lo pide al
+servidor de origen, se guarda una copia y se la da al navegador. Hace de servidor para el navegador y de
+cliente para el servidor de origen.
+
+Las ponen universidades, empresas y operadores, más cerca de los usuarios que los servidores de origen:
+
+- Las respuestas que tiene llegan **antes**.
+- Lo que sirve la caché **no ocupa el enlace** hacia Internet, que queda libre para lo demás.
+
+La **tasa de acierto** es la parte de las peticiones que la caché responde ella sola. El navegador también
+tiene su propia caché, en el disco del equipo.
+
+</Explica>
+
+**Ejemplo.** En la red de la universidad, la caché responde en 5 ms, y lo que va al servidor de origen
+tarda 200 ms. Con una tasa de acierto del 40 %, el tiempo medio es 0,4 × 5 + 0,6 × 200 = 122 ms, frente a
+200 ms sin caché. Además, el enlace de la universidad a Internet lleva un 40 % menos de tráfico web.
+
+<Explica concepto="get-condicional">
+
+Una copia guardada puede estar **caducada** si el objeto ha cambiado en el servidor. Para no traerlo
+entero cada vez, la caché hace un **GET condicional**: un `GET` con la cabecera
+`If-Modified-Since`, con la fecha de su copia.
+
+- Si el objeto no ha cambiado desde esa fecha, el servidor contesta `304 Not Modified`, **sin cuerpo**, y
+  la caché usa su copia.
+- Si ha cambiado, contesta `200 OK` con el objeto nuevo.
+
+Así, comprobar una copia cuesta un RTT, pero no la transmisión del objeto. Otras formas de lo mismo: la
+cabecera `ETag`, una etiqueta que cambia con cada versión del objeto, que se comprueba con
+`If-None-Match`; y `Cache-Control: max-age=3600`, con la que el servidor dice que la copia vale una hora
+sin preguntar.
+
+</Explica>
+
+<Diagrama nombre="tema-10/get-condicional" />
+
+## HTTP/2 y HTTP/3
+
+<Explica concepto="http2">
+
+**HTTP/2** (2015) mantiene los métodos, las cabeceras y los códigos, pero cambia cómo viajan:
+
+- Los mensajes van en **binario**, partidos en **tramas**, y no en texto.
+- Por **una sola conexión TCP** van a la vez muchas peticiones y respuestas, cada una en su **flujo**,
+  con las tramas intercaladas. Un objeto grande ya no hace esperar a los pequeños de detrás.
+- Las **cabeceras se comprimen**, porque se repiten mucho de una petición a otra.
+- El cliente puede decir qué objetos le corren más **prisa**.
+
+Le queda un problema: el **bloqueo en cabeza de cola**. Si se pierde un segmento TCP, TCP no entrega nada
+de lo que llega detrás hasta recuperarlo, aunque sea de otros flujos. Todos esperan por uno.
+
+</Explica>
+
+<Explica concepto="http3">
+
+**HTTP/3** (2022) va sobre **QUIC**, que va sobre UDP y pone su propia fiabilidad
+([[eleccion-de-transporte|tema 9]]):
+
+- QUIC recupera las pérdidas **por flujo**: si se pierde algo de una imagen, solo espera esa imagen. Se
+  acaba el bloqueo en cabeza de cola.
+- QUIC lleva el cifrado de TLS dentro: establecer la conexión y el cifrado cuesta **1 RTT** en total, en
+  vez del RTT de TCP más el de TLS. Con un servidor al que ya se ha conectado antes, puede enviar la
+  petición en el primer mensaje.
+- Como la conexión no depende de las direcciones IP, sobrevive a un cambio de red, como pasar del Wi-Fi a
+  los datos móviles.
+
+</Explica>
+
+## Para practicar
+
+1. ¿Cuántos objetos tiene una página con un HTML, una hoja de estilo y seis imágenes?
+2. ¿Qué método y qué ruta tiene la línea de petición de `https://www.universidad.example/notas?curso=2`?
+3. ¿Qué código devuelve el servidor si la ruta no existe? ¿Y si el objeto no ha cambiado desde la fecha
+   de `If-Modified-Since`?
+4. Repite el ejemplo de las conexiones con 5 imágenes y 30 ms de RTT.
+5. ¿Por qué HTTP/3 no sufre el bloqueo en cabeza de cola de HTTP/2?

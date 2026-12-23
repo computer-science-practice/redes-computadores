@@ -1,0 +1,163 @@
+---
+title: 'Topic 20. Public-key cryptography'
+description: How to encrypt without having agreed on a secret key beforehand. The idea of the public and the private key, the modular arithmetic underneath, the RSA algorithm with small numbers, why it is secure and why it is slow, the session keys that combine RSA with AES, and the Diffie-Hellman exchange.
+sidebar:
+  label: '20. Public-key cryptography'
+  order: 20
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+The symmetric encryption from topic 19 is fast and secure, but it leaves a problem unsolved: Ana and Bruno
+have to share a secret key **before** talking. If they have never met and only have the Internet, how do
+they agree on it without the intruder seeing it? **Public-key cryptography** (1976) solves it with an idea
+that seems impossible: different keys to encrypt and to decrypt.
+
+## Two keys
+
+<Explica concepto="criptografia-de-clave-publica">
+
+Each person has a **key pair**:
+
+- A **public key**, which they give to everyone: they publish it on their website, send it by email, put it
+  in a directory.
+- A **private key**, which never leaves their machine.
+
+What is encrypted with Bruno's public key can only be decrypted with Bruno's private key. So anyone can send
+him a secret message, and only he can read it: the intruder has the public key, but it is no use for
+decrypting.
+
+For this to work, deriving the private key from the public one has to be **impossible in practice**. And key
+distribution becomes much simpler: in a group of *n* people, *n* pairs are enough, one per person, versus the
+*n*(*n* − 1)/2 secret keys of symmetric encryption.
+
+That is why this kind of encryption is also called **asymmetric**.
+
+</Explica>
+
+## The arithmetic underneath
+
+<Explica concepto="aritmetica-modular">
+
+The most used algorithm, RSA, works with **modular arithmetic**: *a* mod *n* is the **remainder** of dividing
+*a* by *n*. For example, 17 mod 5 = 2, and 143 mod 143 = 0. The result is always between 0 and *n* − 1.
+
+The useful part is that it can be reduced **at each step** without changing the final result:
+
+- (*a* · *b*) mod *n* = ((*a* mod *n*) · (*b* mod *n*)) mod *n*
+- So *a*<sup>*k*</sup> mod *n* is computed by multiplying one at a time and keeping the remainder each
+  time, without ever writing out the huge number *a*<sup>*k*</sup>.
+
+For example, 9<sup>7</sup> mod 143, step by step:
+
+| Power | Calculation | Remainder |
+|---|---|---|
+| 9<sup>1</sup> | 9 | 9 |
+| 9<sup>2</sup> | 9 · 9 = 81 | 81 |
+| 9<sup>3</sup> | 81 · 9 = 729 | 729 − 5 · 143 = 14 |
+| 9<sup>4</sup> | 14 · 9 = 126 | 126 |
+| 9<sup>5</sup> | 126 · 9 = 1134 | 1134 − 7 · 143 = 133 |
+| 9<sup>6</sup> | 133 · 9 = 1197 | 1197 − 8 · 143 = 53 |
+| 9<sup>7</sup> | 53 · 9 = 477 | 477 − 3 · 143 = 48 |
+
+With large exponents it is faster to square repeatedly (9<sup>2</sup>, 9<sup>4</sup>, 9<sup>8</sup>…), but
+the idea is the same.
+
+</Explica>
+
+## RSA
+
+<Explica concepto="rsa">
+
+**RSA** (after Rivest, Shamir and Adleman, its authors, 1977) is set up like this:
+
+1. Two large **prime** numbers, *p* and *q*, are chosen.
+2. *n* = *p* · *q* and *z* = (*p* − 1)(*q* − 1) are computed.
+3. An *e* greater than 1 and less than *z* with no common divisors with *z* (other than 1) is chosen.
+4. The *d* such that (*e* · *d*) mod *z* = 1 is found.
+5. The **public** key is (*n*, *e*); the **private** one, (*n*, *d*). *p*, *q* and *z* are forgotten.
+
+To encrypt a message *m*, which is a number less than *n*: *c* = *m*<sup>*e*</sup> mod *n*.
+To decrypt: *m* = *c*<sup>*d*</sup> mod *n*.
+
+With small numbers, to see it working: Bruno chooses *p* = 11 and *q* = 13.
+
+- *n* = 11 · 13 = 143, and *z* = 10 · 12 = 120.
+- *e* = 7: it has no common divisors with 120.
+- *d* = 103, because 7 · 103 = 721 = 6 · 120 + 1.
+- Bruno's public key: (143, 7). Private key: (143, 103).
+
+Ana wants to send him *m* = 9. She encrypts with the public key: *c* = 9<sup>7</sup> mod 143 = **48** (the
+table above). She sends 48. Bruno decrypts with the private key: 48<sup>103</sup> mod 143 = **9**. The
+intruder sees 48 and knows (143, 7), but without *d* cannot undo the calculation.
+
+A text is encrypted by splitting it into pieces that, read as numbers, are less than *n*.
+
+</Explica>
+
+<Explica concepto="seguridad-de-rsa">
+
+To get *d* one needs *z*, and for *z* one needs to know *p* and *q*: *n* has to be **factorised**, finding
+the two primes that make it up. With *n* = 143 it is immediate (11 · 13), but no fast way of factorising
+large numbers is known. That is why *n* today has **2048 bits** or more (over 600 decimal digits), and *p*
+and *q* about 1024 bits each.
+
+Two more things:
+
+- RSA is **slow**: much slower than AES, because of the powers with huge numbers. It is not used to
+  encrypt long messages.
+- The two keys can be used in either order: (*m*<sup>*d*</sup>)<sup>*e*</sup> mod *n* = *m* too. What is
+  encrypted with the **private** key can be decrypted by anyone with the **public** one, and that is used
+  for **signing** (topic 21).
+
+</Explica>
+
+## Session keys
+
+<Explica concepto="clave-de-sesion">
+
+In practice the two kinds of encryption are combined, each doing what it does best:
+
+1. Ana randomly generates a **session key** *K*<sub>S</sub> for AES, of 128 or 256 bits.
+2. She encrypts *K*<sub>S</sub> with Bruno's public key (RSA) and sends it to him. It is a short message:
+   the cost of RSA does not matter.
+3. Bruno decrypts it with his private key. They now share *K*<sub>S</sub>, and nobody else has it.
+4. Everything else is encrypted with **AES** and *K*<sub>S</sub>, which is fast.
+
+The session key is used only in that conversation and thrown away at the end. That is how secure email and
+the protocols of topic 22 work.
+
+</Explica>
+
+<Explica concepto="diffie-hellman">
+
+The **Diffie-Hellman exchange** (1976) is another way of agreeing on a session key, without encrypting
+anything: both **compute** it from numbers sent in the open. It starts from a prime *p* and a number *g*,
+both public. With *p* = 29 and *g* = 2:
+
+| | Ana | Bruno |
+|---|---|---|
+| Secret number, at random | *a* = 5 | *b* = 6 |
+| Computes and sends | *A* = 2<sup>5</sup> mod 29 = 3 | *B* = 2<sup>6</sup> mod 29 = 6 |
+| With what arrives, computes | *B*<sup>*a*</sup> mod 29 = 6<sup>5</sup> mod 29 = 4 | *A*<sup>*b*</sup> mod 29 = 3<sup>6</sup> mod 29 = 4 |
+
+Both reach **4**, because (*g*<sup>*b*</sup>)<sup>*a*</sup> = (*g*<sup>*a*</sup>)<sup>*b*</sup>. The
+intruder sees *p*, *g*, 3 and 6, but to reach 4 they would need *a* or *b*. Getting them from *A* or *B* is the
+**discrete logarithm** problem, and with large numbers no fast way of solving it is known, just as with
+factorisation in RSA.
+
+Neither method says **with whom** the key has been agreed: if the intruder is in the middle, they can do one
+exchange with Ana and another with Bruno, or give Ana their own public key saying it is Bruno's. That is what
+the certificates of topic 21 are for.
+
+</Explica>
+
+## Practice
+
+1. With 50 people, how many keys are needed with symmetric encryption (one per pair)? And how many key pairs
+   with public keys?
+2. Compute 3<sup>4</sup> mod 7 reducing at each step.
+3. With Bruno's public key, (143, 7), encrypt *m* = 2.
+4. With *p* = 5 and *q* = 11, compute *n* and *z*. Is *e* = 3 valid?
+5. Why is a whole video not encrypted with RSA?
+6. In the Diffie-Hellman exchange of the example, which number does Ana send if she chooses *a* = 3?

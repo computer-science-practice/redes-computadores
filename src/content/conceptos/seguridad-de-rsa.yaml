@@ -1,0 +1,18 @@
+nombre:
+  es: Seguridad de RSA
+  en: RSA security
+tipo: definicion
+definicion:
+  es: 'Sacar d exige conocer p y q, es decir, factorizar n, y no se conoce forma rápida de hacerlo con números grandes: hoy n tiene 2048 bits o más. RSA es lento, y sus claves funcionan en los dos órdenes: lo cifrado con la privada se descifra con la pública.'
+  en: 'Getting d requires knowing p and q, that is, factorising n, and no fast way of doing it with large numbers is known: today n has 2048 bits or more. RSA is slow, and its keys work in both orders: what is encrypted with the private key is decrypted with the public one.'
+ejemplo:
+  es: 143 = 11 · 13 se factoriza de cabeza; un n de 2048 bits, no.
+  en: 143 = 11 · 13 is factorised in one's head; a 2048-bit n is not.
+alias:
+  es:
+  - factorizar
+  en:
+  - factorise
+relacionados:
+- rsa
+- clave-de-sesion

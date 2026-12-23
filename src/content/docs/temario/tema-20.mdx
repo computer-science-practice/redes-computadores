@@ -1,0 +1,163 @@
+---
+title: 'Tema 20. Criptografía de clave pública'
+description: Cómo se cifra sin haber acordado antes una clave secreta. La idea de la clave pública y la privada, la aritmética modular que hay debajo, el algoritmo RSA con números pequeños, por qué es seguro y por qué es lento, las claves de sesión que combinan RSA con AES, y el intercambio de Diffie-Hellman.
+sidebar:
+  label: '20. Criptografía de clave pública'
+  order: 20
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+El cifrado simétrico del tema 19 es rápido y seguro, pero deja un problema sin resolver: Ana y Bruno tienen
+que compartir una clave secreta **antes** de hablar. Si nunca se han visto y solo tienen Internet, ¿cómo la
+acuerdan sin que el intruso la vea? La **criptografía de clave pública** (1976) lo resuelve con una idea que
+parece imposible: claves distintas para cifrar y para descifrar.
+
+## Dos claves
+
+<Explica concepto="criptografia-de-clave-publica">
+
+Cada persona tiene un **par de claves**:
+
+- Una **clave pública**, que da a todo el mundo: la publica en su web, la envía por correo, la pone en un
+  directorio.
+- Una **clave privada**, que no sale nunca de su equipo.
+
+Lo que se cifra con la clave pública de Bruno solo se descifra con la clave privada de Bruno. Así,
+cualquiera puede enviarle un mensaje secreto, y solo él puede leerlo: el intruso tiene la clave pública,
+pero no le sirve para descifrar.
+
+Para que funcione, tiene que ser **imposible en la práctica** sacar la clave privada a partir de la
+pública. Y el reparto de claves se simplifica mucho: en un grupo de *n* personas basta con *n* pares, uno por
+persona, frente a las *n*(*n* − 1)/2 claves secretas del cifrado simétrico.
+
+Por eso a este cifrado también se le llama **asimétrico**.
+
+</Explica>
+
+## La aritmética que hay debajo
+
+<Explica concepto="aritmetica-modular">
+
+El algoritmo más usado, RSA, trabaja con **aritmética modular**: *a* mod *n* es el **resto** de dividir *a*
+entre *n*. Por ejemplo, 17 mod 5 = 2, y 143 mod 143 = 0. El resultado está siempre entre 0 y *n* − 1.
+
+Lo útil es que se puede reducir **en cada paso** sin cambiar el resultado final:
+
+- (*a* · *b*) mod *n* = ((*a* mod *n*) · (*b* mod *n*)) mod *n*
+- Por tanto, *a*<sup>*k*</sup> mod *n* se calcula multiplicando de uno en uno y quedándose con el resto cada
+  vez, sin llegar a escribir el número enorme *a*<sup>*k*</sup>.
+
+Por ejemplo, 9<sup>7</sup> mod 143, paso a paso:
+
+| Potencia | Cuenta | Resto |
+|---|---|---|
+| 9<sup>1</sup> | 9 | 9 |
+| 9<sup>2</sup> | 9 · 9 = 81 | 81 |
+| 9<sup>3</sup> | 81 · 9 = 729 | 729 − 5 · 143 = 14 |
+| 9<sup>4</sup> | 14 · 9 = 126 | 126 |
+| 9<sup>5</sup> | 126 · 9 = 1134 | 1134 − 7 · 143 = 133 |
+| 9<sup>6</sup> | 133 · 9 = 1197 | 1197 − 8 · 143 = 53 |
+| 9<sup>7</sup> | 53 · 9 = 477 | 477 − 3 · 143 = 48 |
+
+Con exponentes grandes se va más deprisa elevando al cuadrado (9<sup>2</sup>, 9<sup>4</sup>,
+9<sup>8</sup>…), pero la idea es la misma.
+
+</Explica>
+
+## RSA
+
+<Explica concepto="rsa">
+
+**RSA** (por Rivest, Shamir y Adleman, sus autores, 1977) se prepara así:
+
+1. Se eligen dos números **primos** grandes, *p* y *q*.
+2. Se calcula *n* = *p* · *q* y *z* = (*p* − 1)(*q* − 1).
+3. Se elige un *e* mayor que 1 y menor que *z* que no tenga divisores comunes con *z* (salvo el 1).
+4. Se busca el *d* tal que (*e* · *d*) mod *z* = 1.
+5. La clave **pública** es (*n*, *e*); la **privada**, (*n*, *d*). *p*, *q* y *z* se olvidan.
+
+Para cifrar un mensaje *m*, que es un número menor que *n*: *c* = *m*<sup>*e*</sup> mod *n*.
+Para descifrar: *m* = *c*<sup>*d*</sup> mod *n*.
+
+Con números pequeños, para verlo funcionar: Bruno elige *p* = 11 y *q* = 13.
+
+- *n* = 11 · 13 = 143, y *z* = 10 · 12 = 120.
+- *e* = 7: no tiene divisores comunes con 120.
+- *d* = 103, porque 7 · 103 = 721 = 6 · 120 + 1.
+- Clave pública de Bruno: (143, 7). Clave privada: (143, 103).
+
+Ana quiere enviarle *m* = 9. Cifra con la clave pública: *c* = 9<sup>7</sup> mod 143 = **48** (la tabla de
+arriba). Envía 48. Bruno descifra con la privada: 48<sup>103</sup> mod 143 = **9**. El intruso ve 48 y conoce
+(143, 7), pero sin *d* no puede deshacer la cuenta.
+
+Un texto se cifra partiéndolo en trozos que, leídos como números, sean menores que *n*.
+
+</Explica>
+
+<Explica concepto="seguridad-de-rsa">
+
+Para sacar *d* hace falta *z*, y para *z* hace falta saber *p* y *q*: hay que **factorizar** *n*, encontrar
+los dos primos que lo forman. Con *n* = 143 es inmediato (11 · 13), pero no se conoce ninguna forma rápida
+de factorizar números grandes. Por eso *n* tiene hoy **2048 bits** o más (más de 600 cifras decimales), y *p*
+y *q*, unos 1024 bits cada uno.
+
+Dos cosas más:
+
+- RSA es **lento**: mucho más que AES, por las potencias con números enormes. No se usa para cifrar
+  mensajes largos.
+- Las dos claves se pueden usar en cualquier orden: (*m*<sup>*d*</sup>)<sup>*e*</sup> mod *n* = *m* también.
+  Lo que se cifra con la clave **privada** lo descifra cualquiera con la **pública**, y eso sirve para
+  **firmar** (tema 21).
+
+</Explica>
+
+## Claves de sesión
+
+<Explica concepto="clave-de-sesion">
+
+En la práctica se combinan los dos tipos de cifrado, y cada uno hace lo que mejor se le da:
+
+1. Ana genera al azar una **clave de sesión** *K*<sub>S</sub> para AES, de 128 o 256 bits.
+2. Cifra *K*<sub>S</sub> con la clave pública de Bruno (RSA) y se la envía. Es un mensaje corto: el
+   coste de RSA no importa.
+3. Bruno la descifra con su clave privada. Ya comparten *K*<sub>S</sub>, y nadie más la tiene.
+4. Todo lo demás va cifrado con **AES** y *K*<sub>S</sub>, que es rápido.
+
+La clave de sesión se usa solo en esa conversación y se tira al acabar. Así funcionan el correo seguro y los
+protocolos del tema 22.
+
+</Explica>
+
+<Explica concepto="diffie-hellman">
+
+El **intercambio de Diffie-Hellman** (1976) es otra forma de acordar una clave de sesión, sin cifrar nada:
+los dos la **calculan** a partir de números que se envían a la vista. Se parte de un primo *p* y un número
+*g*, públicos. Con *p* = 29 y *g* = 2:
+
+| | Ana | Bruno |
+|---|---|---|
+| Número secreto, al azar | *a* = 5 | *b* = 6 |
+| Calcula y envía | *A* = 2<sup>5</sup> mod 29 = 3 | *B* = 2<sup>6</sup> mod 29 = 6 |
+| Con lo que recibe, calcula | *B*<sup>*a*</sup> mod 29 = 6<sup>5</sup> mod 29 = 4 | *A*<sup>*b*</sup> mod 29 = 3<sup>6</sup> mod 29 = 4 |
+
+Los dos llegan a **4**, porque (*g*<sup>*b*</sup>)<sup>*a*</sup> = (*g*<sup>*a*</sup>)<sup>*b*</sup>. El
+intruso ve *p*, *g*, 3 y 6, pero para llegar a 4 necesitaría *a* o *b*. Sacarlos de *A* o de *B* es el problema del
+**logaritmo discreto**, y con números grandes no se conoce forma rápida de resolverlo, igual que pasa con la
+factorización en RSA.
+
+Ninguno de los dos métodos dice **con quién** se ha acordado la clave: si el intruso está en medio, puede
+hacer un intercambio con Ana y otro con Bruno, o darle a Ana su propia clave pública diciendo que es la de
+Bruno. Para eso hacen falta los certificados del tema 21.
+
+</Explica>
+
+## Para practicar
+
+1. Con 50 personas, ¿cuántas claves hacen falta con cifrado simétrico (una por pareja)? ¿Y cuántos pares de
+   claves con clave pública?
+2. Calcula 3<sup>4</sup> mod 7 reduciendo en cada paso.
+3. Con la clave pública de Bruno, (143, 7), cifra *m* = 2.
+4. Con *p* = 5 y *q* = 11, calcula *n* y *z*. ¿Vale *e* = 3?
+5. ¿Por qué no se cifra un vídeo entero con RSA?
+6. En el intercambio de Diffie-Hellman del ejemplo, ¿qué número envía Ana si elige *a* = 3?

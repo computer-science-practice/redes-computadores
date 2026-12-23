@@ -1,0 +1,22 @@
+nombre:
+  es: Aritmética modular
+  en: Modular arithmetic
+tipo: definicion
+definicion:
+  es: 'a mod n es el resto de dividir a entre n, entre 0 y n − 1. Se puede reducir en cada paso: (a · b) mod n = ((a mod n) · (b mod n)) mod n, y así una potencia se calcula sin escribir el número enorme.'
+  en: 'a mod n is the remainder of dividing a by n, between 0 and n − 1. It can be reduced at each step: (a · b) mod n = ((a mod n) · (b mod n)) mod n, so a power is computed without writing out the huge number.'
+ejemplo:
+  es: '9⁷ mod 143: 9, 81, 14, 126, 133, 53, 48.'
+  en: '9⁷ mod 143: 9, 81, 14, 126, 133, 53, 48.'
+alias:
+  es:
+  - módulo
+  - resto
+  - mod
+  en:
+  - modulo
+  - remainder
+  - mod
+relacionados:
+- rsa
+- diffie-hellman

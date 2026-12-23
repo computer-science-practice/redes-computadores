@@ -1,0 +1,22 @@
+nombre:
+  es: RSA
+  en: RSA
+tipo: definicion
+definicion:
+  es: 'Se eligen dos primos p y q; n = p · q, z = (p − 1)(q − 1); e sin divisores comunes con z; d con (e · d) mod z = 1. Clave pública (n, e), privada (n, d). Cifrar: c = mᵉ mod n; descifrar: m = cᵈ mod n.'
+  en: 'Two primes p and q are chosen; n = p · q, z = (p − 1)(q − 1); e with no common divisors with z; d with (e · d) mod z = 1. Public key (n, e), private (n, d). Encrypt: c = mᵉ mod n; decrypt: m = cᵈ mod n.'
+ejemplo:
+  es: 'p = 11, q = 13: n = 143, z = 120, e = 7, d = 103. m = 9 se cifra como 48.'
+  en: 'p = 11, q = 13: n = 143, z = 120, e = 7, d = 103. m = 9 is encrypted as 48.'
+alias:
+  es:
+  - Rivest, Shamir y Adleman
+  en:
+  - Rivest, Shamir and Adleman
+relacionados:
+- aritmetica-modular
+- seguridad-de-rsa
+- criptografia-de-clave-publica
+errores:
+- es: 'Olvidar que m tiene que ser menor que n: un texto se parte en trozos.'
+  en: 'Forgetting that m must be less than n: a text is split into pieces.'

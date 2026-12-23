@@ -1,0 +1,22 @@
+nombre:
+  es: Diffie-Hellman
+  en: Diffie-Hellman
+tipo: definicion
+definicion:
+  es: 'Intercambio para acordar una clave sin cifrar nada: con p y g públicos, cada uno elige un secreto (a, b), envía gᵃ mod p o gᵇ mod p, y los dos calculan gᵃᵇ mod p. No dice con quién se acuerda: no evita a un intermediario.'
+  en: 'An exchange to agree on a key without encrypting anything: with public p and g, each chooses a secret (a, b), sends gᵃ mod p or gᵇ mod p, and both compute gᵃᵇ mod p. It does not say with whom it is agreed: it does not stop a man in the middle.'
+ejemplo:
+  es: 'p = 29, g = 2, a = 5, b = 6: Ana envía 3, Bruno envía 6, y los dos llegan a 4.'
+  en: 'p = 29, g = 2, a = 5, b = 6: Ana sends 3, Bruno sends 6, and both reach 4.'
+alias:
+  es:
+  - intercambio de claves
+  en:
+  - key exchange
+relacionados:
+- clave-de-sesion
+- aritmetica-modular
+- intermediario
+errores:
+- es: 'Pensar que el intruso puede calcular la clave con lo que ve: necesitaría a o b.'
+  en: 'Thinking the intruder can compute the key from what they see: they would need a or b.'

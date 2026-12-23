@@ -1,0 +1,28 @@
+nombre:
+  es: Criptografía de clave pública
+  en: Public-key cryptography
+tipo: definicion
+definicion:
+  es: 'Cifrado asimétrico: cada persona tiene una clave pública, que da a todos, y una privada, que no sale de su equipo. Lo cifrado con la pública solo se descifra con la privada. n personas necesitan n pares de claves.'
+  en: 'Asymmetric encryption: each person has a public key, given to everyone, and a private key, which never leaves their machine. What is encrypted with the public key can only be decrypted with the private one. n people need n key pairs.'
+ejemplo:
+  es: Cualquiera cifra con la clave pública de Bruno; solo Bruno descifra.
+  en: Anyone encrypts with Bruno's public key; only Bruno decrypts.
+alias:
+  es:
+  - cifrado asimétrico
+  - clave pública
+  - clave privada
+  - par de claves
+  en:
+  - asymmetric encryption
+  - public key
+  - private key
+  - key pair
+relacionados:
+- rsa
+- cifrado-simetrico
+- clave-de-sesion
+errores:
+- es: 'Pensar que se cifra con la clave pública del emisor: para que solo Bruno lea, se usa la pública de Bruno.'
+  en: 'Thinking one encrypts with the sender''s public key: for only Bruno to read, Bruno''s public key is used.'

@@ -1,0 +1,22 @@
+nombre:
+  es: Clave de sesión
+  en: Session key
+tipo: definicion
+definicion:
+  es: Clave simétrica al azar para una sola conversación. Se envía cifrada con la clave pública del otro (RSA, lento pero solo para unos bytes) y el resto va con AES (rápido). Al acabar, se tira.
+  en: A random symmetric key for a single conversation. It is sent encrypted with the other party's public key (RSA, slow but only for a few bytes) and the rest goes with AES (fast). At the end, it is thrown away.
+ejemplo:
+  es: Ana cifra una clave AES de 128 bits con la clave pública de Bruno, y luego le envía el archivo cifrado con AES.
+  en: Ana encrypts a 128-bit AES key with Bruno's public key, and then sends him the file encrypted with AES.
+alias:
+  es:
+  - cifrado híbrido
+  en:
+  - hybrid encryption
+relacionados:
+- criptografia-de-clave-publica
+- aes
+- diffie-hellman
+errores:
+- es: 'Cifrar todo el mensaje con RSA: es mucho más lento que AES.'
+  en: 'Encrypting the whole message with RSA: it is much slower than AES.'

@@ -7,6 +7,7 @@ enunciado:
   es: 'En esta tabla de reenvío, la fila más concreta está al final. ¿Por qué enlace sale un datagrama
     para `192.168.40.17`?
 
+
     | Prefijo | Enlace |
 
     |---|---|
@@ -20,6 +21,7 @@ enunciado:
     | `192.168.40.0/24` | 4 |'
   en: 'In this forwarding table, the most specific row is at the end. Which link does a datagram for `192.168.40.17`
     leave on?
+
 
     | Prefix | Link |
 

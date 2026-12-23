@@ -5,6 +5,7 @@ conceptos:
 enunciado:
   es: 'Con la misma tabla, sin ruta por defecto, llega un datagrama para `30.10.8.1`. ¿Qué hace el router?
 
+
     | Prefijo | Enlace |
 
     |---|---|
@@ -16,6 +17,7 @@ enunciado:
     | `10.30.8.0/24` | 3 |'
   en: 'With the same table, with no default route, a datagram for `30.10.8.1` arrives. What does the router
     do?
+
 
     | Prefix | Link |
 

@@ -6,6 +6,7 @@ conceptos:
 enunciado:
   es: 'Un router tiene esta tabla de reenvío. ¿Por qué enlace sale un datagrama para `10.30.9.4`?
 
+
     | Prefijo | Enlace |
 
     |---|---|
@@ -18,6 +19,7 @@ enunciado:
 
     | `0.0.0.0/0` | 4 |'
   en: 'A router has this forwarding table. Which link does a datagram for `10.30.9.4` leave on?
+
 
     | Prefix | Link |
 

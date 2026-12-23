@@ -6,6 +6,7 @@ conceptos:
 enunciado:
   es: 'Con la tabla de reenvío de abajo, ¿en cuántas filas encaja el destino `10.30.8.200`?
 
+
     | Prefijo | Enlace |
 
     |---|---|
@@ -18,6 +19,7 @@ enunciado:
 
     | `0.0.0.0/0` | 4 |'
   en: 'With the forwarding table below, how many rows does the destination `10.30.8.200` match?
+
 
     | Prefix | Link |
 

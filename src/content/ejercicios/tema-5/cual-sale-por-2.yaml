@@ -6,6 +6,7 @@ conceptos:
 enunciado:
   es: 'Con esta tabla, ¿cuál de estos destinos sale por el enlace 2?
 
+
     | Prefijo | Enlace |
 
     |---|---|
@@ -16,6 +17,7 @@ enunciado:
 
     | `10.30.8.0/24` | 3 |'
   en: 'With this table, which of these destinations leaves on link 2?
+
 
     | Prefix | Link |
 

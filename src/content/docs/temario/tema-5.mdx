@@ -127,7 +127,9 @@ cortan siempre entre dos números (/8, /16, /24); el tema 6 explica los demás.
 
 La **tabla de reenvío** de un router dice por qué enlace sale cada destino. No tiene una fila por
 dirección, que serían miles de millones, sino una por prefijo: "todo lo que empiece por esto, por este
-enlace". La fila de `0.0.0.0/0` es la **ruta por defecto**: la que se usa si no encaja ninguna otra.
+enlace". La fila de `0.0.0.0/0` es la **ruta por defecto**: la que se usa si no encaja ninguna otra. Si la tabla no
+tiene ruta por defecto y el destino no encaja en ninguna fila, el router descarta el datagrama y suele
+avisar al origen con un mensaje ICMP.
 
 </Explica>
 

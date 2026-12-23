@@ -125,7 +125,9 @@ always cut between two numbers (/8, /16, /24); topic 6 explains the rest.
 
 A router's **forwarding table** says which link each destination leaves on. It does not have a row per
 address, which would be billions, but one per prefix: "everything starting with this, on this link".
-The `0.0.0.0/0` row is the **default route**: the one used if no other matches.
+The `0.0.0.0/0` row is the **default route**: the one used if no other matches. If the table has no
+default route and the destination matches no row, the router drops the datagram and usually warns the
+source with an ICMP message.
 
 </Explica>
 

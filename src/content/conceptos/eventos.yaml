@@ -1,0 +1,17 @@
+nombre:
+  es: Comunicación por eventos
+  en: Event-based communication
+tipo: definicion
+definicion:
+  es: 'Un programa avisa de que algo ha pasado (un evento) y los interesados reaccionan con una función registrada para ese tipo de evento. No se pregunta cada poco: el aviso llega solo cuando hay un cambio.'
+  en: 'A program announces that something has happened (an event) and those interested react with a function registered for that type of event. Nobody keeps asking: the notice only comes when there is a change.'
+ejemplo:
+  es: Al quedar libre el aula A12, el móvil recibe el evento y actualiza la pantalla.
+  en: When classroom A12 becomes free, the phone receives the event and updates the screen.
+alias:
+  es:
+  - evento
+  en:
+  - event
+relacionados:
+- publicacion-suscripcion

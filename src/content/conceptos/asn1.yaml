@@ -1,0 +1,22 @@
+nombre:
+  es: ASN.1
+  en: ASN.1
+tipo: definicion
+definicion:
+  es: 'Notación para describir estructuras de datos, con reglas para codificarlas. BER y DER codifican cada dato como tipo, longitud y valor (TLV): 02 entero, 01 booleano, 0C texto UTF-8, 30 secuencia.'
+  en: 'A notation for describing data structures, with rules for encoding them. BER and DER encode each piece of data as type, length and value (TLV): 02 integer, 01 boolean, 0C UTF-8 text, 30 sequence.'
+ejemplo:
+  es: 'El entero 40 en BER: 02 01 28.'
+  en: 'The integer 40 in BER: 02 01 28.'
+alias:
+  es:
+  - BER
+  - DER
+  - TLV
+  en:
+  - BER
+  - DER
+  - TLV
+relacionados:
+- serializacion
+- xdr

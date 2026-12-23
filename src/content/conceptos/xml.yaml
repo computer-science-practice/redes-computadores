@@ -1,0 +1,27 @@
+nombre:
+  es: XML
+  en: XML
+tipo: definicion
+definicion:
+  es: 'Formato de texto con etiquetas de apertura y cierre, y atributos. Bien formado: un solo elemento raíz y etiquetas bien anidadas. Un esquema permite validarlo. Muy descriptivo y largo.'
+  en: 'A text format with opening and closing tags, and attributes. Well-formed: a single root element and properly nested tags. A schema allows validating it. Very descriptive and long.'
+ejemplo:
+  es: <aula id="A12"><plazas>40</plazas></aula>
+  en: <aula id="A12"><plazas>40</plazas></aula>
+alias:
+  es:
+  - bien formado
+  - etiqueta
+  - atributo
+  - esquema
+  en:
+  - well-formed
+  - tag
+  - attribute
+  - schema
+relacionados:
+- json
+- serializacion
+errores:
+- es: 'Cerrar las etiquetas en otro orden que el de apertura: la última abierta se cierra primero.'
+  en: 'Closing tags in a different order from opening: the last one opened closes first.'

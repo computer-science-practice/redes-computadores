@@ -1,0 +1,19 @@
+tipo: campos
+descripcion: "El aula en XDR, en filas de 4 bytes. Primera fila: plazas, el entero 40, 00 00 00 28. Segunda: la longitud del texto, 3, 00 00 00 03. Tercera: los caracteres A, 1 y 2 y un byte de relleno a cero. Cuarta: libre, el booleano verdadero como entero 1, 00 00 00 01. En total, 16 bytes, sin nombres ni tipos.|The classroom in XDR, in 4-byte rows. First row: plazas, the integer 40, 00 00 00 28. Second: the text's length, 3, 00 00 00 03. Third: the characters A, 1 and 2 and one zero padding byte. Fourth: libre, the boolean true as the integer 1, 00 00 00 01. In total, 16 bytes, with no names or types."
+escala: 16
+filas:
+  - titulo: plazas
+    marcas: [{ desde: 0, hasta: 32, texto: 4 bytes }]
+    campos:
+      - { texto: "00 00 00 28", ancho: 32, tono: 1, debajo: "40" }
+  - titulo: aula
+    campos:
+      - { texto: "00 00 00 03", ancho: 32, tono: 2, debajo: "Longitud: 3|Length: 3" }
+  - campos:
+      - { texto: "41", ancho: 8, tono: 2, debajo: "A" }
+      - { texto: "31", ancho: 8, tono: 2, debajo: "1" }
+      - { texto: "32", ancho: 8, tono: 2, debajo: "2" }
+      - { texto: "00", ancho: 8, debajo: "Relleno|Padding" }
+  - titulo: libre
+    campos:
+      - { texto: "00 00 00 01", ancho: 32, tono: 1, debajo: "true" }

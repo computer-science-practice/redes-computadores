@@ -32,7 +32,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 ## Programas en red y nube
 
-14. Paradigmas de comunicación y codificación de datos
+14. [Paradigmas de comunicación y codificación de datos](tema-14/)
 15. Sockets en Java
 16. Invocación remota: RPC y REST
 17. Servicios REST en Java

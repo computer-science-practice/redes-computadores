@@ -1,0 +1,25 @@
+nombre:
+  es: Orden de bytes
+  en: Byte order
+tipo: definicion
+definicion:
+  es: 'Big-endian: primero el byte más significativo; little-endian: primero el menos. Cada procesador usa uno; el orden de red de Internet es big-endian, y cada programa convierte al enviar y al recibir.'
+  en: 'Big-endian: the most significant byte first; little-endian: the least first. Each processor uses one; the Internet''s network order is big-endian, and each program converts when sending and receiving.'
+ejemplo:
+  es: 'El 40 en 4 bytes: 00 00 00 28 en big-endian, 28 00 00 00 en little-endian.'
+  en: '40 in 4 bytes: 00 00 00 28 in big-endian, 28 00 00 00 in little-endian.'
+alias:
+  es:
+  - big-endian
+  - little-endian
+  - orden de red
+  en:
+  - big-endian
+  - little-endian
+  - network order
+relacionados:
+- serializacion
+- xdr
+errores:
+- es: 'Enviar los bytes tal como están en memoria: si el otro usa el orden contrario, lee otro número.'
+  en: 'Sending bytes as they are in memory: if the other uses the opposite order, it reads another number.'

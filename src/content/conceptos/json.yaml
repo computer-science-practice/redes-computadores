@@ -1,0 +1,16 @@
+nombre:
+  es: JSON
+  en: JSON
+tipo: definicion
+definicion:
+  es: 'Formato de texto: objetos entre llaves con pares "nombre": valor, listas entre corchetes, y valores texto, número, true, false o null. Los nombres, siempre con comillas dobles; sin comentarios ni comas al final.'
+  en: 'A text format: objects in braces with "name": value pairs, lists in square brackets, and values text, number, true, false or null. Names always in double quotes; no comments or trailing commas.'
+ejemplo:
+  es: '{"aula": "A12", "plazas": 40, "libre": true}'
+  en: '{"aula": "A12", "plazas": 40, "libre": true}'
+relacionados:
+- xml
+- serializacion
+errores:
+- es: 'Escribir los nombres sin comillas o con comillas simples: JSON exige comillas dobles.'
+  en: 'Writing names without quotes or with single quotes: JSON requires double quotes.'

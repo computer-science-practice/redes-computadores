@@ -1,0 +1,13 @@
+nombre:
+  es: Cola de mensajes
+  en: Message queue
+tipo: definicion
+definicion:
+  es: Se envía a una cola que guarda un servidor intermedio, no a un proceso. El receptor saca los mensajes en orden cuando puede; si está apagado, esperan. Con varios receptores, cada mensaje se lo lleva uno solo.
+  en: Messages are sent to a queue kept by an intermediate server, not to a process. The receiver takes them in order when it can; if it is off, they wait. With several receivers, each message is taken by only one.
+ejemplo:
+  es: Los sensores dejan sus lecturas en una cola, y dos servidores las van sacando y repartiéndose el trabajo.
+  en: Sensors leave their readings in a queue, and two servers take them out, sharing the work.
+relacionados:
+- paso-de-mensajes
+- acoplamiento

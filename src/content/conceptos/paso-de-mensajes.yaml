@@ -1,0 +1,23 @@
+nombre:
+  es: Paso de mensajes
+  en: Message passing
+tipo: definicion
+definicion:
+  es: 'Los programas se comunican con dos operaciones, enviar y recibir. Síncrono: quien envía espera; asíncrono: sigue con lo suyo. Recibir suele ser bloqueante. Es lo que dan los sockets, y la base de los demás paradigmas.'
+  en: 'Programs communicate with two operations, send and receive. Synchronous: the sender waits; asynchronous: it carries on. Receiving is usually blocking. It is what sockets give, and the basis of the other paradigms.'
+ejemplo:
+  es: El servidor de aulas recibe por un socket el mensaje de cada sensor.
+  en: The classroom server receives each sensor's message through a socket.
+alias:
+  es:
+  - síncrono
+  - asíncrono
+  - bloqueante
+  en:
+  - synchronous
+  - asynchronous
+  - blocking
+relacionados:
+- socket
+- acoplamiento
+- cola-de-mensajes

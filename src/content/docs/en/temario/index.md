@@ -32,7 +32,7 @@ A full explanation of each topic in the subject. Topics are published one at a t
 
 ## Networked programs and the cloud
 
-14. Communication paradigms and data encoding
+14. [Communication paradigms and data encoding](tema-14/)
 15. Sockets in Java
 16. Remote invocation: RPC and REST
 17. REST services in Java

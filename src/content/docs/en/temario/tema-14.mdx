@@ -1,0 +1,251 @@
+---
+title: 'Topic 14. Communication paradigms and data encoding'
+description: How the programs of a distributed system communicate and how data is put on the network. Message passing, queues, shared memory, remote invocation, publish-subscribe and events; coupling; byte order, serialisation and the XML, JSON, XDR and ASN.1 formats.
+sidebar:
+  label: '14. Paradigms and encoding'
+  order: 14
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Until now, the application protocols (HTTP, SMTP, DNS) were already made. This block is about how to
+**program** network applications. The university wants an application that says which classrooms are free:
+each classroom has a sensor that knows whether there are people, a server gathers the data and the
+students' phones query it. Before writing code, two things must be decided: how the programs are going to
+communicate, and how the data is going to be written so both sides understand it.
+
+## Communication paradigms
+
+A **distributed system** is a set of programs, on different machines, that coordinate by passing
+information over the network. There are several ways of organising that communication: the **paradigms**.
+They go from closer to the network (the programmer sends bytes) to further away (the programmer hardly sees
+the network).
+
+<Explica concepto="paso-de-mensajes">
+
+In **message passing**, programs communicate with two operations: **send** a message to another process and
+**receive** one. It is what sockets give (topic 9): the programmer decides what is sent, in which format and
+in which order.
+
+- **Synchronous**: the sender waits for the other to receive it (or for the reply) before carrying on.
+- **Asynchronous**: the sender leaves the message and gets on with its work; the reply, if any, will come
+  later.
+
+Receiving is usually **blocking**: the program stays stopped until something arrives. It is the most basic
+and most flexible way, and all the others are built on it.
+
+</Explica>
+
+<Explica concepto="cola-de-mensajes">
+
+With a **message queue**, the sender does not send to another process, but to a **queue** kept by an
+intermediate server. The receiver takes messages from the queue when it can, one by one and in order. If
+the receiver is off, messages wait in the queue (like email in the mailbox, topic 11). If several receivers
+read from the same queue, each message is taken by only one: that is how work is shared out.
+
+</Explica>
+
+<Explica concepto="memoria-compartida">
+
+In **distributed shared memory**, programs do not send each other messages: they read and write in a common
+data space, as if it were everyone's memory, and a system underneath takes care of copying the changes over
+the network. A variant is the **tuple space**: a store where records (tuples) are left and from which others
+read or take them by searching on their content ("give me a tuple starting with `aula`"), without knowing who
+left it.
+
+It is convenient for the programmer, but keeping it consistent is costly: if two programs write to the same
+data at once, someone has to decide which value stays.
+
+</Explica>
+
+<Explica concepto="invocacion-remota">
+
+In **remote invocation**, a program calls a function (or a method of an object) that is on **another
+machine**, almost as if it were local: `plazasLibres("A12")`. Underneath, the call becomes a request message,
+travels to the server, the server runs the function and returns the result in a reply message. It is
+HTTP's **request-reply** model, hidden behind a call. It is covered in detail in topic 16.
+
+</Explica>
+
+<Explica concepto="publicacion-suscripcion">
+
+In **publish-subscribe**, those producing information (**publishers**) do not send it to anyone in
+particular: they **publish** it on a **topic** (for example, `edificio-b/aula-12`) through an
+**intermediary** server (a broker). Those interested **subscribe** to the topics they want, and the broker
+forwards each publication on those topics to them.
+
+- A publisher does not know how many subscribers there are, or who they are.
+- A subscriber does not know who publishes.
+- Sensors or phones can be added without touching the rest.
+
+It is the usual model for sensors and the "internet of things", where many small devices produce data and
+many others consume it.
+
+</Explica>
+
+<Diagrama nombre="tema-14/suscripcion" />
+
+<Explica concepto="eventos">
+
+In **event-based communication**, a program announces that **something has happened** (an event: "classroom
+A12 has become free") and the interested programs **react**: each one has registered a function that runs
+when that type of event arrives. Nobody keeps asking whether something has changed: the notice only comes
+when there is a change. Publish-subscribe is the usual way of distributing events over the network.
+
+</Explica>
+
+<Explica concepto="acoplamiento">
+
+Paradigms differ in how much programs depend on each other, their **coupling**:
+
+- **In space**: whether the sender has to know who receives (their address, their name).
+- **In time**: whether both have to be running at the same time.
+
+| Paradigm | Knows the other? | At the same time? |
+|---|---|---|
+| Message passing (sockets) | Yes | Yes |
+| Remote invocation | Yes | Yes |
+| Message queue | No: it knows the queue | No |
+| Publish-subscribe | No: it knows the topic | Yes, unless the broker stores |
+| Shared memory, tuples | No: it knows the space | No |
+
+The **less coupled**, the easier it is to change, add or switch off a part without the others noticing; in
+exchange, an intermediary is needed and it is harder to know whether anyone has received something.
+
+</Explica>
+
+## Encoding the data
+
+Once the paradigm is chosen, the data has to travel as a sequence of bytes. Inside a program, an integer, a
+text or an object is kept in memory in a way that depends on the language, the compiler and the processor.
+The other end may have different ones.
+
+<Explica concepto="orden-de-bytes">
+
+A 32-bit integer takes 4 bytes. In which order are they stored?
+
+- **Big-endian**: the **most significant** byte first, as a number is written by hand. 40 (in hexadecimal,
+  `00 00 00 28`) is stored `00 00 00 28`.
+- **Little-endian**: the **least significant** first. 40 is stored `28 00 00 00`.
+
+Each processor uses one: those in the most common computers and phones, little-endian. If a program sends
+the bytes as they are in its memory and the other reads them in the opposite order, 40 turns into
+671,088,640.
+
+That is why the Internet sets a **network order**, which is **big-endian**: numbers in headers (ports,
+lengths, IP addresses) always go with the most significant byte first, and each program converts from its
+processor's order to network order when sending, and back when receiving.
+
+</Explica>
+
+**Example.** Port 8080 is `1F 90` in hexadecimal. In a TCP header it goes as `1F 90`. A little-endian
+processor has it in memory as `90 1F`: if it copied it as it is, the other side would read port `0x901F`,
+36,895.
+
+<Explica concepto="serializacion">
+
+**Serialising** (or *marshalling*) is turning a program's data (numbers, texts, lists, objects with their
+fields) into a sequence of bytes according to an agreed format; **deserialising** is rebuilding the data from
+the bytes. Both ends must use the same format, and each format decides:
+
+- Whether it is **text** (readable by a person) or **binary** (shorter and faster to process).
+- Whether the data carries its **description** (each field's name or type) or both sides already know the
+  structure and only the values travel.
+
+</Explica>
+
+<Explica concepto="xml">
+
+**XML** (*eXtensible Markup Language*) is a **text** format with **tags**, like HTML, but with whatever tags
+each application decides:
+
+```xml
+<aula id="A12">
+  <plazas>40</plazas>
+  <libre>true</libre>
+</aula>
+```
+
+- Each element has an opening tag and a closing one (`<plazas>` and `</plazas>`), and can have
+  **attributes** (`id="A12"`).
+- To be **well-formed**, it must have a single root element and properly nested tags: the one opened later
+  closes first.
+- A **schema** (XML Schema) can say which elements are allowed and of which type, to **validate** a
+  document.
+
+It is very descriptive and very long: each piece of data is surrounded by its name twice.
+
+</Explica>
+
+<Explica concepto="json">
+
+**JSON** (*JavaScript Object Notation*) is a shorter **text** format, which is today the most used on the
+web:
+
+```json
+{"aula": "A12", "plazas": 40, "libre": true, "sensores": [21.5, 22.0]}
+```
+
+- An **object** goes between braces: `"name": value` pairs separated by commas. Names always go in **double
+  quotes**.
+- A **list** (array) goes between square brackets.
+- Values are texts (in double quotes), numbers, `true`, `false`, `null`, or other objects and lists.
+
+It allows no comments and no trailing commas. Like XML, it carries each field's name, but only once.
+
+</Explica>
+
+<Explica concepto="xdr">
+
+**XDR** (*External Data Representation*) is a **binary** format that carries no names or types: both sides
+know the structure in advance, and only the values travel, in a fixed order. Its rules:
+
+- Everything goes in **big-endian** and takes a **multiple of 4 bytes**.
+- An integer, 4 bytes; a long integer, 8; a boolean, a 4-byte integer worth 0 or 1.
+- A text, 4 bytes with its length, then its characters, and zeros as **padding** up to a multiple of 4.
+
+Protocols such as NFS, for sharing files over the network, use it.
+
+</Explica>
+
+**Example.** The classroom in XDR, with the structure (plazas: integer, aula: text, libre: boolean), takes 16
+bytes:
+
+<Diagrama nombre="tema-14/xdr" />
+
+In JSON, `{"plazas":40,"aula":"A12","libre":true}`, without spaces, it is 39 bytes; in XML, the one above
+without spaces or line breaks, 60.
+
+<Explica concepto="asn1">
+
+**ASN.1** (*Abstract Syntax Notation One*) is a notation for **describing** data structures (types such as
+`INTEGER`, `BOOLEAN`, texts or `SEQUENCE`, a sequence of fields), with several **encoding rules** for turning
+them into bytes. The best known, BER and its strict variant DER, encode each piece of data as **type, length
+and value** (TLV):
+
+- A **type** byte: `02` integer, `01` boolean, `0C` UTF-8 text, `30` sequence…
+- The value's **length**, in bytes.
+- The **value**.
+
+For example, the integer 40 is `02 01 28`: integer type, 1 byte, value 28 (40 in hexadecimal). Unlike XDR,
+each piece of data says what type it is and how much it takes, so it can be walked through without knowing
+the structure. Digital certificates (topic 21) and network device management use it.
+
+</Explica>
+
+| Format | Kind | Carries names or types? | Typical use |
+|---|---|---|---|
+| XML | Text | Names (tags) | Documents, SOAP services (topic 17) |
+| JSON | Text | Names | Web, REST services (topics 16 and 17) |
+| XDR | Binary | Nothing: only values | Remote calls, NFS |
+| ASN.1 (BER, DER) | Binary | Each item's type and length | Certificates, network management |
+
+## Practice
+
+1. Every minute, a program notifies the interested phones of the classrooms that have changed, without
+   knowing how many phones there are. Which paradigm does it use?
+2. How is the number 300 (`01 2C`) stored in 2 bytes in little-endian? And in network order?
+3. What is wrong with this JSON: `{aula: "A12", "plazas": 40,}`?
+4. How many bytes does the text `"Biblioteca"` take in XDR, with its length?
+5. How is the boolean true encoded in BER, if its value is `FF`?

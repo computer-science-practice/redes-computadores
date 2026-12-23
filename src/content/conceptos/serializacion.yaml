@@ -1,0 +1,23 @@
+nombre:
+  es: Serialización
+  en: Serialisation
+tipo: definicion
+definicion:
+  es: Convertir los datos de un programa en una sucesión de bytes según un formato acordado; deserializar es lo contrario. El formato puede ser de texto o binario, y llevar o no los nombres y tipos de los campos.
+  en: Turning a program's data into a sequence of bytes according to an agreed format; deserialising is the opposite. The format can be text or binary, and carry or not the fields' names and types.
+ejemplo:
+  es: El objeto aula se serializa a JSON en el servidor y se deserializa en el móvil.
+  en: The classroom object is serialised to JSON on the server and deserialised on the phone.
+alias:
+  es:
+  - marshalling
+  - deserializar
+  - aplanar
+  en:
+  - marshalling
+  - deserialising
+relacionados:
+- xml
+- json
+- xdr
+- asn1

@@ -1,0 +1,21 @@
+nombre:
+  es: Acoplamiento
+  en: Coupling
+tipo: definicion
+definicion:
+  es: 'Cuánto dependen unos programas de otros. En el espacio: si quien envía tiene que saber quién recibe. En el tiempo: si tienen que estar en marcha a la vez. Menos acoplamiento, más fácil cambiar partes, a cambio de un intermediario.'
+  en: 'How much programs depend on each other. In space: whether the sender must know who receives. In time: whether they must be running at once. Less coupling, easier to change parts, at the cost of an intermediary.'
+ejemplo:
+  es: 'Con una cola, el sensor no conoce al servidor y el servidor puede estar apagado: desacoplados en espacio y tiempo.'
+  en: 'With a queue, the sensor does not know the server and the server can be off: uncoupled in space and time.'
+alias:
+  es:
+  - acoplamiento en el espacio
+  - acoplamiento en el tiempo
+  en:
+  - space coupling
+  - time coupling
+relacionados:
+- paso-de-mensajes
+- cola-de-mensajes
+- publicacion-suscripcion

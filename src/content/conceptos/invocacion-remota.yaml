@@ -1,0 +1,18 @@
+nombre:
+  es: Invocación remota
+  en: Remote invocation
+tipo: definicion
+definicion:
+  es: Llamar a una función o un método que está en otro equipo casi como si fuera local. Por debajo, la llamada es un mensaje de petición y el resultado, uno de respuesta.
+  en: Calling a function or method on another machine almost as if it were local. Underneath, the call is a request message and the result, a reply message.
+ejemplo:
+  es: plazasLibres("A12") se ejecuta en el servidor y devuelve 40 al móvil.
+  en: plazasLibres("A12") runs on the server and returns 40 to the phone.
+alias:
+  es:
+  - petición-respuesta
+  en:
+  - request-reply
+relacionados:
+- paso-de-mensajes
+- acoplamiento

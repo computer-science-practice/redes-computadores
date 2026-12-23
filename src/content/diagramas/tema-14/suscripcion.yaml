@@ -1,0 +1,15 @@
+tipo: mensajes
+descripcion: "Publicación-suscripción, con cuatro líneas: el sensor del aula A12, el intermediario y dos móviles. Primero, los dos móviles se suscriben al tema aula-12 en el intermediario. Después, el sensor publica en ese tema que el aula está libre, y el intermediario reenvía la publicación a los dos móviles. El sensor no sabe que existen.|Publish-subscribe, with four lines: the sensor of classroom A12, the broker and two phones. First, both phones subscribe to the topic aula-12 at the broker. Then the sensor publishes on that topic that the classroom is free, and the broker forwards the publication to both phones. The sensor does not know they exist."
+separacion: 140
+escala: 34
+equipos:
+  s: Sensor A12
+  i: Intermediario|Broker
+  m1: Móvil 1|Phone 1
+  m2: Móvil 2|Phone 2
+mensajes:
+  - { de: m1, a: i, sale: 0, llega: 0.7, texto: "Suscribir aula-12|Subscribe aula-12" }
+  - { de: m2, a: i, sale: 1.2, llega: 2.1, texto: "Suscribir aula-12|Subscribe aula-12" }
+  - { de: s, a: i, sale: 3, llega: 3.7, texto: "Publicar: libre|Publish: free" }
+  - { de: i, a: m1, sale: 4.1, llega: 4.8, texto: "aula-12: libre|aula-12: free" }
+  - { de: i, a: m2, sale: 5.2, llega: 6.1, texto: "aula-12: libre|aula-12: free" }

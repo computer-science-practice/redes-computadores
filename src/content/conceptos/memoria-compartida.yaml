@@ -1,0 +1,19 @@
+nombre:
+  es: Memoria compartida distribuida
+  en: Distributed shared memory
+tipo: definicion
+definicion:
+  es: 'Los programas leen y escriben en un espacio de datos común, y un sistema copia los cambios por la red. Variante: el espacio de tuplas, donde se dejan registros y otros los buscan por su contenido. Mantener la coherencia cuesta.'
+  en: 'Programs read and write in a common data space, and a system copies the changes over the network. Variant: the tuple space, where records are left and others find them by their content. Keeping it consistent is costly.'
+ejemplo:
+  es: Un sensor deja la tupla ("aula", "A12", libre) y la aplicación saca la primera que empiece por "aula".
+  en: A sensor leaves the tuple ("aula", "A12", free) and the app takes the first one starting with "aula".
+alias:
+  es:
+  - espacio de tuplas
+  - tupla
+  en:
+  - tuple space
+  - tuple
+relacionados:
+- acoplamiento

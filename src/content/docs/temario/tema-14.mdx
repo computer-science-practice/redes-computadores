@@ -1,0 +1,252 @@
+---
+title: 'Tema 14. Paradigmas de comunicación y codificación de datos'
+description: Cómo se comunican los programas de un sistema distribuido y cómo se ponen los datos en la red. Paso de mensajes, colas, memoria compartida, invocación remota, publicación-suscripción y eventos; el acoplamiento; el orden de bytes, la serialización y los formatos XML, JSON, XDR y ASN.1.
+sidebar:
+  label: '14. Paradigmas y codificación'
+  order: 14
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Hasta ahora, los protocolos de aplicación (HTTP, SMTP, DNS) ya estaban hechos. Este bloque trata de cómo
+**programar** aplicaciones en red. La universidad quiere una aplicación que diga qué aulas están libres:
+cada aula tiene un sensor que sabe si hay gente, un servidor reúne los datos y los móviles de los
+estudiantes los consultan. Antes de escribir código hay que decidir dos cosas: de qué manera se van a
+comunicar los programas, y cómo se van a escribir los datos para que los entiendan los dos lados.
+
+## Paradigmas de comunicación
+
+Un **sistema distribuido** es un conjunto de programas, en equipos distintos, que se coordinan pasándose
+información por la red. Hay varias formas de organizar esa comunicación: los **paradigmas**. Van de más
+cerca de la red (el programador manda bytes) a más lejos (el programador casi no ve la red).
+
+<Explica concepto="paso-de-mensajes">
+
+En el **paso de mensajes**, los programas se comunican con dos operaciones: **enviar** un mensaje a otro
+proceso y **recibir** uno. Es lo que dan los sockets (tema 9): el programador decide qué se envía, en qué
+formato y en qué orden.
+
+- **Síncrono**: quien envía espera a que el otro lo reciba (o a la respuesta) antes de seguir.
+- **Asíncrono**: quien envía deja el mensaje y sigue con lo suyo; la respuesta, si la hay, llegará después.
+
+Recibir suele ser **bloqueante**: el programa se queda parado hasta que llega algo. Es la forma más básica y
+la más flexible, y sobre ella se construyen todas las demás.
+
+</Explica>
+
+<Explica concepto="cola-de-mensajes">
+
+Con una **cola de mensajes**, el que envía no lo hace a otro proceso, sino a una **cola** que guarda un
+servidor intermedio. El que recibe saca los mensajes de la cola cuando puede, uno a uno y en orden. Si el
+receptor está apagado, los mensajes esperan en la cola (como el correo en el buzón, tema 11). Si varios
+receptores leen de la misma cola, cada mensaje se lo lleva uno solo: así se reparte el trabajo.
+
+</Explica>
+
+<Explica concepto="memoria-compartida">
+
+En la **memoria compartida distribuida**, los programas no se envían mensajes: leen y escriben en un
+espacio de datos común, como si fuera memoria de todos, y un sistema por debajo se encarga de copiar los
+cambios por la red. Una variante es el **espacio de tuplas**: un almacén donde se dejan registros (tuplas) y
+de donde otros los leen o los sacan buscando por su contenido ("dame una tupla que empiece por `aula`"), sin
+saber quién la dejó.
+
+Es cómodo para el programador, pero cuesta mantener la coherencia: si dos programas escriben a la vez en el
+mismo dato, alguien tiene que decidir qué valor queda.
+
+</Explica>
+
+<Explica concepto="invocacion-remota">
+
+En la **invocación remota**, un programa llama a una función (o a un método de un objeto) que está en
+**otro equipo**, casi como si fuera local: `plazasLibres("A12")`. Por debajo, la llamada se convierte en un
+mensaje de petición, viaja al servidor, este ejecuta la función y devuelve el resultado en un mensaje de
+respuesta. Es el modelo **petición-respuesta** de HTTP, escondido detrás de una llamada. Se ve con detalle
+en el tema 16.
+
+</Explica>
+
+<Explica concepto="publicacion-suscripcion">
+
+En **publicación-suscripción**, los que producen información (**publicadores**) no la envían a nadie en
+concreto: la **publican** en un **tema** (por ejemplo, `edificio-b/aula-12`) a través de un servidor
+**intermediario** (*broker*). Los interesados se **suscriben** a los temas que quieren, y el intermediario
+les reenvía cada publicación de esos temas.
+
+- Un publicador no sabe cuántos suscriptores hay, ni quiénes son.
+- Un suscriptor no sabe quién publica.
+- Se pueden añadir sensores o móviles sin tocar los demás.
+
+Es el modelo habitual en sensores y en el "internet de las cosas", donde muchos equipos pequeños producen
+datos y otros muchos los consumen.
+
+</Explica>
+
+<Diagrama nombre="tema-14/suscripcion" />
+
+<Explica concepto="eventos">
+
+En la **comunicación por eventos**, un programa avisa de que **algo ha pasado** (un evento: "el aula A12
+se ha quedado libre") y los programas interesados **reaccionan**: cada uno tiene registrada una función que
+se ejecuta cuando llega ese tipo de evento. Nadie pregunta cada poco si ha cambiado algo: el aviso llega
+solo cuando hay un cambio. La publicación-suscripción es la forma habitual de repartir los eventos por la
+red.
+
+</Explica>
+
+<Explica concepto="acoplamiento">
+
+Los paradigmas se distinguen por cuánto dependen unos programas de otros, su **acoplamiento**:
+
+- **En el espacio**: si quien envía tiene que saber quién recibe (su dirección, su nombre).
+- **En el tiempo**: si los dos tienen que estar en marcha a la vez.
+
+| Paradigma | ¿Conoce al otro? | ¿A la vez? |
+|---|---|---|
+| Paso de mensajes (sockets) | Sí | Sí |
+| Invocación remota | Sí | Sí |
+| Cola de mensajes | No: conoce la cola | No |
+| Publicación-suscripción | No: conoce el tema | Sí, salvo que el intermediario guarde |
+| Memoria compartida, tuplas | No: conoce el espacio | No |
+
+Cuanto **menos acoplados**, más fácil es cambiar, añadir o apagar una parte sin que las demás se enteren;
+a cambio, hace falta un intermediario y es más difícil saber si alguien ha recibido algo.
+
+</Explica>
+
+## Codificar los datos
+
+Elegido el paradigma, los datos tienen que viajar como una sucesión de bytes. Dentro de un programa, un
+número entero, un texto o un objeto se guardan en memoria de una forma que depende del lenguaje, del
+compilador y del procesador. El otro extremo puede tener otros distintos.
+
+<Explica concepto="orden-de-bytes">
+
+Un entero de 32 bits ocupa 4 bytes. ¿En qué orden se guardan?
+
+- **Big-endian**: primero el byte **más significativo**, como se escribe un número a mano. 40 (en
+  hexadecimal, `00 00 00 28`) se guarda `00 00 00 28`.
+- **Little-endian**: primero el **menos significativo**. 40 se guarda `28 00 00 00`.
+
+Cada procesador usa uno: los de los ordenadores y móviles más comunes, little-endian. Si un programa envía
+los bytes tal como están en su memoria y el otro los lee con el orden contrario, 40 se convierte en
+671 088 640.
+
+Por eso Internet fija un **orden de red**, que es **big-endian**: los números de las cabeceras (puertos,
+longitudes, direcciones IP) van siempre con el byte más significativo primero, y cada programa convierte
+del orden de su procesador al de red al enviar, y al revés al recibir.
+
+</Explica>
+
+**Ejemplo.** El puerto 8080 es `1F 90` en hexadecimal. En una cabecera TCP va como `1F 90`. Un procesador
+little-endian lo tiene en memoria como `90 1F`: si lo copiara tal cual, el otro lado leería el puerto
+`0x901F`, 36 895.
+
+<Explica concepto="serializacion">
+
+**Serializar** (o aplanar, *marshalling*) es convertir los datos de un programa (números, textos, listas,
+objetos con sus campos) en una sucesión de bytes según un formato acordado; **deserializar** es reconstruir
+los datos a partir de los bytes. Los dos extremos tienen que usar el mismo formato, y cada formato decide:
+
+- Si es de **texto** (legible por una persona) o **binario** (más corto y más rápido de procesar).
+- Si los datos llevan su **descripción** (el nombre o el tipo de cada campo) o si los dos lados ya conocen
+  la estructura y solo viajan los valores.
+
+</Explica>
+
+<Explica concepto="xml">
+
+**XML** (*eXtensible Markup Language*) es un formato de **texto** con **etiquetas**, como HTML, pero con
+las etiquetas que decida cada aplicación:
+
+```xml
+<aula id="A12">
+  <plazas>40</plazas>
+  <libre>true</libre>
+</aula>
+```
+
+- Cada elemento tiene una etiqueta de apertura y otra de cierre (`<plazas>` y `</plazas>`), y puede tener
+  **atributos** (`id="A12"`).
+- Para estar **bien formado**, tiene que tener un único elemento raíz y las etiquetas bien anidadas: la que
+  se abre después se cierra antes.
+- Un **esquema** (XML Schema) puede decir qué elementos se permiten y de qué tipo, para **validar** un
+  documento.
+
+Es muy descriptivo y muy largo: cada dato va rodeado de su nombre dos veces.
+
+</Explica>
+
+<Explica concepto="json">
+
+**JSON** (*JavaScript Object Notation*) es un formato de **texto** más corto, que hoy es el más usado en la
+web:
+
+```json
+{"aula": "A12", "plazas": 40, "libre": true, "sensores": [21.5, 22.0]}
+```
+
+- Un **objeto** va entre llaves: pares `"nombre": valor` separados por comas. Los nombres van siempre entre
+  **comillas dobles**.
+- Una **lista** (array) va entre corchetes.
+- Los valores son textos (entre comillas dobles), números, `true`, `false`, `null`, u otros objetos y listas.
+
+No admite comentarios ni comas sobrantes al final. Como XML, lleva el nombre de cada campo, pero solo una
+vez.
+
+</Explica>
+
+<Explica concepto="xdr">
+
+**XDR** (*External Data Representation*) es un formato **binario** que no lleva nombres ni tipos: los dos
+lados conocen la estructura de antemano, y solo viajan los valores, en un orden fijo. Sus reglas:
+
+- Todo va en **big-endian** y ocupa un **múltiplo de 4 bytes**.
+- Un entero, 4 bytes; un entero largo, 8; un booleano, un entero de 4 bytes que vale 0 o 1.
+- Un texto, 4 bytes con su longitud, luego sus caracteres, y ceros de **relleno** hasta completar un
+  múltiplo de 4.
+
+Lo usan protocolos como NFS, para compartir archivos por la red.
+
+</Explica>
+
+**Ejemplo.** El aula en XDR, con la estructura (plazas: entero, aula: texto, libre: booleano), ocupa 16
+bytes:
+
+<Diagrama nombre="tema-14/xdr" />
+
+En JSON, `{"plazas":40,"aula":"A12","libre":true}`, sin espacios, son 39 bytes; en XML, el de arriba sin espacios ni saltos de línea, 60.
+
+<Explica concepto="asn1">
+
+**ASN.1** (*Abstract Syntax Notation One*) es una notación para **describir** estructuras de datos (tipos
+como `INTEGER`, `BOOLEAN`, textos o `SEQUENCE`, una secuencia de campos), con varias **reglas de
+codificación** para pasarlas a bytes. Las más conocidas, BER y su variante estricta DER, codifican cada dato
+como **tipo, longitud y valor** (TLV):
+
+- Un byte de **tipo**: `02` entero, `01` booleano, `0C` texto UTF-8, `30` secuencia…
+- La **longitud** del valor, en bytes.
+- El **valor**.
+
+Por ejemplo, el entero 40 es `02 01 28`: tipo entero, 1 byte, valor 28 (40 en hexadecimal). A diferencia
+de XDR, cada dato dice de qué tipo es y cuánto ocupa, así que se puede recorrer sin conocer la estructura.
+Lo usan los certificados digitales (tema 21) y la gestión de equipos de red.
+
+</Explica>
+
+| Formato | Tipo | ¿Lleva nombres o tipos? | Uso típico |
+|---|---|---|---|
+| XML | Texto | Nombres (etiquetas) | Documentos, servicios SOAP (tema 17) |
+| JSON | Texto | Nombres | Web, servicios REST (temas 16 y 17) |
+| XDR | Binario | Nada: solo valores | Llamadas remotas, NFS |
+| ASN.1 (BER, DER) | Binario | Tipo y longitud de cada dato | Certificados, gestión de red |
+
+## Para practicar
+
+1. Un programa avisa cada minuto a los móviles interesados de las aulas que han cambiado, sin saber
+   cuántos móviles hay. ¿Qué paradigma usa?
+2. ¿Cómo se guarda el número 300 (`01 2C`) en 2 bytes en little-endian? ¿Y en orden de red?
+3. ¿Qué falla en este JSON: `{aula: "A12", "plazas": 40,}`?
+4. ¿Cuántos bytes ocupa en XDR el texto `"Biblioteca"`, con su longitud?
+5. ¿Cómo se codifica en BER el booleano verdadero, si su valor es `FF`?

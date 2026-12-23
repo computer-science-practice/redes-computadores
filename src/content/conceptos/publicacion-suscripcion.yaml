@@ -1,0 +1,28 @@
+nombre:
+  es: Publicación-suscripción
+  en: Publish-subscribe
+tipo: definicion
+definicion:
+  es: Los publicadores publican en un tema a través de un intermediario, y este reenvía cada publicación a los suscritos a ese tema. Publicadores y suscriptores no se conocen.
+  en: Publishers publish on a topic through a broker, which forwards each publication to those subscribed to that topic. Publishers and subscribers do not know each other.
+ejemplo:
+  es: El sensor publica en aula-12; los móviles suscritos a aula-12 lo reciben.
+  en: The sensor publishes on aula-12; phones subscribed to aula-12 receive it.
+alias:
+  es:
+  - publicador
+  - suscriptor
+  - intermediario
+  - broker
+  - tema
+  en:
+  - publisher
+  - subscriber
+  - broker
+  - topic
+relacionados:
+- eventos
+- acoplamiento
+errores:
+- es: 'Pensar que el publicador envía a cada suscriptor: envía una vez al intermediario, que reparte.'
+  en: 'Thinking the publisher sends to each subscriber: it sends once to the broker, which distributes.'

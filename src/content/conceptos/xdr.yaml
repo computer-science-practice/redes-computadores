@@ -1,0 +1,24 @@
+nombre:
+  es: XDR
+  en: XDR
+tipo: definicion
+definicion:
+  es: 'Formato binario sin nombres ni tipos: los dos lados conocen la estructura. Big-endian, todo en múltiplos de 4 bytes: entero 4, entero largo 8, booleano 4; un texto, 4 bytes de longitud, los caracteres y relleno hasta múltiplo de 4.'
+  en: 'A binary format without names or types: both sides know the structure. Big-endian, everything in multiples of 4 bytes: integer 4, long integer 8, boolean 4; a text, 4 length bytes, the characters and padding up to a multiple of 4.'
+ejemplo:
+  es: '"A12" en XDR: 00 00 00 03 41 31 32 00, 8 bytes.'
+  en: '"A12" in XDR: 00 00 00 03 41 31 32 00, 8 bytes.'
+alias:
+  es:
+  - External Data Representation
+  - relleno
+  en:
+  - External Data Representation
+  - padding
+relacionados:
+- serializacion
+- orden-de-bytes
+- asn1
+errores:
+- es: 'Olvidar el relleno: un texto de 3 caracteres ocupa 4 + 4 bytes, no 4 + 3.'
+  en: 'Forgetting the padding: a 3-character text takes 4 + 4 bytes, not 4 + 3.'

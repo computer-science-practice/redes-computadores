@@ -1,0 +1,27 @@
+nombre:
+  es: REST
+  en: REST
+tipo: definicion
+definicion:
+  es: 'Representational State Transfer: el servidor ofrece recursos, cada uno con su URL, y se trabaja con ellos con los métodos de HTTP (GET, POST, PUT, DELETE). Viajan representaciones, normalmente en JSON; sin estado entre peticiones; respuestas que se pueden guardar en caché.'
+  en: 'Representational State Transfer: the server offers resources, each with its URL, and they are worked with using HTTP methods (GET, POST, PUT, DELETE). Representations travel, usually in JSON; no state between requests; replies that can be cached.'
+ejemplo:
+  es: GET /aulas/A12 en lugar de plazasLibres("A12"); POST /aulas/A12/reservas para reservar.
+  en: GET /aulas/A12 instead of freePlaces("A12"); POST /aulas/A12/reservas to book.
+alias:
+  es:
+  - recurso
+  - representación
+  - sin estado
+  en:
+  - resource
+  - representation
+  - stateless
+relacionados:
+- metodos-http
+- json
+- idempotente
+- rpc
+errores:
+- es: 'Poner el verbo en la URL (/reservarAula): en REST la URL nombra el recurso y el método dice qué se hace.'
+  en: 'Putting the verb in the URL (/bookClassroom): in REST the URL names the resource and the method says what is done.'

@@ -1,0 +1,21 @@
+nombre:
+  es: Servicio de nombres
+  en: Naming service
+tipo: definicion
+definicion:
+  es: 'Guarda la correspondencia entre nombres y direcciones: el servidor se registra al arrancar y el cliente lo busca por su nombre antes de llamar. DNS es uno; en RMI, el registro (puerto 1099).'
+  en: 'It keeps the mapping between names and addresses: the server registers on start-up and the client looks it up by name before calling. DNS is one; in RMI, the registry (port 1099).'
+ejemplo:
+  es: El servidor anota "Aulas" en el registro; el cliente pide "Aulas" y recibe dónde está.
+  en: The server records "Aulas" in the registry; the client asks for "Aulas" and gets where it is.
+alias:
+  es:
+  - registro
+  - rmiregistry
+  en:
+  - registry
+  - rmiregistry
+relacionados:
+- servicio-de-localizacion
+- objeto-remoto
+- dns

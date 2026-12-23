@@ -34,7 +34,7 @@ A condensed version of each topic, for revision.
 
 14. [Communication paradigms and data encoding](tema-14/)
 15. [Sockets in Java](tema-15/)
-16. Remote invocation: RPC and REST
+16. [Remote invocation: RPC and REST](tema-16/)
 17. REST services in Java
 18. Cloud computing
 

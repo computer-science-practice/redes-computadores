@@ -1,0 +1,22 @@
+nombre:
+  es: Objeto remoto
+  en: Remote object
+tipo: definicion
+definicion:
+  es: 'Un objeto en el servidor cuyos métodos se llaman desde otro equipo con una referencia remota (equipo, puerto y objeto). En Java, RMI: la interfaz hereda de Remote y cada método puede lanzar RemoteException.'
+  en: 'An object on the server whose methods are called from another machine with a remote reference (machine, port and object). In Java, RMI: the interface extends Remote and each method can throw RemoteException.'
+ejemplo:
+  es: El cliente pide al registro la referencia del objeto Aulas y llama a su método plazasLibres.
+  en: The client asks the registry for the Aulas object's reference and calls its freePlaces method.
+alias:
+  es:
+  - RMI
+  - referencia remota
+  - RemoteException
+  en:
+  - RMI
+  - remote reference
+  - RemoteException
+relacionados:
+- rpc
+- servicio-de-nombres

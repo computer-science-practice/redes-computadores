@@ -1,0 +1,16 @@
+nombre:
+  es: Operación idempotente
+  en: Idempotent operation
+tipo: definicion
+definicion:
+  es: 'La que hecha varias veces deja todo igual que hecha una: consultar, poner un valor fijo, borrar un elemento concreto. Con ellas basta "al menos una vez"; las demás necesitan "como mucho una vez".'
+  en: 'One that, done several times, leaves everything the same as done once: querying, setting a fixed value, deleting a specific element. With them "at least once" is enough; the others need "at most once".'
+ejemplo:
+  es: '"Poner el aforo de A12 a 40" es idempotente; "reservar una plaza", no.'
+  en: '"Set A12''s capacity to 40" is idempotent; "book a place" is not.'
+relacionados:
+- semanticas-de-invocacion
+- rest
+errores:
+- es: 'Confundir idempotente con que no cambie nada: puede cambiar, pero repetirla no cambia más.'
+  en: 'Confusing idempotent with changing nothing: it may change things, but repeating it changes nothing more.'

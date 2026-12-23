@@ -1,0 +1,20 @@
+nombre:
+  es: Interfaz remota
+  en: Remote interface
+tipo: definicion
+definicion:
+  es: 'Lo que ofrece el servidor: sus funciones, con parámetros y resultados. Es lo único que comparten cliente y servidor, y se escribe en un lenguaje de definición de interfaces (IDL), independiente del lenguaje de cada programa.'
+  en: 'What the server offers: its functions, with parameters and results. It is the only thing client and server share, and it is written in an interface definition language (IDL), independent of each program''s language.'
+ejemplo:
+  es: interface Aulas { int plazasLibres(string aula); }
+  en: interface Aulas { int plazasLibres(string aula); }
+alias:
+  es:
+  - IDL
+  - lenguaje de definición de interfaces
+  en:
+  - IDL
+  - interface definition language
+relacionados:
+- representantes
+- rpc

@@ -1,0 +1,21 @@
+nombre:
+  es: Llamada local frente a remota
+  en: Local versus remote call
+tipo: definicion
+definicion:
+  es: 'Una llamada remota tarda al menos un RTT, pasa los parámetros por valor (sin memoria común, un puntero no sirve) y puede fallar a medias: petición perdida, respuesta perdida o servidor caído, sin saber cuál.'
+  en: 'A remote call takes at least one RTT, passes parameters by value (no common memory, a pointer is useless) and can fail halfway: lost request, lost reply or crashed server, without knowing which.'
+ejemplo:
+  es: 'Si la función remota añade un elemento a una lista recibida, el cliente no lo ve: era una copia.'
+  en: 'If the remote function adds an element to a received list, the client does not see it: it was a copy.'
+alias:
+  es:
+  - paso por valor
+  en:
+  - pass by value
+relacionados:
+- rpc
+- semanticas-de-invocacion
+errores:
+- es: 'Pasar a una función remota una referencia esperando que cambie el objeto del cliente: viaja una copia.'
+  en: 'Passing a remote function a reference expecting the client''s object to change: a copy travels.'

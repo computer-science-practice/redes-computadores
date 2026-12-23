@@ -1,0 +1,23 @@
+nombre:
+  es: Representantes
+  en: Stubs
+tipo: definicion
+definicion:
+  es: 'El del cliente (stub o proxy) tiene la cabecera de la función remota: serializa, envía, espera y deserializa. El del servidor (skeleton) deserializa, llama a la función de verdad y serializa el resultado. Los crea un generador a partir de la interfaz.'
+  en: 'The client''s (stub or proxy) has the remote function''s signature: it serialises, sends, waits and deserialises. The server''s (skeleton) deserialises, calls the real function and serialises the result. A generator creates them from the interface.'
+ejemplo:
+  es: El representante de plazasLibres convierte "A12" en bytes y espera la respuesta.
+  en: The freePlaces stub turns "A12" into bytes and waits for the reply.
+alias:
+  es:
+  - stub
+  - proxy
+  - skeleton
+  en:
+  - stub
+  - proxy
+  - skeleton
+relacionados:
+- rpc
+- interfaz-remota
+- serializacion

@@ -34,7 +34,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican uno a
 
 14. [Paradigmas de comunicación y codificación de datos](tema-14/)
 15. [Sockets en Java](tema-15/)
-16. Invocación remota: RPC y REST
+16. [Invocación remota: RPC y REST](tema-16/)
 17. Servicios REST en Java
 18. Cloud computing
 

@@ -1,0 +1,25 @@
+nombre:
+  es: Semánticas de invocación
+  en: Invocation semantics
+tipo: definicion
+definicion:
+  es: 'Qué hace el cliente si no llega respuesta. Quizá: no reenvía (0 o 1 ejecuciones). Al menos una vez: reenvía hasta tener respuesta (1 o más). Como mucho una vez: reenvía y el servidor reconoce las repetidas por su identificador (0 o 1). Exactamente una vez no se puede garantizar.'
+  en: 'What the client does if no reply arrives. Maybe: it does not resend (0 or 1 runs). At least once: it resends until there is a reply (1 or more). At most once: it resends and the server recognises repeats by their identifier (0 or 1). Exactly once cannot be guaranteed.'
+ejemplo:
+  es: Con al menos una vez y una respuesta perdida, reservar se ejecuta dos veces.
+  en: With at least once and one lost reply, book runs twice.
+alias:
+  es:
+  - quizá
+  - al menos una vez
+  - como mucho una vez
+  en:
+  - maybe
+  - at least once
+  - at most once
+relacionados:
+- idempotente
+- rpc
+errores:
+- es: 'Pensar que reenviar es siempre seguro: si se perdió la respuesta, la función se ejecuta otra vez.'
+  en: 'Thinking resending is always safe: if the reply was lost, the function runs again.'

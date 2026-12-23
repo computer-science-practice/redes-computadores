@@ -1,0 +1,21 @@
+tipo: mensajes
+descripcion: "Una llamada remota, con cuatro líneas: el programa cliente, su representante, el representante del servidor y la función de verdad. El programa llama a plazasLibres de A12; el representante serializa y envía la petición por la red; el representante del servidor deserializa y llama a la función, que devuelve 40; el representante del servidor serializa y envía la respuesta; el del cliente la deserializa y devuelve 40 al programa.|A remote call, with four lines: the client program, its stub, the server stub and the real function. The program calls freePlaces of A12; the stub serialises and sends the request over the network; the server stub deserialises and calls the function, which returns 40; the server stub serialises and sends the reply; the client stub deserialises it and returns 40 to the program."
+separacion: 150
+escala: 34
+equipos:
+  p: Programa|Program
+  rc: Repr. cliente|Client stub
+  rs: Repr. servidor|Server stub
+  f: Función|Function
+mensajes:
+  - { de: p, a: rc, sale: 0, llega: 0.4, texto: "plazasLibres(\"A12\")|freePlaces(\"A12\")" }
+  - { de: rc, a: rs, sale: 1, llega: 2, texto: Petición|Request }
+  - { de: rs, a: f, sale: 3.1, llega: 3.5, texto: Llamada|Call }
+  - { de: f, a: rs, sale: 3.9, llega: 4.3, texto: "40" }
+  - { de: rs, a: rc, sale: 4.7, llega: 5.7, texto: Respuesta|Reply }
+  - { de: rc, a: p, sale: 6.3, llega: 6.7, texto: "40" }
+marcas:
+  - { equipo: rc, en: 0.7, texto: Serializa|Serialises, lado: izquierda }
+  - { equipo: rs, en: 2.3, texto: Deserializa|Deserialises, lado: derecha }
+intervalos:
+  - { equipo: p, desde: 0, hasta: 6.7, texto: "Bloqueado|Blocked" }

@@ -1,0 +1,197 @@
+---
+title: 'Tema 16. Invocación remota'
+description: Cómo se llama a una función que está en otro equipo. La llamada a procedimiento remoto y sus representantes, la interfaz y la serialización de los parámetros, qué cambia respecto a una llamada local, los fallos y las semánticas de invocación, las operaciones idempotentes, los objetos remotos, los servicios de nombres y localización, y qué es REST.
+sidebar:
+  label: '16. Invocación remota'
+  order: 16
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Con sockets (tema 15), el cliente de aulas tenía que inventar un protocolo: escribir `PLAZAS A12`, leer
+una línea, convertirla en número. Con cada operación nueva (reservar un aula, ver el horario), otro
+formato y más código repetido. La **invocación remota** (tema 14) esconde todo eso detrás de una llamada:
+el programa escribe `int libres = aulas.plazasLibres("A12");` y el resultado viene de otro equipo.
+
+## Llamar a una función de otro equipo
+
+<Explica concepto="rpc">
+
+Una **llamada a procedimiento remoto** (**RPC**, *Remote Procedure Call*) es una llamada a una función
+que se ejecuta en otro equipo, escrita como si fuera local. Por debajo es el modelo **petición-respuesta**:
+
+1. El cliente llama a la función. La llamada no va a la función de verdad, sino a un **representante**
+   local que tiene su misma cabecera.
+2. El representante **serializa** el nombre de la función y los parámetros (tema 14) en un mensaje de
+   petición y lo envía al servidor.
+3. En el servidor, otro representante recibe el mensaje, deserializa los parámetros y llama a la función de
+   verdad.
+4. El resultado hace el camino de vuelta en un mensaje de respuesta, y el representante del cliente lo
+   devuelve como si la función hubiera estado ahí.
+
+El cliente queda **bloqueado** mientras tanto, como en una llamada normal.
+
+</Explica>
+
+<Diagrama nombre="tema-16/rpc" />
+
+<Explica concepto="representantes">
+
+Los dos representantes son los que hacen el trabajo de red:
+
+- El **representante del cliente** (*stub* o *proxy*) tiene la misma cabecera que la función remota:
+  serializa los parámetros, envía la petición, espera y deserializa el resultado.
+- El **representante del servidor** (*skeleton*) recibe la petición, deserializa, llama a la función de
+  verdad y serializa el resultado.
+
+Nadie los escribe a mano: un **generador** los crea a partir de la interfaz.
+
+</Explica>
+
+<Explica concepto="interfaz-remota">
+
+La **interfaz** del servicio dice qué funciones ofrece el servidor, con sus parámetros y sus resultados,
+y es lo único que tienen que compartir cliente y servidor. Se escribe en un **lenguaje de definición de
+interfaces** (IDL, *Interface Definition Language*), independiente del lenguaje en que estén escritos los
+dos programas:
+
+```text
+interface Aulas {
+    int plazasLibres(string aula);
+    bool reservar(string aula, int hora);
+}
+```
+
+A partir de ella, el generador crea los representantes para cada lenguaje, y la serialización de cada
+parámetro (en XDR, en un formato binario propio, en JSON…).
+
+</Explica>
+
+<Explica concepto="local-frente-a-remota">
+
+Una llamada remota **parece** local, pero no lo es:
+
+- **Tarda mucho más**: un RTT como mínimo, frente a nanosegundos.
+- **No hay memoria común**: los parámetros viajan **por valor**, copiados en el mensaje. Un puntero o una
+  referencia a un objeto del cliente no significa nada en el servidor.
+- **Puede fallar a medias**: se puede perder la petición, la respuesta, o caerse el servidor, y el cliente
+  no siempre sabe cuál de las tres ha pasado.
+
+Por eso un buen diseño no esconde del todo que la llamada es remota: el programa tiene que contar con que
+tarde y con que falle.
+
+</Explica>
+
+## Fallos y semánticas
+
+Si el cliente no recibe respuesta en un tiempo, ¿qué hace? Si reenvía la petición, puede que la función se
+ejecute **dos veces** (si lo que se perdió fue la respuesta). Si no reenvía, puede que no se ejecute
+**ninguna**. Cada sistema elige una **semántica de invocación**.
+
+<Diagrama nombre="tema-16/reintento" />
+
+<Explica concepto="semanticas-de-invocacion">
+
+| Semántica | Qué hace | Cuántas veces se ejecuta |
+|---|---|---|
+| **Quizá** (*maybe*) | No reenvía | 0 o 1, sin saber cuál |
+| **Al menos una vez** | Reenvía hasta tener respuesta | 1 o más |
+| **Como mucho una vez** | Reenvía, y el servidor reconoce las repetidas y contesta con el resultado guardado, sin volver a ejecutar | 0 o 1; si hay respuesta, exactamente 1 |
+
+Para reconocer las repetidas, cada petición lleva un **identificador** (como el de DNS, tema 12), y el
+servidor guarda las respuestas ya enviadas durante un tiempo. "Exactamente una vez" no se puede
+garantizar: si el servidor se cae, el cliente no puede saber si llegó a ejecutar la función.
+
+</Explica>
+
+<Explica concepto="idempotente">
+
+Una operación es **idempotente** si hacerla varias veces deja todo igual que hacerla una: `plazasLibres("A12")`
+(solo consulta) o "poner el aforo del aula A12 a 40". No lo es "reservar una plaza", ni "sumar 5 al
+saldo": cada repetición cambia algo.
+
+Con operaciones idempotentes, **al menos una vez** basta, y es más sencilla. Las que no lo son necesitan
+**como mucho una vez**, o algo que las haga idempotentes (un identificador de reserva, para que el servidor
+no reserve dos veces la misma).
+
+</Explica>
+
+## Objetos remotos
+
+<Explica concepto="objeto-remoto">
+
+En un lenguaje orientado a objetos, lo remoto no es una función suelta sino un **objeto**: el servidor
+crea un objeto con sus métodos, y el cliente recibe una **referencia remota**, que dice en qué equipo,
+en qué puerto y qué objeto es. Al llamar a un método con esa referencia, un representante hace lo mismo que
+en RPC. Es lo que hace Java con **RMI** (*Remote Method Invocation*): la interfaz remota es una interfaz de
+Java que hereda de `Remote`, y cada método puede lanzar `RemoteException`, para que el programa cuente con
+los fallos.
+
+Una referencia remota se puede pasar como parámetro o devolver como resultado; un objeto normal viaja
+copiado.
+
+</Explica>
+
+## Servicios de nombres y localización
+
+<Explica concepto="servicio-de-nombres">
+
+Para llamar, el cliente necesita la dirección y el puerto del servidor. Escribirlos en el código lo ataría
+a un equipo concreto. Un **servicio de nombres** guarda la correspondencia entre **nombres** y
+**direcciones**: el servidor se **registra** al arrancar ("el servicio `Aulas` está en 203.0.113.10, puerto
+6000") y el cliente lo **busca** por su nombre antes de llamar. Si el servidor cambia de equipo, basta con
+que se vuelva a registrar.
+
+- DNS (tema 12) es un servicio de nombres: de nombre de equipo a dirección.
+- Cada sistema de invocación remota tiene el suyo: en RMI, el **registro** (`rmiregistry`, puerto 1099),
+  donde el servidor anota cada objeto con un nombre y el cliente pide su referencia remota.
+
+</Explica>
+
+<Explica concepto="servicio-de-localizacion">
+
+Un **servicio de localización** dice dónde está **ahora** algo que se mueve o que tiene varias copias: un
+servicio con servidores en varios equipos, un objeto que cambia de servidor. El nombre no cambia; la
+dirección, sí, y el servicio la sigue. Un **servicio de directorio** va más allá: permite buscar por
+**atributos** ("una impresora en color de la planta 2") en lugar de por nombre exacto.
+
+</Explica>
+
+## REST: recursos en lugar de funciones
+
+<Explica concepto="rest">
+
+**REST** (*Representational State Transfer*) es otra forma de ofrecer un servicio por la red, la más
+usada hoy en la web. En lugar de funciones, el servidor ofrece **recursos**:
+
+- Cada recurso tiene una **URL**: `/aulas/A12`, `/aulas/A12/reservas`.
+- Se trabaja con ellos con los **métodos de HTTP** (tema 10), siempre los mismos: `GET` para leer, `POST`
+  para crear, `PUT` para cambiar o reemplazar, `DELETE` para borrar.
+- Lo que viaja es una **representación** del recurso, normalmente en JSON (tema 14).
+- **Sin estado**: cada petición lleva todo lo necesario; el servidor no recuerda nada del cliente entre una
+  petición y otra.
+- Las respuestas dicen si se pueden guardar en **caché** (tema 10).
+
+| RPC | REST |
+|---|---|
+| `plazasLibres("A12")` | `GET /aulas/A12` |
+| `reservar("A12", 10)` | `POST /aulas/A12/reservas` con `{"hora": 10}` |
+| `cancelarReserva(57)` | `DELETE /reservas/57` |
+| Una interfaz propia del servicio | Los mismos métodos de HTTP para todo |
+
+REST aprovecha lo que HTTP ya tiene: los códigos de estado dicen cómo ha ido (`404` si el aula no
+existe), los métodos dicen si son idempotentes (`GET`, `PUT` y `DELETE` lo son; `POST` no), y las cachés y
+los servidores intermedios de la web funcionan sin cambios. El tema 17 lo programa en Java.
+
+</Explica>
+
+## Para practicar
+
+1. ¿Qué parte del cliente serializa los parámetros de `plazasLibres("A12")`?
+2. Un cliente pasa a una función remota una referencia a una lista suya, y la función le añade un elemento.
+   ¿Lo ve el cliente?
+3. Con "al menos una vez", la petición de reservar llega, pero las dos primeras respuestas se pierden. ¿Cuántas
+   reservas se hacen?
+4. ¿Es idempotente "borrar la reserva 57"? ¿Y "borrar la última reserva"?
+5. ¿Qué URL y qué método usaría un servicio REST para ver las reservas del aula B3?

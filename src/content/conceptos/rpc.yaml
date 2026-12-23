@@ -1,0 +1,22 @@
+nombre:
+  es: Llamada a procedimiento remoto
+  en: Remote procedure call
+tipo: definicion
+definicion:
+  es: 'RPC: llamar a una función que se ejecuta en otro equipo, escrita como si fuera local. Un representante serializa los parámetros en una petición, el servidor ejecuta la función y el resultado vuelve en una respuesta. El cliente queda bloqueado mientras.'
+  en: 'RPC: calling a function that runs on another machine, written as if it were local. A stub serialises the parameters into a request, the server runs the function and the result comes back in a reply. Meanwhile the client is blocked.'
+ejemplo:
+  es: int libres = aulas.plazasLibres("A12"); se ejecuta en el servidor de aulas.
+  en: int free = classrooms.freePlaces("A12"); runs on the classroom server.
+alias:
+  es:
+  - RPC
+  - petición-respuesta
+  en:
+  - RPC
+  - request-reply
+relacionados:
+- representantes
+- interfaz-remota
+- semanticas-de-invocacion
+- invocacion-remota

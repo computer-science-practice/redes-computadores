@@ -1,0 +1,17 @@
+nombre:
+  es: Servicio de localización
+  en: Location service
+tipo: definicion
+definicion:
+  es: 'Dice dónde está ahora algo que se mueve o tiene varias copias: el nombre no cambia y la dirección sí. Un servicio de directorio permite además buscar por atributos.'
+  en: 'It says where something that moves or has several copies is now: the name does not change and the address does. A directory service also allows searching by attributes.'
+ejemplo:
+  es: Si el servicio Aulas pasa a otro equipo, el servicio de localización da la dirección nueva.
+  en: If the Aulas service moves to another machine, the location service gives the new address.
+alias:
+  es:
+  - servicio de directorio
+  en:
+  - directory service
+relacionados:
+- servicio-de-nombres

@@ -1,0 +1,194 @@
+---
+title: 'Topic 16. Remote invocation'
+description: How to call a function on another machine. Remote procedure calls and their stubs, the interface and parameter serialisation, what changes compared with a local call, failures and invocation semantics, idempotent operations, remote objects, naming and location services, and what REST is.
+sidebar:
+  label: '16. Remote invocation'
+  order: 16
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+With sockets (topic 15), the classroom client had to invent a protocol: write `PLACES A12`, read a line,
+turn it into a number. With each new operation (booking a classroom, seeing the timetable), another format
+and more repeated code. **Remote invocation** (topic 14) hides all that behind a call: the program writes
+`int free = classrooms.freePlaces("A12");` and the result comes from another machine.
+
+## Calling a function on another machine
+
+<Explica concepto="rpc">
+
+A **remote procedure call** (**RPC**) is a call to a function that runs on another machine, written as if
+it were local. Underneath it is the **request-reply** model:
+
+1. The client calls the function. The call does not go to the real function, but to a local **stub** with
+   the same signature.
+2. The stub **serialises** the function's name and the parameters (topic 14) into a request message and sends
+   it to the server.
+3. On the server, another stub receives the message, deserialises the parameters and calls the real
+   function.
+4. The result makes the way back in a reply message, and the client's stub returns it as if the function had
+   been there.
+
+Meanwhile the client is **blocked**, as in a normal call.
+
+</Explica>
+
+<Diagrama nombre="tema-16/rpc" />
+
+<Explica concepto="representantes">
+
+The two stubs do the network work:
+
+- The **client stub** (or *proxy*) has the same signature as the remote function: it serialises the
+  parameters, sends the request, waits and deserialises the result.
+- The **server stub** (*skeleton*) receives the request, deserialises, calls the real function and
+  serialises the result.
+
+Nobody writes them by hand: a **generator** creates them from the interface.
+
+</Explica>
+
+<Explica concepto="interfaz-remota">
+
+The service's **interface** says which functions the server offers, with their parameters and results,
+and it is the only thing client and server must share. It is written in an **interface definition
+language** (IDL), independent of the language the two programs are written in:
+
+```text
+interface Aulas {
+    int plazasLibres(string aula);
+    bool reservar(string aula, int hora);
+}
+```
+
+From it, the generator creates the stubs for each language, and the serialisation of each parameter (in
+XDR, in its own binary format, in JSON…).
+
+</Explica>
+
+<Explica concepto="local-frente-a-remota">
+
+A remote call **looks** local, but it is not:
+
+- **It takes much longer**: one RTT at least, against nanoseconds.
+- **There is no common memory**: parameters travel **by value**, copied into the message. A pointer or a
+  reference to a client object means nothing on the server.
+- **It can fail halfway**: the request can be lost, or the reply, or the server can crash, and the client
+  does not always know which of the three happened.
+
+That is why a good design does not completely hide that the call is remote: the program has to allow for
+it being slow and failing.
+
+</Explica>
+
+## Failures and semantics
+
+If the client receives no reply within a time, what does it do? If it resends the request, the function
+may run **twice** (if what was lost was the reply). If it does not resend, it may run **not at all**. Each
+system chooses an **invocation semantics**.
+
+<Diagrama nombre="tema-16/reintento" />
+
+<Explica concepto="semanticas-de-invocacion">
+
+| Semantics | What it does | How many times it runs |
+|---|---|---|
+| **Maybe** | Does not resend | 0 or 1, without knowing which |
+| **At least once** | Resends until there is a reply | 1 or more |
+| **At most once** | Resends, and the server recognises repeats and answers with the stored result, without running again | 0 or 1; if there is a reply, exactly 1 |
+
+To recognise repeats, each request carries an **identifier** (like DNS's, topic 12), and the server keeps
+the replies already sent for a while. "Exactly once" cannot be guaranteed: if the server crashes, the client
+cannot know whether it got to run the function.
+
+</Explica>
+
+<Explica concepto="idempotente">
+
+An operation is **idempotent** if doing it several times leaves everything the same as doing it once:
+`freePlaces("A12")` (it only queries) or "set classroom A12's capacity to 40". "Book a place" is not, nor is
+"add 5 to the balance": each repetition changes something.
+
+With idempotent operations, **at least once** is enough, and simpler. Those that are not need **at most
+once**, or something that makes them idempotent (a booking identifier, so the server does not book the same
+one twice).
+
+</Explica>
+
+## Remote objects
+
+<Explica concepto="objeto-remoto">
+
+In an object-oriented language, what is remote is not a loose function but an **object**: the server
+creates an object with its methods, and the client receives a **remote reference**, which says on which
+machine, on which port and which object it is. When a method is called with that reference, a stub does the
+same as in RPC. That is what Java does with **RMI** (*Remote Method Invocation*): the remote interface is a
+Java interface extending `Remote`, and each method can throw `RemoteException`, so the program allows for
+failures.
+
+A remote reference can be passed as a parameter or returned as a result; a normal object travels copied.
+
+</Explica>
+
+## Naming and location services
+
+<Explica concepto="servicio-de-nombres">
+
+To call, the client needs the server's address and port. Writing them in the code would tie it to a
+specific machine. A **naming service** keeps the mapping between **names** and **addresses**: the server
+**registers** on start-up ("the `Aulas` service is at 203.0.113.10, port 6000") and the client **looks it
+up** by its name before calling. If the server moves machine, it only needs to register again.
+
+- DNS (topic 12) is a naming service: from host name to address.
+- Each remote invocation system has its own: in RMI, the **registry** (`rmiregistry`, port 1099), where the
+  server records each object with a name and the client asks for its remote reference.
+
+</Explica>
+
+<Explica concepto="servicio-de-localizacion">
+
+A **location service** says where something that moves or has several copies is **now**: a service with
+servers on several machines, an object that changes server. The name does not change; the address does, and
+the service tracks it. A **directory service** goes further: it allows searching by **attributes** ("a colour
+printer on floor 2") instead of by exact name.
+
+</Explica>
+
+## REST: resources instead of functions
+
+<Explica concepto="rest">
+
+**REST** (*Representational State Transfer*) is another way of offering a service over the network, the
+most used on the web today. Instead of functions, the server offers **resources**:
+
+- Each resource has a **URL**: `/aulas/A12`, `/aulas/A12/reservas`.
+- They are worked with using the **HTTP methods** (topic 10), always the same: `GET` to read, `POST` to
+  create, `PUT` to change or replace, `DELETE` to delete.
+- What travels is a **representation** of the resource, usually in JSON (topic 14).
+- **Stateless**: each request carries everything needed; the server remembers nothing about the client
+  between one request and the next.
+- Replies say whether they can be **cached** (topic 10).
+
+| RPC | REST |
+|---|---|
+| `freePlaces("A12")` | `GET /aulas/A12` |
+| `book("A12", 10)` | `POST /aulas/A12/reservas` with `{"hora": 10}` |
+| `cancelBooking(57)` | `DELETE /reservas/57` |
+| An interface of the service's own | The same HTTP methods for everything |
+
+REST takes advantage of what HTTP already has: status codes say how it went (`404` if the classroom does
+not exist), methods say whether they are idempotent (`GET`, `PUT` and `DELETE` are; `POST` is not), and the
+web's caches and intermediate servers work unchanged. Topic 17 programs it in Java.
+
+</Explica>
+
+## Practice
+
+1. Which part of the client serialises the parameters of `freePlaces("A12")`?
+2. A client passes a remote function a reference to one of its lists, and the function adds an element to
+   it. Does the client see it?
+3. With "at least once", the booking request arrives, but the first two replies are lost. How many bookings
+   are made?
+4. Is "delete booking 57" idempotent? And "delete the last booking"?
+5. Which URL and which method would a REST service use to see classroom B3's bookings?

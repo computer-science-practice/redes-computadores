@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- funcion-hash
+enunciado:
+  es: Dos contratos solo se diferencian en una letra. ¿Cómo son sus resúmenes SHA-256?
+  en: Two contracts differ in only one letter. What are their SHA-256 digests like?
+opciones:
+- texto:
+    es: Iguales
+    en: The same
+  porque:
+    es: Sería una colisión.
+    en: That would be a collision.
+- texto:
+    es: Iguales salvo en una cifra
+    en: The same except one digit
+  porque:
+    es: No se parecen en nada.
+    en: They are nothing alike.
+- texto:
+    es: Completamente distintos
+    en: Completely different
+  correcta: true
+  porque:
+    es: Un cambio mínimo lo cambia todo.
+    en: A tiny change changes everything.
+- texto:
+    es: Iguales en la primera mitad
+    en: The same in the first half
+  porque:
+    es: No guardan ninguna relación.
+    en: They bear no relation.
+pistas:
+- es: Mira los dos ejemplos del temario.
+  en: Look at the two examples in the notes.
+explicacion:
+  es: En una buena [[funcion-hash|función resumen]], cambiar un bit del mensaje cambia, de media, la mitad
+    de los bits del resumen.
+  en: In a good [[funcion-hash|hash function]], changing one bit of the message changes, on average, half
+    the bits of the digest.

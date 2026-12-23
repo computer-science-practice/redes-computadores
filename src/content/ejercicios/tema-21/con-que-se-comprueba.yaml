@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- firma-digital
+enunciado:
+  es: ¿Con qué clave comprueba Bruno la firma de Ana?
+  en: With which key does Bruno check Ana's signature?
+opciones:
+- texto:
+    es: Con la clave privada de Ana
+    en: With Ana's private key
+  porque:
+    es: Bruno no la tiene.
+    en: Bruno does not have it.
+- texto:
+    es: Con la clave pública de Ana
+    en: With Ana's public key
+  correcta: true
+  porque:
+    es: Cualquiera puede comprobarla.
+    en: Anyone can check it.
+- texto:
+    es: Con la clave del MAC
+    en: With the MAC key
+  porque:
+    es: Las firmas no usan clave compartida.
+    en: Signatures use no shared key.
+- texto:
+    es: Con su clave privada
+    en: With his private key
+  porque:
+    es: No tiene que ver con la firma de Ana.
+    en: It has nothing to do with Ana's signature.
+pistas:
+- es: Lo que deshace la privada de Ana.
+  en: What undoes Ana's private key.
+explicacion:
+  es: 'Una [[firma-digital|firma digital]] se comprueba con la clave pública del firmante: si sale el
+    resumen del mensaje, es buena.'
+  en: 'A [[firma-digital|digital signature]] is checked with the signer''s public key: if it gives the
+    message''s digest, it is good.'

@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- funcion-hash
+enunciado:
+  es: ¿Cuántos bits tiene un resumen SHA-256?
+  en: How many bits does a SHA-256 digest have?
+respuestas:
+  es:
+  - '256'
+  en:
+  - '256'
+pistas:
+- es: Está en el nombre.
+  en: It is in the name.
+explicacion:
+  es: 'SHA-256 da resúmenes de 256 bits, sea cual sea el tamaño del mensaje: es una [[funcion-hash|función
+    resumen]].'
+  en: 'SHA-256 gives 256-bit digests, whatever the message''s size: it is a [[funcion-hash|hash function]].'

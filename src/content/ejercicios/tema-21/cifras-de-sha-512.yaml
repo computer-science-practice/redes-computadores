@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- funcion-hash
+enunciado:
+  es: ¿Cuántas cifras hexadecimales tiene un resumen SHA-512?
+  en: How many hexadecimal digits does a SHA-512 digest have?
+respuestas:
+  es:
+  - '128'
+  en:
+  - '128'
+pistas:
+- es: 512 bits, 4 bits por cifra.
+  en: 512 bits, 4 bits per digit.
+explicacion:
+  es: 512 / 4 = 128 cifras. Como toda [[funcion-hash|función resumen]], el tamaño no depende del mensaje.
+  en: 512 / 4 = 128 digits. Like every [[funcion-hash|hash function]], the size does not depend on the
+    message.

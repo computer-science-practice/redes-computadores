@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- funcion-hash
+enunciado:
+  es: Un resumen SHA-256 se escribe en hexadecimal. ¿Cuántas cifras tiene?
+  en: A SHA-256 digest is written in hexadecimal. How many digits does it have?
+respuestas:
+  es:
+  - '64'
+  en:
+  - '64'
+pistas:
+- es: Cada cifra hexadecimal son 4 bits.
+  en: Each hexadecimal digit is 4 bits.
+explicacion:
+  es: 256 / 4 = 64 cifras, como en los ejemplos del temario. Es el tamaño fijo de la [[funcion-hash|función
+    resumen]].
+  en: 256 / 4 = 64 digits, as in the notes' examples. It is the fixed size of the [[funcion-hash|hash
+    function]].

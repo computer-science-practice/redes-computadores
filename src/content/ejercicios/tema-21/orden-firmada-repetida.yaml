@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ataque-de-repeticion
+- firma-digital
+enunciado:
+  es: Ana envía al banco "pagar 100 € a Bruno", firmado. Un intruso lo graba y lo envía diez veces más.
+    ¿Qué lo evita?
+  en: Ana sends the bank "pay €100 to Bruno", signed. An intruder records it and sends it ten more times.
+    What prevents it?
+opciones:
+- texto:
+    es: Incluir en lo firmado un número que no se repita
+    en: Including a never-repeated number in what is signed
+  correcta: true
+  porque:
+    es: El banco rechaza los repetidos.
+    en: The bank rejects repeats.
+- texto:
+    es: Usar SHA-512 en lugar de SHA-256
+    en: Using SHA-512 instead of SHA-256
+  porque:
+    es: La copia sigue siendo válida.
+    en: The copy is still valid.
+- texto:
+    es: Cifrar el mensaje
+    en: Encrypting the message
+  porque:
+    es: Se repite cifrado igual.
+    en: It is replayed encrypted just the same.
+- texto:
+    es: 'La propia firma: el intruso no puede firmar'
+    en: 'The signature itself: the intruder cannot sign'
+  porque:
+    es: 'No firma: reenvía la de Ana.'
+    en: 'They do not sign: they resend Ana''s.'
+pistas:
+- es: Cada copia tiene una firma buena. ¿Qué la haría distinta?
+  en: Each copy has a good signature. What would make it different?
+explicacion:
+  es: 'Una [[firma-digital|firma]] repetida sigue siendo buena: es un [[ataque-de-repeticion|ataque de
+    repetición]]. Con un número de orden o un nonce dentro de lo firmado, el banco reconoce las copias.'
+  en: 'A repeated [[firma-digital|signature]] is still good: it is a [[ataque-de-repeticion|replay attack]].
+    With an order number or a nonce inside what is signed, the bank recognises the copies.'

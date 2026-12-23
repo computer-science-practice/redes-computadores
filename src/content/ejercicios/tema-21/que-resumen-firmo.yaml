@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- firma-digital
+enunciado:
+  es: Bruno recibe una firma de Ana que vale 9. La clave pública de Ana es (55, 3). ¿Qué resumen firmó
+    Ana?
+  en: Bruno receives a signature from Ana worth 9. Ana's public key is (55, 3). Which digest did Ana sign?
+respuestas:
+  es:
+  - '14'
+  en:
+  - '14'
+pistas:
+- es: 'Descifra la firma con la pública: firma³ mod 55.'
+  en: 'Decrypt the signature with the public key: signature³ mod 55.'
+explicacion:
+  es: 9³ mod 55 = 729 − 13 · 55 = 14. Si Bruno calcula ese mismo resumen del mensaje, la [[firma-digital|firma]]
+    es buena.
+  en: 9³ mod 55 = 729 − 13 · 55 = 14. If Bruno computes that same digest of the message, the [[firma-digital|signature]]
+    is good.

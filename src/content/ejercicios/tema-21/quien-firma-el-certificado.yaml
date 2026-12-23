@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- autoridad-de-certificacion
+- certificado
+enunciado:
+  es: ¿Quién firma el certificado del servidor `aulas.universidad.example`?
+  en: Who signs the certificate of the server `aulas.universidad.example`?
+opciones:
+- texto:
+    es: El propio servidor
+    en: The server itself
+  porque:
+    es: Así no probaría nada.
+    en: Then it would prove nothing.
+- texto:
+    es: El navegador del usuario
+    en: The user's browser
+  porque:
+    es: El navegador lo comprueba.
+    en: The browser checks it.
+- texto:
+    es: Una autoridad de certificación
+    en: A certification authority
+  correcta: true
+  porque:
+    es: Tras comprobar quién es.
+    en: After checking who it is.
+- texto:
+    es: El servidor DNS
+    en: The DNS server
+  porque:
+    es: Traduce nombres.
+    en: It translates names.
+pistas:
+- es: Alguien en quien confíe el navegador.
+  en: Someone the browser trusts.
+explicacion:
+  es: Lo firma una [[autoridad-de-certificacion|autoridad de certificación]], y el navegador comprueba
+    esa firma. Es lo que da valor al [[certificado|certificado]].
+  en: A [[autoridad-de-certificacion|certification authority]] signs it, and the browser checks that signature.
+    That is what gives the [[certificado|certificate]] its value.

@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ataque-de-repeticion
+enunciado:
+  es: Para entrar, Ana envía siempre su contraseña cifrada con la clave K que comparte con el servidor.
+    ¿Qué ataque sigue funcionando?
+  en: To log in, Ana always sends her password encrypted with the key K she shares with the server. Which
+    attack still works?
+opciones:
+- texto:
+    es: 'Ninguno: la contraseña va cifrada'
+    en: 'None: the password is encrypted'
+  porque:
+    es: Cifrada, pero siempre igual.
+    en: Encrypted, but always the same.
+- texto:
+    es: Una inundación de SYN
+    en: A SYN flood
+  porque:
+    es: No tiene que ver con la autenticación.
+    en: It has nothing to do with authentication.
+- texto:
+    es: Leer la contraseña en una escucha
+    en: Reading the password by eavesdropping
+  porque:
+    es: Va cifrada.
+    en: It is encrypted.
+- texto:
+    es: Grabar el mensaje cifrado y repetirlo
+    en: Recording the encrypted message and replaying it
+  correcta: true
+  porque:
+    es: Siempre es el mismo.
+    en: It is always the same.
+pistas:
+- es: ¿Cambia algo de una vez a otra?
+  en: Does anything change from one time to the next?
+explicacion:
+  es: 'El mensaje cifrado es siempre igual: el intruso no lo entiende, pero lo repite y entra. Es un [[ataque-de-repeticion|ataque
+    de repetición]]; con un nonce, la respuesta cambiaría cada vez.'
+  en: 'The encrypted message is always the same: the intruder does not understand it, but replays it and
+    gets in. It is a [[ataque-de-repeticion|replay attack]]; with a nonce, the response would change every
+    time.'

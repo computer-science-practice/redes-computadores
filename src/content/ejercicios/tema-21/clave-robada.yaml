@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- autoridad-de-certificacion
+- certificado
+enunciado:
+  es: Roban la clave privada del servidor de aulas, y su certificado vale aún dos años. ¿Qué se hace?
+  en: The classroom server's private key is stolen, and its certificate is still valid for two years.
+    What is done?
+opciones:
+- texto:
+    es: 'Nada: caduca dentro de dos años'
+    en: 'Nothing: it expires in two years'
+  porque:
+    es: Dos años de suplantación.
+    en: Two years of spoofing.
+- texto:
+    es: La CA revoca el certificado
+    en: The CA revokes the certificate
+  correcta: true
+  porque:
+    es: Y lo pone en su lista.
+    en: And adds it to its list.
+- texto:
+    es: Se borra el certificado del servidor
+    en: The server's certificate is deleted
+  porque:
+    es: El ladrón ya tiene una copia.
+    en: The thief already has a copy.
+- texto:
+    es: Se cambia la clave pública de la CA
+    en: The CA's public key is changed
+  porque:
+    es: Afectaría a todos sus certificados.
+    en: It would affect all its certificates.
+pistas:
+- es: Hay que avisar de que ya no vale.
+  en: Others must be told it is no longer valid.
+explicacion:
+  es: La [[autoridad-de-certificacion|autoridad de certificación]] revoca el [[certificado|certificado]]
+    y lo publica en la lista de revocados; los navegadores dejan de aceptarlo.
+  en: The [[autoridad-de-certificacion|certification authority]] revokes the [[certificado|certificate]]
+    and publishes it in the revocation list; browsers stop accepting it.

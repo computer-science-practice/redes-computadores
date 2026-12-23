@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- autoridad-de-certificacion
+enunciado:
+  es: En una cadena de certificados, ¿quién firma el certificado del servidor?
+  en: In a certificate chain, who signs the server's certificate?
+opciones:
+- texto:
+    es: 'Nadie: los servidores no tienen certificado'
+    en: 'Nobody: servers have no certificate'
+  porque:
+    es: Lo envían al conectar.
+    en: They send it on connecting.
+- texto:
+    es: Una CA intermedia
+    en: An intermediate CA
+  correcta: true
+  porque:
+    es: Que a su vez firma una raíz.
+    en: Which in turn a root signs.
+- texto:
+    es: El navegador
+    en: The browser
+  porque:
+    es: Solo comprueba.
+    en: It only checks.
+- texto:
+    es: Otro servidor de la misma universidad
+    en: Another server of the same university
+  porque:
+    es: No es una autoridad.
+    en: It is not an authority.
+pistas:
+- es: Raíz → intermedia → servidor.
+  en: Root → intermediate → server.
+explicacion:
+  es: 'La CA raíz firma la intermedia, y la intermedia el servidor: la cadena de una [[autoridad-de-certificacion|autoridad
+    de certificación]]. El navegador la sigue hasta una raíz que trae de fábrica.'
+  en: 'The root CA signs the intermediate, and the intermediate the server: the chain of a [[autoridad-de-certificacion|certification
+    authority]]. The browser follows it to a root it comes with.'

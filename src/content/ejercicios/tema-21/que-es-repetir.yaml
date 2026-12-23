@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ataque-de-repeticion
+enunciado:
+  es: ¿Qué hace un intruso en un ataque de repetición?
+  en: What does an intruder do in a replay attack?
+opciones:
+- texto:
+    es: Inunda el servidor de peticiones
+    en: Floods the server with requests
+  porque:
+    es: Eso es denegación de servicio.
+    en: That is denial of service.
+- texto:
+    es: Prueba todas las claves posibles
+    en: Tries every possible key
+  porque:
+    es: Eso es fuerza bruta.
+    en: That is brute force.
+- texto:
+    es: Reenvía un mensaje grabado
+    en: Resends a recorded message
+  correcta: true
+  porque:
+    es: Sin entenderlo.
+    en: Without understanding it.
+- texto:
+    es: Lee los paquetes de una Wi-Fi
+    en: Reads packets on a Wi-Fi
+  porque:
+    es: Eso es una escucha.
+    en: That is eavesdropping.
+pistas:
+- es: No necesita descifrar nada.
+  en: They need not decrypt anything.
+explicacion:
+  es: En un [[ataque-de-repeticion|ataque de repetición]], el intruso graba un mensaje válido y lo envía
+    otra vez, aunque vaya cifrado.
+  en: In a [[ataque-de-repeticion|replay attack]], the intruder records a valid message and sends it again,
+    even if it is encrypted.

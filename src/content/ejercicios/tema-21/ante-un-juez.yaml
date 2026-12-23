@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- no-repudio
+- mac
+enunciado:
+  es: Ana y Bruno usan HMAC con una clave compartida. Bruno dice que Ana le envió una orden, y Ana lo
+    niega. ¿Puede Bruno probarlo con el HMAC?
+  en: Ana and Bruno use HMAC with a shared key. Bruno says Ana sent him an order, and Ana denies it. Can
+    Bruno prove it with the HMAC?
+opciones:
+- texto:
+    es: 'No: Bruno también pudo calcularlo'
+    en: 'No: Bruno could have computed it too'
+  correcta: true
+  porque:
+    es: Tiene la misma clave.
+    en: He has the same key.
+- texto:
+    es: Sí, si el HMAC usa SHA-256
+    en: Yes, if the HMAC uses SHA-256
+  porque:
+    es: La función no cambia quién tiene la clave.
+    en: The function does not change who has the key.
+- texto:
+    es: 'Sí: el HMAC lleva la clave de Ana'
+    en: 'Yes: the HMAC carries Ana''s key'
+  porque:
+    es: La clave es de los dos.
+    en: The key belongs to both.
+- texto:
+    es: 'No: un HMAC no se puede comprobar'
+    en: 'No: an HMAC cannot be checked'
+  porque:
+    es: Bruno sí lo comprueba.
+    en: Bruno does check it.
+pistas:
+- es: ¿Quién más tiene la clave?
+  en: Who else has the key?
+explicacion:
+  es: 'Un [[mac|MAC]] no da [[no-repudio|no repudio]]: la clave es compartida, así que cualquiera de los
+    dos pudo hacerlo. Para eso hace falta una firma.'
+  en: 'A [[mac|MAC]] gives no [[no-repudio|non-repudiation]]: the key is shared, so either of them could
+    have made it. That needs a signature.'

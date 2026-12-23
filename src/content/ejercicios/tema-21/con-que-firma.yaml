@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- firma-digital
+enunciado:
+  es: ¿Con qué clave firma Ana un mensaje?
+  en: With which key does Ana sign a message?
+opciones:
+- texto:
+    es: Con su clave privada
+    en: With her private key
+  correcta: true
+  porque:
+    es: Solo la tiene ella.
+    en: Only she has it.
+- texto:
+    es: Con su clave pública
+    en: With her public key
+  porque:
+    es: Cualquiera podría firmar.
+    en: Anyone could sign.
+- texto:
+    es: Con la clave pública de Bruno
+    en: With Bruno's public key
+  porque:
+    es: Eso es cifrar para Bruno.
+    en: That is encrypting for Bruno.
+- texto:
+    es: Con una clave de sesión
+    en: With a session key
+  porque:
+    es: La comparten dos.
+    en: Two share it.
+pistas:
+- es: Lo que solo puede hacer Ana.
+  en: What only Ana can do.
+explicacion:
+  es: La [[firma-digital|firma digital]] cifra el resumen con la clave privada del firmante, que solo
+    tiene él.
+  en: A [[firma-digital|digital signature]] encrypts the digest with the signer's private key, which only
+    they have.

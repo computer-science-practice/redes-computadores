@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- firma-digital
+- funcion-hash
+enunciado:
+  es: Un intruso cambia "aula A12" por "aula B3" en un mensaje firmado por Ana, y deja la firma como estaba.
+    ¿Qué ve Bruno al comprobarla?
+  en: An intruder changes "aula A12" to "aula B3" in a message signed by Ana, and leaves the signature
+    as it was. What does Bruno see when checking it?
+opciones:
+- texto:
+    es: 'Nada: la firma no mira el mensaje'
+    en: 'Nothing: the signature ignores the message'
+  porque:
+    es: Firma su resumen.
+    en: It signs its digest.
+- texto:
+    es: Que la firma es buena
+    en: That the signature is good
+  porque:
+    es: Firma el resumen del original.
+    en: It signs the original's digest.
+- texto:
+    es: Un error al descifrar con la pública
+    en: An error decrypting with the public key
+  porque:
+    es: Descifrar siempre da un número.
+    en: Decrypting always gives a number.
+- texto:
+    es: Que la firma no corresponde al resumen
+    en: The signature does not match the digest
+  correcta: true
+  porque:
+    es: El resumen ha cambiado.
+    en: The digest has changed.
+pistas:
+- es: La firma va unida al resumen del mensaje original.
+  en: The signature is tied to the original message's digest.
+explicacion:
+  es: La [[firma-digital|firma]] descifrada da el resumen del mensaje original; el del cambiado es otro,
+    porque la [[funcion-hash|función resumen]] cambia por completo. No cuadran.
+  en: The decrypted [[firma-digital|signature]] gives the original message's digest; the changed one's
+    is different, because the [[funcion-hash|hash function]] changes completely. They do not match.

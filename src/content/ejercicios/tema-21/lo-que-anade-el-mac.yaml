@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mac
+enunciado:
+  es: ¿Qué usa un MAC que no usa un resumen solo?
+  en: What does a MAC use that a digest alone does not?
+opciones:
+- texto:
+    es: La clave pública del receptor
+    en: The receiver's public key
+  porque:
+    es: Eso sería cifrar.
+    en: That would be encrypting.
+- texto:
+    es: Un certificado
+    en: A certificate
+  porque:
+    es: Es para las claves públicas.
+    en: It is for public keys.
+- texto:
+    es: Un nonce
+    en: A nonce
+  porque:
+    es: Es para autenticar sin repetición.
+    en: It is for authenticating without replay.
+- texto:
+    es: Una clave secreta compartida
+    en: A shared secret key
+  correcta: true
+  porque:
+    es: El intruso no la tiene.
+    en: The intruder does not have it.
+pistas:
+- es: Algo que el intruso no tenga.
+  en: Something the intruder does not have.
+explicacion:
+  es: 'Un [[mac|MAC]] es el resumen del mensaje con una clave secreta: sin ella, el intruso no puede calcularlo.'
+  en: 'A [[mac|MAC]] is the digest of the message with a secret key: without it, the intruder cannot compute
+    it.'

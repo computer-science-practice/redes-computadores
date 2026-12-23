@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- certificado
+enunciado:
+  es: ¿Qué no va nunca en un certificado?
+  en: What never goes in a certificate?
+opciones:
+- texto:
+    es: La clave privada del titular
+    en: The subject's private key
+  correcta: true
+  porque:
+    es: No sale de su equipo.
+    en: It never leaves their machine.
+- texto:
+    es: Las fechas de validez
+    en: The validity dates
+  porque:
+    es: Dicen cuándo vale.
+    en: They say when it is valid.
+- texto:
+    es: La clave pública del titular
+    en: The subject's public key
+  porque:
+    es: Es lo que certifica.
+    en: It is what it certifies.
+- texto:
+    es: El nombre del emisor
+    en: The issuer's name
+  porque:
+    es: Dice quién lo firma.
+    en: It says who signs it.
+pistas:
+- es: Un certificado es público.
+  en: A certificate is public.
+explicacion:
+  es: 'Un [[certificado|certificado]] es público: une un nombre con una clave pública. La privada no está
+    en él.'
+  en: 'A [[certificado|certificate]] is public: it binds a name to a public key. The private key is not
+    in it.'

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- autoridad-de-certificacion
+enunciado:
+  es: Un servidor envía un certificado firmado por una CA que el navegador no conoce ni puede enlazar
+    con ninguna raíz. ¿Qué hace el navegador?
+  en: A server sends a certificate signed by a CA the browser does not know and cannot link to any root.
+    What does the browser do?
+opciones:
+- texto:
+    es: Pide la clave privada al servidor
+    en: It asks the server for its private key
+  porque:
+    es: Nunca se envía.
+    en: It is never sent.
+- texto:
+    es: Lo comprueba con la clave del propio servidor
+    en: It checks it with the server's own key
+  porque:
+    es: Así se probaría a sí mismo.
+    en: It would be proving itself.
+- texto:
+    es: Avisa de que no puede comprobarlo
+    en: It warns that it cannot check it
+  correcta: true
+  porque:
+    es: No sabe si la firma es de fiar.
+    en: It does not know whether the signature is trustworthy.
+- texto:
+    es: Lo acepta, porque está firmado
+    en: It accepts it, because it is signed
+  porque:
+    es: Cualquiera puede firmar.
+    en: Anyone can sign.
+pistas:
+- es: ¿Tiene la clave pública de esa CA?
+  en: Does it have that CA's public key?
+explicacion:
+  es: 'Sin la clave de la [[autoridad-de-certificacion|autoridad]], la firma no se puede comprobar: el
+    navegador avisa, porque podría ser un intermediario.'
+  en: 'Without the [[autoridad-de-certificacion|authority]]''s key, the signature cannot be checked: the
+    browser warns, because it could be a man in the middle.'

@@ -66,5 +66,5 @@ orden.
 
 19. [Amenazas y cifrado](temario/tema-19/) · [resumen](resumen/tema-19/) · [ejercicios](ejercicios/tema-19/) · [examen](ejercicios/tema-19/examen/)
 20. [Criptografía de clave pública](temario/tema-20/) · [resumen](resumen/tema-20/) · [ejercicios](ejercicios/tema-20/) · [examen](ejercicios/tema-20/examen/)
-21. [Integridad y autenticación](temario/tema-21/) · [resumen](resumen/tema-21/)
+21. [Integridad y autenticación](temario/tema-21/) · [resumen](resumen/tema-21/) · [ejercicios](ejercicios/tema-21/) · [examen](ejercicios/tema-21/examen/)
 22. Protocolos seguros: PGP, TLS e IPsec

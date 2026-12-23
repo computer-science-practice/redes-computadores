@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- firma-digital
+enunciado:
+  es: 'Bruno recibe un mensaje cuyo resumen calcula él mismo: 13. Llega con una firma que vale 8. La clave
+    pública de Ana es (55, 3). ¿Es buena la firma?'
+  en: 'Bruno receives a message whose digest he computes himself: 13. It comes with a signature worth
+    8. Ana''s public key is (55, 3). Is the signature good?'
+opciones:
+- texto:
+    es: No se puede saber sin la privada
+    en: It cannot be known without the private key
+  porque:
+    es: Basta la pública.
+    en: The public one is enough.
+- texto:
+    es: 'No: al comprobarla sale 17'
+    en: 'No: checking it gives 17'
+  correcta: true
+  porque:
+    es: No es 13.
+    en: It is not 13.
+- texto:
+    es: Sí, porque 8 es menor que 55
+    en: Yes, because 8 is less than 55
+  porque:
+    es: Eso no dice nada.
+    en: That says nothing.
+- texto:
+    es: 'Sí: sale 13'
+    en: 'Yes: it gives 13'
+  porque:
+    es: 'Haz la cuenta: 8³ mod 55.'
+    en: 'Do the sum: 8³ mod 55.'
+pistas:
+- es: Calcula 8³ mod 55 y compáralo con 13.
+  en: Compute 8³ mod 55 and compare it with 13.
+explicacion:
+  es: '8³ mod 55 = 512 − 9 · 55 = 17, que no es 13: o el mensaje ha cambiado o la firma no es de Ana.
+    Así se comprueba una [[firma-digital|firma digital]].'
+  en: '8³ mod 55 = 512 − 9 · 55 = 17, which is not 13: either the message has changed or the signature
+    is not Ana''s. That is how a [[firma-digital|digital signature]] is checked.'

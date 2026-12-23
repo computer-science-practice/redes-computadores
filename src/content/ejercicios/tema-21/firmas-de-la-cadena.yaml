@@ -1,0 +1,25 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- autoridad-de-certificacion
+- certificado
+enunciado:
+  es: El servidor envía su certificado y el de una CA intermedia, firmado por una raíz que el navegador
+    trae de fábrica. ¿Cuántas firmas comprueba el navegador para confiar en la clave del servidor?
+  en: The server sends its certificate and that of an intermediate CA, signed by a root the browser comes
+    with. How many signatures does the browser check to trust the server's key?
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: Una por cada certificado que le envían.
+  en: One per certificate it is sent.
+explicacion:
+  es: 'Dos: la de la intermedia sobre el [[certificado|certificado]] del servidor, y la de la raíz sobre
+    el de la intermedia. De la raíz no hace falta: su clave ya está en el navegador. Es la cadena de la
+    [[autoridad-de-certificacion|autoridad de certificación]].'
+  en: 'Two: the intermediate''s on the server''s [[certificado|certificate]], and the root''s on the intermediate''s.
+    None for the root: its key is already in the browser. It is the [[autoridad-de-certificacion|certification
+    authority]]''s chain.'

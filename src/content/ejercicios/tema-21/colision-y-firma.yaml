@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- funcion-hash
+- firma-digital
+enunciado:
+  es: Con una función resumen rota, un intruso prepara dos contratos distintos con el mismo resumen. Ana
+    firma el primero, que es inofensivo. ¿Qué puede hacer el intruso?
+  en: With a broken hash function, an intruder prepares two different contracts with the same digest.
+    Ana signs the first, which is harmless. What can the intruder do?
+opciones:
+- texto:
+    es: Descifrar el primer contrato
+    en: Decrypt the first contract
+  porque:
+    es: No estaba cifrado.
+    en: It was not encrypted.
+- texto:
+    es: Poner la firma de Ana al segundo
+    en: Attach Ana's signature to the second
+  correcta: true
+  porque:
+    es: Mismo resumen, misma firma.
+    en: Same digest, same signature.
+- texto:
+    es: 'Nada: la firma usa la clave privada'
+    en: 'Nothing: the signature uses the private key'
+  porque:
+    es: Pero firma el resumen.
+    en: But it signs the digest.
+- texto:
+    es: Sacar la clave privada de Ana
+    en: Get Ana's private key
+  porque:
+    es: La colisión no da la clave.
+    en: The collision does not give the key.
+pistas:
+- es: ¿Qué se firma exactamente?
+  en: What exactly is signed?
+explicacion:
+  es: 'Se firma el resumen: si dos mensajes tienen el mismo, la [[firma-digital|firma]] vale para los
+    dos. Por eso una [[funcion-hash|función resumen]] con colisiones conocidas, como MD5, no sirve para
+    firmar.'
+  en: 'The digest is signed: if two messages share it, the [[firma-digital|signature]] is valid for both.
+    That is why a [[funcion-hash|hash function]] with known collisions, like MD5, is no good for signing.'

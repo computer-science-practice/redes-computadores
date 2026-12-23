@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- nonce
+- ataque-de-repeticion
+enunciado:
+  es: 'Bruno usa como nonce un contador: 1, 2, 3… ¿Qué problema tiene?'
+  en: 'Bruno uses a counter as the nonce: 1, 2, 3… What is the problem?'
+opciones:
+- texto:
+    es: Se puede adivinar el siguiente
+    en: The next one can be guessed
+  correcta: true
+  porque:
+    es: Y repetirla cuando llegue.
+    en: And replay it when it comes.
+- texto:
+    es: 'Ninguno: no se repite'
+    en: 'None: it does not repeat'
+  porque:
+    es: Pero se adivina.
+    en: But it can be guessed.
+- texto:
+    es: Que Ana no puede cifrar números pequeños
+    en: That Ana cannot encrypt small numbers
+  porque:
+    es: Puede cifrar cualquiera.
+    en: She can encrypt any.
+- texto:
+    es: Que se agota enseguida
+    en: That it runs out quickly
+  porque:
+    es: Hay números de sobra.
+    en: There are numbers to spare.
+pistas:
+- es: Si el intruso sabe cuál será el siguiente…
+  en: If the intruder knows what the next one will be…
+explicacion:
+  es: 'Si el [[nonce|nonce]] se puede prever, el intruso, haciéndose pasar por Bruno, le pide antes a
+    Ana la respuesta al siguiente, y la repite cuando Bruno lo envíe: un [[ataque-de-repeticion|ataque
+    de repetición]] preparado. Por eso se elige al azar.'
+  en: 'If the [[nonce|nonce]] can be predicted, the intruder, passing as Bruno, gets Ana''s response to
+    the next one beforehand, and replays it when Bruno sends it: a prepared [[ataque-de-repeticion|replay
+    attack]]. That is why it is chosen at random.'

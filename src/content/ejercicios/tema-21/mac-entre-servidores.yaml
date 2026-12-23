@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mac
+- no-repudio
+- firma-digital
+enunciado:
+  es: Dos servidores de la universidad se envían diez mil mensajes por segundo y quieren comprobar que
+    nadie los cambia. No necesitan probar nada ante terceros. ¿Qué les conviene?
+  en: Two university servers send each other ten thousand messages per second and want to check that nobody
+    changes them. They need not prove anything to third parties. What suits them?
+opciones:
+- texto:
+    es: Un resumen SHA-256 sin clave
+    en: A SHA-256 digest with no key
+  porque:
+    es: El intruso lo recalcula.
+    en: The intruder recomputes it.
+- texto:
+    es: Cifrar con CBC, sin más
+    en: Encrypting with CBC, nothing more
+  porque:
+    es: No detecta cambios.
+    en: It does not detect changes.
+- texto:
+    es: Un MAC con una clave compartida
+    en: A MAC with a shared key
+  correcta: true
+  porque:
+    es: Rápido, y basta entre dos.
+    en: Fast, and enough between two.
+- texto:
+    es: Firmar cada mensaje con RSA
+    en: Signing each message with RSA
+  porque:
+    es: Lento, y el no repudio sobra.
+    en: Slow, and non-repudiation is not needed.
+pistas:
+- es: ¿Hace falta no repudio? ¿Qué es más rápido?
+  en: Is non-repudiation needed? What is faster?
+explicacion:
+  es: Un [[mac|MAC]] es rápido y da integridad entre dos que comparten clave. Una [[firma-digital|firma]]
+    es lenta y solo hace falta para el [[no-repudio|no repudio]].
+  en: A [[mac|MAC]] is fast and gives integrity between two parties sharing a key. A [[firma-digital|signature]]
+    is slow and only needed for [[no-repudio|non-repudiation]].

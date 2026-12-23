@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- nonce
+enunciado:
+  es: ¿Verdadero o falso? Un nonce se puede reutilizar en varias autenticaciones, siempre que sea secreto.
+  en: True or false? A nonce can be reused in several authentications, as long as it is secret.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: '*Number used once*.'
+  en: '*Number used once*.'
+explicacion:
+  es: 'Un [[nonce|nonce]] no es secreto (viaja sin cifrar) y se usa una sola vez: si se repitiera, una
+    respuesta grabada volvería a servir.'
+  en: 'A [[nonce|nonce]] is not secret (it travels unencrypted) and is used only once: if it were repeated,
+    a recorded response would work again.'

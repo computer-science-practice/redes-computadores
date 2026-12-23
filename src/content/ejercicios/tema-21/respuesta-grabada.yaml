@@ -1,0 +1,94 @@
+tipo: test
+dificultad: alta
+conceptos:
+- nonce
+- ataque-de-repeticion
+enunciado:
+  es: En la figura, un intruso graba "7316 cifrado con K" y al día siguiente se hace pasar por Ana enviando
+    "Soy Ana" y esa respuesta. ¿Qué pasa?
+  en: In the figure, an intruder records "7316 encrypted with K" and the next day passes as Ana by sending
+    "I am Ana" and that response. What happens?
+figura:
+  diagrama:
+    tipo: mensajes
+    descripcion: Autenticación con un nonce. Ana dice a Bruno quién es. Bruno elige al azar un número
+      que no ha usado nunca, R = 7316, y se lo envía como desafío. Ana lo devuelve cifrado con la clave
+      K que comparten. Bruno lo descifra y, si sale 7316, sabe que al otro lado está quien tiene K, y
+      que la respuesta es de ahora, no una grabada antes.|Authentication with a nonce. Ana tells Bruno
+      who she is. Bruno chooses at random a number he has never used, R = 7316, and sends it to her as
+      a challenge. Ana returns it encrypted with the key K they share. Bruno decrypts it and, if it gives
+      7316, he knows that whoever holds K is at the other end, and that the reply is from now, not one
+      recorded earlier.
+    separacion: 320
+    escala: 34
+    equipos:
+      a: Ana
+      b: Bruno
+    mensajes:
+    - de: a
+      a: b
+      sale: 0
+      llega: 1
+      texto: Soy Ana|I am Ana
+    - de: b
+      a: a
+      sale: 1.4
+      llega: 2.4
+      texto: R = 7316
+    - de: a
+      a: b
+      sale: 3.2
+      llega: 4.2
+      texto: 7316 cifrado con K|7316 encrypted with K
+    - de: b
+      a: a
+      sale: 4.8
+      llega: 5.8
+      texto: Autenticada|Authenticated
+    marcas:
+    - equipo: b
+      en: 1.2
+      texto: R al azar|Random R
+      lado: derecha
+    - equipo: a
+      en: 2.8
+      texto: Cifra R con K|Encrypts R with K
+      lado: izquierda
+    - equipo: b
+      en: 4.5
+      texto: ¿Sale R?|Is it R?
+      lado: derecha
+opciones:
+- texto:
+    es: Falla porque Bruno cambia K cada día
+    en: It fails because Bruno changes K daily
+  porque:
+    es: K puede ser la misma.
+    en: K can be the same.
+- texto:
+    es: 'Falla: Bruno envía otro nonce'
+    en: 'It fails: Bruno sends another nonce'
+  correcta: true
+  porque:
+    es: La respuesta vieja no cuadra.
+    en: The old response does not match.
+- texto:
+    es: 'Funciona: la respuesta está cifrada con K'
+    en: 'It works: the response is encrypted with K'
+  porque:
+    es: Pero para el nonce de ayer.
+    en: But for yesterday's nonce.
+- texto:
+    es: Funciona si lo hace antes de que caduque K
+    en: It works if done before K expires
+  porque:
+    es: El problema es el nonce.
+    en: The problem is the nonce.
+pistas:
+- es: ¿Qué número envía Bruno el segundo día?
+  en: Which number does Bruno send the second day?
+explicacion:
+  es: Bruno elige un [[nonce|nonce]] nuevo; al descifrar la respuesta grabada sale 7316, que no es el
+    nuevo. El nonce para el [[ataque-de-repeticion|ataque de repetición]].
+  en: Bruno chooses a new [[nonce|nonce]]; decrypting the recorded response gives 7316, which is not the
+    new one. The nonce stops the [[ataque-de-repeticion|replay attack]].

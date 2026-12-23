@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- certificado
+- intermediario
+enunciado:
+  es: Un intruso en medio cambia la clave pública del certificado de Bruno por la suya, y deja lo demás
+    igual. ¿Qué pasa?
+  en: An intruder in the middle replaces the public key in Bruno's certificate with their own, leaving
+    the rest the same. What happens?
+opciones:
+- texto:
+    es: Ana usa la clave del intruso sin notarlo
+    en: Ana uses the intruder's key without noticing
+  porque:
+    es: La firma de la CA lo delata.
+    en: The CA's signature gives it away.
+- texto:
+    es: El certificado caduca
+    en: The certificate expires
+  porque:
+    es: Las fechas no han cambiado.
+    en: The dates have not changed.
+- texto:
+    es: La CA firma el certificado cambiado
+    en: The CA signs the changed certificate
+  porque:
+    es: No interviene en la conexión.
+    en: It takes no part in the connection.
+- texto:
+    es: La firma de la CA ya no cuadra
+    en: The CA's signature no longer matches
+  correcta: true
+  porque:
+    es: Firmaba la clave de Bruno.
+    en: It signed Bruno's key.
+pistas:
+- es: ¿Qué cubre la firma del emisor?
+  en: What does the issuer's signature cover?
+explicacion:
+  es: 'La firma de la CA cubre todo el [[certificado|certificado]], clave pública incluida: si cambia,
+    deja de cuadrar. Así se para al [[intermediario|intermediario]] del tema 20.'
+  en: 'The CA''s signature covers the whole [[certificado|certificate]], public key included: if it changes,
+    it stops matching. That is how the [[intermediario|man in the middle]] from topic 20 is stopped.'

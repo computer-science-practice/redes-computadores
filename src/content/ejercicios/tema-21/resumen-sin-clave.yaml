@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- mac
+- funcion-hash
+enunciado:
+  es: Ana envía a Bruno un mensaje y su resumen SHA-256, sin ninguna clave. ¿Qué puede hacer un intruso
+    en medio?
+  en: Ana sends Bruno a message and its SHA-256 digest, with no key. What can an intruder in the middle
+    do?
+opciones:
+- texto:
+    es: Solo leer el resumen
+    en: Only read the digest
+  porque:
+    es: También puede cambiarlo.
+    en: They can also change it.
+- texto:
+    es: Cambiar el mensaje y poner su resumen
+    en: Change the message and put its digest
+  correcta: true
+  porque:
+    es: Nadie lo nota.
+    en: Nobody notices.
+- texto:
+    es: 'Nada: el resumen protege el mensaje'
+    en: 'Nothing: the digest protects the message'
+  porque:
+    es: Cualquiera puede calcularlo.
+    en: Anyone can compute it.
+- texto:
+    es: Descifrar el mensaje con el resumen
+    en: Decrypt the message with the digest
+  porque:
+    es: El resumen no descifra nada.
+    en: The digest decrypts nothing.
+pistas:
+- es: ¿Hace falta algún secreto para calcular SHA-256?
+  en: Is any secret needed to compute SHA-256?
+explicacion:
+  es: 'Una [[funcion-hash|función resumen]] no lleva clave: el intruso recalcula el resumen del mensaje
+    cambiado. Hace falta un [[mac|MAC]] o una firma.'
+  en: 'A [[funcion-hash|hash function]] has no key: the intruder recomputes the digest of the changed
+    message. A [[mac|MAC]] or a signature is needed.'

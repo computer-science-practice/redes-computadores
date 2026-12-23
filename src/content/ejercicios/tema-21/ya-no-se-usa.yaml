@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- funcion-hash
+enunciado:
+  es: ¿Cuál de estas funciones resumen no se debe usar ya para seguridad?
+  en: Which of these hash functions should no longer be used for security?
+opciones:
+- texto:
+    es: SHA-512
+    en: SHA-512
+  porque:
+    es: También es SHA-2.
+    en: It is SHA-2 too.
+- texto:
+    es: MD5
+    en: MD5
+  correcta: true
+  porque:
+    es: Se saben encontrar colisiones.
+    en: Collisions can be found.
+- texto:
+    es: SHA-3
+    en: SHA-3
+  porque:
+    es: Es la más reciente.
+    en: It is the most recent.
+- texto:
+    es: SHA-256
+    en: SHA-256
+  porque:
+    es: Es de la familia SHA-2, segura.
+    en: It is from the SHA-2 family, secure.
+pistas:
+- es: Una de ellas tiene colisiones conocidas.
+  en: One of them has known collisions.
+explicacion:
+  es: 'En MD5 (y en SHA-1) se saben encontrar colisiones: ya no son resistentes, y una [[funcion-hash|función
+    resumen]] para seguridad tiene que serlo.'
+  en: 'In MD5 (and SHA-1) collisions can be found: they are no longer resistant, and a [[funcion-hash|hash
+    function]] for security must be.'

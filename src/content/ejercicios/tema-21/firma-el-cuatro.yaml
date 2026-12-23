@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- firma-digital
+enunciado:
+  es: Ana tiene la clave privada (55, 27). El resumen de su mensaje vale 4. ¿Cuál es la firma?
+  en: Ana has the private key (55, 27). Her message's digest is 4. What is the signature?
+respuestas:
+  es:
+  - '49'
+  en:
+  - '49'
+pistas:
+- es: Firma = resumen²⁷ mod 55.
+  en: Signature = digest²⁷ mod 55.
+explicacion:
+  es: '4²⁷ mod 55 = 49. Comprobación con la pública: 49³ mod 55 = 4. Es una [[firma-digital|firma digital]].'
+  en: '4²⁷ mod 55 = 49. Check with the public key: 49³ mod 55 = 4. It is a [[firma-digital|digital signature]].'

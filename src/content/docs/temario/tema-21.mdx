@@ -1,0 +1,186 @@
+---
+title: 'Tema 21. Integridad y autenticación'
+description: Cómo se comprueba que un mensaje no ha cambiado y quién lo envía. Las funciones resumen (hash) y sus propiedades, los códigos de autenticación de mensajes (MAC), las firmas digitales y el no repudio, los certificados y las autoridades que los firman, y la autenticación con un nonce frente a los ataques de repetición.
+sidebar:
+  label: '21. Integridad y autenticación'
+  order: 21
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Cifrar da confidencialidad, pero no dice si el mensaje ha cambiado por el camino ni quién lo envía. Con CBC
+(tema 19), por ejemplo, un intruso que cambia un bit de un bloque cifrado cambia el mismo bit del bloque en
+claro siguiente, y el receptor no tiene forma de notarlo. Y en el tema 20 quedó claro que una clave pública
+no dice de quién es. Este tema reúne las herramientas para la
+**integridad** y la **autenticación**.
+
+## Funciones resumen
+
+<Explica concepto="funcion-hash">
+
+Una **función resumen** (*hash*) convierte un mensaje de cualquier longitud en un **resumen** de tamaño
+fijo. Para que sirva en seguridad, tiene que cumplir:
+
+- **Sentido único**: dado un resumen, es imposible en la práctica encontrar un mensaje que lo dé.
+- **Resistencia a colisiones**: es imposible en la práctica encontrar dos mensajes distintos con el mismo
+  resumen. (Existen, porque hay infinitos mensajes y un número fijo de resúmenes, pero nadie sabe
+  encontrarlos.)
+- Un cambio mínimo en el mensaje da un resumen **completamente distinto**.
+
+La suma de comprobación de UDP y TCP (tema 8) no cumple nada de esto: está pensada para errores al azar, y
+es fácil cambiar un mensaje sin que cambie su suma.
+
+Con **SHA-256**, que da resúmenes de 256 bits (64 cifras hexadecimales), cambiar una sola cifra lo cambia
+todo:
+
+```text
+Reserva A12 a las 10   →  c0c964093f1c2a8a48e905ec12b141bd7e83c56215c5ad7cfad5f5b627c23f32
+Reserva A12 a las 11   →  18e0c8e3fe619c5cd09df4b53d08e4b59ebf35a0dc881a7f362c800fa5ef728a
+```
+
+**MD5** (128 bits) y **SHA-1** (160 bits) se usaron mucho, pero hoy se saben encontrar colisiones en los
+dos, y ya no se deben usar para seguridad. Las de la familia **SHA-2** (SHA-256, SHA-512) y **SHA-3**, sí.
+
+</Explica>
+
+<Explica concepto="mac">
+
+Un resumen solo no basta para la integridad: si Ana envía el mensaje con su resumen, el intruso cambia el
+mensaje y calcula el resumen nuevo. Hace falta algo que el intruso no tenga.
+
+Un **código de autenticación de mensajes** (**MAC**, *Message Authentication Code*) mezcla el mensaje
+con una **clave secreta** que comparten Ana y Bruno:
+
+1. Ana calcula MAC = H(*m* + *s*), el resumen del mensaje seguido de la clave *s*, y envía *m* y el MAC.
+2. Bruno recibe *m*, calcula H(*m* + *s*) con su copia de *s* y lo compara con el MAC recibido.
+3. Si coinciden, el mensaje no ha cambiado y lo ha enviado alguien que tiene *s*.
+
+El intruso puede cambiar *m*, pero sin *s* no puede calcular el MAC que le corresponde. La forma estándar de
+hacerlo es **HMAC**, que combina la clave y el mensaje de una manera concreta con cualquier función resumen
+(HMAC-SHA256, por ejemplo). Un MAC es rápido, pero necesita una clave compartida, y no sirve para probar
+ante otros quién lo hizo: Bruno también tiene *s*.
+
+</Explica>
+
+## Firmas digitales
+
+<Explica concepto="firma-digital">
+
+Una **firma digital** usa la clave **privada**, que solo tiene una persona. Para firmar un mensaje *m*:
+
+1. Ana calcula su resumen, H(*m*). Se firma el resumen y no el mensaje porque RSA es lento.
+2. Lo cifra con su **clave privada**: esa es la firma. Envía *m* y la firma.
+3. Cualquiera la comprueba: descifra la firma con la **clave pública** de Ana, calcula H(*m*) por su
+   cuenta, y mira si coinciden.
+
+Con números pequeños: Ana tiene la clave pública (55, 3) y la privada (55, 27). Si el resumen del mensaje
+fuera 13, la firma es 13<sup>27</sup> mod 55 = **7**. Bruno comprueba: 7<sup>3</sup> mod 55 = 343 − 6 · 55
+= **13**, igual que el resumen que calcula él. La firma es buena.
+
+Si el intruso cambia el mensaje, el resumen deja de coincidir; y no puede hacer una firma nueva sin la clave
+privada de Ana.
+
+</Explica>
+
+<Explica concepto="no-repudio">
+
+Una firma da algo que un MAC no da: el **no repudio**. Como solo Ana tiene su clave privada, ella no puede
+negar después haber firmado el mensaje, y cualquiera puede comprobarlo, no solo Bruno. Con un MAC, Bruno
+también tiene la clave, así que podría haberlo calculado él: sirve entre los dos, pero no como prueba ante
+otros.
+
+| | Resumen solo | MAC | Firma |
+|---|---|---|---|
+| Detecta cambios hechos por un intruso | No | Sí | Sí |
+| Dice quién lo envió | No | Alguien con la clave compartida | Quien tiene la clave privada |
+| Prueba ante otros (no repudio) | No | No | Sí |
+| Clave | Ninguna | Secreta, compartida | Privada para firmar, pública para comprobar |
+| Velocidad | Muy rápido | Muy rápido | Lento (RSA) |
+
+</Explica>
+
+## Certificados
+
+<Explica concepto="certificado">
+
+Comprobar una firma exige la clave pública de Ana, y el tema 20 terminó con un problema: ¿cómo se sabe que
+una clave pública es de verdad de Ana, y no del intruso? Con un **certificado**: un documento que une un
+**nombre** con una **clave pública**, firmado por alguien de confianza. Lleva:
+
+- El **titular**: a quién pertenece la clave (una persona, o un servidor como `aulas.universidad.example`).
+- Su **clave pública**.
+- El **emisor**: la autoridad que lo firma.
+- Las fechas entre las que es **válido**.
+- La **firma** del emisor sobre todo lo anterior.
+
+El formato estándar es **X.509**. Si el intruso cambia la clave pública de un certificado, la firma del
+emisor deja de cuadrar.
+
+</Explica>
+
+<Explica concepto="autoridad-de-certificacion">
+
+Una **autoridad de certificación** (**CA**, *Certification Authority*) comprueba que el titular es quien dice
+ser (por ejemplo, que controla el dominio) y firma su certificado. Pero entonces hace falta la clave pública
+de la CA para comprobarlo:
+
+- Los sistemas operativos y los navegadores traen de fábrica las claves de unas cuantas **CA raíz**, en
+  las que confían.
+- Una CA raíz firma los certificados de **CA intermedias**, y estas los de los servidores. El servidor
+  envía su certificado y el de la intermedia: es la **cadena de certificados**, y el navegador la sigue
+  hasta una raíz que conoce.
+- Si una clave privada se roba antes de que caduque su certificado, la CA lo **revoca**, y publica la
+  lista de certificados revocados.
+
+Con esto, el intruso en medio del tema 20 ya no puede hacer pasar su clave por la de Bruno: necesitaría un
+certificado con el nombre de Bruno firmado por una CA.
+
+</Explica>
+
+## Autenticación
+
+Autenticar es comprobar que el otro extremo es quien dice ser. Enviar una contraseña sin cifrar no sirve: se
+captura con una escucha. Y cifrarla tampoco basta.
+
+<Explica concepto="ataque-de-repeticion">
+
+En un **ataque de repetición** (*replay*), el intruso graba un mensaje bueno y lo vuelve a enviar más tarde.
+No necesita entenderlo: si Ana se autentica enviando su contraseña cifrada, el intruso graba ese mensaje
+cifrado y lo repite cuando quiera para hacerse pasar por ella. Lo mismo con una orden firmada ("pagar 100
+€"): si se repite, se paga dos veces.
+
+La defensa es que cada autenticación sea **distinta**, para que una respuesta grabada no sirva otra vez.
+
+</Explica>
+
+<Diagrama nombre="tema-21/nonce" />
+
+<Explica concepto="nonce">
+
+Un **nonce** es un número que se usa **una sola vez** (*number used once*). En una autenticación de
+**desafío y respuesta**:
+
+1. Ana dice quién es.
+2. Bruno le envía un nonce *R*, elegido al azar: el **desafío**.
+3. Ana le devuelve *R* cifrado con la clave que comparten: la **respuesta**.
+4. Bruno lo descifra y comprueba que sale *R*.
+
+Solo quien tiene la clave puede responder bien, y la respuesta vale solo para ese *R*. Si el intruso graba
+la respuesta y la repite otro día, Bruno habrá enviado otro nonce, y la respuesta vieja no cuadra. La
+contraseña o la clave no viajan nunca.
+
+Con clave pública funciona igual: Ana **firma** el nonce con su clave privada, y Bruno lo comprueba con la
+pública de Ana, que saca de su certificado.
+
+</Explica>
+
+## Para practicar
+
+1. ¿Por qué no basta con enviar el mensaje junto a su resumen SHA-256 para que Bruno sepa que nadie lo ha
+   cambiado?
+2. Ana y Bruno comparten una clave y usan HMAC. Si hay una disputa, ¿puede Bruno probar ante un juez que el
+   mensaje lo envió Ana?
+3. Con la clave privada (55, 27) de Ana, ¿cuál es la firma de un resumen igual a 8?
+4. ¿Qué tiene que traer el navegador de fábrica para poder comprobar un certificado?
+5. En la figura, un intruso graba la respuesta de Ana y la envía al día siguiente. ¿Por qué no le sirve?

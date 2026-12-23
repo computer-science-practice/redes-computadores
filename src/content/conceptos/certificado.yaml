@@ -1,0 +1,26 @@
+nombre:
+  es: Certificado
+  en: Certificate
+tipo: definicion
+definicion:
+  es: 'Documento que une un nombre con una clave pública, firmado por una autoridad de certificación. Lleva titular, clave pública, emisor, fechas de validez y la firma del emisor. Formato estándar: X.509.'
+  en: 'A document that binds a name to a public key, signed by a certification authority. It carries subject, public key, issuer, validity dates and the issuer''s signature. Standard format: X.509.'
+ejemplo:
+  es: El certificado de aulas.universidad.example dice que esa clave pública es de ese servidor.
+  en: The certificate of aulas.universidad.example says that public key belongs to that server.
+alias:
+  es:
+  - X.509
+  - titular
+  - emisor
+  en:
+  - X.509
+  - subject
+  - issuer
+relacionados:
+- autoridad-de-certificacion
+- firma-digital
+- criptografia-de-clave-publica
+errores:
+- es: 'Pensar que un certificado es secreto: es público; lo secreto es la clave privada del titular.'
+  en: 'Thinking a certificate is secret: it is public; what is secret is the subject''s private key.'

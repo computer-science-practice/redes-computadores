@@ -65,5 +65,5 @@ order.
 
 19. [Threats and encryption](temario/tema-19/) · [summary](resumen/tema-19/) · [exercises](ejercicios/tema-19/) · [exam](ejercicios/tema-19/examen/)
 20. [Public-key cryptography](temario/tema-20/) · [summary](resumen/tema-20/) · [exercises](ejercicios/tema-20/) · [exam](ejercicios/tema-20/examen/)
-21. Integrity and authentication
+21. [Integrity and authentication](temario/tema-21/) · [summary](resumen/tema-21/)
 22. Secure protocols: PGP, TLS and IPsec

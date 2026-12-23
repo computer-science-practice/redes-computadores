@@ -1,0 +1,25 @@
+nombre:
+  es: Firma digital
+  en: Digital signature
+tipo: definicion
+definicion:
+  es: 'El resumen del mensaje cifrado con la clave privada del firmante. Cualquiera la comprueba con su clave pública: si al descifrarla sale el resumen del mensaje, ni el mensaje ha cambiado ni la firma es de otro.'
+  en: 'The message''s digest encrypted with the signer''s private key. Anyone checks it with their public key: if decrypting it gives the message''s digest, the message has not changed and the signature is not someone else''s.'
+ejemplo:
+  es: Con la privada (55, 27), el resumen 13 se firma como 7; con la pública (55, 3), 7³ mod 55 = 13.
+  en: With the private key (55, 27), digest 13 is signed as 7; with the public key (55, 3), 7³ mod 55 = 13.
+alias:
+  es:
+  - firma
+  - firmar
+  en:
+  - signature
+  - sign
+relacionados:
+- funcion-hash
+- no-repudio
+- certificado
+- seguridad-de-rsa
+errores:
+- es: 'Firmar con la clave pública: cualquiera podría hacerlo; se firma con la privada.'
+  en: 'Signing with the public key: anyone could do it; one signs with the private key.'

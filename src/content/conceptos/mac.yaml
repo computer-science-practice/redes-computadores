@@ -1,0 +1,24 @@
+nombre:
+  es: MAC
+  en: MAC
+tipo: definicion
+definicion:
+  es: 'Código de autenticación de mensajes: el resumen del mensaje junto con una clave secreta compartida, H(m + s). El receptor lo recalcula; si coincide, el mensaje no ha cambiado y lo envió alguien con la clave. La forma estándar es HMAC.'
+  en: 'Message authentication code: the digest of the message together with a shared secret key, H(m + s). The receiver recomputes it; if it matches, the message has not changed and was sent by someone with the key. The standard form is HMAC.'
+ejemplo:
+  es: Ana envía la reserva con su HMAC-SHA256; el intruso la cambia, pero no puede calcular el HMAC nuevo.
+  en: Ana sends the booking with its HMAC-SHA256; the intruder changes it, but cannot compute the new HMAC.
+alias:
+  es:
+  - HMAC
+  - código de autenticación de mensajes
+  en:
+  - HMAC
+  - message authentication code
+relacionados:
+- funcion-hash
+- firma-digital
+- no-repudio
+errores:
+- es: 'Enviar solo el resumen del mensaje: el intruso cambia el mensaje y recalcula el resumen.'
+  en: 'Sending only the message''s digest: the intruder changes the message and recomputes the digest.'

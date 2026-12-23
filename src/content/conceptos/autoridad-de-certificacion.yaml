@@ -1,0 +1,23 @@
+nombre:
+  es: Autoridad de certificación
+  en: Certification authority
+tipo: definicion
+definicion:
+  es: 'CA: comprueba la identidad del titular y firma su certificado. Los navegadores traen las claves de las CA raíz; estas firman CA intermedias, que firman los servidores: la cadena de certificados. Un certificado comprometido se revoca.'
+  en: 'CA: checks the subject''s identity and signs their certificate. Browsers come with the keys of the root CAs; these sign intermediate CAs, which sign servers: the certificate chain. A compromised certificate is revoked.'
+ejemplo:
+  es: Raíz → intermedia → aulas.universidad.example.
+  en: Root → intermediate → aulas.universidad.example.
+alias:
+  es:
+  - CA
+  - CA raíz
+  - cadena de certificados
+  - revocación
+  en:
+  - CA
+  - root CA
+  - certificate chain
+  - revocation
+relacionados:
+- certificado

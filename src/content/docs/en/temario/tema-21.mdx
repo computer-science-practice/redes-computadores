@@ -1,0 +1,184 @@
+---
+title: 'Topic 21. Integrity and authentication'
+description: How to check that a message has not changed and who sends it. Hash functions and their properties, message authentication codes (MAC), digital signatures and non-repudiation, certificates and the authorities that sign them, and authentication with a nonce against replay attacks.
+sidebar:
+  label: '21. Integrity and authentication'
+  order: 21
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Encryption gives confidentiality, but it does not say whether the message has changed along the way or who
+sends it. With CBC
+(topic 19), for example, an intruder who changes a bit of an encrypted block flips the same bit of the next
+plaintext block, and the receiver has no way of noticing. And topic 20 made it clear that a public key does
+not say whose it is. This topic brings together the tools for
+**integrity** and **authentication**.
+
+## Hash functions
+
+<Explica concepto="funcion-hash">
+
+A **hash function** turns a message of any length into a fixed-size **digest**. To be useful for security,
+it must have these properties:
+
+- **One-way**: given a digest, finding a message that produces it is impossible in practice.
+- **Collision resistance**: finding two different messages with the same digest is impossible in practice.
+  (They exist, because there are infinitely many messages and a fixed number of digests, but nobody knows
+  how to find them.)
+- A tiny change in the message gives a **completely different** digest.
+
+The UDP and TCP checksum (topic 8) has none of this: it is designed for random errors, and it is easy to
+change a message without changing its sum.
+
+With **SHA-256**, which gives 256-bit digests (64 hexadecimal digits), changing a single digit changes
+everything:
+
+```text
+Reserva A12 a las 10   →  c0c964093f1c2a8a48e905ec12b141bd7e83c56215c5ad7cfad5f5b627c23f32
+Reserva A12 a las 11   →  18e0c8e3fe619c5cd09df4b53d08e4b59ebf35a0dc881a7f362c800fa5ef728a
+```
+
+**MD5** (128 bits) and **SHA-1** (160 bits) were widely used, but today collisions can be found in both,
+and they should no longer be used for security. The **SHA-2** family (SHA-256, SHA-512) and **SHA-3** can.
+
+</Explica>
+
+<Explica concepto="mac">
+
+A digest alone is not enough for integrity: if Ana sends the message with its digest, the intruder changes
+the message and computes the new digest. Something the intruder does not have is needed.
+
+A **message authentication code** (**MAC**) mixes the message with a **secret key** shared by Ana and
+Bruno:
+
+1. Ana computes MAC = H(*m* + *s*), the digest of the message followed by the key *s*, and sends *m* and the
+   MAC.
+2. Bruno receives *m*, computes H(*m* + *s*) with his copy of *s* and compares it with the MAC received.
+3. If they match, the message has not changed and was sent by someone who has *s*.
+
+The intruder can change *m*, but without *s* cannot compute the matching MAC. The standard way of doing it
+is **HMAC**, which combines the key and the message in a specific way with any hash function (HMAC-SHA256,
+for example). A MAC is fast, but it needs a shared key, and it cannot prove to others who made it: Bruno has
+*s* too.
+
+</Explica>
+
+## Digital signatures
+
+<Explica concepto="firma-digital">
+
+A **digital signature** uses the **private** key, which only one person has. To sign a message *m*:
+
+1. Ana computes its digest, H(*m*). The digest is signed rather than the message because RSA is slow.
+2. She encrypts it with her **private key**: that is the signature. She sends *m* and the signature.
+3. Anyone checks it: they decrypt the signature with Ana's **public key**, compute H(*m*) themselves, and
+   see whether they match.
+
+With small numbers: Ana has the public key (55, 3) and the private key (55, 27). If the message's digest
+were 13, the signature is 13<sup>27</sup> mod 55 = **7**. Bruno checks: 7<sup>3</sup> mod 55 = 343 − 6 · 55
+= **13**, the same as the digest he computes. The signature is good.
+
+If the intruder changes the message, the digest stops matching; and they cannot make a new signature without
+Ana's private key.
+
+</Explica>
+
+<Explica concepto="no-repudio">
+
+A signature gives something a MAC does not: **non-repudiation**. As only Ana has her private key, she cannot
+later deny having signed the message, and anyone can check it, not only Bruno. With a MAC, Bruno also has
+the key, so he could have computed it himself: it works between the two of them, but not as proof to others.
+
+| | Digest alone | MAC | Signature |
+|---|---|---|---|
+| Detects changes made by an intruder | No | Yes | Yes |
+| Says who sent it | No | Someone with the shared key | Whoever holds the private key |
+| Proof to others (non-repudiation) | No | No | Yes |
+| Key | None | Secret, shared | Private to sign, public to check |
+| Speed | Very fast | Very fast | Slow (RSA) |
+
+</Explica>
+
+## Certificates
+
+<Explica concepto="certificado">
+
+Checking a signature requires Ana's public key, and topic 20 ended with a problem: how do we know a public
+key really is Ana's, and not the intruder's? With a **certificate**: a document that binds a **name** to a
+**public key**, signed by someone trusted. It carries:
+
+- The **subject**: who the key belongs to (a person, or a server such as `aulas.universidad.example`).
+- Their **public key**.
+- The **issuer**: the authority that signs it.
+- The dates between which it is **valid**.
+- The issuer's **signature** over all of the above.
+
+The standard format is **X.509**. If the intruder changes a certificate's public key, the issuer's signature
+stops matching.
+
+</Explica>
+
+<Explica concepto="autoridad-de-certificacion">
+
+A **certification authority** (**CA**) checks that the subject is who they claim to be (for example, that
+they control the domain) and signs their certificate. But then the CA's public key is needed to check it:
+
+- Operating systems and browsers come with the keys of a few **root CAs** they trust.
+- A root CA signs the certificates of **intermediate CAs**, and these sign the servers'. The server sends
+  its certificate and the intermediate's: it is the **certificate chain**, and the browser follows it up
+  to a root it knows.
+- If a private key is stolen before its certificate expires, the CA **revokes** it, and publishes the list
+  of revoked certificates.
+
+With this, the intruder in the middle from topic 20 can no longer pass their key off as Bruno's: they would
+need a certificate with Bruno's name signed by a CA.
+
+</Explica>
+
+## Authentication
+
+Authenticating is checking that the other end is who they claim to be. Sending a password unencrypted does
+not work: it is captured by eavesdropping. And encrypting it is not enough either.
+
+<Explica concepto="ataque-de-repeticion">
+
+In a **replay attack**, the intruder records a good message and sends it again later. They do not need to
+understand it: if Ana authenticates by sending her encrypted password, the intruder records that encrypted
+message and repeats it whenever they like to pass as her. The same with a signed order ("pay €100"): if it is
+repeated, it is paid twice.
+
+The defence is for each authentication to be **different**, so that a recorded reply is no use again.
+
+</Explica>
+
+<Diagrama nombre="tema-21/nonce" />
+
+<Explica concepto="nonce">
+
+A **nonce** is a **number used once**. In a **challenge-response** authentication:
+
+1. Ana says who she is.
+2. Bruno sends her a nonce *R*, chosen at random: the **challenge**.
+3. Ana sends back *R* encrypted with the key they share: the **response**.
+4. Bruno decrypts it and checks that it gives *R*.
+
+Only whoever has the key can respond correctly, and the response is valid only for that *R*. If the intruder
+records the response and repeats it another day, Bruno will have sent another nonce, and the old response
+does not match. The password or the key never travel.
+
+With public keys it works the same way: Ana **signs** the nonce with her private key, and Bruno checks it
+with Ana's public key, taken from her certificate.
+
+</Explica>
+
+## Practice
+
+1. Why is sending the message together with its SHA-256 digest not enough for Bruno to know nobody has
+   changed it?
+2. Ana and Bruno share a key and use HMAC. If there is a dispute, can Bruno prove to a judge that Ana sent
+   the message?
+3. With Ana's private key (55, 27), what is the signature of a digest equal to 8?
+4. What does the browser have to come with to be able to check a certificate?
+5. In the figure, an intruder records Ana's response and sends it the next day. Why is it no use to them?

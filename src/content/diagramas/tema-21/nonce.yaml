@@ -1,0 +1,14 @@
+tipo: mensajes
+descripcion: "Autenticación con un nonce. Ana dice a Bruno quién es. Bruno elige al azar un número que no ha usado nunca, R = 7316, y se lo envía como desafío. Ana lo devuelve cifrado con la clave K que comparten. Bruno lo descifra y, si sale 7316, sabe que al otro lado está quien tiene K, y que la respuesta es de ahora, no una grabada antes.|Authentication with a nonce. Ana tells Bruno who she is. Bruno chooses at random a number he has never used, R = 7316, and sends it to her as a challenge. Ana returns it encrypted with the key K they share. Bruno decrypts it and, if it gives 7316, he knows that whoever holds K is at the other end, and that the reply is from now, not one recorded earlier."
+separacion: 320
+escala: 34
+equipos: { a: Ana, b: Bruno }
+mensajes:
+  - { de: a, a: b, sale: 0, llega: 1, texto: "Soy Ana|I am Ana" }
+  - { de: b, a: a, sale: 1.4, llega: 2.4, texto: "R = 7316" }
+  - { de: a, a: b, sale: 3.2, llega: 4.2, texto: "7316 cifrado con K|7316 encrypted with K" }
+  - { de: b, a: a, sale: 4.8, llega: 5.8, texto: "Autenticada|Authenticated" }
+marcas:
+  - { equipo: b, en: 1.2, texto: "R al azar|Random R", lado: derecha }
+  - { equipo: a, en: 2.8, texto: "Cifra R con K|Encrypts R with K", lado: izquierda }
+  - { equipo: b, en: 4.5, texto: "¿Sale R?|Is it R?", lado: derecha }

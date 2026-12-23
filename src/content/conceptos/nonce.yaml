@@ -1,0 +1,20 @@
+nombre:
+  es: Nonce
+  en: Nonce
+tipo: definicion
+definicion:
+  es: Número que se usa una sola vez. En un desafío y respuesta, el que comprueba envía un nonce al azar y el otro lo devuelve cifrado con la clave compartida, o firmado; una respuesta grabada no sirve para otro nonce.
+  en: A number used once. In a challenge-response, the checker sends a random nonce and the other returns it encrypted with the shared key, or signed; a recorded response is no use for another nonce.
+ejemplo:
+  es: Bruno envía R = 7316; Ana lo devuelve cifrado con K; Bruno lo descifra y comprueba.
+  en: Bruno sends R = 7316; Ana returns it encrypted with K; Bruno decrypts and checks it.
+alias:
+  es:
+  - desafío y respuesta
+  - number used once
+  en:
+  - challenge-response
+  - number used once
+relacionados:
+- ataque-de-repeticion
+- firma-digital

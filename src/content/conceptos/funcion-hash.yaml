@@ -1,0 +1,32 @@
+nombre:
+  es: Función resumen
+  en: Hash function
+tipo: definicion
+definicion:
+  es: Convierte un mensaje de cualquier longitud en un resumen de tamaño fijo. Tiene que ser de sentido único y resistente a colisiones, y un cambio mínimo cambia todo el resumen. SHA-256 sí; MD5 y SHA-1 ya no.
+  en: Turns a message of any length into a fixed-size digest. It must be one-way and collision-resistant, and a tiny change changes the whole digest. SHA-256 yes; MD5 and SHA-1 no longer.
+ejemplo:
+  es: '"Reserva A12 a las 10" y "… a las 11" dan resúmenes SHA-256 sin nada en común.'
+  en: '"Reserva A12 a las 10" and "… a las 11" give SHA-256 digests with nothing in common.'
+alias:
+  es:
+  - hash
+  - resumen
+  - SHA-256
+  - MD5
+  - SHA-1
+  - colisión
+  en:
+  - hash
+  - digest
+  - SHA-256
+  - MD5
+  - SHA-1
+  - collision
+relacionados:
+- mac
+- firma-digital
+- suma-de-comprobacion
+errores:
+- es: 'Pensar que la suma de comprobación de TCP protege de un intruso: solo detecta errores al azar.'
+  en: 'Thinking the TCP checksum protects against an intruder: it only detects random errors.'

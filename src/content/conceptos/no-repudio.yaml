@@ -1,0 +1,13 @@
+nombre:
+  es: No repudio
+  en: Non-repudiation
+tipo: definicion
+definicion:
+  es: Que quien firmó no pueda negarlo después, y que cualquiera pueda comprobarlo. Lo da la firma digital, porque solo el firmante tiene su clave privada; un MAC no, porque el receptor también tiene la clave.
+  en: The signer cannot deny it later, and anyone can check it. A digital signature gives it, because only the signer has their private key; a MAC does not, because the receiver also has the key.
+ejemplo:
+  es: Con un MAC, Bruno podría haber escrito él mismo el mensaje; con una firma de Ana, no.
+  en: With a MAC, Bruno could have written the message himself; with Ana's signature, not.
+relacionados:
+- firma-digital
+- mac

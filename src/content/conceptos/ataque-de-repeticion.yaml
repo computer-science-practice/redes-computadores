@@ -1,0 +1,21 @@
+nombre:
+  es: Ataque de repetición
+  en: Replay attack
+tipo: definicion
+definicion:
+  es: 'Grabar un mensaje bueno y volver a enviarlo más tarde, sin necesidad de entenderlo: una contraseña cifrada, una orden firmada. La defensa es que cada autenticación sea distinta, por ejemplo con un nonce.'
+  en: 'Recording a good message and sending it again later, without needing to understand it: an encrypted password, a signed order. The defence is for each authentication to be different, for example with a nonce.'
+ejemplo:
+  es: El intruso graba "pagar 100 €" firmado por Ana y lo envía otra vez.
+  en: The intruder records "pay €100" signed by Ana and sends it again.
+alias:
+  es:
+  - replay
+  en:
+  - replay
+relacionados:
+- nonce
+- escuchas
+errores:
+- es: 'Pensar que cifrar la contraseña evita la repetición: el intruso repite el mensaje cifrado tal cual.'
+  en: 'Thinking encrypting the password prevents replay: the intruder repeats the encrypted message as it is.'

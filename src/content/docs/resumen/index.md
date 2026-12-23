@@ -42,5 +42,5 @@ Versión condensada de cada tema, pensada para repasar.
 
 19. [Amenazas y cifrado](tema-19/)
 20. [Criptografía de clave pública](tema-20/)
-21. Integridad y autenticación
+21. [Integridad y autenticación](tema-21/)
 22. Protocolos seguros: PGP, TLS e IPsec

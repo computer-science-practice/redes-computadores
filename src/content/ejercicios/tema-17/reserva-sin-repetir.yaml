@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- diseno-de-recursos
+- idempotente
+enunciado:
+  es: Si la respuesta a `POST /aulas/A12/reservas` se pierde y el cliente reintenta, hay dos reservas.
+    ¿Qué diseño evita el problema?
+  en: If the reply to `POST /aulas/A12/reservas` is lost and the client retries, there are two bookings.
+    Which design avoids the problem?
+opciones:
+- texto:
+    es: Enviar el JSON con Accept en vez de Content-Type
+    en: Sending the JSON with Accept instead of Content-Type
+  porque:
+    es: La cabecera no cambia nada.
+    en: The header changes nothing.
+- texto:
+    es: Usar GET /aulas/A12/reservas para reservar
+    en: Using GET /aulas/A12/reservas to book
+  porque:
+    es: GET no debe cambiar nada.
+    en: GET must not change anything.
+- texto:
+    es: El cliente elige el identificador y usa PUT /reservas/{id}
+    en: The client chooses the identifier and uses PUT /reservas/{id}
+  correcta: true
+  porque:
+    es: PUT es idempotente.
+    en: PUT is idempotent.
+- texto:
+    es: Que el servidor conteste 200 en lugar de 201
+    en: The server answering 200 instead of 201
+  porque:
+    es: El código no cambia el número de reservas.
+    en: The code does not change the number of bookings.
+pistas:
+- es: ¿Qué método se puede repetir sin cambiar más?
+  en: Which method can be repeated without changing more?
+explicacion:
+  es: 'Con `PUT /reservas/8f3a` (un identificador que elige el cliente), repetir deja una sola reserva:
+    es [[idempotente|idempotente]]. Es otra forma de [[diseno-de-recursos|diseñar los recursos]].'
+  en: 'With `PUT /reservas/8f3a` (an identifier the client chooses), repeating leaves a single booking:
+    it is [[idempotente|idempotent]]. It is another way of [[diseno-de-recursos|designing the resources]].'

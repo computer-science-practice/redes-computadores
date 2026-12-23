@@ -1,0 +1,62 @@
+tipo: test
+dificultad: alta
+conceptos:
+- httpserver-java
+- respuestas-rest
+enunciado:
+  es: Con el servidor del tema recién arrancado, ¿qué escribe este cliente?
+  en: With the topic's server just started, what does this client print?
+figura:
+  java:
+    es: "import java.io.IOException;\nimport java.net.URI;\nimport java.net.http.HttpClient;\nimport java.net.http.HttpRequest;\n\
+      import java.net.http.HttpResponse;\n\npublic class Cliente {\n    public static void main(String[]\
+      \ args) throws IOException, InterruptedException {\n        HttpClient cliente = HttpClient.newHttpClient();\n\
+      \        HttpRequest peticion = HttpRequest.newBuilder(URI.create(\"http://localhost:8080/aulas/A12\"\
+      ))\n                .header(\"Content-Type\", \"application/json\")\n                .POST(HttpRequest.BodyPublishers.ofString(\"\
+      {\\\"hora\\\": 10}\"))\n                .build();\n        HttpResponse<String> respuesta = cliente.send(peticion,\
+      \ HttpResponse.BodyHandlers.ofString());\n        System.out.println(respuesta.statusCode());\n\
+      \    }\n}\n"
+    en: "import java.io.IOException;\nimport java.net.URI;\nimport java.net.http.HttpClient;\nimport java.net.http.HttpRequest;\n\
+      import java.net.http.HttpResponse;\n\npublic class Client {\n    public static void main(String[]\
+      \ args) throws IOException, InterruptedException {\n        HttpClient client = HttpClient.newHttpClient();\n\
+      \        HttpRequest request = HttpRequest.newBuilder(URI.create(\"http://localhost:8080/aulas/A12\"\
+      ))\n                .header(\"Content-Type\", \"application/json\")\n                .POST(HttpRequest.BodyPublishers.ofString(\"\
+      {\\\"hora\\\": 10}\"))\n                .build();\n        HttpResponse<String> response = client.send(request,\
+      \ HttpResponse.BodyHandlers.ofString());\n        System.out.println(response.statusCode());\n \
+      \   }\n}"
+opciones:
+- texto:
+    es: '404'
+    en: '404'
+  porque:
+    es: A12 sí está en el mapa.
+    en: A12 is in the map.
+- texto:
+    es: '405'
+    en: '405'
+  correcta: true
+  porque:
+    es: A12 existe, pero no admite POST.
+    en: A12 exists, but does not accept POST.
+- texto:
+    es: '201'
+    en: '201'
+  porque:
+    es: El POST va al aula, no a sus reservas.
+    en: The POST goes to the classroom, not its bookings.
+- texto:
+    es: '409'
+    en: '409'
+  porque:
+    es: A12 tiene plazas libres.
+    en: A12 has free places.
+pistas:
+- es: Sigue las condiciones del manejador en orden.
+  en: Follow the handler's conditions in order.
+explicacion:
+  es: 'La ruta tiene tres partes y el método es `POST`: no es ni el `GET` ni el `POST` a `reservas`, así
+    que el [[httpserver-java|servidor]] contesta `405`. Entre las [[respuestas-rest|respuestas REST]],
+    el recurso existe pero no admite ese método.'
+  en: 'The path has three parts and the method is `POST`: it is neither the `GET` nor the `POST` to `reservas`,
+    so the [[httpserver-java|server]] answers `405`. Among [[respuestas-rest|REST replies]], the resource
+    exists but does not accept that method.'

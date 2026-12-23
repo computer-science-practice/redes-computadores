@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- diseno-de-recursos
+enunciado:
+  es: ¿Qué petición crea una reserva nueva en el aula A12?
+  en: Which request creates a new booking in classroom A12?
+opciones:
+- texto:
+    es: POST /aulas/A12/reservar
+    en: POST /aulas/A12/reservar
+  porque:
+    es: En la URL no va un verbo.
+    en: A verb does not go in the URL.
+- texto:
+    es: GET /aulas/A12/reservas
+    en: GET /aulas/A12/reservas
+  porque:
+    es: GET solo lee.
+    en: GET only reads.
+- texto:
+    es: PUT /aulas/A12/reservas
+    en: PUT /aulas/A12/reservas
+  porque:
+    es: PUT reemplazaría la colección entera.
+    en: PUT would replace the whole collection.
+- texto:
+    es: POST /aulas/A12/reservas
+    en: POST /aulas/A12/reservas
+  correcta: true
+  porque:
+    es: A la colección; el servidor elige la URL.
+    en: To the collection; the server chooses the URL.
+pistas:
+- es: Se crea dentro de una colección, y aún no tiene URL.
+  en: It is created inside a collection, and it has no URL yet.
+explicacion:
+  es: Al [[diseno-de-recursos|diseñar los recursos]], `POST` a la colección crea un elemento nuevo, y
+    el servidor le da su URL.
+  en: When [[diseno-de-recursos|designing resources]], `POST` to the collection creates a new element,
+    and the server gives it its URL.

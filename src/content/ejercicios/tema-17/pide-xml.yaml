@@ -1,0 +1,61 @@
+tipo: test
+dificultad: alta
+conceptos:
+- representacion-json
+- httpserver-java
+enunciado:
+  es: Con el servidor del tema recién arrancado, este cliente pide el aula en XML. ¿Qué escribe?
+  en: With the topic's server just started, this client asks for the classroom in XML. What does it print?
+figura:
+  java:
+    es: "import java.io.IOException;\nimport java.net.URI;\nimport java.net.http.HttpClient;\nimport java.net.http.HttpRequest;\n\
+      import java.net.http.HttpResponse;\n\npublic class Cliente {\n    public static void main(String[]\
+      \ args) throws IOException, InterruptedException {\n        HttpClient cliente = HttpClient.newHttpClient();\n\
+      \        HttpRequest peticion = HttpRequest.newBuilder(URI.create(\"http://localhost:8080/aulas/A12\"\
+      ))\n                .header(\"Accept\", \"application/xml\")\n                .GET()\n         \
+      \       .build();\n        HttpResponse<String> respuesta = cliente.send(peticion, HttpResponse.BodyHandlers.ofString());\n\
+      \        System.out.println(respuesta.headers().firstValue(\"Content-Type\").orElse(\"-\"));\n \
+      \   }\n}\n"
+    en: "import java.io.IOException;\nimport java.net.URI;\nimport java.net.http.HttpClient;\nimport java.net.http.HttpRequest;\n\
+      import java.net.http.HttpResponse;\n\npublic class Client {\n    public static void main(String[]\
+      \ args) throws IOException, InterruptedException {\n        HttpClient client = HttpClient.newHttpClient();\n\
+      \        HttpRequest request = HttpRequest.newBuilder(URI.create(\"http://localhost:8080/aulas/A12\"\
+      ))\n                .header(\"Accept\", \"application/xml\")\n                .GET()\n         \
+      \       .build();\n        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());\n\
+      \        System.out.println(response.headers().firstValue(\"Content-Type\").orElse(\"-\"));\n  \
+      \  }\n}"
+opciones:
+- texto:
+    es: '-'
+    en: '-'
+  porque:
+    es: La respuesta sí lleva Content-Type.
+    en: The reply does carry Content-Type.
+- texto:
+    es: application/xml
+    en: application/xml
+  porque:
+    es: Haría falta que el servidor supiera dar XML.
+    en: The server would need to know how to give XML.
+- texto:
+    es: application/json
+    en: application/json
+  correcta: true
+  porque:
+    es: El servidor no mira Accept.
+    en: The server does not look at Accept.
+- texto:
+    es: '406'
+    en: '406'
+  porque:
+    es: Escribe una cabecera, no un código.
+    en: It prints a header, not a code.
+pistas:
+- es: Busca en el servidor dónde pone Content-Type.
+  en: Find where the server sets Content-Type.
+explicacion:
+  es: '`Accept` es una preferencia; este servidor solo sabe dar JSON y lo dice en `Content-Type`. Por
+    eso el cliente tiene que mirar el formato de la [[representacion-json|representación]] que llega.'
+  en: '`Accept` is a preference; this server only knows how to give JSON and says so in `Content-Type`.
+    That is why the client has to check the format of the [[representacion-json|representation]] that
+    arrives.'

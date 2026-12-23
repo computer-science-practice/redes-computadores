@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- respuestas-rest
+enunciado:
+  es: Un cliente intenta reservar en un aula que no tiene plazas libres. ¿Qué código es el más adecuado?
+  en: A client tries to book in a classroom with no free places. Which code is the most suitable?
+opciones:
+- texto:
+    es: 500 Internal Server Error
+    en: 500 Internal Server Error
+  porque:
+    es: El servidor no ha fallado.
+    en: The server has not failed.
+- texto:
+    es: 409 Conflict
+    en: 409 Conflict
+  correcta: true
+  porque:
+    es: Choca con el estado del aula.
+    en: It clashes with the classroom's state.
+- texto:
+    es: 400 Bad Request
+    en: 400 Bad Request
+  porque:
+    es: La petición está bien formada.
+    en: The request is well formed.
+- texto:
+    es: 404 Not Found
+    en: 404 Not Found
+  porque:
+    es: El aula sí existe.
+    en: The classroom does exist.
+pistas:
+- es: La petición es correcta, pero no se puede hacer ahora.
+  en: The request is correct, but cannot be done now.
+explicacion:
+  es: '`409 Conflict`: la petición es válida pero choca con el estado del recurso. Elegir el código que
+    cuenta lo que pasa es la base de las [[respuestas-rest|respuestas REST]].'
+  en: '`409 Conflict`: the request is valid but clashes with the resource''s state. Choosing the code
+    that tells what happens is the basis of [[respuestas-rest|REST replies]].'

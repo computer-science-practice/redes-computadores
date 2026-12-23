@@ -58,7 +58,7 @@ order.
 14. [Communication paradigms and data encoding](temario/tema-14/) · [summary](resumen/tema-14/) · [exercises](ejercicios/tema-14/) · [exam](ejercicios/tema-14/examen/)
 15. [Sockets in Java](temario/tema-15/) · [summary](resumen/tema-15/) · [exercises](ejercicios/tema-15/) · [exam](ejercicios/tema-15/examen/)
 16. [Remote invocation: RPC and REST](temario/tema-16/) · [summary](resumen/tema-16/) · [exercises](ejercicios/tema-16/) · [exam](ejercicios/tema-16/examen/)
-17. [REST services in Java](temario/tema-17/) · [summary](resumen/tema-17/)
+17. [REST services in Java](temario/tema-17/) · [summary](resumen/tema-17/) · [exercises](ejercicios/tema-17/) · [exam](ejercicios/tema-17/examen/)
 18. Cloud computing
 
 ### Security

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- wsdl
+enunciado:
+  es: ¿Qué es un documento WSDL?
+  en: What is a WSDL document?
+opciones:
+- texto:
+    es: Un mensaje de error de SOAP
+    en: A SOAP error message
+  porque:
+    es: Eso es un Fault.
+    en: That is a Fault.
+- texto:
+    es: Una hoja de estilo para XML
+    en: A style sheet for XML
+  porque:
+    es: Es XML, pero describe un servicio.
+    en: It is XML, but it describes a service.
+- texto:
+    es: La descripción de un servicio SOAP
+    en: The description of a SOAP service
+  correcta: true
+  porque:
+    es: Operaciones, mensajes, tipos y dirección.
+    en: Operations, messages, types and address.
+- texto:
+    es: Una petición a un servicio REST
+    en: A request to a REST service
+  porque:
+    es: Describe servicios SOAP.
+    en: It describes SOAP services.
+pistas:
+- es: D de Description.
+  en: D for Description.
+explicacion:
+  es: '[[wsdl|WSDL]] describe la interfaz de un servicio SOAP; de él se generan los representantes del
+    cliente.'
+  en: '[[wsdl|WSDL]] describes a SOAP service''s interface; the client''s stubs are generated from it.'

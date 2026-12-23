@@ -1,0 +1,48 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- httpclient-java
+- httpserver-java
+enunciado:
+  es: Con el servidor del tema recién arrancado, este cliente envía la misma petición tres veces y luego
+    lee el aula. ¿Cuántas plazas libres escribe?
+  en: With the topic's server just started, this client sends the same request three times and then reads
+    the classroom. How many free places does it print?
+figura:
+  java:
+    es: "import java.io.IOException;\nimport java.net.URI;\nimport java.net.http.HttpClient;\nimport java.net.http.HttpRequest;\n\
+      import java.net.http.HttpResponse;\n\npublic class Cliente {\n    public static void main(String[]\
+      \ args) throws IOException, InterruptedException {\n        HttpClient cliente = HttpClient.newHttpClient();\n\
+      \        HttpRequest peticion = HttpRequest.newBuilder(URI.create(\"http://localhost:8080/aulas/A12/reservas\"\
+      ))\n                .header(\"Content-Type\", \"application/json\")\n                .POST(HttpRequest.BodyPublishers.ofString(\"\
+      {\\\"hora\\\": 10}\"))\n                .build();\n\n        for (int i = 0; i < 3; i++) {\n   \
+      \         cliente.send(peticion, HttpResponse.BodyHandlers.ofString());\n        }\n        HttpRequest\
+      \ peticion2 = HttpRequest.newBuilder(URI.create(\"http://localhost:8080/aulas/A12\"))\n        \
+      \        .GET()\n                .build();\n        HttpResponse<String> respuesta = cliente.send(peticion2,\
+      \ HttpResponse.BodyHandlers.ofString());\n        System.out.println(respuesta.body());\n    }\n\
+      }\n"
+    en: "import java.io.IOException;\nimport java.net.URI;\nimport java.net.http.HttpClient;\nimport java.net.http.HttpRequest;\n\
+      import java.net.http.HttpResponse;\n\npublic class Client {\n    public static void main(String[]\
+      \ args) throws IOException, InterruptedException {\n        HttpClient client = HttpClient.newHttpClient();\n\
+      \        HttpRequest request = HttpRequest.newBuilder(URI.create(\"http://localhost:8080/aulas/A12/reservas\"\
+      ))\n                .header(\"Content-Type\", \"application/json\")\n                .POST(HttpRequest.BodyPublishers.ofString(\"\
+      {\\\"hora\\\": 10}\"))\n                .build();\n\n        for (int i = 0; i < 3; i++) {\n   \
+      \         client.send(request, HttpResponse.BodyHandlers.ofString());\n        }\n        HttpRequest\
+      \ request2 = HttpRequest.newBuilder(URI.create(\"http://localhost:8080/aulas/A12\"))\n         \
+      \       .GET()\n                .build();\n        HttpResponse<String> response = client.send(request2,\
+      \ HttpResponse.BodyHandlers.ofString());\n        System.out.println(response.body());\n    }\n}"
+respuestas:
+  es:
+  - '37'
+  en:
+  - '37'
+pistas:
+- es: A12 empieza con 40, y cada POST crea una reserva.
+  en: A12 starts with 40, and each POST creates a booking.
+explicacion:
+  es: 'Cada `POST` crea una reserva nueva y resta una plaza: 40 − 3 = 37. Se puede reutilizar el mismo
+    `HttpRequest` con [[httpclient-java|HttpClient]], y el [[httpserver-java|servidor]] no sabe que es
+    el mismo.'
+  en: 'Each `POST` creates a new booking and takes one place away: 40 − 3 = 37. The same `HttpRequest`
+    can be reused with [[httpclient-java|HttpClient]], and the [[httpserver-java|server]] does not know
+    it is the same.'

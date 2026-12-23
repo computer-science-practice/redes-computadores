@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- httpserver-java
+enunciado:
+  es: En el servidor del tema, ¿qué significa el `-1` de `sendResponseHeaders(201, -1)`?
+  en: In the topic's server, what does the `-1` in `sendResponseHeaders(201, -1)` mean?
+opciones:
+- texto:
+    es: Que la petición ha fallado
+    en: That the request has failed
+  porque:
+    es: 'El código es 201: ha ido bien.'
+    en: 'The code is 201: it went well.'
+- texto:
+    es: Que se cierra la conexión
+    en: That the connection is closed
+  porque:
+    es: Lo cierra close().
+    en: close() closes it.
+- texto:
+    es: Que la longitud es desconocida
+    en: That the length is unknown
+  porque:
+    es: Para eso se pasa 0.
+    en: 0 is passed for that.
+- texto:
+    es: Que la respuesta no lleva cuerpo
+    en: That the reply has no body
+  correcta: true
+  porque:
+    es: Como un 201 con solo Location.
+    en: Like a 201 with only Location.
+pistas:
+- es: El comentario del temario lo dice.
+  en: The notes' comment says it.
+explicacion:
+  es: En [[httpserver-java|HttpServer]], la longitud `-1` dice que no hay cuerpo; el `201` lleva solo
+    la cabecera `Location`.
+  en: In [[httpserver-java|HttpServer]], length `-1` says there is no body; the `201` carries only the
+    `Location` header.

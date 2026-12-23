@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- marcos-rest
+enunciado:
+  es: Un método de Jakarta REST lleva `@Path("/aulas/{id}")` y un parámetro `@PathParam("id") String id`.
+    Llega `GET /aulas/B3`. ¿Qué vale `id`?
+  en: A Jakarta REST method has `@Path("/aulas/{id}")` and a parameter `@PathParam("id") String id`. `GET
+    /aulas/B3` arrives. What is `id`?
+opciones:
+- texto:
+    es: '"/aulas/B3"'
+    en: '"/aulas/B3"'
+  porque:
+    es: Es la ruta entera.
+    en: It is the whole path.
+- texto:
+    es: '"id"'
+    en: '"id"'
+  porque:
+    es: Es el nombre, no el valor.
+    en: It is the name, not the value.
+- texto:
+    es: '"B3"'
+    en: '"B3"'
+  correcta: true
+  porque:
+    es: El trozo de la URL en el lugar de {id}.
+    en: The piece of the URL in place of {id}.
+- texto:
+    es: null, porque no hay consulta
+    en: null, because there is no query
+  porque:
+    es: PathParam saca la ruta, no la consulta.
+    en: PathParam takes the path, not the query.
+pistas:
+- es: '{id} marca un trozo que cambia.'
+  en: '{id} marks a piece that changes.'
+explicacion:
+  es: 'Los [[marcos-rest|marcos REST]] separan la URL: `{id}` recoge el trozo que ocupa ese lugar, aquí
+    `B3`. Es lo que el servidor del tema hace a mano con `split("/")`.'
+  en: '[[marcos-rest|REST frameworks]] split the URL: `{id}` picks up the piece in that place, here `B3`.
+    It is what the topic''s server does by hand with `split("/")`.'

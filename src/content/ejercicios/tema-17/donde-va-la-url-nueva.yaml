@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- respuestas-rest
+enunciado:
+  es: Tras un `201 Created`, ¿dónde dice el servidor la URL del recurso creado?
+  en: After a `201 Created`, where does the server give the URL of the created resource?
+opciones:
+- texto:
+    es: En la cabecera Location
+    en: In the Location header
+  correcta: true
+  porque:
+    es: 'Por ejemplo, Location: /reservas/57.'
+    en: 'For example, Location: /reservas/57.'
+- texto:
+    es: En la cabecera Accept
+    en: In the Accept header
+  porque:
+    es: Es una cabecera de la petición.
+    en: It is a request header.
+- texto:
+    es: En la cabecera Content-Type
+    en: In the Content-Type header
+  porque:
+    es: Dice el formato del cuerpo.
+    en: It says the body's format.
+- texto:
+    es: En la línea de estado
+    en: In the status line
+  porque:
+    es: Solo lleva versión, código y frase.
+    en: It only carries version, code and phrase.
+pistas:
+- es: La misma cabecera que usa una redirección 301.
+  en: The same header a 301 redirection uses.
+explicacion:
+  es: 'La URL nueva va en `Location`, como en las redirecciones: así lo hacen las [[respuestas-rest|respuestas
+    REST]].'
+  en: 'The new URL goes in `Location`, as in redirections: that is how [[respuestas-rest|REST replies]]
+    do it.'

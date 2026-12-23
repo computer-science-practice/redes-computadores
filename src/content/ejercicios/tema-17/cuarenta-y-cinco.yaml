@@ -1,0 +1,43 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- httpclient-java
+- respuestas-rest
+enunciado:
+  es: Con el servidor del tema recién arrancado, este cliente intenta reservar 45 veces en A12. ¿Qué número
+    escribe?
+  en: With the topic's server just started, this client tries to book 45 times in A12. Which number does
+    it print?
+figura:
+  java:
+    es: "import java.io.IOException;\nimport java.net.URI;\nimport java.net.http.HttpClient;\nimport java.net.http.HttpRequest;\n\
+      import java.net.http.HttpResponse;\n\npublic class Cliente {\n    public static void main(String[]\
+      \ args) throws IOException, InterruptedException {\n        HttpClient cliente = HttpClient.newHttpClient();\n\
+      \        HttpRequest peticion = HttpRequest.newBuilder(URI.create(\"http://localhost:8080/aulas/A12/reservas\"\
+      ))\n                .header(\"Content-Type\", \"application/json\")\n                .POST(HttpRequest.BodyPublishers.ofString(\"\
+      {\\\"hora\\\": 10}\"))\n                .build();\n        int creadas = 0;\n        for (int i\
+      \ = 0; i < 45; i++) {\n            HttpResponse<String> respuesta = cliente.send(peticion, HttpResponse.BodyHandlers.ofString());\n\
+      \            if (respuesta.statusCode() == 201) {\n                creadas++;\n            }\n \
+      \       }\n        System.out.println(creadas);\n    }\n}\n"
+    en: "import java.io.IOException;\nimport java.net.URI;\nimport java.net.http.HttpClient;\nimport java.net.http.HttpRequest;\n\
+      import java.net.http.HttpResponse;\n\npublic class Client {\n    public static void main(String[]\
+      \ args) throws IOException, InterruptedException {\n        HttpClient client = HttpClient.newHttpClient();\n\
+      \        HttpRequest request = HttpRequest.newBuilder(URI.create(\"http://localhost:8080/aulas/A12/reservas\"\
+      ))\n                .header(\"Content-Type\", \"application/json\")\n                .POST(HttpRequest.BodyPublishers.ofString(\"\
+      {\\\"hora\\\": 10}\"))\n                .build();\n        int created = 0;\n        for (int i\
+      \ = 0; i < 45; i++) {\n            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());\n\
+      \            if (response.statusCode() == 201) {\n                created++;\n            }\n  \
+      \      }\n        System.out.println(created);\n    }\n}"
+respuestas:
+  es:
+  - '40'
+  en:
+  - '40'
+pistas:
+- es: A12 empieza con 40 plazas libres. ¿Qué contesta el servidor cuando llega a 0?
+  en: A12 starts with 40 free places. What does the server answer when it reaches 0?
+explicacion:
+  es: Las 40 primeras dan `201`; las 5 siguientes, `409`, porque el aula se ha llenado. El cliente cuenta
+    solo las [[respuestas-rest|respuestas]] `201`, mirando `statusCode()` como hay que hacer con [[httpclient-java|HttpClient]].
+  en: The first 40 give `201`; the next 5, `409`, because the classroom is full. The client counts only
+    the `201` [[respuestas-rest|replies]], checking `statusCode()` as must be done with [[httpclient-java|HttpClient]].

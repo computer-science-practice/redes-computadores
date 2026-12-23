@@ -1,0 +1,30 @@
+tipo: test
+dificultad: baja
+conceptos:
+- representacion-json
+enunciado:
+  es: ¿Verdadero o falso? La biblioteca estándar de Java trae clases para convertir objetos en JSON y
+    al revés.
+  en: True or false? Java's standard library includes classes to turn objects into JSON and back.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: En el temario, el JSON del servidor se compone con +.
+  en: In the notes, the server's JSON is put together with +.
+explicacion:
+  es: 'No lo trae: o se compone el texto a mano, o se usa una biblioteca (Jackson, Gson) para la [[representacion-json|representación
+    en JSON]].'
+  en: 'It does not: either the text is put together by hand, or a library (Jackson, Gson) is used for
+    the [[representacion-json|JSON representation]].'

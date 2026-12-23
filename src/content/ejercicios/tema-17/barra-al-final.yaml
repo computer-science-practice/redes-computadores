@@ -1,0 +1,59 @@
+tipo: test
+dificultad: alta
+conceptos:
+- httpserver-java
+enunciado:
+  es: Con el servidor del tema recién arrancado, ¿qué escribe este cliente? Fíjate en la barra del final
+    de la URL.
+  en: With the topic's server just started, what does this client print? Note the slash at the end of
+    the URL.
+figura:
+  java:
+    es: "import java.io.IOException;\nimport java.net.URI;\nimport java.net.http.HttpClient;\nimport java.net.http.HttpRequest;\n\
+      import java.net.http.HttpResponse;\n\npublic class Cliente {\n    public static void main(String[]\
+      \ args) throws IOException, InterruptedException {\n        HttpClient cliente = HttpClient.newHttpClient();\n\
+      \        HttpRequest peticion = HttpRequest.newBuilder(URI.create(\"http://localhost:8080/aulas/A12/\"\
+      ))\n                .GET()\n                .build();\n        HttpResponse<String> respuesta =\
+      \ cliente.send(peticion, HttpResponse.BodyHandlers.ofString());\n        System.out.println(respuesta.statusCode());\n\
+      \    }\n}\n"
+    en: "import java.io.IOException;\nimport java.net.URI;\nimport java.net.http.HttpClient;\nimport java.net.http.HttpRequest;\n\
+      import java.net.http.HttpResponse;\n\npublic class Client {\n    public static void main(String[]\
+      \ args) throws IOException, InterruptedException {\n        HttpClient client = HttpClient.newHttpClient();\n\
+      \        HttpRequest request = HttpRequest.newBuilder(URI.create(\"http://localhost:8080/aulas/A12/\"\
+      ))\n                .GET()\n                .build();\n        HttpResponse<String> response = client.send(request,\
+      \ HttpResponse.BodyHandlers.ofString());\n        System.out.println(response.statusCode());\n \
+      \   }\n}"
+opciones:
+- texto:
+    es: '200'
+    en: '200'
+  correcta: true
+  porque:
+    es: split no deja el trozo vacío del final.
+    en: split does not keep the empty piece at the end.
+- texto:
+    es: '404'
+    en: '404'
+  porque:
+    es: partes[2] sigue siendo A12.
+    en: parts[2] is still A12.
+- texto:
+    es: Una excepción en el servidor
+    en: An exception on the server
+  porque:
+    es: No hay ningún índice fuera de rango.
+    en: No index is out of range.
+- texto:
+    es: '405'
+    en: '405'
+  porque:
+    es: partes tiene tres elementos, como sin la barra.
+    en: parts has three elements, as without the slash.
+pistas:
+- es: ¿Qué devuelve "/aulas/A12/".split("/") en Java?
+  en: What does "/aulas/A12/".split("/") return in Java?
+explicacion:
+  es: '`split` de Java quita los trozos vacíos del final: `"/aulas/A12/"` da `"", "aulas", "A12"`, igual
+    que sin barra. El [[httpserver-java|servidor]] lo trata como `GET /aulas/A12`: `200`.'
+  en: 'Java''s `split` drops the empty pieces at the end: `"/aulas/A12/"` gives `"", "aulas", "A12"`,
+    the same as without a slash. The [[httpserver-java|server]] treats it as `GET /aulas/A12`: `200`.'

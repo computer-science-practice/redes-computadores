@@ -1,0 +1,34 @@
+tipo: test
+dificultad: alta
+conceptos:
+- wsdl
+- rest-frente-a-soap
+enunciado:
+  es: ¿Verdadero o falso? Igual que un servicio SOAP tiene su WSDL, todo servicio REST tiene que publicar
+    una descripción en OpenAPI para que los clientes puedan usarlo.
+  en: True or false? Just as a SOAP service has its WSDL, every REST service has to publish an OpenAPI
+    description for clients to be able to use it.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Necesita el cliente del tema alguna descripción para funcionar?
+  en: Does the topic's client need any description to work?
+explicacion:
+  es: 'En REST describir la interfaz es opcional: OpenAPI ayuda a documentar y a generar clientes, pero
+    no hace falta. En SOAP, el [[wsdl|WSDL]] es parte del contrato. Es otra diferencia de [[rest-frente-a-soap|REST
+    frente a SOAP]].'
+  en: 'In REST describing the interface is optional: OpenAPI helps to document and generate clients, but
+    it is not needed. In SOAP, the [[wsdl|WSDL]] is part of the contract. It is another difference of
+    [[rest-frente-a-soap|REST versus SOAP]].'

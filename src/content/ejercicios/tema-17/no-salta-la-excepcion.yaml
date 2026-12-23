@@ -1,0 +1,59 @@
+tipo: test
+dificultad: media
+conceptos:
+- httpclient-java
+enunciado:
+  es: Con el servidor del tema recién arrancado, ¿qué escribe este cliente?
+  en: With the topic's server just started, what does this client print?
+figura:
+  java:
+    es: "import java.io.IOException;\nimport java.net.URI;\nimport java.net.http.HttpClient;\nimport java.net.http.HttpRequest;\n\
+      import java.net.http.HttpResponse;\n\npublic class Cliente {\n    public static void main(String[]\
+      \ args) throws IOException, InterruptedException {\n        HttpClient cliente = HttpClient.newHttpClient();\n\
+      \        try {\n            HttpRequest peticion = HttpRequest.newBuilder(URI.create(\"http://localhost:8080/aulas/Z9\"\
+      ))\n                    .GET()\n                    .build();\n            HttpResponse<String>\
+      \ respuesta = cliente.send(peticion, HttpResponse.BodyHandlers.ofString());\n            System.out.println(respuesta.statusCode());\n\
+      \        } catch (IOException e) {\n            System.out.println(\"error\");\n        }\n    }\n\
+      }\n"
+    en: "import java.io.IOException;\nimport java.net.URI;\nimport java.net.http.HttpClient;\nimport java.net.http.HttpRequest;\n\
+      import java.net.http.HttpResponse;\n\npublic class Client {\n    public static void main(String[]\
+      \ args) throws IOException, InterruptedException {\n        HttpClient client = HttpClient.newHttpClient();\n\
+      \        try {\n            HttpRequest request = HttpRequest.newBuilder(URI.create(\"http://localhost:8080/aulas/Z9\"\
+      ))\n                    .GET()\n                    .build();\n            HttpResponse<String>\
+      \ response = client.send(request, HttpResponse.BodyHandlers.ofString());\n            System.out.println(response.statusCode());\n\
+      \        } catch (IOException e) {\n            System.out.println(\"error\");\n        }\n    }\n\
+      }"
+opciones:
+- texto:
+    es: 'Nada: se queda esperando'
+    en: 'Nothing: it waits forever'
+  porque:
+    es: El servidor contesta enseguida.
+    en: The server answers right away.
+- texto:
+    es: '200'
+    en: '200'
+  porque:
+    es: Z9 no está en el mapa.
+    en: Z9 is not in the map.
+- texto:
+    es: error
+    en: error
+  porque:
+    es: send no lanza excepción por el código.
+    en: send does not throw because of the code.
+- texto:
+    es: '404'
+    en: '404'
+  correcta: true
+  porque:
+    es: Un 404 es una respuesta normal.
+    en: A 404 is a normal reply.
+pistas:
+- es: ¿Ha llegado una respuesta?
+  en: Has a reply arrived?
+explicacion:
+  es: '[[httpclient-java|HttpClient]] solo lanza excepción si no hay respuesta. Un `404` llega como respuesta
+    y hay que mirar `statusCode()`.'
+  en: '[[httpclient-java|HttpClient]] only throws if there is no reply. A `404` arrives as a reply and
+    `statusCode()` must be checked.'

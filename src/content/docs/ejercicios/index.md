@@ -36,3 +36,4 @@ corta, con corrección al momento. Muchas tratan de un caso corto, de un cálcul
 14. [Paradigmas de comunicación y codificación de datos](tema-14/) · [examen](tema-14/examen/)
 15. [Sockets en Java](tema-15/) · [examen](tema-15/examen/)
 16. [Invocación remota](tema-16/) · [examen](tema-16/examen/)
+17. [Servicios REST en Java](tema-17/) · [examen](tema-17/examen/)

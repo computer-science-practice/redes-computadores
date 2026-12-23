@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- respuestas-rest
+enunciado:
+  es: Un cliente recibe `400 Bad Request` en una petición y `503 Service Unavailable` en otra. ¿En cuál
+    tiene sentido repetir la misma petición más tarde?
+  en: A client gets `400 Bad Request` for one request and `503 Service Unavailable` for another. For which
+    does it make sense to repeat the same request later?
+opciones:
+- texto:
+    es: En las dos
+    en: In both
+  porque:
+    es: Repetir un 400 sin cambiarlo da otro 400.
+    en: Repeating a 400 unchanged gives another 400.
+- texto:
+    es: En ninguna
+    en: In neither
+  porque:
+    es: El 503 puede ir bien más tarde.
+    en: The 503 may work later.
+- texto:
+    es: Solo en la del 400
+    en: Only the 400 one
+  porque:
+    es: La petición seguirá mal formada.
+    en: The request will still be malformed.
+- texto:
+    es: Solo en la del 503
+    en: Only the 503 one
+  correcta: true
+  porque:
+    es: Es un fallo del servidor, que puede pasar.
+    en: It is a server failure, which may pass.
+pistas:
+- es: '4xx: culpa del cliente; 5xx: del servidor.'
+  en: '4xx: the client''s fault; 5xx: the server''s.'
+explicacion:
+  es: 'Un 4xx dice que la petición está mal: repetirla igual no sirve. Un 5xx es un problema del servidor,
+    y reintentar más tarde puede funcionar. Así se leen las [[respuestas-rest|respuestas REST]].'
+  en: 'A 4xx says the request is wrong: repeating it unchanged is no use. A 5xx is a server problem, and
+    retrying later may work. That is how [[respuestas-rest|REST replies]] are read.'

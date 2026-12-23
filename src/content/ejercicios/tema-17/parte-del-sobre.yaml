@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- soap
+enunciado:
+  es: ¿En qué parte de un mensaje SOAP van la operación y sus parámetros?
+  en: In which part of a SOAP message do the operation and its parameters go?
+opciones:
+- texto:
+    es: En el Body
+    en: In the Body
+  correcta: true
+  porque:
+    es: Dentro del Envelope.
+    en: Inside the Envelope.
+- texto:
+    es: En la URL
+    en: In the URL
+  porque:
+    es: La URL es siempre la misma.
+    en: The URL is always the same.
+- texto:
+    es: En el Header
+    en: In the Header
+  porque:
+    es: Es opcional, para seguridad o identificadores.
+    en: It is optional, for security or identifiers.
+- texto:
+    es: En el Fault
+    en: In the Fault
+  porque:
+    es: Es para los errores.
+    en: It is for errors.
+pistas:
+- es: Body es "cuerpo".
+  en: Body means the main part.
+explicacion:
+  es: Un mensaje [[soap|SOAP]] es un `Envelope` con un `Header` opcional y un `Body` con la operación.
+  en: A [[soap|SOAP]] message is an `Envelope` with an optional `Header` and a `Body` with the operation.

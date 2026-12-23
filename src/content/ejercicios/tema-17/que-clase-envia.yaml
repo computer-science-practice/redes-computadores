@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- httpclient-java
+enunciado:
+  es: ¿Qué clase del JDK envía peticiones HTTP y recibe las respuestas?
+  en: Which JDK class sends HTTP requests and receives the replies?
+opciones:
+- texto:
+    es: ServerSocket
+    en: ServerSocket
+  porque:
+    es: Escucha conexiones TCP.
+    en: It listens for TCP connections.
+- texto:
+    es: HttpClient
+    en: HttpClient
+  correcta: true
+  porque:
+    es: Con su método send.
+    en: With its send method.
+- texto:
+    es: HttpExchange
+    en: HttpExchange
+  porque:
+    es: Es una petición dentro del servidor.
+    en: It is a request inside the server.
+- texto:
+    es: HttpServer
+    en: HttpServer
+  porque:
+    es: Es el servidor.
+    en: It is the server.
+pistas:
+- es: Lo que hace el navegador lo hace un "cliente".
+  en: What the browser does is done by a "client".
+explicacion:
+  es: '[[httpclient-java|HttpClient]] (`java.net.http`, desde Java 11) envía un `HttpRequest` y devuelve
+    un `HttpResponse`.'
+  en: '[[httpclient-java|HttpClient]] (`java.net.http`, since Java 11) sends an `HttpRequest` and returns
+    an `HttpResponse`.'

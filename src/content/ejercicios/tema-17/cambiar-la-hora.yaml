@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- diseno-de-recursos
+enunciado:
+  es: La reserva 57 tiene que pasar de las 10 a las 12, y el cliente envía la reserva completa con la
+    hora nueva. ¿Qué petición?
+  en: Booking 57 has to move from 10 to 12, and the client sends the whole booking with the new hour.
+    Which request?
+opciones:
+- texto:
+    es: PUT /reservas/57
+    en: PUT /reservas/57
+  correcta: true
+  porque:
+    es: Reemplaza el elemento.
+    en: It replaces the element.
+- texto:
+    es: PUT /reservas
+    en: PUT /reservas
+  porque:
+    es: Reemplazaría la colección entera.
+    en: It would replace the whole collection.
+- texto:
+    es: POST /reservas/57/cambiar
+    en: POST /reservas/57/cambiar
+  porque:
+    es: Lleva un verbo en la URL.
+    en: It has a verb in the URL.
+- texto:
+    es: POST /reservas/57
+    en: POST /reservas/57
+  porque:
+    es: POST crea en una colección.
+    en: POST creates in a collection.
+pistas:
+- es: Reemplazar un elemento concreto.
+  en: Replacing a specific element.
+explicacion:
+  es: '`PUT` al elemento lo reemplaza por la representación enviada, y repetirlo deja lo mismo. Al [[diseno-de-recursos|diseñar
+    los recursos]], `PUT` y `DELETE` van al elemento.'
+  en: '`PUT` to the element replaces it with the representation sent, and repeating it leaves the same.
+    When [[diseno-de-recursos|designing resources]], `PUT` and `DELETE` go to the element.'

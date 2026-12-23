@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- respuestas-rest
+enunciado:
+  es: ¿Qué código de estado devuelve un servicio REST cuando un `POST` crea un recurso?
+  en: Which status code does a REST service return when a `POST` creates a resource?
+opciones:
+- texto:
+    es: 301 Moved Permanently
+    en: 301 Moved Permanently
+  porque:
+    es: Es una redirección.
+    en: It is a redirection.
+- texto:
+    es: 201 Created
+    en: 201 Created
+  correcta: true
+  porque:
+    es: Con la URL nueva en Location.
+    en: With the new URL in Location.
+- texto:
+    es: 204 No Content
+    en: 204 No Content
+  porque:
+    es: Es para cuando no hay nada que devolver.
+    en: It is for when there is nothing to return.
+- texto:
+    es: 200 OK
+    en: 200 OK
+  porque:
+    es: Funcionaría, pero no dice que se ha creado algo.
+    en: It would work, but it does not say something was created.
+pistas:
+- es: En inglés, "creado".
+  en: In English, "created".
+explicacion:
+  es: Entre las [[respuestas-rest|respuestas de un servicio REST]], `201 Created` dice que se ha creado
+    un recurso.
+  en: Among the [[respuestas-rest|replies of a REST service]], `201 Created` says a resource has been
+    created.

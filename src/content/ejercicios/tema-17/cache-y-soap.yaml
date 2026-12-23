@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- rest-frente-a-soap
+enunciado:
+  es: Una universidad pone un proxy con caché delante de dos servicios de consulta de aulas, uno REST
+    y otro SOAP. ¿Cuál se beneficia?
+  en: A university puts a caching proxy in front of two classroom lookup services, one REST and one SOAP.
+    Which one benefits?
+opciones:
+- texto:
+    es: Solo el SOAP, porque lleva XML
+    en: Only the SOAP one, because it carries XML
+  porque:
+    es: El formato no es lo que importa.
+    en: The format is not what matters.
+- texto:
+    es: 'Ninguno: los servicios no se guardan'
+    en: 'Neither: services are not cached'
+  porque:
+    es: Un GET de REST sí se puede guardar.
+    en: A REST GET can be stored.
+- texto:
+    es: Los dos por igual
+    en: Both equally
+  porque:
+    es: Las cachés no guardan respuestas a POST.
+    en: Caches do not store replies to POST.
+- texto:
+    es: 'Solo el REST: sus consultas son GET'
+    en: 'Only the REST one: its lookups are GETs'
+  correcta: true
+  porque:
+    es: Las de SOAP van por POST.
+    en: The SOAP ones go by POST.
+pistas:
+- es: ¿Con qué método va cada consulta?
+  en: With which method does each lookup go?
+explicacion:
+  es: En REST una consulta es un `GET` a una URL, y la caché la guarda como cualquier página. En SOAP
+    todo es `POST` a la misma URL, y no se guarda. Es una diferencia clave de [[rest-frente-a-soap|REST
+    frente a SOAP]].
+  en: In REST a lookup is a `GET` to a URL, and the cache stores it like any page. In SOAP everything
+    is `POST` to the same URL, and it is not stored. It is a key difference of [[rest-frente-a-soap|REST
+    versus SOAP]].

@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- soap
+- rest-frente-a-soap
+enunciado:
+  es: 'Un servicio de aulas ofrece tres operaciones: ver un aula, reservar y cancelar. Hecho con SOAP,
+    ¿a cuántas URL distintas envía el cliente sus peticiones?'
+  en: 'A classroom service offers three operations: view a classroom, book and cancel. Built with SOAP,
+    to how many different URLs does the client send its requests?'
+opciones:
+- texto:
+    es: A tres, una por operación
+    en: To three, one per operation
+  porque:
+    es: Eso se parece más a REST.
+    en: That looks more like REST.
+- texto:
+    es: A una sola
+    en: To a single one
+  correcta: true
+  porque:
+    es: La operación va en el Body.
+    en: The operation goes in the Body.
+- texto:
+    es: 'A ninguna: SOAP no usa HTTP'
+    en: 'To none: SOAP does not use HTTP'
+  porque:
+    es: Suele ir sobre HTTP.
+    en: It usually goes over HTTP.
+- texto:
+    es: A una por aula
+    en: To one per classroom
+  porque:
+    es: Las aulas van como parámetro.
+    en: Classrooms go as a parameter.
+pistas:
+- es: ¿Dónde dice SOAP qué operación quiere?
+  en: Where does SOAP say which operation it wants?
+explicacion:
+  es: En [[soap|SOAP]] todo va por `POST` a la URL del servicio, y el `Body` dice la operación. En [[rest-frente-a-soap|REST]],
+    cada recurso tiene su URL.
+  en: In [[soap|SOAP]] everything goes by `POST` to the service's URL, and the `Body` says the operation.
+    In [[rest-frente-a-soap|REST]], each resource has its URL.

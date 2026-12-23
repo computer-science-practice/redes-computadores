@@ -1,0 +1,64 @@
+tipo: test
+dificultad: media
+conceptos:
+- respuestas-rest
+- httpclient-java
+enunciado:
+  es: Con el servidor del tema recién arrancado, ¿qué escribe este cliente?
+  en: With the topic's server just started, what does this client print?
+figura:
+  java:
+    es: "import java.io.IOException;\nimport java.net.URI;\nimport java.net.http.HttpClient;\nimport java.net.http.HttpRequest;\n\
+      import java.net.http.HttpResponse;\n\npublic class Cliente {\n    public static void main(String[]\
+      \ args) throws IOException, InterruptedException {\n        HttpClient cliente = HttpClient.newHttpClient();\n\
+      \        HttpRequest peticion = HttpRequest.newBuilder(URI.create(\"http://localhost:8080/aulas/B3\"\
+      ))\n                .GET()\n                .build();\n        HttpResponse<String> respuesta =\
+      \ cliente.send(peticion, HttpResponse.BodyHandlers.ofString());\n        System.out.println(respuesta.statusCode());\n\
+      \n        HttpRequest peticion2 = HttpRequest.newBuilder(URI.create(\"http://localhost:8080/aulas/C7\"\
+      ))\n                .GET()\n                .build();\n        HttpResponse<String> respuesta2 =\
+      \ cliente.send(peticion2, HttpResponse.BodyHandlers.ofString());\n        System.out.println(respuesta2.statusCode());\n\
+      \    }\n}\n"
+    en: "import java.io.IOException;\nimport java.net.URI;\nimport java.net.http.HttpClient;\nimport java.net.http.HttpRequest;\n\
+      import java.net.http.HttpResponse;\n\npublic class Client {\n    public static void main(String[]\
+      \ args) throws IOException, InterruptedException {\n        HttpClient client = HttpClient.newHttpClient();\n\
+      \        HttpRequest request = HttpRequest.newBuilder(URI.create(\"http://localhost:8080/aulas/B3\"\
+      ))\n                .GET()\n                .build();\n        HttpResponse<String> response = client.send(request,\
+      \ HttpResponse.BodyHandlers.ofString());\n        System.out.println(response.statusCode());\n\n\
+      \        HttpRequest request2 = HttpRequest.newBuilder(URI.create(\"http://localhost:8080/aulas/C7\"\
+      ))\n                .GET()\n                .build();\n        HttpResponse<String> response2 =\
+      \ client.send(request2, HttpResponse.BodyHandlers.ofString());\n        System.out.println(response2.statusCode());\n\
+      \    }\n}"
+opciones:
+- texto:
+    es: 409 y 404
+    en: 409 and 404
+  porque:
+    es: Leer un aula llena no choca con nada.
+    en: Reading a full classroom clashes with nothing.
+- texto:
+    es: 200 y 200
+    en: 200 and 200
+  porque:
+    es: C7 no está en el mapa.
+    en: C7 is not in the map.
+- texto:
+    es: 200 y una excepción
+    en: 200 and an exception
+  porque:
+    es: Un 404 es una respuesta normal.
+    en: A 404 is a normal reply.
+- texto:
+    es: 200 y 404
+    en: 200 and 404
+  correcta: true
+  porque:
+    es: B3 existe, aunque esté llena; C7 no.
+    en: B3 exists, even if full; C7 does not.
+pistas:
+- es: El mapa del servidor tiene A12 y B3.
+  en: The server's map has A12 and B3.
+explicacion:
+  es: 'B3 existe (con 0 plazas libres): `200`. C7 no: `404`, que [[httpclient-java|HttpClient]] devuelve
+    como una respuesta más. Son los [[respuestas-rest|códigos de un servicio REST]].'
+  en: 'B3 exists (with 0 free places): `200`. C7 does not: `404`, which [[httpclient-java|HttpClient]]
+    returns as one more reply. They are the [[respuestas-rest|REST service codes]].'

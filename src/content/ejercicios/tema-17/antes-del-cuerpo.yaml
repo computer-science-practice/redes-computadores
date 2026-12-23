@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- httpserver-java
+enunciado:
+  es: En un manejador de `HttpServer`, ¿qué hay que llamar antes de escribir en `getResponseBody()`?
+  en: In an `HttpServer` handler, what must be called before writing to `getResponseBody()`?
+opciones:
+- texto:
+    es: createContext(...)
+    en: createContext(...)
+  porque:
+    es: Es del servidor, no del manejador.
+    en: It belongs to the server, not the handler.
+- texto:
+    es: getRequestBody()
+    en: getRequestBody()
+  porque:
+    es: Lee la petición; no es obligatorio.
+    en: It reads the request; it is not compulsory.
+- texto:
+    es: sendResponseHeaders(...)
+    en: sendResponseHeaders(...)
+  correcta: true
+  porque:
+    es: Envía la línea de estado y las cabeceras.
+    en: It sends the status line and the headers.
+- texto:
+    es: close()
+    en: close()
+  porque:
+    es: Termina el intercambio.
+    en: It ends the exchange.
+pistas:
+- es: En HTTP, ¿qué va antes que el cuerpo?
+  en: In HTTP, what goes before the body?
+explicacion:
+  es: En la respuesta HTTP van primero la línea de estado y las cabeceras; en [[httpserver-java|HttpServer]]
+    las envía `sendResponseHeaders`.
+  en: In the HTTP reply the status line and the headers go first; in [[httpserver-java|HttpServer]] `sendResponseHeaders`
+    sends them.

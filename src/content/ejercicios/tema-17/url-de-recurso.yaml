@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- diseno-de-recursos
+enunciado:
+  es: ¿Qué URL sigue el estilo REST para el aula B3?
+  en: Which URL follows the REST style for classroom B3?
+opciones:
+- texto:
+    es: /aulas/leer/B3
+    en: /aulas/leer/B3
+  porque:
+    es: Leer lo dice el método GET.
+    en: Reading is said by the GET method.
+- texto:
+    es: /verAula?id=B3
+    en: /verAula?id=B3
+  porque:
+    es: Lleva un verbo y el aula como parámetro.
+    en: It has a verb and the classroom as a parameter.
+- texto:
+    es: /B3/aulas
+    en: /B3/aulas
+  porque:
+    es: La colección va antes que el elemento.
+    en: The collection goes before the element.
+- texto:
+    es: /aulas/B3
+    en: /aulas/B3
+  correcta: true
+  porque:
+    es: Colección y elemento.
+    en: Collection and element.
+pistas:
+- es: Sustantivos, de la colección al elemento.
+  en: Nouns, from the collection to the element.
+explicacion:
+  es: 'Al [[diseno-de-recursos|diseñar los recursos]], la URL nombra el recurso: la colección `/aulas`
+    y luego el elemento.'
+  en: 'When [[diseno-de-recursos|designing resources]], the URL names the resource: the collection `/aulas`
+    and then the element.'

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- representacion-json
+enunciado:
+  es: 'Un cliente envía un `POST` con `{"hora": 10}` en el cuerpo. ¿Qué cabecera le dice al servidor que
+    el cuerpo es JSON?'
+  en: 'A client sends a `POST` with `{"hora": 10}` in the body. Which header tells the server the body
+    is JSON?'
+opciones:
+- texto:
+    es: 'Ninguna: el servidor lo adivina'
+    en: 'None: the server guesses'
+  porque:
+    es: Para eso están las cabeceras.
+    en: That is what headers are for.
+- texto:
+    es: 'Location: application/json'
+    en: 'Location: application/json'
+  porque:
+    es: Location lleva una URL.
+    en: Location carries a URL.
+- texto:
+    es: 'Accept: application/json'
+    en: 'Accept: application/json'
+  porque:
+    es: Pide el formato de la respuesta.
+    en: It asks for the reply's format.
+- texto:
+    es: 'Content-Type: application/json'
+    en: 'Content-Type: application/json'
+  correcta: true
+  porque:
+    es: Dice el formato del cuerpo que va.
+    en: It says the format of the body being sent.
+pistas:
+- es: La cabecera del formato de lo que se envía.
+  en: The header for the format of what is sent.
+explicacion:
+  es: '`Content-Type` va con el cuerpo, en la petición o en la respuesta; `Accept` pide la [[representacion-json|representación]]
+    de la respuesta.'
+  en: '`Content-Type` goes with the body, in the request or the reply; `Accept` asks for the reply''s
+    [[representacion-json|representation]].'

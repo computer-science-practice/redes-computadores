@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- httpserver-java
+enunciado:
+  es: El servidor del tema no llama a `setExecutor`. Llegan dos peticiones a la vez. ¿Qué pasa?
+  en: The topic's server does not call `setExecutor`. Two requests arrive at once. What happens?
+opciones:
+- texto:
+    es: La segunda se rechaza
+    en: The second is refused
+  porque:
+    es: Espera su turno.
+    en: It waits for its turn.
+- texto:
+    es: Se atienden a la vez, cada una en su hilo
+    en: They are served at once, each in its thread
+  porque:
+    es: Eso es con setExecutor.
+    en: That is with setExecutor.
+- texto:
+    es: Se atienden una detrás de otra
+    en: They are served one after the other
+  correcta: true
+  porque:
+    es: Con un solo hilo.
+    en: With a single thread.
+- texto:
+    es: La segunda recibe un 409
+    en: The second gets a 409
+  porque:
+    es: 'No hay conflicto: solo espera.'
+    en: 'There is no conflict: it just waits.'
+pistas:
+- es: Sin ejecutor, HttpServer usa el hilo que creó start().
+  en: Without an executor, HttpServer uses the thread start() created.
+explicacion:
+  es: Sin más configuración, [[httpserver-java|HttpServer]] atiende de una en una, como el primer servidor
+    de sockets. Con `setExecutor` y un grupo de hilos, a la vez.
+  en: With no further setup, [[httpserver-java|HttpServer]] serves one at a time, like the first socket
+    server. With `setExecutor` and a thread pool, at once.

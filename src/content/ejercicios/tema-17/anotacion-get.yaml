@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- marcos-rest
+enunciado:
+  es: En Jakarta REST, ¿qué anotación hace que un método atienda las peticiones `GET`?
+  en: In Jakarta REST, which annotation makes a method handle `GET` requests?
+opciones:
+- texto:
+    es: '@GET'
+    en: '@GET'
+  correcta: true
+  porque:
+    es: Con @Path para la URL.
+    en: With @Path for the URL.
+- texto:
+    es: '@Produces'
+    en: '@Produces'
+  porque:
+    es: Dice el formato de la respuesta.
+    en: It says the reply's format.
+- texto:
+    es: '@Path'
+    en: '@Path'
+  porque:
+    es: Da la URL, no el método.
+    en: It gives the URL, not the method.
+- texto:
+    es: '@PathParam'
+    en: '@PathParam'
+  porque:
+    es: Saca un trozo de la URL.
+    en: It takes a piece of the URL.
+pistas:
+- es: Tiene el nombre del método de HTTP.
+  en: It has the HTTP method's name.
+explicacion:
+  es: En los [[marcos-rest|marcos REST]], `@GET`, `@POST`, `@PUT` y `@DELETE` unen el método de Java al
+    de HTTP; `@Path`, a la URL.
+  en: In [[marcos-rest|REST frameworks]], `@GET`, `@POST`, `@PUT` and `@DELETE` tie the Java method to
+    the HTTP one; `@Path`, to the URL.

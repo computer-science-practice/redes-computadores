@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- representacion-json
+enunciado:
+  es: ¿Con qué cabecera dice el cliente en qué formato prefiere recibir la respuesta?
+  en: With which header does the client say which format it prefers to receive the reply in?
+opciones:
+- texto:
+    es: Location
+    en: Location
+  porque:
+    es: Da la URL de un recurso.
+    en: It gives a resource's URL.
+- texto:
+    es: Content-Type
+    en: Content-Type
+  porque:
+    es: Dice el formato del cuerpo que se envía.
+    en: It says the format of the body being sent.
+- texto:
+    es: Accept
+    en: Accept
+  correcta: true
+  porque:
+    es: 'Por ejemplo, Accept: application/json.'
+    en: 'For example, Accept: application/json.'
+- texto:
+    es: Host
+    en: Host
+  porque:
+    es: Dice el nombre del servidor.
+    en: It says the server's name.
+pistas:
+- es: En inglés, "aceptar".
+  en: In English, "accept".
+explicacion:
+  es: '`Accept` pide un formato; `Content-Type` dice el del cuerpo que va. Las dos deciden la [[representacion-json|representación]].'
+  en: '`Accept` asks for a format; `Content-Type` says that of the body being sent. Both decide the [[representacion-json|representation]].'

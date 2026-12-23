@@ -1,0 +1,15 @@
+/* Estilos propios de Redes de Computadores. */
+
+/* Paleta: el azul índigo de su logo (tono 240). Más claro en modo oscuro y más oscuro en modo claro,
+   para que el texto de acento tenga contraste. Los grises son los de Starlight. */
+:root {
+	--sl-color-accent-low: hsl(242, 55%, 15%);
+	--sl-color-accent: hsl(240, 75%, 58%);
+	--sl-color-accent-high: hsl(238, 90%, 82%);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: hsl(238, 80%, 93%);
+	--sl-color-accent: hsl(240, 75%, 38%);
+	--sl-color-accent-high: hsl(242, 80%, 24%);
+}

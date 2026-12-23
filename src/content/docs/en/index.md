@@ -28,6 +28,8 @@ de Redes" in Spanish. The content may also vary: compare it with the syllabus of
   choose the topics and the level, and stop whenever you like.
 - **[Final exam](examen-final/)**: ten medium and hard questions from the topics you choose,
   without knowing which topic each one is from.
+- **[Resources](recursos/)**: open books and tools to watch packets, make HTTP requests, query DNS
+  and try ciphers.
 - **[References](referencias/)**: where the material comes from, with the subject's bibliography.
 
 Each topic builds on the previous ones, so it is best to follow the order.

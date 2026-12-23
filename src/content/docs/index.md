@@ -29,6 +29,8 @@ Redes". El contenido también puede variar: compáralo con la guía docente de t
   Eliges los temas y el nivel, y lo dejas cuando quieras.
 - **[Examen final](examen-final/)**: diez preguntas de nivel medio y difícil de los temas que
   elijas, sin saber de cuál es cada una.
+- **[Recursos](recursos/)**: libros abiertos y herramientas para ver paquetes, hacer peticiones HTTP,
+  consultar DNS y probar cifrados.
 - **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
 
 Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.

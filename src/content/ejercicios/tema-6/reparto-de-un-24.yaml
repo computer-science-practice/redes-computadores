@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- subred
+- cidr
+- direccion-de-difusion
+enunciado:
+  es: Una empresa tiene `203.0.113.0/24` y necesita una subred de 120 interfaces y dos de 60. ¿Cómo lo
+    reparte?
+  en: A company has `203.0.113.0/24` and needs one subnet of 120 interfaces and two of 60. How does it
+    split it?
+opciones:
+- texto:
+    es: Un /24 y dos /25
+    en: One /24 and two /25s
+  porque:
+    es: El /24 ya es todo el bloque.
+    en: The /24 is already the whole block.
+- texto:
+    es: 'No cabe: 120 + 60 + 60 son más de 254'
+    en: 'It does not fit: 120 + 60 + 60 is more than 254'
+  porque:
+    es: Son 240, y con /25 y /26 cabe justo.
+    en: That is 240, and with /25 and /26 it fits exactly.
+- texto:
+    es: Tres /26
+    en: Three /26s
+  porque:
+    es: 'En un /26 caben 62: no llega a 120.'
+    en: 'A /26 fits 62: not enough for 120.'
+- texto:
+    es: Un /25 y dos /26
+    en: One /25 and two /26s
+  correcta: true
+  porque:
+    es: 126 + 62 + 62 y ocupan 128 + 64 + 64 = 256.
+    en: 126 + 62 + 62, and they take 128 + 64 + 64 = 256.
+pistas:
+- es: Para cada una, busca el prefijo más largo en que cabe, y suma las direcciones.
+  en: For each one, find the longest prefix it fits in, and add up the addresses.
+explicacion:
+  es: 120 cabe en un /25 (126); 60, en un /26 (62). Las tres [[subred|subredes]] suman 128 + 64 + 64 =
+    256 direcciones, justo el /24, contando en cada una la de red y la de [[direccion-de-difusion|difusión]].
+  en: 120 fits in a /25 (126); 60, in a /26 (62). The three [[subred|subnets]] add up to 128 + 64 + 64
+    = 256 addresses, exactly the /24, counting the network and [[direccion-de-difusion|broadcast]] addresses
+    in each.

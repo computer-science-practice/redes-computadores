@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- puerta-de-enlace
+enunciado:
+  es: Un ordenador quiere enviar un datagrama a una dirección que no es de su subred. ¿A quién le envía
+    la trama?
+  en: A computer wants to send a datagram to an address that is not in its subnet. Who does it send the
+    frame to?
+opciones:
+- texto:
+    es: Directamente al destino
+    en: Directly to the destination
+  porque:
+    es: Solo llega directo a su propia subred.
+    en: It only reaches its own subnet directly.
+- texto:
+    es: Al servidor DHCP
+    en: To the DHCP server
+  porque:
+    es: DHCP da la configuración, no reenvía datagramas.
+    en: DHCP gives the configuration, it does not forward datagrams.
+- texto:
+    es: A la dirección de difusión de su subred
+    en: To its subnet's broadcast address
+  porque:
+    es: Eso lo recibiría toda la subred, no solo el router.
+    en: The whole subnet would get that, not just the router.
+- texto:
+    es: A su puerta de enlace
+    en: To its default gateway
+  correcta: true
+  porque:
+    es: El router de su subred lo saca hacia fuera.
+    en: Its subnet's router takes it out.
+pistas:
+- es: Fuera de la subred hay que pasar por un router.
+  en: Outside the subnet you have to go through a router.
+explicacion:
+  es: Lo que va fuera de la subred se envía a la [[puerta-de-enlace|puerta de enlace]], la interfaz del
+    router en la subred del equipo.
+  en: What goes outside the subnet is sent to the [[puerta-de-enlace|default gateway]], the router's interface
+    in the device's subnet.

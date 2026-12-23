@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- cidr
+- direccion-de-difusion
+enunciado:
+  es: Un laboratorio necesita 100 interfaces. ¿Cuál es la subred más pequeña en la que caben? Escribe
+    la longitud del prefijo.
+  en: A lab needs 100 interfaces. What is the smallest subnet they fit in? Write the prefix length.
+respuestas:
+  es:
+  - /25
+  - '25'
+  en:
+  - /25
+  - '25'
+pistas:
+- es: Busca la potencia de 2 que, menos 2, llega a 100.
+  en: Find the power of 2 that, minus 2, reaches 100.
+explicacion:
+  es: 2⁶ − 2 = 62 no llega; 2⁷ − 2 = 126 sí. Hacen falta 7 bits de equipo, así que el prefijo es 32 −
+    7 = /25.
+  en: 2⁶ − 2 = 62 is not enough; 2⁷ − 2 = 126 is. 7 host bits are needed, so the prefix is 32 − 7 = /25.

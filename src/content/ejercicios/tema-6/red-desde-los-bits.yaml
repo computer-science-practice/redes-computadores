@@ -1,0 +1,80 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- direccion-de-red
+- mascara
+enunciado:
+  es: La figura muestra una dirección en binario, con su máscara debajo. Escribe su dirección de red en
+    decimal con puntos.
+  en: The figure shows an address in binary, with its mask below. Write its network address in dotted
+    decimal.
+figura:
+  diagrama:
+    tipo: campos
+    descripcion: 'Una dirección en binario: 11000000 00000000 00000010 10110101, con la máscara debajo:
+      28 unos y 4 ceros. Una llave marca los 28 primeros bits como parte de red.|An address in binary:
+      11000000 00000000 00000010 10110101, with the mask below: 28 ones and 4 zeros. A brace marks the
+      first 28 bits as the network part.'
+    escala: 16
+    filas:
+    - titulo: Dirección|Address
+      campos:
+      - texto: '11000000'
+        ancho: 8
+        tono: 1
+        debajo: '192'
+      - texto: '00000000'
+        ancho: 8
+        tono: 1
+        debajo: '0'
+      - texto: '00000010'
+        ancho: 8
+        tono: 1
+        debajo: '2'
+      - texto: '1011'
+        ancho: 4
+        tono: 1
+      - texto: '0101'
+        ancho: 4
+        debajo: '181'
+      marcas:
+      - desde: 0
+        hasta: 28
+        texto: Red (28 bits)|Network (28 bits)
+      - desde: 28
+        hasta: 32
+        texto: Equipo|Host
+    - titulo: Máscara|Mask
+      campos:
+      - texto: '11111111'
+        ancho: 8
+        tono: 2
+        debajo: '255'
+      - texto: '11111111'
+        ancho: 8
+        tono: 2
+        debajo: '255'
+      - texto: '11111111'
+        ancho: 8
+        tono: 2
+        debajo: '255'
+      - texto: '1111'
+        ancho: 4
+        tono: 2
+      - texto: '0000'
+        ancho: 4
+        debajo: '240'
+respuestas:
+  es:
+  - 192.0.2.176
+  - 192.0.2.176/28
+  en:
+  - 192.0.2.176
+  - 192.0.2.176/28
+pistas:
+- es: Deja los bits que tienen un 1 en la máscara y pon a cero los demás.
+  en: Keep the bits that have a 1 in the mask and set the rest to zero.
+explicacion:
+  es: El último byte, 10110101, se queda en 10110000 = 176. La [[direccion-de-red|dirección de red]] es
+    192.0.2.176.
+  en: The last byte, 10110101, becomes 10110000 = 176. The [[direccion-de-red|network address]] is 192.0.2.176.

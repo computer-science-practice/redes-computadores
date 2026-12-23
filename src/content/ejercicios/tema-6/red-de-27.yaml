@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- direccion-de-red
+enunciado:
+  es: ¿Cuál es la dirección de red de `203.0.113.141/27`?
+  en: What is the network address of `203.0.113.141/27`?
+respuestas:
+  es:
+  - 203.0.113.128
+  - 203.0.113.128/27
+  en:
+  - 203.0.113.128
+  - 203.0.113.128/27
+pistas:
+- es: Con /27, los 3 primeros bits del último byte son de red. Pasa 141 a binario.
+  en: With /27, the first 3 bits of the last byte are network bits. Turn 141 into binary.
+explicacion:
+  es: '141 = 10001101. Se dejan los 3 primeros bits, 100, y se ponen a cero los otros 5: 10000000 = 128.
+    La [[direccion-de-red|dirección de red]] es 203.0.113.128.'
+  en: '141 = 10001101. Keep the first 3 bits, 100, and set the other 5 to zero: 10000000 = 128. The [[direccion-de-red|network
+    address]] is 203.0.113.128.'

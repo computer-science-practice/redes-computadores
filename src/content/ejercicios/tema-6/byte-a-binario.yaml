@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- direccion-ip
+enunciado:
+  es: Pasa el byte 172 a binario, con sus 8 bits.
+  en: Turn the byte 172 into binary, with its 8 bits.
+respuestas:
+  es:
+  - '10101100'
+  en:
+  - '10101100'
+pistas:
+- es: Resta 128, 64, 32, 16, 8, 4, 2 y 1, de mayor a menor, cuando quepan.
+  en: Subtract 128, 64, 32, 16, 8, 4, 2 and 1, from largest to smallest, when they fit.
+explicacion:
+  es: 'Cabe 128 (quedan 44), no cabe 64, cabe 32 (quedan 12), no cabe 16, cabe 8 (quedan 4), cabe 4 (queda
+    0), y no caben 2 ni 1: 10101100. Así se escribe cada byte de una [[direccion-ip|dirección IP]].'
+  en: '128 fits (44 left), 64 does not, 32 fits (12 left), 16 does not, 8 fits (4 left), 4 fits (0 left),
+    and neither 2 nor 1 fits: 10101100. That is how each byte of an [[direccion-ip|IP address]] is written.'

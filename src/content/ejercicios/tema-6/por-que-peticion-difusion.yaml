@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dhcp
+enunciado:
+  es: En DHCP, ¿por qué el equipo envía la petición por difusión, aunque ya sabe qué servidor le ha hecho
+    la oferta?
+  en: In DHCP, why does the device send the request by broadcast, even though it already knows which server
+    made the offer?
+opciones:
+- texto:
+    es: Porque la puerta de enlace tiene que reenviarla fuera de la subred
+    en: Because the gateway has to forward it outside the subnet
+  porque:
+    es: La difusión no sale de la subred.
+    en: A broadcast does not leave the subnet.
+- texto:
+    es: Porque así se renueva la concesión de todos los equipos de la red
+    en: Because that renews the lease of every device on the network
+  porque:
+    es: Cada equipo renueva la suya.
+    en: Each device renews its own.
+- texto:
+    es: Para que los demás servidores sepan que no ha elegido su oferta
+    en: So that the other servers know it has not picked their offer
+  correcta: true
+  porque:
+    es: Así pueden dar esas direcciones a otros.
+    en: That way they can give those addresses to others.
+- texto:
+    es: Porque la difusión llega antes que un envío a un solo equipo
+    en: Because a broadcast arrives sooner than sending to one device
+  porque:
+    es: No llega antes.
+    en: It does not arrive sooner.
+pistas:
+- es: Puede haber varios servidores que hayan ofrecido una dirección.
+  en: There may be several servers that offered an address.
+explicacion:
+  es: Con la petición por difusión, todos los servidores [[dhcp|DHCP]] se enteran de cuál ha elegido el
+    equipo, y los demás dejan libres sus ofertas.
+  en: With the request by broadcast, every [[dhcp|DHCP]] server learns which one the device chose, and
+    the others free their offers.

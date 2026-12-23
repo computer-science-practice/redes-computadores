@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- mascara
+enunciado:
+  es: ¿Qué máscara corresponde a `/27`?
+  en: Which mask corresponds to `/27`?
+respuestas:
+  es:
+  - 255.255.255.224
+  en:
+  - 255.255.255.224
+pistas:
+- es: 'El último byte tiene tres unos: 11100000.'
+  en: 'The last byte has three ones: 11100000.'
+explicacion:
+  es: 11100000 = 128 + 64 + 32 = 224, así que la [[mascara|máscara]] es 255.255.255.224.
+  en: 11100000 = 128 + 64 + 32 = 224, so the [[mascara|mask]] is 255.255.255.224.

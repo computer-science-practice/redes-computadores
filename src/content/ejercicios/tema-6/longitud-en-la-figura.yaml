@@ -1,0 +1,61 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- cidr
+- subred
+enunciado:
+  es: La figura muestra una dirección partida en su parte de red y su parte de equipo. ¿Cuántos bits tiene
+    la parte de equipo?
+  en: The figure shows an address split into its network part and its host part. How many bits does the
+    host part have?
+figura:
+  diagrama:
+    tipo: campos
+    descripcion: 'La dirección 203.0.113.141 en binario: 11001011 00000000 01110001 10001101. Una llave
+      marca los 27 primeros bits como parte de red y los demás como parte de equipo.|The address 203.0.113.141
+      in binary: 11001011 00000000 01110001 10001101. A brace marks the first 27 bits as the network part
+      and the rest as the host part.'
+    escala: 16
+    filas:
+    - titulo: Dirección|Address
+      campos:
+      - texto: '11001011'
+        ancho: 8
+        tono: 1
+        debajo: '203'
+      - texto: '00000000'
+        ancho: 8
+        tono: 1
+        debajo: '0'
+      - texto: '01110001'
+        ancho: 8
+        tono: 1
+        debajo: '113'
+      - texto: '100'
+        ancho: 3
+        tono: 1
+      - texto: '01101'
+        ancho: 5
+        debajo: '141'
+      marcas:
+      - desde: 0
+        hasta: 27
+        texto: Red (27 bits)|Network (27 bits)
+      - desde: 27
+        hasta: 32
+        texto: Equipo|Host
+respuestas:
+  es:
+  - '5'
+  - 5 bits
+  en:
+  - '5'
+  - 5 bits
+pistas:
+- es: La dirección tiene 32 bits en total.
+  en: The address has 32 bits in total.
+explicacion:
+  es: La parte de red son 27 bits, así que la de equipo es 32 − 27 = 5. Es la [[subred|subred]] `/27`
+    en [[cidr|CIDR]].
+  en: The network part is 27 bits, so the host part is 32 − 27 = 5. It is the `/27` [[subred|subnet]]
+    in [[cidr|CIDR]].

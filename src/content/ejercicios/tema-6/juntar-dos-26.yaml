@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- agregacion-de-rutas
+- subred
+enunciado:
+  es: La facultad quiere anunciar con una sola fila sus subredes de aulas, `198.51.100.0/26`, y laboratorios,
+    `198.51.100.64/26`, sin incluir ninguna otra dirección. ¿Qué prefijo anuncia?
+  en: The faculty wants to announce with a single row its classroom subnet, `198.51.100.0/26`, and its
+    lab subnet, `198.51.100.64/26`, without including any other address. Which prefix does it announce?
+opciones:
+- texto:
+    es: 198.51.100.0/27
+    en: 198.51.100.0/27
+  porque:
+    es: 'Es más pequeño: no llega ni a cubrir las aulas.'
+    en: 'It is smaller: it does not even cover the classrooms.'
+- texto:
+    es: 198.51.100.0/24
+    en: 198.51.100.0/24
+  porque:
+    es: Incluye también despachos y Wi-Fi.
+    en: It also includes offices and Wi-Fi.
+- texto:
+    es: 198.51.100.64/25
+    en: 198.51.100.64/25
+  porque:
+    es: Un /25 empieza en 0 o en 128, no en 64.
+    en: A /25 starts at 0 or at 128, not at 64.
+- texto:
+    es: 198.51.100.0/25
+    en: 198.51.100.0/25
+  correcta: true
+  porque:
+    es: 'Va de 0 a 127: justo las dos.'
+    en: 'It goes from 0 to 127: exactly the two.'
+pistas:
+- es: Un bit menos de red junta dos bloques vecinos.
+  en: One network bit fewer joins two neighbouring blocks.
+explicacion:
+  es: Las dos /26 solo se diferencian en el bit 26; quitándolo queda 198.51.100.0/25, 128 direcciones.
+    Es una [[agregacion-de-rutas|agregación]] de dos [[subred|subredes]].
+  en: The two /26s only differ in bit 26; removing it leaves 198.51.100.0/25, 128 addresses. It is an
+    [[agregacion-de-rutas|aggregation]] of two [[subred|subnets]].

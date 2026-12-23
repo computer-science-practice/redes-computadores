@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- direccion-de-difusion
+enunciado:
+  es: ¿Cuál es la dirección de difusión de la subred de `172.20.77.5/20`?
+  en: What is the broadcast address of the subnet of `172.20.77.5/20`?
+respuestas:
+  es:
+  - 172.20.79.255
+  en:
+  - 172.20.79.255
+pistas:
+- es: 'Pon a uno los 12 bits de equipo: los 4 últimos del tercer byte y todo el cuarto.'
+  en: 'Set the 12 host bits to one: the last 4 of the third byte and the whole fourth.'
+explicacion:
+  es: 'El tercer byte queda en 0100 1111 = 79 y el cuarto en 11111111 = 255: 172.20.79.255. Es la [[direccion-de-difusion|dirección
+    de difusión]].'
+  en: 'The third byte becomes 0100 1111 = 79 and the fourth 11111111 = 255: 172.20.79.255. It is the [[direccion-de-difusion|broadcast
+    address]].'

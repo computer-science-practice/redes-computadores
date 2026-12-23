@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- subred
+- cidr
+enunciado:
+  es: ¿En cuántas subredes `/27` se puede partir el bloque `198.51.100.0/24`?
+  en: How many `/27` subnets can the block `198.51.100.0/24` be split into?
+respuestas:
+  es:
+  - '8'
+  - 8 subredes
+  en:
+  - '8'
+  - 8 subnets
+pistas:
+- es: Cada bit más de red parte el bloque en dos.
+  en: Each extra network bit splits the block in two.
+explicacion:
+  es: 'De /24 a /27 hay 3 bits más de red: 2³ = 8 [[subred|subredes]] de 32 direcciones, que empiezan
+    cada 32.'
+  en: 'From /24 to /27 there are 3 more network bits: 2³ = 8 [[subred|subnets]] of 32 addresses, starting
+    every 32.'

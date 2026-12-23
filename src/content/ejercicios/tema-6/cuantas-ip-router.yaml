@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interfaz
+- direccion-ip
+enunciado:
+  es: 'Un router une cuatro enlaces: tres cables y un punto de acceso Wi-Fi. ¿Cuántas direcciones IP tiene?'
+  en: 'A router joins four links: three cables and a Wi-Fi access point. How many IP addresses does it
+    have?'
+opciones:
+- texto:
+    es: Una, la del router
+    en: One, the router's
+  porque:
+    es: La dirección es de la interfaz, no del equipo.
+    en: The address belongs to the interface, not the device.
+- texto:
+    es: Cuatro, una por interfaz
+    en: Four, one per interface
+  correcta: true
+  porque:
+    es: Cada conexión con un enlace lleva la suya.
+    en: Each connection to a link has its own.
+- texto:
+    es: 'Ninguna: los routers no tienen IP'
+    en: 'None: routers have no IP'
+  porque:
+    es: Tienen una en cada subred que unen.
+    en: They have one in each subnet they join.
+- texto:
+    es: Tres, solo las de cable
+    en: Three, only the cable ones
+  porque:
+    es: La interfaz Wi-Fi también lleva dirección.
+    en: The Wi-Fi interface has an address too.
+pistas:
+- es: '¿De qué es la dirección IP: del equipo o de cada conexión?'
+  en: 'What does an IP address belong to: the device or each connection?'
+explicacion:
+  es: 'Una [[direccion-ip|dirección IP]] identifica una [[interfaz|interfaz]]: cuatro enlaces, cuatro
+    interfaces, cuatro direcciones.'
+  en: 'An [[direccion-ip|IP address]] identifies an [[interfaz|interface]]: four links, four interfaces,
+    four addresses.'

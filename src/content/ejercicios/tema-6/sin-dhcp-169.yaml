@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- direcciones-especiales
+- dhcp
+enunciado:
+  es: Un portátil se conecta a una red y aparece con la dirección `169.254.31.7`. ¿Qué ha pasado?
+  en: A laptop connects to a network and shows up with the address `169.254.31.7`. What has happened?
+opciones:
+- texto:
+    es: Ha recibido una dirección de clase B de su proveedor
+    en: It received a class B address from its provider
+  porque:
+    es: Las clases ya no se usan, y 169.254 tiene un uso fijo.
+    en: Classes are no longer used, and 169.254 has a fixed use.
+- texto:
+    es: No ha conseguido dirección por DHCP y se ha puesto una él mismo
+    en: It did not get an address by DHCP and gave itself one
+  correcta: true
+  porque:
+    es: Con ella solo llega a su enlace.
+    en: With it, it only reaches its link.
+- texto:
+    es: Está enviándose datagramas a sí mismo
+    en: It is sending datagrams to itself
+  porque:
+    es: Eso es 127.0.0.0/8.
+    en: That is 127.0.0.0/8.
+- texto:
+    es: El servidor DHCP le ha dado una dirección de documentación
+    en: The DHCP server gave it a documentation address
+  porque:
+    es: Las de documentación son otros bloques.
+    en: Documentation addresses are other blocks.
+pistas:
+- es: '`169.254.0.0/16` es una de las direcciones especiales.'
+  en: '`169.254.0.0/16` is one of the special addresses.'
+explicacion:
+  es: Si [[dhcp|DHCP]] no contesta, el equipo se pone una dirección de `169.254.0.0/16`, una de las [[direcciones-especiales|direcciones
+    especiales]].
+  en: If [[dhcp|DHCP]] does not answer, the device gives itself an address from `169.254.0.0/16`, one
+    of the [[direcciones-especiales|special addresses]].

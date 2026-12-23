@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- subred
+- puerta-de-enlace
+enunciado:
+  es: Dos ordenadores de la facultad tienen `198.51.100.62/26` y `198.51.100.66/26`. ¿Pueden enviarse
+    tramas directamente?
+  en: Two computers at the faculty have `198.51.100.62/26` and `198.51.100.66/26`. Can they send each
+    other frames directly?
+opciones:
+- texto:
+    es: 'Sí: solo se diferencian en 4'
+    en: 'Yes: they only differ by 4'
+  porque:
+    es: Lo que cuenta es el prefijo, no la diferencia.
+    en: What counts is the prefix, not the difference.
+- texto:
+    es: 'No: dos equipos nunca se envían tramas sin router'
+    en: 'No: two devices never send frames without a router'
+  porque:
+    es: Dentro de una subred sí.
+    en: Within a subnet they do.
+- texto:
+    es: 'Sí: los tres primeros bytes son iguales'
+    en: 'Yes: the first three bytes are equal'
+  porque:
+    es: Con /26 también cuentan 2 bits del último byte.
+    en: With /26, 2 bits of the last byte also count.
+- texto:
+    es: 'No: están en subredes distintas y pasan por el router'
+    en: 'No: they are in different subnets and go through the router'
+  correcta: true
+  porque:
+    es: 62 es de la que empieza en 0; 66, de la que empieza en 64.
+    en: 62 is in the one starting at 0; 66, in the one starting at 64.
+pistas:
+- es: Las subredes /26 empiezan cada 64.
+  en: /26 subnets start every 64.
+explicacion:
+  es: '198.51.100.62 está en 198.51.100.0/26 y 198.51.100.66 en 198.51.100.64/26: son [[subred|subredes]]
+    distintas, y cada uno envía a su [[puerta-de-enlace|puerta de enlace]].'
+  en: '198.51.100.62 is in 198.51.100.0/26 and 198.51.100.66 in 198.51.100.64/26: they are different [[subred|subnets]],
+    and each sends to its [[puerta-de-enlace|default gateway]].'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- direcciones-especiales
+enunciado:
+  es: Un programa envía un datagrama a `127.0.0.1`. ¿Adónde llega?
+  en: A program sends a datagram to `127.0.0.1`. Where does it arrive?
+opciones:
+- texto:
+    es: Al servidor DHCP de la red
+    en: To the network's DHCP server
+  porque:
+    es: No sale del equipo.
+    en: It does not leave the device.
+- texto:
+    es: Al propio equipo, sin salir a la red
+    en: To the device itself, without going out to the network
+  correcta: true
+  porque:
+    es: Es la dirección de loopback.
+    en: It is the loopback address.
+- texto:
+    es: A la puerta de enlace
+    en: To the default gateway
+  porque:
+    es: No sale del equipo.
+    en: It does not leave the device.
+- texto:
+    es: A todos los equipos de la subred
+    en: To every device in the subnet
+  porque:
+    es: Eso sería la difusión.
+    en: That would be broadcast.
+pistas:
+- es: '`127.0.0.0/8` tiene un uso fijo.'
+  en: '`127.0.0.0/8` has a fixed use.'
+explicacion:
+  es: '`127.0.0.0/8` es el propio equipo (*loopback*), una de las [[direcciones-especiales|direcciones
+    especiales]].'
+  en: '`127.0.0.0/8` is the device itself (*loopback*), one of the [[direcciones-especiales|special addresses]].'

@@ -19,3 +19,4 @@ corta, con corrección al momento. Muchas tratan de un caso corto, de un cálcul
 ## Red y transporte
 
 5. [La capa de red y el router](tema-5/) · [examen](tema-5/examen/)
+6. [Direcciones IPv4](tema-6/) · [examen](tema-6/examen/)

@@ -1,0 +1,112 @@
+tipo: test
+dificultad: media
+conceptos:
+- subred
+enunciado:
+  es: En la red de la figura, un ordenador tiene la dirección `198.51.100.150`. ¿En qué subred está?
+  en: In the network in the figure, a computer has the address `198.51.100.150`. Which subnet is it in?
+figura:
+  diagrama:
+    tipo: red
+    descripcion: 'La red de la facultad: un router con cuatro subredes /26 del bloque 198.51.100.0/24.
+      Aulas, 198.51.100.0/26; laboratorios, 198.51.100.64/26; despachos, 198.51.100.128/26; y Wi-Fi, 198.51.100.192/26,
+      con un portátil. El router tiene una interfaz en cada subred, acabadas en .1, .65, .129 y .193.|The
+      faculty network: a router with four /26 subnets of the block 198.51.100.0/24. Classrooms, 198.51.100.0/26;
+      labs, 198.51.100.64/26; offices, 198.51.100.128/26; and Wi-Fi, 198.51.100.192/26, with a laptop.
+      The router has one interface in each subnet, ending in .1, .65, .129 and .193.'
+    equipos:
+      router:
+        tipo: router
+        nombre: Router
+        en:
+        - 1.35
+        - 0
+        nota: .1 · .65 · .129 · .193
+      aulas:
+        tipo: switch
+        nombre: Aulas|Classrooms
+        en:
+        - 0
+        - 1
+      labs:
+        tipo: switch
+        nombre: Laboratorios|Labs
+        en:
+        - 0.9
+        - 1
+      desp:
+        tipo: switch
+        nombre: Despachos|Offices
+        en:
+        - 1.8
+        - 1
+      ap:
+        tipo: punto-de-acceso
+        nombre: Wi-Fi
+        en:
+        - 2.7
+        - 1
+      movil:
+        tipo: portatil
+        nombre: Portátil|Laptop
+        en:
+        - 2.7
+        - 2
+    enlaces:
+    - de: router
+      a: aulas
+    - de: router
+      a: labs
+    - de: router
+      a: desp
+    - de: router
+      a: ap
+    - de: ap
+      a: movil
+      inalambrico: true
+    zonas:
+    - nombre: .0/26
+      equipos:
+      - aulas
+    - nombre: .64/26
+      equipos:
+      - labs
+    - nombre: .128/26
+      equipos:
+      - desp
+    - nombre: .192/26
+      equipos:
+      - ap
+      - movil
+opciones:
+- texto:
+    es: Aulas
+    en: Classrooms
+  porque:
+    es: Esa va de 0 a 63.
+    en: That one goes from 0 to 63.
+- texto:
+    es: Wi-Fi
+    en: Wi-Fi
+  porque:
+    es: Esa empieza en 192.
+    en: That one starts at 192.
+- texto:
+    es: Laboratorios
+    en: Labs
+  porque:
+    es: Esa va de 64 a 127.
+    en: That one goes from 64 to 127.
+- texto:
+    es: Despachos
+    en: Offices
+  correcta: true
+  porque:
+    es: 150 está entre 128 y 191.
+    en: 150 is between 128 and 191.
+pistas:
+- es: Cada subred /26 tiene 64 direcciones.
+  en: Each /26 subnet has 64 addresses.
+explicacion:
+  es: 'Las [[subred|subredes]] /26 empiezan en 0, 64, 128 y 192. 150 cae en la de 128: despachos.'
+  en: 'The /26 [[subred|subnets]] start at 0, 64, 128 and 192. 150 falls in the one at 128: offices.'

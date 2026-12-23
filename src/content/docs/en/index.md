@@ -41,7 +41,7 @@ order.
 ### Network and transport
 
 5. [The network layer and the router](temario/tema-5/) · [summary](resumen/tema-5/) · [exercises](ejercicios/tema-5/) · [exam](ejercicios/tema-5/examen/)
-6. [IPv4 addresses](temario/tema-6/) · [summary](resumen/tema-6/)
+6. [IPv4 addresses](temario/tema-6/) · [summary](resumen/tema-6/) · [exercises](ejercicios/tema-6/) · [exam](ejercicios/tema-6/examen/)
 7. NAT and IPv6
 8. The transport layer: UDP and TCP
 

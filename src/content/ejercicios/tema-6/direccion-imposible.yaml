@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- direccion-ip
+enunciado:
+  es: ¿Cuál de estas no puede ser una dirección IPv4?
+  en: Which of these cannot be an IPv4 address?
+opciones:
+- texto:
+    es: 203.0.113.0
+    en: 203.0.113.0
+  porque:
+    es: 'Es válida: cada número está entre 0 y 255.'
+    en: 'It is valid: each number is between 0 and 255.'
+- texto:
+    es: 10.0.0.1
+    en: 10.0.0.1
+  porque:
+    es: 'Es válida: cuatro bytes de 0 a 255.'
+    en: 'It is valid: four bytes from 0 to 255.'
+- texto:
+    es: 203.0.113.256
+    en: 203.0.113.256
+  correcta: true
+  porque:
+    es: Un byte va de 0 a 255.
+    en: A byte goes from 0 to 255.
+- texto:
+    es: 255.255.255.255
+    en: 255.255.255.255
+  porque:
+    es: 'Es válida: la de difusión.'
+    en: 'It is valid: the broadcast one.'
+pistas:
+- es: ¿Cuánto vale como mucho un byte?
+  en: What is the most a byte can be?
+explicacion:
+  es: Una [[direccion-ip|dirección IP]] son cuatro bytes, y con 8 bits el máximo es 11111111 = 255. 256
+    necesitaría 9 bits.
+  en: An [[direccion-ip|IP address]] is four bytes, and with 8 bits the maximum is 11111111 = 255. 256
+    would need 9 bits.

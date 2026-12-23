@@ -1,0 +1,72 @@
+tipo: test
+dificultad: media
+conceptos:
+- dhcp
+enunciado:
+  es: En la figura falta el nombre del tercer mensaje de DHCP. ¿Cuál es?
+  en: The name of the third DHCP message is missing in the figure. Which is it?
+figura:
+  diagrama:
+    tipo: mensajes
+    descripcion: Cuatro mensajes de DHCP entre un portátil y un servidor. El primero, descubrimiento,
+      del portátil al servidor; el segundo, oferta, del servidor al portátil; el tercero, del portátil
+      al servidor, tiene una interrogación; el cuarto, confirmación, del servidor al portátil.|Four DHCP
+      messages between a laptop and a server. The first, discover, from the laptop to the server; the
+      second, offer, from the server to the laptop; the third, from the laptop to the server, has a question
+      mark; the fourth, acknowledgement, from the server to the laptop.
+    equipos:
+      portatil: Portátil|Laptop
+      servidor: Servidor DHCP|DHCP server
+    mensajes:
+    - de: portatil
+      a: servidor
+      sale: 0
+      llega: 1
+      texto: 1. Descubrimiento|1. Discover
+    - de: servidor
+      a: portatil
+      sale: 1.3
+      llega: 2.3
+      texto: 2. Oferta|2. Offer
+    - de: portatil
+      a: servidor
+      sale: 2.6
+      llega: 3.6
+      texto: 3. ?
+    - de: servidor
+      a: portatil
+      sale: 3.9
+      llega: 4.9
+      texto: 4. Confirmación|4. ACK
+opciones:
+- texto:
+    es: Renovación
+    en: Renewal
+  porque:
+    es: Se renueva más tarde, antes de que acabe la concesión.
+    en: It is renewed later, before the lease ends.
+- texto:
+    es: Descubrimiento
+    en: Discover
+  porque:
+    es: Ese es el primero.
+    en: That is the first.
+- texto:
+    es: Petición
+    en: Request
+  correcta: true
+  porque:
+    es: El portátil pide la dirección ofrecida.
+    en: The laptop asks for the offered address.
+- texto:
+    es: Concesión
+    en: Lease
+  porque:
+    es: La concesión es el tiempo que dura la dirección, no un mensaje.
+    en: The lease is how long the address lasts, not a message.
+pistas:
+- es: El portátil ya ha recibido una oferta.
+  en: The laptop has already received an offer.
+explicacion:
+  es: '[[dhcp|DHCP]] va en cuatro mensajes: descubrimiento, oferta, petición y confirmación.'
+  en: '[[dhcp|DHCP]] takes four messages: discover, offer, request and acknowledgement.'

@@ -19,3 +19,4 @@ checked instantly. Many are about a short case, a calculation or a message.
 ## Network and transport
 
 5. [The network layer and the router](tema-5/) · [exam](tema-5/examen/)
+6. [IPv4 addresses](tema-6/) · [exam](tema-6/examen/)

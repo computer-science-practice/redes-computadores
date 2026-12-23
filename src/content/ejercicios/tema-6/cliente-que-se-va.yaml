@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- agregacion-de-rutas
+- prefijo-mas-largo
+enunciado:
+  es: Un proveedor anuncia `172.20.0.0/16`. Uno de sus clientes, con `172.20.9.0/24`, se va a otro proveedor,
+    que anuncia ese `/24`. ¿Por dónde va un datagrama para `172.20.9.5`?
+  en: A provider announces `172.20.0.0/16`. One of its customers, with `172.20.9.0/24`, moves to another
+    provider, which announces that `/24`. Which way does a datagram for `172.20.9.5` go?
+opciones:
+- texto:
+    es: 'No llega: los dos anuncios chocan'
+    en: 'It does not arrive: the two announcements clash'
+  porque:
+    es: 'No chocan: se elige el más largo.'
+    en: 'They do not clash: the longest is chosen.'
+- texto:
+    es: Por los dos, repartido
+    en: Through both, split
+  porque:
+    es: Gana una sola fila.
+    en: A single row wins.
+- texto:
+    es: Por el proveedor antiguo
+    en: Through the old provider
+  porque:
+    es: Su `/16` encaja, pero con menos bits.
+    en: Its `/16` matches, but with fewer bits.
+- texto:
+    es: Por el nuevo proveedor
+    en: Through the new provider
+  correcta: true
+  porque:
+    es: '`/24` es más largo que `/16`.'
+    en: '`/24` is longer than `/16`.'
+pistas:
+- es: Los routers eligen la fila del prefijo más largo.
+  en: Routers pick the longest prefix row.
+explicacion:
+  es: El `/16` [[agregacion-de-rutas|agrega]] a todos los clientes, y el `/24` del que se fue gana por
+    [[prefijo-mas-largo|prefijo más largo]].
+  en: The `/16` [[agregacion-de-rutas|aggregates]] all the customers, and the `/24` of the one who left
+    wins by [[prefijo-mas-largo|longest prefix]].

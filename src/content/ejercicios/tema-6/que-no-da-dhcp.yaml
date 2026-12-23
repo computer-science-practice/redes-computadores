@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dhcp
+enunciado:
+  es: ¿Cuál de estas cosas no le da DHCP a un equipo?
+  en: Which of these does DHCP not give a device?
+opciones:
+- texto:
+    es: La puerta de enlace
+    en: The default gateway
+  porque:
+    es: También la da.
+    en: It gives that too.
+- texto:
+    es: Su dirección MAC
+    en: Its MAC address
+  correcta: true
+  porque:
+    es: Viene con la tarjeta de red.
+    en: It comes with the network card.
+- texto:
+    es: Su dirección IP
+    en: Its IP address
+  porque:
+    es: Es lo principal que da.
+    en: It is the main thing it gives.
+- texto:
+    es: La máscara de la subred
+    en: The subnet mask
+  porque:
+    es: También la da.
+    en: It gives that too.
+pistas:
+- es: ¿Qué cambia de una red a otra y qué no?
+  en: What changes from one network to another, and what does not?
+explicacion:
+  es: '[[dhcp|DHCP]] da la dirección IP, la máscara, la puerta de enlace y el servidor de nombres. La
+    [[direccion-mac|dirección MAC]] es de la tarjeta y no cambia.'
+  en: '[[dhcp|DHCP]] gives the IP address, the mask, the default gateway and the name server. The [[direccion-mac|MAC
+    address]] belongs to the card and does not change.'

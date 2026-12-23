@@ -1,0 +1,25 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- direccion-de-difusion
+- cidr
+enunciado:
+  es: ¿Cuántas interfaces caben en una subred `/27`?
+  en: How many interfaces fit in a `/27` subnet?
+respuestas:
+  es:
+  - '30'
+  - 30 interfaces
+  - 30 equipos
+  en:
+  - '30'
+  - 30 interfaces
+  - 30 devices
+pistas:
+- es: Cuenta los bits de equipo y resta dos direcciones.
+  en: Count the host bits and subtract two addresses.
+explicacion:
+  es: '32 − 27 = 5 bits de equipo: 2⁵ = 32 direcciones, menos la de red y la de [[direccion-de-difusion|difusión]],
+    30.'
+  en: '32 − 27 = 5 host bits: 2⁵ = 32 addresses, minus the network and [[direccion-de-difusion|broadcast]]
+    ones, 30.'

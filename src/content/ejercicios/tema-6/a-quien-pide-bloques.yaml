@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- registro-regional
+enunciado:
+  es: Un proveedor de Internet nuevo en España necesita un bloque de direcciones IPv4. ¿A quién se lo
+    pide?
+  en: A new Internet provider in Spain needs a block of IPv4 addresses. Who does it ask for it?
+opciones:
+- texto:
+    es: Directamente a la IANA
+    en: Directly to IANA
+  porque:
+    es: La IANA da bloques a los registros, no a cada proveedor.
+    en: IANA gives blocks to the registries, not to each provider.
+- texto:
+    es: A RIPE NCC, el registro regional de Europa
+    en: RIPE NCC, the regional registry for Europe
+  correcta: true
+  porque:
+    es: Los registros reparten en su zona.
+    en: The registries hand out blocks in their region.
+- texto:
+    es: A ARIN, el registro de Estados Unidos
+    en: ARIN, the registry for the United States
+  porque:
+    es: España no está en su zona.
+    en: Spain is not in its region.
+- texto:
+    es: A cualquier servidor DHCP
+    en: Any DHCP server
+  porque:
+    es: DHCP da una dirección a un equipo, no bloques a un proveedor.
+    en: DHCP gives an address to a device, not blocks to a provider.
+pistas:
+- es: Las direcciones se reparten en cascada.
+  en: Addresses are handed out in a cascade.
+explicacion:
+  es: La IANA da bloques grandes a los cinco [[registro-regional|registros regionales]], y RIPE NCC los
+    da en Europa, Oriente Medio y Asia Central.
+  en: IANA gives large blocks to the five [[registro-regional|regional registries]], and RIPE NCC hands
+    them out in Europe, the Middle East and Central Asia.

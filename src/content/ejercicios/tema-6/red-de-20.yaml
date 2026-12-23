@@ -1,0 +1,25 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- direccion-de-red
+- mascara
+enunciado:
+  es: ¿Cuál es la dirección de red de `172.20.77.5/20`?
+  en: What is the network address of `172.20.77.5/20`?
+respuestas:
+  es:
+  - 172.20.64.0
+  - 172.20.64.0/20
+  en:
+  - 172.20.64.0
+  - 172.20.64.0/20
+pistas:
+- es: 'Con /20, el prefijo corta en el tercer byte: sus 4 primeros bits son de red, y el cuarto byte es
+    todo de equipo.'
+  en: 'With /20, the prefix cuts in the third byte: its first 4 bits are network bits, and the fourth
+    byte is all host.'
+explicacion:
+  es: '77 = 01001101: se dejan 0100 y se ponen a cero los otros 4, 01000000 = 64; el último byte entero
+    a cero. La [[direccion-de-red|dirección de red]] es 172.20.64.0.'
+  en: '77 = 01001101: keep 0100 and set the other 4 to zero, 01000000 = 64; the whole last byte to zero.
+    The [[direccion-de-red|network address]] is 172.20.64.0.'

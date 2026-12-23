@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cidr
+- subred
+enunciado:
+  es: En `198.51.100.64/26`, ¿qué dice el 26?
+  en: In `198.51.100.64/26`, what does the 26 say?
+opciones:
+- texto:
+    es: Que los 26 últimos bits son la parte de equipo
+    en: That the last 26 bits are the host part
+  porque:
+    es: 'Cuenta desde el principio: son los de red.'
+    en: 'It counts from the start: they are the network bits.'
+- texto:
+    es: Que la subred tiene 26 direcciones
+    en: That the subnet has 26 addresses
+  porque:
+    es: Con 6 bits de equipo tiene 64 direcciones.
+    en: With 6 host bits it has 64 addresses.
+- texto:
+    es: Que los 26 primeros bits son la parte de red
+    en: That the first 26 bits are the network part
+  correcta: true
+  porque:
+    es: Los 6 restantes son de equipo.
+    en: The other 6 are host bits.
+- texto:
+    es: Que el router tiene 26 interfaces
+    en: That the router has 26 interfaces
+  porque:
+    es: El número habla de bits, no de equipos.
+    en: The number is about bits, not devices.
+pistas:
+- es: La notación es a.b.c.d/x.
+  en: The notation is a.b.c.d/x.
+explicacion:
+  es: 'En [[cidr|CIDR]], x es la longitud de la parte de red de la [[subred|subred]]: 26 bits de red y
+    32 − 26 = 6 de equipo.'
+  en: 'In [[cidr|CIDR]], x is the length of the [[subred|subnet]]''s network part: 26 network bits and
+    32 − 26 = 6 host bits.'

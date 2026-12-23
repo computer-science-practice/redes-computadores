@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- direccion-de-difusion
+enunciado:
+  es: ¿Cuál es la dirección de difusión de la subred de `192.0.2.77/28`?
+  en: What is the broadcast address of the subnet of `192.0.2.77/28`?
+respuestas:
+  es:
+  - 192.0.2.79
+  en:
+  - 192.0.2.79
+pistas:
+- es: Las subredes /28 tienen 16 direcciones y empiezan cada 16.
+  en: /28 subnets have 16 addresses and start every 16.
+explicacion:
+  es: 'Con 4 bits de equipo, las subredes empiezan en 0, 16, 32, 48, 64, 80…; 77 está en la de 192.0.2.64,
+    y la última de esa es 192.0.2.79. Es la [[direccion-de-difusion|dirección de difusión]]: la parte
+    de equipo a uno.'
+  en: 'With 4 host bits, subnets start at 0, 16, 32, 48, 64, 80…; 77 is in the one at 192.0.2.64, and
+    its last address is 192.0.2.79. It is the [[direccion-de-difusion|broadcast address]]: the host part
+    set to one.'

@@ -1,0 +1,67 @@
+tipo: test
+dificultad: alta
+conceptos:
+- prefijo-mas-largo
+- subred
+enunciado:
+  es: 'Un router tiene esta tabla de reenvío. ¿Por qué enlace saca un datagrama para `198.51.100.100`?
+
+    | Prefijo | Enlace |
+
+    |---|---|
+
+    | `198.51.100.0/24` | 1 |
+
+    | `198.51.100.64/26` | 2 |
+
+    | `198.51.100.96/27` | 3 |
+
+    | `0.0.0.0/0` | 4 |'
+  en: 'A router has this forwarding table. Which link does it send a datagram for `198.51.100.100` out
+    on?
+
+    | Prefix | Link |
+
+    |---|---|
+
+    | `198.51.100.0/24` | 1 |
+
+    | `198.51.100.64/26` | 2 |
+
+    | `198.51.100.96/27` | 3 |
+
+    | `0.0.0.0/0` | 4 |'
+opciones:
+- texto:
+    es: Por el 4
+    en: On link 4
+  porque:
+    es: La ruta por defecto solo se usa si no encaja ninguna otra.
+    en: The default route is only used if no other matches.
+- texto:
+    es: Por el 2
+    en: On link 2
+  porque:
+    es: '`/26` encaja (64 a 127), pero el `/27` encaja con más bits.'
+    en: '`/26` matches (64 to 127), but the `/27` matches with more bits.'
+- texto:
+    es: Por el 1
+    en: On link 1
+  porque:
+    es: '`/24` encaja, pero es el más corto de los tres.'
+    en: '`/24` matches, but it is the shortest of the three.'
+- texto:
+    es: Por el 3
+    en: On link 3
+  correcta: true
+  porque:
+    es: '`198.51.100.96/27` va de 96 a 127, y es el más largo de los que encajan.'
+    en: '`198.51.100.96/27` goes from 96 to 127, and it is the longest of the matching prefixes.'
+pistas:
+- es: Mira de qué a qué dirección va cada prefijo.
+  en: Work out from which address to which each prefix goes.
+explicacion:
+  es: '`/24` va de 0 a 255, `/26` de 64 a 127 y `/27` de 96 a 127. 100 está en los tres, y gana el [[prefijo-mas-largo|prefijo
+    más largo]], el `/27`: enlace 3.'
+  en: '`/24` goes from 0 to 255, `/26` from 64 to 127 and `/27` from 96 to 127. 100 is in all three, and
+    the [[prefijo-mas-largo|longest prefix]] wins, the `/27`: link 3.'

@@ -1,0 +1,42 @@
+nombre:
+  es: Red de acceso
+  en: Access network
+tipo: definicion
+definicion:
+  es: 'La red que une un equipo final con el primer router de su proveedor, el router de acceso. Las más comunes: fibra hasta el hogar, DSL, cable, Ethernet, Wi-Fi, redes móviles y satélite.'
+  en: 'The network that joins a host to its provider''s first router, the edge router. The most common: fibre to the home, DSL, cable, Ethernet, Wi-Fi, mobile networks and satellite.'
+ejemplo:
+  es: Un móvil en casa usa el Wi-Fi y la fibra; en la calle, la red 5G de su operador.
+  en: A phone at home uses the Wi-Fi and the fibre; in the street, its operator's 5G network.
+alias:
+  es:
+  - FTTH
+  - fibra hasta el hogar
+  - DSL
+  - ADSL
+  - cable
+  - Wi-Fi
+  - 4G
+  - 5G
+  - punto de acceso
+  - router de acceso
+  en:
+  - FTTH
+  - fibre to the home
+  - DSL
+  - ADSL
+  - cable
+  - Wi-Fi
+  - 4G
+  - 5G
+  - access point
+  - edge router
+relacionados:
+- borde-de-la-red
+- medios-fisicos
+- proveedor-de-internet
+errores:
+- es: 'Pensar que en el acceso por cable cada casa tiene el enlace para ella sola: el último tramo se comparte entre los vecinos.'
+  en: 'Thinking each home has the link to itself in cable access: the last stretch is shared among neighbours.'
+- es: 'Pensar que el Wi-Fi da la misma velocidad en toda la casa: baja con la distancia y con cada pared.'
+  en: 'Thinking Wi-Fi gives the same speed all over the home: it drops with distance and with each wall.'

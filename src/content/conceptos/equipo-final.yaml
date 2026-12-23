@@ -1,0 +1,27 @@
+nombre:
+  es: Equipo final
+  en: Host
+tipo: definicion
+definicion:
+  es: 'Un equipo en el extremo de la red, donde se ejecutan los programas que se comunican: ordenadores, móviles, servidores, pero también televisores, cámaras o sensores conectados. También se llama host.'
+  en: 'A device at the edge of the network, where the communicating programs run: computers, phones, servers, but also connected TVs, cameras or sensors. Also called an end system.'
+ejemplo:
+  es: En un piso, el portátil, el móvil, la consola y la tele son equipos finales; también lo es el servidor del juego en línea.
+  en: In a flat, the laptop, the phone, the console and the TV are hosts; so is the online game's server.
+alias:
+  es:
+  - host
+  - sistema final
+  - cliente
+  - servidor
+  en:
+  - end system
+  - client
+  - server
+relacionados:
+- internet
+- borde-de-la-red
+- conmutador-de-paquetes
+errores:
+- es: 'Pensar que los routers son equipos finales: no ejecutan los programas que se comunican, solo reenvían sus paquetes.'
+  en: 'Thinking routers are hosts: they do not run the communicating programs, they only forward their packets.'

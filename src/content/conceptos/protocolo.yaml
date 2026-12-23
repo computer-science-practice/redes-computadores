@@ -1,0 +1,27 @@
+nombre:
+  es: Protocolo
+  en: Protocol
+tipo: definicion
+definicion:
+  es: 'Las reglas con que se comunican dos o más partes: qué mensajes se envían, con qué formato y en qué orden, y qué hace cada parte al enviar o recibir un mensaje o cuando pasa algo, como que no llegue una respuesta.'
+  en: 'The rules by which two or more parties communicate: which messages are sent, in what format and in what order, and what each party does when it sends or receives a message or when something happens, such as an answer not arriving.'
+ejemplo:
+  es: El navegador envía una petición con un formato fijo, y el servidor responde con un mensaje que empieza por un código, como 200 si todo va bien o 404 si la página no existe.
+  en: The browser sends a request with a fixed format, and the server answers with a message that starts with a code, such as 200 if all is well or 404 if the page does not exist.
+alias:
+  es:
+  - TCP/IP
+  - IP
+  - TCP
+  - reglas de comunicación
+  en:
+  - TCP/IP
+  - IP
+  - TCP
+  - communication rules
+relacionados:
+- rfc
+- internet
+errores:
+- es: 'Pensar que un protocolo solo dice el formato de los mensajes: también fija su orden y qué se hace ante cada uno, o cuando no llega ninguno.'
+  en: 'Thinking a protocol only sets the message format: it also sets their order and what is done on each one, or when none arrives.'

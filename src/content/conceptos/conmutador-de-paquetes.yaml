@@ -1,0 +1,28 @@
+nombre:
+  es: Conmutador de paquetes
+  en: Packet switch
+tipo: definicion
+definicion:
+  es: Un aparato que recibe paquetes por uno de sus enlaces y los reenvía por otro, más cerca de su destino. Los routers unen redes distintas; los switches unen los equipos de una misma red local.
+  en: A device that receives packets on one of its links and forwards them on another, closer to their destination. Routers join different networks; switches join the devices of one local network.
+ejemplo:
+  es: El router de casa une la red del piso con la del proveedor; el switch de una oficina une los ordenadores de la planta.
+  en: The home router joins the flat's network with the provider's; an office switch joins the computers on one floor.
+alias:
+  es:
+  - router
+  - encaminador
+  - switch
+  - conmutador
+  - ruta
+  en:
+  - router
+  - switch
+  - route
+relacionados:
+- paquete
+- internet
+- equipo-final
+errores:
+- es: 'Confundir router y switch: el switch trabaja dentro de una red local; el router une redes distintas y elige por dónde sigue el paquete.'
+  en: 'Confusing router and switch: the switch works inside one local network; the router joins different networks and chooses where the packet goes next.'

@@ -1,0 +1,22 @@
+nombre:
+  es: ARPANET
+  en: ARPANET
+tipo: definicion
+definicion:
+  es: Una de las primeras redes de conmutación de paquetes, financiada por la agencia ARPA del Departamento de Defensa de Estados Unidos. Unió cuatro nodos en 1969, pasó a TCP/IP el 1 de enero de 1983 y es el origen de Internet.
+  en: One of the first packet-switched networks, funded by the ARPA agency of the United States Department of Defense. It joined four nodes in 1969, switched to TCP/IP on 1 January 1983 and is the origin of the Internet.
+alias:
+  es:
+  - historia de Internet
+  - origen de Internet
+  - Cerf y Kahn
+  en:
+  - history of the Internet
+  - origin of the Internet
+  - Cerf and Kahn
+relacionados:
+- internet
+- protocolo
+errores:
+- es: 'Pensar que Internet nació con la web: la web llegó en los años noventa, más de veinte años después de ARPANET.'
+  en: 'Thinking the Internet was born with the web: the web came in the nineties, more than twenty years after ARPANET.'

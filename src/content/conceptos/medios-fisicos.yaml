@@ -1,0 +1,33 @@
+nombre:
+  es: Medios físicos
+  en: Physical media
+tipo: definicion
+definicion:
+  es: 'Por donde viajan los bits de un enlace. Guiados, por un cable: par trenzado de cobre, cable coaxial y fibra óptica. No guiados, por el aire: radio terrestre y satélite.'
+  en: 'What a link''s bits travel over. Guided, along a cable: copper twisted pair, coaxial cable and optical fibre. Unguided, through the air: terrestrial radio and satellite.'
+ejemplo:
+  es: Un cable Ethernet es par trenzado; la fibra de casa lleva pulsos de luz; el Wi-Fi y el 5G son radio terrestre.
+  en: An Ethernet cable is twisted pair; the home fibre carries pulses of light; Wi-Fi and 5G are terrestrial radio.
+alias:
+  es:
+  - medio de transmisión
+  - par trenzado
+  - cable coaxial
+  - fibra óptica
+  - radio
+  - satélite
+  en:
+  - transmission medium
+  - twisted pair
+  - coaxial cable
+  - optical fibre
+  - radio
+  - satellite
+relacionados:
+- red-de-acceso
+- velocidad-de-transmision
+errores:
+- es: 'Pensar que la fibra óptica lleva electricidad: lleva pulsos de luz, y por eso no le afectan las interferencias eléctricas.'
+  en: 'Thinking optical fibre carries electricity: it carries pulses of light, which is why electrical interference does not affect it.'
+- es: 'Pensar que un satélite geoestacionario responde al momento: está a unos 36 000 km, y subir y bajar cuesta casi un cuarto de segundo.'
+  en: 'Thinking a geostationary satellite answers instantly: it is about 36 000 km up, and going up and down takes almost a quarter of a second.'

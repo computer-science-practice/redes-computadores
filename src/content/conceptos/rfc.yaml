@@ -1,0 +1,26 @@
+nombre:
+  es: RFC
+  en: RFC
+tipo: definicion
+definicion:
+  es: 'Documento numerado y público en que el IETF publica un protocolo o una norma de Internet. Un RFC no se cambia: si hace falta corregirlo, sale otro que lo sustituye. Las redes locales las normaliza el IEEE (familia 802).'
+  en: 'A numbered public document in which the IETF publishes an Internet protocol or standard. An RFC is never changed: if it needs correcting, another one replaces it. Local networks are standardised by the IEEE (the 802 family).'
+ejemplo:
+  es: El RFC 791 define IP; el RFC 9293, la versión actual de TCP. La norma IEEE 802.11 define el Wi-Fi.
+  en: RFC 791 defines IP; RFC 9293, the current version of TCP. The IEEE 802.11 standard defines Wi-Fi.
+alias:
+  es:
+  - Request for Comments
+  - IETF
+  - IEEE 802
+  - estándar de Internet
+  en:
+  - Request for Comments
+  - IETF
+  - IEEE 802
+  - Internet standard
+relacionados:
+- protocolo
+errores:
+- es: 'Pensar que un RFC se edita cuando cambia el protocolo: se publica uno nuevo, con otro número.'
+  en: 'Thinking an RFC is edited when the protocol changes: a new one is published, with another number.'

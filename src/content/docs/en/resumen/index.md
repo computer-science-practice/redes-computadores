@@ -10,7 +10,7 @@ A condensed version of each topic, for revision.
 
 ## Networks and the Internet
 
-1. What the Internet is
+1. [What the Internet is](tema-1/)
 2. The network core
 3. Delay and loss
 4. Layers and encapsulation

@@ -1,0 +1,35 @@
+nombre:
+  es: Velocidad de transmisión
+  en: Transmission rate
+tipo: definicion
+definicion:
+  es: Cuántos bits por segundo puede enviar un enlace (bit/s, kbit/s, Mbit/s, Gbit/s, con prefijos decimales). Una conexión es asimétrica si sube y baja a velocidades distintas, y simétrica si no.
+  en: How many bits per second a link can send (bit/s, kbit/s, Mbit/s, Gbit/s, with decimal prefixes). A connection is asymmetric if it uploads and downloads at different rates, and symmetric if not.
+ejemplo:
+  es: Un vídeo de 40 MB son 320 Mbit; con una subida de 10 Mbit/s tarda al menos 32 s en salir.
+  en: A 40 MB video is 320 Mbit; with a 10 Mbit/s upload it takes at least 32 s to leave.
+alias:
+  es:
+  - ancho de banda
+  - tasa de bits
+  - Mbit/s
+  - velocidad de subida
+  - velocidad de bajada
+  - simétrica
+  - asimétrica
+  en:
+  - bandwidth
+  - bit rate
+  - Mbit/s
+  - upload speed
+  - download speed
+  - symmetric
+  - asymmetric
+relacionados:
+- medios-fisicos
+- red-de-acceso
+errores:
+- es: 'Mezclar bits y bytes: 600 Mbit/s son 75 MB por segundo, no 600.'
+  en: 'Mixing up bits and bytes: 600 Mbit/s is 75 MB per second, not 600.'
+- es: Usar la velocidad de bajada para calcular lo que tarda una subida.
+  en: Using the download rate to work out how long an upload takes.

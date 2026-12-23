@@ -1,0 +1,23 @@
+nombre:
+  es: Paquete
+  en: Packet
+tipo: definicion
+definicion:
+  es: 'Un trozo de los datos que se envían, con una cabecera añadida que lleva lo necesario para que llegue: destino, origen y número de trozo, entre otras cosas. Los datos se envían en paquetes y el destino los vuelve a juntar.'
+  en: 'A chunk of the data being sent, with an added header carrying what is needed for it to arrive: destination, source and chunk number, among other things. Data is sent in packets and the destination puts them back together.'
+ejemplo:
+  es: Un archivo de 3 MB sale en unos dos mil paquetes de algo menos de 1500 bytes.
+  en: A 3 MB file leaves in about two thousand packets of a little under 1500 bytes.
+alias:
+  es:
+  - cabecera
+  - trozo de datos
+  en:
+  - header
+  - data chunk
+relacionados:
+- conmutador-de-paquetes
+- equipo-final
+errores:
+- es: 'Pensar que un archivo viaja de una pieza: se parte en muchos paquetes, cada uno con su cabecera.'
+  en: 'Thinking a file travels in one piece: it is split into many packets, each with its header.'

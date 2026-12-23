@@ -1,0 +1,18 @@
+nombre:
+  es: Borde de la red
+  en: Network edge
+tipo: definicion
+definicion:
+  es: 'Los equipos finales y las redes de acceso que los unen al primer router de su proveedor. Lo opuesto es el núcleo: la malla de routers y enlaces que une a los proveedores.'
+  en: 'The hosts and the access networks that join them to their provider''s first router. Its opposite is the core: the mesh of routers and links that joins providers.'
+ejemplo:
+  es: En un piso, el borde son los aparatos de casa, el router del operador y la fibra hasta la central; desde la central empieza el núcleo.
+  en: In a flat, the edge is the devices at home, the operator's router and the fibre to the exchange; the core starts at the exchange.
+alias:
+  es:
+  - extremo de la red
+  en:
+  - edge
+relacionados:
+- equipo-final
+- red-de-acceso

@@ -1,0 +1,32 @@
+nombre:
+  es: Dirección MAC
+  en: MAC address
+tipo: definicion
+definicion:
+  es: Un número de 48 bits, escrito como seis bytes en hexadecimal, que identifica una interfaz de red dentro de su red local. Los tres primeros bytes, el OUI, dicen el fabricante, salvo en las direcciones inventadas por el equipo, que tienen 2, 6, A o E como segundo dígito.
+  en: A 48-bit number, written as six bytes in hexadecimal, that identifies a network interface within its local network. The first three bytes, the OUI, give the manufacturer, except in addresses made up by the device, which have 2, 6, A or E as their second digit.
+ejemplo:
+  es: 'En 3c:22:fb:90:41:07, el OUI es 3c:22:fb y se puede buscar; en da:a1:19:5e:0c:33, el segundo dígito es a: la dirección es inventada.'
+  en: 'In 3c:22:fb:90:41:07, the OUI is 3c:22:fb and can be looked up; in da:a1:19:5e:0c:33, the second digit is a: the address is made up.'
+alias:
+  es:
+  - MAC
+  - dirección física
+  - OUI
+  - interfaz de red
+  - dirección aleatoria
+  en:
+  - MAC
+  - physical address
+  - hardware address
+  - OUI
+  - network interface
+  - random address
+relacionados:
+- red-de-acceso
+- rfc
+errores:
+- es: 'Pensar que cada equipo tiene una dirección MAC: la tiene cada interfaz, y un portátil con Wi-Fi y cable tiene dos.'
+  en: 'Thinking each device has one MAC address: each interface has one, and a laptop with Wi-Fi and cable has two.'
+- es: 'Pensar que la dirección MAC sirve para llegar a un equipo de otra red: solo vale dentro de la red local; para eso está la dirección IP.'
+  en: 'Thinking the MAC address is used to reach a device on another network: it only works within the local network; that is what the IP address is for.'

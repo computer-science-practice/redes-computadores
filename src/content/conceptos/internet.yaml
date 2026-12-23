@@ -1,0 +1,25 @@
+nombre:
+  es: Internet
+  en: Internet
+tipo: definicion
+definicion:
+  es: 'Una red de redes: une miles de millones de equipos a través de muchas redes independientes que se pasan datos unas a otras. Por sus piezas, son equipos, enlaces, conmutadores de paquetes y proveedores; por lo que ofrece, es la infraestructura con que los programas de equipos distintos se comunican.'
+  en: 'A network of networks: it joins billions of devices through many independent networks that pass data to one another. By its pieces, it is hosts, links, packet switches and providers; by what it offers, it is the infrastructure through which programs on different devices communicate.'
+ejemplo:
+  es: Cuando el navegador de un portátil abre la web de una universidad, los datos cruzan la red de casa, la del proveedor de fibra y la de la universidad.
+  en: When a laptop's browser opens a university website, the data crosses the home network, the fibre provider's network and the university's network.
+alias:
+  es:
+  - red de redes
+  - la red
+  en:
+  - network of networks
+  - the net
+relacionados:
+- equipo-final
+- conmutador-de-paquetes
+- proveedor-de-internet
+- protocolo
+errores:
+- es: 'Confundir Internet con la web: la web es una de las muchas aplicaciones que funcionan sobre Internet, como el correo o los juegos en línea.'
+  en: 'Confusing the Internet with the web: the web is one of the many applications that run over the Internet, like email or online games.'

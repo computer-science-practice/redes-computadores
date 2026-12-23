@@ -1,0 +1,25 @@
+nombre:
+  es: Proveedor de Internet
+  en: Internet service provider
+tipo: definicion
+definicion:
+  es: 'La organización que da acceso a Internet a los equipos finales y gestiona su propia red de enlaces y routers: un operador de fibra o de telefonía móvil, la red de una universidad. Los proveedores se conectan entre sí.'
+  en: 'The organisation that gives hosts access to the Internet and runs its own network of links and routers: a fibre or mobile operator, a university network. Providers connect to one another.'
+ejemplo:
+  es: 'El piso tiene la fibra con un operador, y cada móvil, los datos con otro: son dos proveedores distintos.'
+  en: 'The flat has its fibre with one operator, and each phone its data with another: they are two different providers.'
+alias:
+  es:
+  - ISP
+  - operador
+  - proveedor de acceso
+  en:
+  - ISP
+  - operator
+  - access provider
+relacionados:
+- internet
+- red-de-acceso
+errores:
+- es: 'Pensar que un proveedor es Internet: es solo una de las miles de redes que, unidas, forman Internet.'
+  en: 'Thinking a provider is the Internet: it is just one of the thousands of networks that, joined together, make up the Internet.'

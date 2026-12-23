@@ -1,0 +1,294 @@
+---
+title: 'Topic 1. What the Internet is'
+description: What the Internet is made of (hosts, links, packet switches and providers), what a protocol is, how a device connects to the network, which media carry the bits, what a MAC address is and where the Internet comes from.
+sidebar:
+  label: '1. What the Internet is'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Four students share a flat. One is watching a series on the TV, another is handing in an assignment on
+her university's website from her laptop, a third is playing online on his console and the fourth is on
+a video call with her family from her phone. It all happens at once, through the same box the operator
+left by the door, and everything reaches its place. Behind it are thousands of networks run by
+different companies that have agreed to pass data to one another.
+
+This topic presents the pieces of the Internet: what it is made of, what rules the pieces follow to
+understand each other, how a device connects and where the bits travel. The shared flat will be the
+example throughout the topic.
+
+## What the Internet is made of
+
+<Explica concepto="internet">
+
+The **Internet** is a network of networks: it joins billions of devices all over the world through many
+independent networks, belonging to companies, universities and homes, that pass data to one another. It
+can be looked at in two ways:
+
+- **By its pieces.** Devices that people use, links that join them, machines that forward data from one
+  link to another and the companies that run it all.
+- **By what it offers.** The Internet is the infrastructure that lets a program on one device talk to a
+  program on another: the browser with the university website, the console with the game server. The
+  programs do not know which cables their data goes through; they just ask their device to deliver it
+  to another one.
+
+</Explica>
+
+<Explica concepto="equipo-final">
+
+**Hosts**, or **end systems**, are the devices at the edges of the network, where the programs run: the
+laptop, the phone, the TV and the console in the flat, but also the computers that hold the university
+website or the game server. They are called hosts because they host the programs. A host need not be a
+computer: a thermostat, a camera or a car connected to the network are hosts too.
+
+Among hosts, **clients**, which ask for something (the browser on the laptop), are usually told apart
+from **servers**, which provide it (the computer that holds the website). Topic 9 explains this in more
+detail.
+
+</Explica>
+
+<Explica concepto="paquete">
+
+When a device sends data to another, it does not send it in one piece. It splits it into small chunks,
+and to each chunk it adds a **header** with the information needed for it to arrive: whom it is for,
+whom it is from, which chunk number it is. Each chunk with its header is a **packet**. On arrival, the
+destination device puts the packets together and gets the data back.
+
+For example, the assignment handed in from the laptop, a 3 MB file, leaves in about two thousand packets
+of a little under 1500 bytes.
+
+</Explica>
+
+<Explica concepto="conmutador-de-paquetes">
+
+Packets hardly ever go straight from one host to another. They go through **packet switches**: machines
+that receive a packet on one of their links and forward it on another, closer to its destination. There
+are two types:
+
+- **Routers** join different networks and decide where each packet goes next. They make up the centre
+  of the Internet.
+- **Switches** join the devices of one local network, such as those in an office.
+
+The path a packet follows, from link to link and from switch to switch, is its **route**. A packet from
+the laptop to the university website may go through ten or twenty routers.
+
+</Explica>
+
+<Explica concepto="proveedor-de-internet">
+
+Hosts connect to the Internet through an **Internet service provider**, or **ISP**: the company the flat
+has its fibre contract with, the mobile operator of each phone, the university network. Each provider
+runs its own network of links and routers, and providers connect to one another so that any device can
+reach any other. Topic 2 explains how they are organised.
+
+</Explica>
+
+## Protocols
+
+For all these pieces, made by different companies, to understand each other, they have to follow the
+same rules.
+
+<Explica concepto="protocolo">
+
+A **protocol** sets how two or more parties communicate: which messages can be sent, in what format and
+in what order, and what each party does when it sends or receives a message or when something happens,
+such as an answer not arriving in time.
+
+People follow protocols too. When you ask someone in the street for the time, you first say hello; if
+they answer, you ask the question; if they do not, you do not ask. A network protocol is the same, but
+written down in full detail, because machines do not improvise.
+
+For example, when the laptop's browser asks for a page, it sends a request message with a fixed format,
+and the server answers with another message that starts with a code: "200" if all went well, "404" if
+the page does not exist. If both sides did not follow the same protocol, the browser could not read the
+answer.
+
+</Explica>
+
+There are Internet protocols for everything: for moving bits over a cable, for finding a packet's route,
+for not losing data, for asking for web pages, for sending email. The two best known give the whole set
+its name: **IP** (*Internet Protocol*), which carries packets from one device to another, and **TCP**
+(*Transmission Control Protocol*), which makes sure data arrives complete and in order. That is why
+people often speak of the **TCP/IP** protocol family. Topic 4 explains how they share the work.
+
+<Explica concepto="rfc">
+
+Internet protocols are public. They are defined by the **IETF** (*Internet Engineering Task Force*), an
+open group anyone can take part in, and published in numbered documents called **RFCs** (*Requests for
+Comments*). There are thousands: RFC 791 defines IP and RFC 9293 the current version of TCP, for
+example. A published RFC is never changed: if a protocol is corrected, a new RFC comes out that replaces
+the old one.
+
+Other bodies define the protocols of local networks. The **IEEE** publishes the 802 family of
+standards: 802.3 is Ethernet, for wired networks, and 802.11 is Wi-Fi.
+
+</Explica>
+
+## The network edge
+
+<Explica concepto="borde-de-la-red">
+
+The **network edge** is the hosts and the networks that connect them to their provider's first router.
+The **core** is what lies inside: the mesh of routers and links that joins providers together (topic 2).
+
+In the flat, the edge is everything inside the home (the TV, the laptop, the console, the phone on the
+Wi-Fi), the operator's box and the fibre that joins it to the exchange. The core starts at the exchange.
+
+</Explica>
+
+<Explica concepto="red-de-acceso">
+
+The **access network** is the one that joins a host to its provider's first router, the **edge
+router**. Depending on where the device is, there are several kinds:
+
+- **Fibre to the home** (FTTH): an optical fibre reaches the home. The fibre leaving the exchange is
+  split among a few dozen homes. At home, a device turns the light in the fibre into electrical signals.
+  In Spain it is now the most common fixed access.
+- **DSL** (*Digital Subscriber Line*): it uses the copper pair of the telephone line. The further the
+  home is from the exchange, the lower the speed. It has gradually been replaced by fibre.
+- **Cable**: it uses the cable television network, with fibre to the neighbourhood and coaxial cable to
+  each home. The last stretch is shared among neighbours, and at the busiest hours each one goes slower.
+- **Ethernet**: in companies and universities, each device is connected by cable to a switch, and the
+  switches to the organisation's router.
+- **Wi-Fi**: a local network without cables. Devices talk by radio to an **access point**, which in turn
+  is connected by cable. It reaches a few dozen metres, and the speed drops with distance and with each
+  wall.
+- **Mobile networks** (4G, 5G): the phone talks by radio to an operator's antenna, which may be
+  kilometres away.
+- **Satellite**: for areas with no cable and no mobile coverage.
+
+</Explica>
+
+The box the operator left in the flat does several jobs at once. It turns the light in the fibre into
+electrical signals, it is the home network's router (it joins it to the provider's network), it is a
+switch (it has several cable sockets for the TV and the console) and it is a Wi-Fi access point for the
+laptop and the phones. In a company, each of these jobs is usually done by a separate device.
+
+## What the bits travel over
+
+<Explica concepto="medios-fisicos">
+
+A link carries bits from one end to the other over a **physical medium**. There are two main groups:
+
+- **Guided**: the signal goes along a cable.
+  - **Copper twisted pair**: two copper wires twisted together, so that they interfere less. It is the
+    cable of Ethernet networks (in groups of four pairs, with an RJ45 connector) and of the telephone
+    line. With Ethernet it reaches up to about 100 m.
+  - **Coaxial cable**: a copper wire in the centre, surrounded by a metal mesh. It is the cable of the
+    TV aerial and of cable networks.
+  - **Optical fibre**: a very thin glass thread that carries pulses of light. It reaches very high
+    speeds and distances of kilometres, and electrical interference does not affect it. That is why it
+    runs between cities and under the sea.
+- **Unguided**: the signal goes through the air, as radio waves.
+  - **Terrestrial radio**: Wi-Fi, mobile networks. The signal weakens with distance and obstacles, and
+    all nearby devices share it.
+  - **Satellite**: a satellite relays the signal between two points on Earth. Geostationary ones are
+    about 36 000 km high, so the signal takes almost a quarter of a second to go up and down.
+    Constellations of satellites in low orbit, a few hundred kilometres up, take much less.
+
+</Explica>
+
+<Explica concepto="velocidad-de-transmision">
+
+A link's **transmission rate** is how many bits per second it can send: it is measured in bit/s, and in
+practice in kbit/s, Mbit/s or Gbit/s. It is often called **bandwidth**. In networking, prefixes are
+decimal: 1 kbit/s is 1000 bit/s and 1 Mbit/s is a million.
+
+Two things need attention:
+
+- **Bits and bytes.** Rates are given in bits; file sizes, in bytes, and one byte is 8 bits. A 600 Mbit/s
+  connection does not download 600 MB per second, but 600 / 8 = 75 MB per second.
+- **Upload and download.** Many connections have one rate for downloading data from the network and
+  another, lower one for uploading it. They are called **asymmetric**. Home fibre is usually
+  **symmetric**: the same in both directions.
+
+</Explica>
+
+With the rate you can work out how long, at least, a file takes to leave over a link: convert the size
+to bits and divide by the rate.
+
+**Example.** The flatmate records a 40 MB video and uploads it from her phone, over a 4G connection with
+50 Mbit/s download and 10 Mbit/s upload.
+
+1. The size in bits: 40 MB × 8 = 320 Mbit.
+2. To upload it, the upload rate counts: 320 Mbit / 10 Mbit/s = 32 s.
+3. If someone then downloads it over the same connection: 320 Mbit / 50 Mbit/s = 6,4 s.
+4. From the home fibre, 600 Mbit/s symmetric, uploading it would take 320 / 600 ≈ 0,53 s.
+
+It is a minimum: in practice it takes a little longer, because packets carry headers and because the link
+is shared with others. Topic 3 explains everything that adds time.
+
+Some programs show sizes in MiB, with binary prefixes: 1 MiB is 1 048 576 bytes, a little more than 1 MB.
+In this subject, unless stated otherwise, MB means a million bytes.
+
+## MAC addresses
+
+<Explica concepto="direccion-mac">
+
+Each **network interface** of a device (the Wi-Fi card, the cable socket) has a **MAC address**, which
+identifies it within its local network. It is 48 bits long and is written as six bytes in hexadecimal,
+separated by colons or hyphens: `a4:5e:60:1c:2b:9f`.
+
+- It belongs to the **interface**, not the device: a laptop with Wi-Fi and a cable socket has two MAC
+  addresses.
+- The first three bytes are the **OUI** (*Organizationally Unique Identifier*): the IEEE assigns OUIs
+  to manufacturers (each has one or more), and the manufacturer sets the other three bytes, different on
+  each interface. So, in principle, no two interfaces have the same address. Looking the OUI up in the IEEE's public register tells you who
+  made the interface.
+- Many phones and computers, for privacy, do not use the manufacturer's address on each Wi-Fi network,
+  but one made up at random. They can be recognised by the second digit of the first byte: if it is 2, 6,
+  A or E, the address does not come from the manufacturer, and its OUI says nothing.
+
+</Explica>
+
+**Example.** Two interfaces appear on the flat's network:
+
+- `3c:22:fb:90:41:07`: the first byte is `3c`, and its second digit, `c`, is not 2, 6, A or E. It is a
+  manufacturer's address, with OUI `3c:22:fb`, and that OUI can be looked up.
+- `da:a1:19:5e:0c:33`: the first byte is `da`, and its second digit is `a`. It is an address made up by
+  the device itself: looking up `da:a1:19` will not tell you which phone it is.
+
+A MAC address only works within the local network: it identifies the interface to the other devices on
+the same network. To reach a device on another network another address is needed, the **IP address**,
+which depends on the network the device is on (topic 6). If the laptop is taken to the library, its MAC
+address stays the same, but its IP address changes.
+
+## Where the Internet comes from
+
+<Explica concepto="arpanet">
+
+In the sixties, several researchers (Leonard Kleinrock, Paul Baran and Donald Davies, separately)
+proposed splitting data into packets and sending them through a mesh of nodes, instead of reserving a
+line for each communication, as the telephone did. Topic 2 explains why the idea was so convenient.
+
+With that idea, the research projects agency of the United States Department of Defense (ARPA) funded
+**ARPANET**, one of the first packet-switched networks. In 1969 it joined four nodes at universities and
+research centres in the United States, and within a few years it grew to dozens.
+
+</Explica>
+
+What came next, in a few lines:
+
+- **The seventies: networks that join.** Other packet networks appeared, each with its own rules. In
+  1974, Vinton Cerf and Robert Kahn proposed a way to join different networks, which ended up as TCP and
+  IP. Email was already working on ARPANET from the early part of the decade.
+- **The eighties: TCP/IP.** On 1 January 1983, ARPANET switched to TCP/IP. The naming system (DNS, topic
+  12) arrived, along with university networks in many countries, joined to one another.
+- **The nineties: the web.** Tim Berners-Lee, at CERN, invented the web (topic 10), and the network opened
+  up to companies. The Internet reached homes.
+- **Since 2000.** Broadband at home, Wi-Fi, smartphones, social networks, streaming video (topic 13) and
+  cloud services (topic 18).
+
+## Practice
+
+1. In the flat of the example, which are the hosts? Which device acts as router, which as switch and
+   which as access point? Where does the network edge end?
+2. A friend says the Internet is "the company that charges him for the fibre". Which part of the
+   Internet is that company, and what is missing from his definition?
+3. Classify each access network by the physical medium it uses on the last stretch to the device: fibre
+   to the home, Wi-Fi, 5G, the cable network and Ethernet in an office.
+4. A connection has 300 Mbit/s download and 30 Mbit/s upload. How long does it take, at least, to
+   download a 1,5 GB file? And to upload it?
+5. A laptop has the MAC addresses `00:1b:63:84:45:e6` and `f2:18:98:a0:7d:11`. How many network
+   interfaces does it have, at least? Which of the two tells you the manufacturer?

@@ -1,0 +1,302 @@
+---
+title: 'Tema 1. Qué es Internet'
+description: De qué está hecha Internet (equipos, enlaces, conmutadores de paquetes y proveedores), qué es un protocolo, cómo se conecta un equipo a la red, por qué medios viajan los bits, qué es una dirección MAC y de dónde viene Internet.
+sidebar:
+  label: '1. Qué es Internet'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Cuatro estudiantes comparten piso. Uno ve una serie en la tele, otra entrega una práctica en la web de
+su universidad desde el portátil, un tercero juega en línea desde la consola y la cuarta habla por
+videollamada con su familia desde el móvil. Todo pasa a la vez, por la misma caja que el operador dejó
+junto a la puerta, y cada cosa llega a su sitio. Detrás hay miles de redes de empresas distintas que se
+han puesto de acuerdo para pasarse datos unas a otras.
+
+Este tema presenta las piezas de Internet: de qué está hecha, qué reglas siguen las piezas para
+entenderse, cómo se conecta un equipo y por dónde viajan los bits. El piso compartido servirá de
+ejemplo durante todo el tema.
+
+## De qué está hecha Internet
+
+<Explica concepto="internet">
+
+**Internet** es una red de redes: une miles de millones de equipos de todo el mundo a través de muchas
+redes independientes, de empresas, universidades y hogares, que se pasan datos unas a otras. Se puede
+mirar de dos maneras:
+
+- **Por sus piezas.** Equipos que usan las personas, enlaces que los unen, aparatos que reenvían los
+  datos de un enlace a otro y las empresas que lo gestionan todo.
+- **Por lo que ofrece.** Internet es la infraestructura que permite que un programa de un equipo hable
+  con un programa de otro: el navegador con la web de la universidad, la consola con el servidor del
+  juego. Los programas no saben por qué cables pasan sus datos; solo piden a su equipo que los entregue
+  en otro.
+
+</Explica>
+
+<Explica concepto="equipo-final">
+
+Los **equipos finales** son los que están en los extremos de la red, donde se ejecutan los programas:
+el portátil, el móvil, la tele y la consola del piso, pero también los ordenadores que guardan la web
+de la universidad o el servidor del juego. También se llaman **hosts**, porque alojan los programas.
+Un equipo final no tiene por qué ser un ordenador: un termostato, una cámara o un coche conectados a la
+red también lo son.
+
+Entre los equipos finales se suele distinguir a los **clientes**, que piden algo (el navegador del
+portátil), de los **servidores**, que lo dan (el ordenador que guarda la web). El tema 9 lo explica con
+más detalle.
+
+</Explica>
+
+<Explica concepto="paquete">
+
+Cuando un equipo envía datos a otro, no los manda de una pieza. Los parte en trozos pequeños, y a cada
+trozo le añade una **cabecera** con la información necesaria para que llegue: a quién va, de quién
+viene, qué número de trozo es. Cada trozo con su cabecera es un **paquete**. Al llegar, el equipo de
+destino junta los paquetes y recupera los datos.
+
+Por ejemplo, la práctica que se entrega desde el portátil, un archivo de 3 MB, sale en unos dos mil
+paquetes de algo menos de 1500 bytes.
+
+</Explica>
+
+<Explica concepto="conmutador-de-paquetes">
+
+Los paquetes casi nunca van directos de un equipo final a otro. Pasan por **conmutadores de
+paquetes**: aparatos que reciben un paquete por uno de sus enlaces y lo reenvían por otro, más cerca
+de su destino. Hay dos tipos:
+
+- Los **routers** (en español, a veces, encaminadores) unen redes distintas y deciden por dónde sigue
+  cada paquete. Forman el centro de Internet.
+- Los **switches** unen los equipos de una misma red local, como los de una oficina.
+
+El camino que sigue un paquete, de enlace en enlace y de conmutador en conmutador, es su **ruta**. Un
+paquete del portátil a la web de la universidad puede pasar por diez o veinte routers.
+
+</Explica>
+
+<Explica concepto="proveedor-de-internet">
+
+Los equipos finales se conectan a Internet a través de un **proveedor de Internet**, o **ISP**
+(*Internet Service Provider*): la empresa con la que el piso tiene contratada la fibra, el operador
+móvil de cada teléfono, la red de la universidad. Cada proveedor gestiona su propia red de enlaces y
+routers, y los proveedores se conectan entre sí para que cualquier equipo pueda llegar a cualquier
+otro. El tema 2 explica cómo se organizan.
+
+</Explica>
+
+## Protocolos
+
+Para que todas estas piezas, fabricadas por empresas distintas, se entiendan, tienen que seguir las
+mismas reglas.
+
+<Explica concepto="protocolo">
+
+Un **protocolo** fija cómo se comunican dos o más partes: qué mensajes se pueden enviar, con qué
+formato y en qué orden, y qué hace cada parte cuando envía o recibe un mensaje o cuando pasa algo,
+como que una respuesta no llegue a tiempo.
+
+Las personas también siguen protocolos. Al pedir la hora por la calle, primero se saluda; si el otro
+contesta, se hace la pregunta; si no contesta, no se pregunta. Un protocolo de red es igual, pero
+escrito con todo detalle, porque las máquinas no improvisan.
+
+Por ejemplo, cuando el navegador del portátil pide una página, envía un mensaje de petición con un
+formato fijo, y el servidor responde con otro mensaje que empieza por un código: "200" si todo ha ido
+bien, "404" si la página no existe. Si los dos lados no siguieran el mismo protocolo, el navegador no
+sabría leer la respuesta.
+
+</Explica>
+
+En Internet hay protocolos para todo: para mover bits por un cable, para encontrar la ruta de un
+paquete, para que no se pierdan datos, para pedir páginas web, para enviar correo. Los dos más
+conocidos dan nombre al conjunto: **IP** (*Internet Protocol*), que lleva los paquetes de un equipo a
+otro, y **TCP** (*Transmission Control Protocol*), que cuida de que los datos lleguen enteros y en
+orden. Por eso a menudo se habla de la familia de protocolos **TCP/IP**. El tema 4 explica cómo se
+reparten el trabajo.
+
+<Explica concepto="rfc">
+
+Los protocolos de Internet son públicos. Los define el **IETF** (*Internet Engineering Task Force*), un
+grupo abierto en el que cualquiera puede participar, y se publican en documentos numerados llamados
+**RFC** (*Request for Comments*). Hay miles: el RFC 791 define IP y el RFC 9293 la versión actual de
+TCP, por ejemplo. Un RFC publicado no se cambia: si un protocolo se corrige, sale un RFC nuevo que
+sustituye al anterior.
+
+Otros organismos definen los protocolos de las redes locales. El **IEEE** publica las normas de la
+familia 802: la 802.3 es Ethernet, la de las redes con cable, y la 802.11 es Wi-Fi.
+
+</Explica>
+
+## El borde de la red
+
+<Explica concepto="borde-de-la-red">
+
+El **borde de la red** son los equipos finales y las redes que los conectan al primer router de su
+proveedor. El **núcleo** es lo de dentro: la malla de routers y enlaces que une a los proveedores
+entre sí (tema 2).
+
+En el piso, el borde es todo lo que hay dentro de casa (la tele, el portátil, la consola, el móvil
+conectado al Wi-Fi), el aparato del operador y la fibra que lo une con la central. A partir de la
+central empieza el núcleo.
+
+</Explica>
+
+<Explica concepto="red-de-acceso">
+
+La **red de acceso** es la que une un equipo final con el primer router de su proveedor, el **router
+de acceso**. Según dónde esté el equipo, hay varias:
+
+- **Fibra hasta el hogar** (FTTH, *Fiber To The Home*): una fibra óptica llega hasta la casa. La que
+  sale de la central se reparte con divisores entre varias decenas de hogares. En el hogar, un aparato
+  pasa la luz de la fibra a señales eléctricas. En España es hoy el acceso fijo más común.
+- **DSL** (*Digital Subscriber Line*): aprovecha el par de cobre de la línea de teléfono. Cuanto más
+  lejos está la casa de la central, menos velocidad. Se ha ido sustituyendo por fibra.
+- **Cable**: aprovecha la red de la televisión por cable, con fibra hasta el barrio y cable coaxial
+  hasta cada casa. El tramo final se comparte entre los vecinos, y en las horas de más uso cada uno va
+  más lento.
+- **Ethernet**: en empresas y universidades, cada equipo se conecta por cable a un switch, y los
+  switches, al router de la organización.
+- **Wi-Fi**: una red local sin cables. Los equipos hablan por radio con un **punto de acceso**, que a
+  su vez está conectado por cable. Llega a unas decenas de metros, y la velocidad baja con la distancia
+  y con cada pared.
+- **Redes móviles** (4G, 5G): el teléfono habla por radio con una antena del operador, que puede estar
+  a kilómetros.
+- **Satélite**: para zonas sin cable ni cobertura móvil.
+
+</Explica>
+
+La caja que dejó el operador en el piso hace a la vez varios trabajos. Pasa la luz de la fibra a
+señales eléctricas, es el router de la red de casa (la une con la red del proveedor), es un switch
+(tiene varias tomas de cable para la tele y la consola) y es un punto de acceso Wi-Fi para el portátil
+y los móviles. En una empresa, cada uno de estos trabajos lo suele hacer un aparato distinto.
+
+## Por dónde viajan los bits
+
+<Explica concepto="medios-fisicos">
+
+Un enlace transmite bits de un extremo a otro por un **medio físico**. Hay dos grandes grupos:
+
+- **Guiados**: la señal va por un cable.
+  - **Par trenzado de cobre**: dos hilos de cobre enrollados, para que se interfieran menos. Es el
+    cable de las redes Ethernet (en grupos de cuatro pares, con un conector RJ45) y el de la línea de
+    teléfono. Con Ethernet llega hasta unos 100 m.
+  - **Cable coaxial**: un hilo de cobre en el centro, rodeado de una malla metálica. Es el de la
+    antena de la tele y el de las redes de cable.
+  - **Fibra óptica**: un hilo de vidrio muy fino que lleva pulsos de luz. Alcanza velocidades muy altas
+    y distancias de kilómetros, y no le afectan las interferencias eléctricas. Por eso va por los
+    tendidos entre ciudades y por debajo del mar.
+- **No guiados**: la señal va por el aire, como ondas de radio.
+  - **Radio terrestre**: el Wi-Fi, las redes móviles. La señal se debilita con la distancia y los
+    obstáculos, y la comparten todos los equipos cercanos.
+  - **Satélite**: un satélite repite la señal entre dos puntos de la Tierra. Los geoestacionarios
+    están a unos 36 000 km de altura, así que la señal tarda casi un cuarto de segundo en subir y bajar.
+    Las constelaciones de satélites en órbita baja, a unos cientos de kilómetros, tardan mucho menos.
+
+</Explica>
+
+<Explica concepto="velocidad-de-transmision">
+
+La **velocidad de transmisión** de un enlace es cuántos bits por segundo puede enviar: se mide en
+bit/s, y en la práctica en kbit/s, Mbit/s o Gbit/s. A menudo se le llama **ancho de banda**. En redes,
+los prefijos son decimales: 1 kbit/s son 1000 bit/s y 1 Mbit/s, un millón.
+
+Hay que fijarse en dos cosas:
+
+- **Bits y bytes.** Las velocidades se dan en bits; el tamaño de los archivos, en bytes, y un byte son
+  8 bits. Una conexión de 600 Mbit/s no baja 600 MB por segundo, sino 600 / 8 = 75 MB por segundo.
+- **Subida y bajada.** Muchas conexiones tienen una velocidad para bajar datos de la red y otra, más
+  baja, para subirlos. Se llaman **asimétricas**. La fibra de casa suele ser **simétrica**: la misma en
+  los dos sentidos.
+
+</Explica>
+
+Con la velocidad se puede calcular cuánto tarda, como mínimo, en salir un archivo por un enlace: se
+pasa el tamaño a bits y se divide entre la velocidad.
+
+**Ejemplo.** La compañera de piso graba un vídeo de 40 MB y lo sube desde el móvil, con una conexión
+4G de 50 Mbit/s de bajada y 10 Mbit/s de subida.
+
+1. El tamaño en bits: 40 MB × 8 = 320 Mbit.
+2. Para subirlo cuenta la velocidad de subida: 320 Mbit / 10 Mbit/s = 32 s.
+3. Si después alguien lo baja con la misma conexión: 320 Mbit / 50 Mbit/s = 6,4 s.
+4. Desde la fibra de casa, de 600 Mbit/s simétrica, subirlo costaría 320 / 600 ≈ 0,53 s.
+
+Es un mínimo: en la práctica tarda algo más, porque los paquetes llevan cabeceras y porque el enlace
+se comparte con otros. El tema 3 explica todo lo que suma tiempo.
+
+Algunos programas muestran los tamaños en MiB, con prefijos binarios: 1 MiB son 1 048 576 bytes, algo
+más que 1 MB. En esta asignatura, salvo que se diga otra cosa, MB son un millón de bytes.
+
+## Direcciones MAC
+
+<Explica concepto="direccion-mac">
+
+Cada **interfaz de red** de un equipo (la tarjeta Wi-Fi, la toma de cable) tiene una **dirección
+MAC**, que la identifica dentro de su red local. Mide 48 bits y se escribe como seis bytes en
+hexadecimal, separados por dos puntos o guiones: `a4:5e:60:1c:2b:9f`.
+
+- Va asociada a la **interfaz**, no al equipo: un portátil con Wi-Fi y toma de cable tiene dos
+  direcciones MAC.
+- Los tres primeros bytes son el **OUI** (*Organizationally Unique Identifier*): el IEEE asigna OUI a
+  los fabricantes (cada uno tiene uno o varios), y el fabricante pone los otros tres bytes, distintos en
+  cada interfaz. Así, en principio, no hay dos interfaces con la misma dirección. Buscando el OUI en el registro público del IEEE se sabe quién
+  fabricó la interfaz.
+- Muchos móviles y ordenadores, por privacidad, no usan la dirección del fabricante en cada red Wi-Fi,
+  sino una inventada al azar. Se reconocen por el segundo dígito del primer byte: si es 2, 6, A o E, la
+  dirección no viene del fabricante, y su OUI no dice nada.
+
+</Explica>
+
+**Ejemplo.** En la red del piso aparecen dos interfaces:
+
+- `3c:22:fb:90:41:07`: el primer byte es `3c`, y su segundo dígito, `c`, no es 2, 6, A ni E. Es una
+  dirección de fabricante, con OUI `3c:22:fb`, y ese OUI se puede buscar.
+- `da:a1:19:5e:0c:33`: el primer byte es `da`, y su segundo dígito es `a`. Es una dirección inventada
+  por el propio equipo: buscar `da:a1:19` no dirá qué móvil es.
+
+La dirección MAC solo sirve dentro de la red local: identifica la interfaz ante los demás equipos de la
+misma red. Para llegar a un equipo de otra red hace falta otra dirección, la **dirección IP**, que
+depende de la red en la que está el equipo (tema 6). Si el portátil se lleva a la biblioteca, su
+dirección MAC sigue siendo la misma, pero su dirección IP cambia.
+
+## De dónde viene Internet
+
+<Explica concepto="arpanet">
+
+En los años sesenta, varios investigadores (Leonard Kleinrock, Paul Baran y Donald
+Davies, por separado) propusieron partir los datos en paquetes y mandarlos por una malla de nodos, en
+lugar de reservar una línea para cada comunicación, como hacía el teléfono. El tema 2 explica por qué
+la idea convenía tanto.
+
+Con esa idea, la agencia de proyectos de investigación del Departamento de Defensa de Estados Unidos
+(ARPA) financió **ARPANET**, una de las primeras redes de conmutación de paquetes. En 1969 unió
+cuatro nodos en universidades y centros de investigación de Estados Unidos, y en pocos años creció a
+decenas.
+
+</Explica>
+
+Lo que vino después, en pocas líneas:
+
+- **Años setenta: redes que se unen.** Aparecieron otras redes de paquetes, cada una con sus propias
+  reglas. En 1974, Vinton Cerf y Robert Kahn propusieron una forma de unir redes distintas, que acabó en
+  TCP e IP. El correo electrónico ya funcionaba en ARPANET desde principios de la década.
+- **Años ochenta: TCP/IP.** El 1 de enero de 1983, ARPANET pasó a usar TCP/IP. Llegaron el sistema de
+  nombres (DNS, tema 12) y redes universitarias en muchos países, unidas entre sí.
+- **Años noventa: la web.** Tim Berners-Lee, en el CERN, inventó la web (tema 10), y la red se abrió a
+  las empresas. Internet llegó a los hogares.
+- **Desde 2000.** Conexiones de banda ancha en casa, Wi-Fi, teléfonos inteligentes, redes sociales,
+  vídeo en continuo (tema 13) y servicios en la nube (tema 18).
+
+## Para practicar
+
+1. En el piso del ejemplo, ¿cuáles son los equipos finales? ¿Qué aparato hace de router, cuál de
+   switch y cuál de punto de acceso? ¿Dónde termina el borde de la red?
+2. Un amigo dice que Internet es "la empresa que le cobra la fibra". ¿Qué parte de Internet es esa
+   empresa, y qué le falta a su definición?
+3. Clasifica cada red de acceso según el medio físico que usa en el último tramo hasta el equipo: la
+   fibra hasta el hogar, el Wi-Fi, el 5G, la red de cable y Ethernet en una oficina.
+4. Una conexión tiene 300 Mbit/s de bajada y 30 Mbit/s de subida. ¿Cuánto tarda, como mínimo, en bajar
+   un archivo de 1,5 GB? ¿Y en subirlo?
+5. Un portátil tiene las direcciones MAC `00:1b:63:84:45:e6` y `f2:18:98:a0:7d:11`. ¿Cuántas
+   interfaces de red tiene, como mínimo? ¿Cuál de las dos sirve para saber el fabricante?

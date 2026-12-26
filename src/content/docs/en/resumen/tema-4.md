@@ -18,11 +18,11 @@ sidebar:
 
 | Layer | What it does | Protocols | Unit |
 |---|---|---|---|
-| [[capa-de-aplicacion|Application]] | The programs and what they say | HTTP, SMTP, DNS | [[mensaje|Message]] |
-| [[capa-de-transporte|Transport]] | Program to program, between end systems; ports | TCP (everything, in order), UDP (just sends) | [[segmento|Segment]] |
-| [[capa-de-red|Network]] | Machine to machine, through routers; IP addresses | IP, ICMP | [[datagrama|Datagram]] |
-| [[capa-de-enlace|Link]] | From one machine to the next; MAC addresses | Ethernet, Wi-Fi | [[trama|Frame]] |
-| [[capa-fisica|Physical]] | The bits over the medium | One per medium | Bits |
+| [[capa-de-aplicacion\|Application]] | The programs and what they say | HTTP, SMTP, DNS | [[mensaje\|Message]] |
+| [[capa-de-transporte\|Transport]] | Program to program, between end systems; ports | TCP (everything, in order), UDP (just sends) | [[segmento\|Segment]] |
+| [[capa-de-red\|Network]] | Machine to machine, through routers; IP addresses | IP, ICMP | [[datagrama\|Datagram]] |
+| [[capa-de-enlace\|Link]] | From one machine to the next; MAC addresses | Ethernet, Wi-Fi | [[trama\|Frame]] |
+| [[capa-fisica\|Physical]] | The bits over the medium | One per medium | Bits |
 
 ## The OSI model
 

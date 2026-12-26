@@ -18,11 +18,11 @@ sidebar:
 
 | Capa | Qué hace | Protocolos | Unidad |
 |---|---|---|---|
-| [[capa-de-aplicacion|Aplicación]] | Los programas y lo que se dicen | HTTP, SMTP, DNS | [[mensaje|Mensaje]] |
-| [[capa-de-transporte|Transporte]] | De programa a programa, entre equipos finales; puertos | TCP (todo y en orden), UDP (solo envía) | [[segmento|Segmento]] |
-| [[capa-de-red|Red]] | De equipo a equipo, por routers; direcciones IP | IP, ICMP | [[datagrama|Datagrama]] |
-| [[capa-de-enlace|Enlace]] | De un equipo al siguiente; direcciones MAC | Ethernet, Wi-Fi | [[trama|Trama]] |
-| [[capa-fisica|Física]] | Los bits por el medio | Uno por medio | Bits |
+| [[capa-de-aplicacion\|Aplicación]] | Los programas y lo que se dicen | HTTP, SMTP, DNS | [[mensaje\|Mensaje]] |
+| [[capa-de-transporte\|Transporte]] | De programa a programa, entre equipos finales; puertos | TCP (todo y en orden), UDP (solo envía) | [[segmento\|Segmento]] |
+| [[capa-de-red\|Red]] | De equipo a equipo, por routers; direcciones IP | IP, ICMP | [[datagrama\|Datagrama]] |
+| [[capa-de-enlace\|Enlace]] | De un equipo al siguiente; direcciones MAC | Ethernet, Wi-Fi | [[trama\|Trama]] |
+| [[capa-fisica\|Física]] | Los bits por el medio | Uno por medio | Bits |
 
 ## El modelo OSI
 
